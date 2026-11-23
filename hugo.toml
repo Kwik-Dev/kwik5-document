@@ -1,0 +1,89 @@
+# Kwik 5 documentation
+#
+# Source of truth for the manual: Kwik Exporter (Photoshop UXP plugin), Kwik Plugin
+# (Solar2D runtime + editor) and the Kwik CLI. One build, two publish targets; the only
+# difference between them is the baseURL, which is passed on the command line:
+#
+#   Public fallback (GitHub Pages, built by CI):
+#     hugo --minify --baseURL https://kwiksher.github.io/kwik5docs/
+#
+#   Behind the beta gate of the product site:
+#     hugo --minify --baseURL https://kwiksher.com/cloud-sandbox/reference/
+#
+#   Locally:
+#     hugo server            → http://localhost:1313/
+#
+# Never rewrite URLs after the build: Relearn's search index, fingerprints and per-page
+# navigation all derive from baseURL.
+
+baseURL = 'http://localhost:1313/'
+title = 'Kwik 5 — Documentation'
+locale = 'en-us'
+defaultContentLanguage = 'en'
+
+# The theme is a Hugo module, pinned in go.mod, so it upgrades on purpose and not by
+# accident. Relearn is MIT; see NOTICE.
+[module]
+  [[module.imports]]
+    path = 'github.com/McShelby/hugo-theme-relearn'
+
+  # What may live in content/. The whitelist is not decoration: the tree was accumulated
+  # over years and contains stray artefacts (a saved HTML page, a .jsx component) that must
+  # not become pages — Hugo 0.166 refuses to parse content .html at all, so without this the
+  # build dies on content/ai/cms.html. Same list the published docs were built with.
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+    files = [
+      '**/*.md', '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif',
+      '**/*.svg', '**/*.psd', '**/*.json', '**/*.txt', '**/*.sh', '**/*.lua',
+    ]
+
+[markup]
+  # The documentation embeds raw HTML in places (figure blocks, <br>, tables). This is
+  # load-bearing: with unsafe = false those blocks render as escaped text.
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = 'monokailight'
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[outputs]
+  home = ['HTML', 'RSS', 'print']
+
+[params]
+  # Relearn look and behaviour, as the published docs expect them.
+  themeStyle = 'flex'
+  themeVariant = ''
+  ordersectionsby = 'weight'
+  disableHomeIcon = true
+  disableNavChevron = false
+  showVisitedLinks = true
+  highlightClientSide = false
+  menushortcutsnewtab = false
+  enableGitInfo = false
+
+  # Where the "edit this page" link goes. Repo: this one. Nothing here is a placeholder.
+  editURL = 'https://github.com/Kwik-Dev/kwik5-document/edit/develop/content/'
+
+[[menu.shortcuts]]
+  pre = '<h3>Kwik</h3>'
+  name = '<label>Documentation source</label>'
+  identifier = 'repo'
+  url = 'https://github.com/Kwik-Dev/kwik5-document'
+  weight = 10
+
+[[menu.shortcuts]]
+  name = '<label>kwiksher.com</label>'
+  identifier = 'site'
+  url = 'https://kwiksher.com/'
+  weight = 20
+
+[[menu.shortcuts]]
+  name = '<label>Hugo documentation</label>'
+  identifier = 'hugodoc'
+  url = 'https://gohugo.io/'
+  weight = 30

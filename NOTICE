@@ -1,0 +1,26 @@
+Kwik 5 documentation
+Copyright (c) 2026 Kwik Dev
+
+This repository contains text, code and images.
+
+Third-party work
+----------------
+The site is built with the Relearn theme for Hugo:
+    https://github.com/McShelby/hugo-theme-relearn
+    MIT, Copyright (c) McShelby and the Relearn contributors.
+It is not copied into this repository; it is pinned in go.mod and fetched at build time,
+so its licence travels with it.
+
+Images
+------
+`content/**/img/` is a mixed archive accumulated since 2011. It contains:
+
+  * screenshots of Photoshop, macOS and iOS interfaces — Adobe, Apple and other vendors'
+    trademarks appear in them, and those screenshots are not ours to relicense;
+  * screenshots of Kwik's own panels, which are ours;
+  * artwork from sample and customer books (for example the art of `biscuit-comes-home`),
+    reproduced here for documentation purposes with the publisher's permission.
+
+The MIT grant in LICENSE covers the text and the code in this repository. It does not grant
+rights in third-party interfaces depicted in screenshots, nor in book artwork that belongs to
+its author. If you want to reuse an image, ask first: support@kwiksher.com.

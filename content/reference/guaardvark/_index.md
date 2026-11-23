@@ -1,0 +1,102 @@
+---
+title: Guaardvark
+weight: 35
+---
+
+![Guaaardvark](img/guaardvark-banner-light.png)
+
+**The self-hosted AI studio.** Guaardvark runs entirely on your own machine — no
+cloud APIs required by default — and combines a coding agent and 20-agent
+swarms, screen agents with their own real desktop, self-tuning RAG, continuous
+voice chat, and a full media pipeline: video, image, full-song music, neural
+voice. One install, one GPU, everything on your machine. Your machine. Your
+data. Your rules.
+
+> **Original upstream project:** [guaardvark.com](https://guaardvark.com/) ·
+> [github.com/guaardvark/guaardvark](https://github.com/guaardvark/guaardvark) —
+> the project home, feature tour, and video series.
+>
+> **This fork:** [github.com/Kwik-Dev/guaardvark](https://github.com/Kwik-Dev/guaardvark)
+> (branch `cloud-plus`) — keeps the cloud chat providers that upstream removed,
+> and adds the features described in [Fork Features](cloud-plus/).
+>
+> The upstream documentation is **not copied here** — it lives in the original
+> repository and is always current there. The links below point at it directly.
+
+## What it is
+
+Guaaardvark is a **self-hosted, offline-first AI workstation**. It runs entirely
+on your hardware and brings together:
+
+- **Chat & agents** — an AI assistant with a three-tier brain, plus autonomous
+  screen agents that see and control a real Ubuntu desktop
+- **Coding swarms** — up to 20 parallel coding agents in isolated git worktrees
+- **Media generation** — text/image-to-video, image gen, music, neural voice,
+  and 4K/8K upscaling, all local
+- **Knowledge** — hybrid RAG over your own documents and code
+- **Media production** — a 5-role Film Crew, a beat-synced music-video director,
+  and a built-in video editor
+
+It is a **modular monolith with GPU-plugin sidecars**: a Flask backend, a
+React/Vite frontend, a Python CLI, and per-feature plugins (ComfyUI, Swarm,
+Discord, Audio Foundry, and more).
+
+> **Key principle:** local-first and offline by default. No telemetry or cloud
+> unless you explicitly opt in. Media generation and embeddings stay local; only
+> chat can optionally route to a cloud provider.
+
+## Works with your coding agent
+
+Claude Code, Cursor, Codex, OpenClaw, and Gemini CLI drive every flow above
+through the built-in MCP server and fifteen agent skills — "make a music video
+from this song", "film this script", "train a LoRA of this character", "swarm
+this refactor". The agent queues the job on your GPU and polls it to the
+finished file.
+
+## Install
+
+```bash
+GUAARDVARK_REPO_URL=https://github.com/Kwik-Dev/guaardvark.git \
+GUAARDVARK_BRANCH=cloud-plus \
+curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/guaardvark/cloud-plus/install.sh | bash
+```
+
+> Those two variables are not optional on this fork. `install.sh` defaults to
+> `guaardvark/guaardvark` on `main` — upstream, not this branch.
+
+Runs on Linux with one NVIDIA card (16 GB for video). Apple Silicon is
+supported with GPU features arriving through Metal; Windows through WSL2 is
+being verified.
+
+## Documentation
+
+The originals live in the Guaardvark repositories, so they are never stale here:
+
+| Document | Where it lives |
+|---|---|
+| **README** — marquee overview, comparison tables, quick start | [Kwik-Dev/guaardvark → README.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/README.md) |
+| **A Practical Guide** — every subsystem and feature area in depth | [Kwik-Dev/guaardvark → docs/GUAARDVARK_GUIDE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE.md) |
+| **Feature Guide with Screenshots** — one screen per feature (31 captures) | [Kwik-Dev/guaardvark → docs/GUAARDVARK_GUIDE_SCREENSHOTS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE_SCREENSHOTS.md) · [browse the screenshots here](screenshots/) |
+| **Practical Guide (日本語)** | [docs/guaarvark_guide_jp.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/guaarvark_guide_jp.md) |
+| **Architecture** | [docs/ARCHITECTURE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/ARCHITECTURE.md) |
+| **Capabilities** — the exhaustive enumerated feature list | [CAPABILITIES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/CAPABILITIES.md) |
+| **Install guide** | [INSTALL.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/INSTALL.md) |
+| **Features / Known bugs** | [FEATURES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/FEATURES.md) · [KNOWN_BUGS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/KNOWN_BUGS.md) |
+| **Upstream (local-only) README** | [guaardvark/guaardvark → README.md](https://github.com/guaardvark/guaardvark/blob/main/README.md) |
+
+## In this section
+
+| Page | What it covers |
+|---|---|
+| [Fork Features](cloud-plus/) | What the `cloud-plus` fork adds over upstream: cloud providers, MPS/ComfyUI, Film Crew upgrades, FFmpeg, RunPod LoRA training |
+| [Feature Guide with Screenshots](screenshots/) | A local copy of the 31 screen captures from the feature guide |
+
+## Credits
+
+Guaaardvark is created and maintained by the Guaardvark project
+([guaardvark.com](https://guaardvark.com/) ·
+[github.com/guaardvark/guaardvark](https://github.com/guaardvark/guaardvark)).
+The fork referenced here is published at
+[github.com/Kwik-Dev/guaardvark](https://github.com/Kwik-Dev/guaardvark). The
+aardvark itself is a burrowing, nocturnal mammal native to Africa — the only
+living member of the order *Tubulidentata*.

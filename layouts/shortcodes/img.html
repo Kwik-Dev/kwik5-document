@@ -1,0 +1,10 @@
+{{ $src := .Get "src" }}
+{{ $width := .Get "width" }}
+{{ $height := .Get "height" }}
+{{ $class := .Get "class" }}
+
+{{ if strings.Contains $src "icons/" }}
+    <img src="../img/icons/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}">
+{{ else }}
+  <img src="../img/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
+{{ end }}
