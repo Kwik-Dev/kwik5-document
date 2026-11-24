@@ -4,11 +4,11 @@ chapter: true
 weight: 5
 ---
 
-you have published .psd files with kwik exporter. The images are the code for Solar2D are available in the output folder - App/book.
+you have published .psd files with kwik exporter. The images and the code for Solar2D are available in the output folder - App/book.
 
-You can manually open Solar2D simulator with Solar2D/main.lua useually when not using kwik exporter in Photoshop.
+You can manually open Solar2D simulator with Solar2D/main.lua usually when not using kwik exporter in Photoshop.
 
-### Solar2D Welcom Window > Open Project
+### Solar2D Welcome Window > Open Project
 
   {{<img src="./img/2024-11-17-12-42-08.png" width="600" class="popup-image">}}
 
@@ -19,7 +19,7 @@ You can manually open Solar2D simulator with Solar2D/main.lua useually when not 
 
   {{<img src="./img/2025-08-10-12-36-22.png" width="1000" class="popup-image">}}
 
-  > I use vscode' extension Run Terminal to load the simualtor like this
+  > I use vscode' extension Run Terminal to load the simulator like this
 
   - mac
 
@@ -41,7 +41,7 @@ You can manually open Solar2D simulator with Solar2D/main.lua useually when not 
 
       https://github.com/kwiksher/kwik5-project-template/tree/develop/Scripts
 
-      you find startSolar2D.command for mac, and startSolar2D.bat for win in the develop branch of Scripts folder, it is set with the following env varaibles to run the simulator
+      you find startSolar2D.command for mac, and startSolar2D.bat for win in the develop branch of Scripts folder, it is set with the following env variables to run the simulator
 
       ```bash
       MAIN_DIR="Solar2D"
@@ -54,7 +54,7 @@ You can manually open Solar2D simulator with Solar2D/main.lua useually when not 
 
       {{<img src="./img/2026-03-22-10-27-17.png" width="600" class="popup-image">}}
 
-     for instance, you can run it in mac like this, this will open the simulator with 1x skin, if you ommit --singleton means, if another simulator is already running, it will be killed and then starting a new simulator.
+     for instance, you can run it in mac like this, this will open the simulator with 1x skin, if you omit --singleton means, if another simulator is already running, it will be killed and then starting a new simulator.
 
       ```
       bash ./Scripts/startSolar2D.command --scale 1x --singleton
@@ -66,11 +66,11 @@ You can manually open Solar2D simulator with Solar2D/main.lua useually when not 
 
 ### Simulator Skin
 
-Kwik Editor skin is available. It has been installed by installer module in Solar2D folder automtically.
+Kwik Editor skin is available. It has been installed by installer module in Solar2D folder automatically.
 
 Please select it from **Simulator >  Window > View As**
 
-The install skin is located in the follwoing folder in Mac
+The install skin is located in the following folder in Mac
 
 {{<img src="./img/2025-08-10-12-37-57.png" width="1000" class="popup-image">}}
 
@@ -95,7 +95,7 @@ Kwik Editor in Solar2D simulator has a feature to open main.lua in Microsoft Vis
 You set the current page by setting env.goPage variable in main.lua. The env.mode "development" shows Kwik Editor, and env.mode = "production" won't show Kwik Editor.
 
 > [!IMPORTANT]
-> for the production, don't forget to edito config.lua 's scale to `letterbox` and the env.props's scale to 1
+> for the production, don't forget to edit config.lua 's scale to `letterbox` and the env.props's scale to 1
 > See [Get started > sconfig lua](introduction/#configlua)
 
 
@@ -225,7 +225,7 @@ You can use toogle_mode.command for mac, and toogle_mode.bat for win in [kwik5-p
 
 #### Book & Page
 
-- book names and page names are lsited
+- book names and page names are listed
 
 {{<img src="./img/2024-11-26-20-14-00.png" width="400" class="popup-image">}}
 
@@ -303,21 +303,21 @@ Then you can select a layer name to configure animation, button etc
 
   {{<img src="./img/icons/toolAssets.png" width="48" class="popup-image">}}
 
-  assets folder in Solar2D project directoryy is the place you put media files like audio, particles, spritesheets, videos, www(html). In kwik editor, you set a link to it in a compnent's properties panel.
+  assets folder in Solar2D project directory is the place you put media files like audio, particles, spritesheets, videos, www(html). In kwik editor, you set a link to it in a compnent's properties panel.
 
-  For instance, plaing an BGM, you can put a .mp3 file into assets/audios/long folder manually, then use kwik editor > audio to create a new audio object. For video replacement, .mp4 should be put in assets/videos folder, then choose one of .mp4 files for video replacement.
+  For instance, playing a BGM, you can put a .mp3 file into assets/audios/long folder manually, then use kwik editor > audio to create a new audio object. For video replacement, .mp4 should be put in assets/videos folder, then choose one of .mp4 files for video replacement.
 
-  > audios/short for a short event sounds, they are small enough the entire file to be loaded in memory
+  > audios/short for a short event sounds, they are small enough for the entire file to be loaded in memory
 
   {{<img src="./img/2024-11-17-13-34-25.png" width="400" class="popup-image">}}
 
 
 > [!IMPORTANT]
->  Manually copy media files to asset folders before using Kwik editor for Audio, Spritesheet, Video, Particles etc. See [The next section of Comonent & Asset](get_started/component_with_asset/) for more information
+>  Manually copy media files to asset folders before using Kwik editor for Audio, Spritesheet, Video, Particles etc. See [The next section of Component & Asset](get_started/component_with_asset/) for more information
 
 #### Audio
 
-  from asset icon > Audio, you can select which audo should be used in the page.
+  from asset icon > Audio, you can select which audio should be used in the page.
 
    {{<img src="./img/2024-11-27-17-06-05.png" width="1080" class="popup-image">}}
 
@@ -327,7 +327,7 @@ Then you can select a layer name to configure animation, button etc
 
 
   > [!IMPORTANT]
-  > Asset Table view lists the media files in assets folder for the book. Componnet Table view shows configured audio, spritsheet etc, ready to be loaded in the page.
+  > Asset Table view lists the media files in assets folder for the book. Component Table view shows configured audio, spritesheet etc, ready to be loaded in the page.
   > <div style="display: flex;justify-content: space-evenly;width:200px">
   > {{<img src="./img/icons/toolLayer_over.png" width="48" class="popup-image">}} {{<img src="./img/icons/toolAssets.png" width="48" class="popup-image">}}
   > </div>
@@ -361,7 +361,7 @@ Then you can select a layer name to configure animation, button etc
 
   Finally you can set the new action to a button's onTap event. Click **onTap** property of button, the action table appears for you to select one.
 
-  For edting a component, while pressing **option** key, mouse click the component(class) name in layer table.
+  For editing a component, while pressing **option** key, mouse click the component(class) name in layer table.
 
   {{<img src="./img/2024-11-26-21-31-27.png" width="1080" class="popup-image">}}
 
@@ -386,7 +386,7 @@ Then you can select a layer name to configure animation, button etc
 
 > [Live build](https://docs.coronalabs.com/guide/distribution/liveBuild/index.html), [HTML5](https://forums.solar2d.com/c/beta-testing/html5/96)
 
-- [ ] disiable the editor or only enable the editor simulator
+- [ ] disable the editor or only enable the editor simulator
 
   ```
   if ( system.getInfo( "environment" ) == "simulator" ) then

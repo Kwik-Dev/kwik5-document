@@ -4,7 +4,7 @@ weight: 3
 ---
 
 
-## Solar2D Baiscs
+## Solar2D Basics
 
 TODO convert the solar2d get started for kwik editor
 

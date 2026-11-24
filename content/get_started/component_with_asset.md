@@ -4,7 +4,7 @@ chapter: true
 weight: 10
 ---
 
-First of all, you need to put media files into each folder under App/book/assets. Use Finder(Mac) or File Explore (Win), and copy&paste your pre-made files into them. The folder names under App/book/assets are fixed for kwik editor to use them, so don't change it.
+First of all, you need to put media files into each folder under App/book/assets. Use Finder(Mac) or File Explorer (Win), and copy&paste your pre-made files into them. The folder names under App/book/assets are fixed for kwik editor to use them, so don't change it.
 
 - App/book/asset
 
@@ -19,7 +19,7 @@ First of all, you need to put media files into each folder under App/book/assets
 
     {{<img src="./img/2024-11-22-19-19-29.png" width="300" class="popup-image">}}
 
-- kwik edior > asset view
+- kwik editor > asset view
 
   Click kwik editor > Asset Icon, then you can select one of them
 
@@ -111,7 +111,7 @@ First of all, you need to put media files into each folder under App/book/assets
 
     {{<img src="./img/2024-11-22-19-23-07.png" width="400" class="popup-image">}}
 
-  - sync audo&text
+  - sync audio&text
 
     {{<img src="./img/2024-11-22-19-23-45.png" width="400" class="popup-image">}}
 
@@ -121,7 +121,7 @@ First of all, you need to put media files into each folder under App/book/assets
 
   - www(html)
 
-  > TODO reame controls to asset?
+  > TODO rename controls to asset?
 
 
 ### Spritesheet
@@ -138,7 +138,7 @@ First of all, you need to put media files into each folder under App/book/assets
 
      {{<img src="./img/2024-11-25-19-20-58.png" width="300" class="popup-image">}}
 
-    A spritesheet consists of a paire of an imagesheet png and sheetInfo lua in assets/sprites folder, properties like sequence data are defined in the sheetInfo lua.
+    A spritesheet consists of a pair of an imagesheet png and sheetInfo lua in assets/sprites folder, properties like sequence data are defined in the sheetInfo lua.
 
     - [Image Sheets](https://docs.coronalabs.com/guide/media/imageSheets/index.html)
 
@@ -167,7 +167,7 @@ First of all, you need to put media files into each folder under App/book/assets
       ```
 
 
-   a spritesheet consists of an imagesheet png in assets/sprites folder, properties like sequence data are defined in layerA_sprite.lua in components/page/layers folder, and components/page/index.lua declears the sprite class for layerA
+   a spritesheet consists of an imagesheet png in assets/sprites folder, properties like sequence data are defined in layerA_sprite.lua in components/page/layers folder, and components/page/index.lua declares the sprite class for layerA
 
 3.  select **default** sprite, and you need to set a correct number of frame count. For instance, uma.png has 8 frames.
 
@@ -178,7 +178,7 @@ First of all, you need to put media files into each folder under App/book/assets
 
   -  App/book/assets/sprites/imagesheet.png
 
-      spritesheet.lua in the same folder has the sheetInfo properites.
+      spritesheet.lua in the same folder has the sheetInfo properties.
 
   -  App/book/components/index.lua
 

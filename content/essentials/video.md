@@ -5,7 +5,7 @@ weight: 10
 
 ## Video
 
-There are 4 patterns to play a video file. Altenative to those video APIs,  you may use spritesheet or sequential png files for animation though they don't contain audio
+There are 4 patterns to play a video file. Alternative to those video APIs,  you may use spritesheet or sequential png files for animation though they don't contain audio
 
 Video/Animation Playback Methods Comparison
 
@@ -16,8 +16,8 @@ Video/Animation Playback Methods Comparison
 | Web View     | ✅                  | ✅                  | Any browser-supported format | Streaming services                     | YouTube or other streaming services |
 | Plugin Movie | ❌                  | ✅                  | OGV, OGG                     | Custom filters can be applied          | integration with game objects       |
 |              |                    |                    |                              |                                        |                                     |
-| Spritesheet  | ❌                  | ✅                  | PNG                          | uniform, imagesheet                                | tools availlable like texturepacker, Adobe Animate              |                                                                 |
-| PNG files    | ❌                  | ✅                  | Sequentiap PNG files         |                                                    |                                                                 |
+| Spritesheet  | ❌                  | ✅                  | PNG                          | uniform, imagesheet                                | tools available like texturepacker, Adobe Animate              |                                                                 |
+| PNG files    | ❌                  | ✅                  | Sequential PNG files         |                                                    |                                                                 |
 | Plugin Extended Image | ❌         | ✅                  | WebP                         |                                                    |    SVG/QOI are also supported in plugin_gfxe                                                              |
 
 * - [ ] TODO native play
@@ -35,10 +35,10 @@ Video/Animation Playback Methods Comparison
 
     - https://www.youtube.com/watch?v=fWd2ZHqnw80&feature=youtu.be
 
-    - youtube.html is a static html with a youtbe url
+    - youtube.html is a static html with a YouTube url
     - create_webview.lua creates a webview from a youtube url
 
-    youtube **streaming video** can be played with web view(page3 method). The other three methods, Solar2D needs to load a video file either locally or from remort and play **progressively downloading** it.
+    youtube **streaming video** can be played with web view(page3 method). The other three methods, Solar2D needs to load a video file either locally or from remote and play **progressively downloading** it.
 
 * - [ ] TODO plugin movie - ogv
     - sample_video.ogv
@@ -52,7 +52,7 @@ Video/Animation Playback Methods Comparison
 
 ### Alternatives by PNG file
 
-  [Layer Replacment](kwik_editor/components/replacment)
+  [Layer Replacement](kwik_editor/components/replacment)
 
    > Adobe Animate can produce .wav files along exporting PNG sequential files
 
@@ -60,7 +60,7 @@ Video/Animation Playback Methods Comparison
   | Method                        | Format           | Sample files                                    | Benefits                                              | Limitations                                               |
   |-------------------------------|------------------|-------------------------------------------------|-------------------------------------------------------|-----------------------------------------------------------|
   | Spritesheets (Uniform)        | PNG              | sprites.png<br>sprites@2x.png<br>sprites@4x.png | Multiple resolution support<br>Efficient memory usage | Simple                                                    |
-  | Spritesheets (Adobe Animate)  | JSON Array + PNG | Squirrel.json<br>Squirrel.png                   | Adobe Animate as authoring images                     | Adobe Animate subscripton cost                            |
+  | Spritesheets (Adobe Animate)  | JSON Array + PNG | Squirrel.json<br>Squirrel.png                   | Adobe Animate as authoring images                     | Adobe Animate subscription cost                            |
   | Spritesheets (Texture Packer) | LUA + PNG        | uma.lua<br>uma.png                              | Optimized texture layout                              | Image creation by other tools <br>Requires Texture Packer |
   | Sequential PNG Files          | PNG series       | movieClip/001-035.png                           | Easy to create as many frames as in png               | Many files to manage<br>Higher memory usage               |
 
@@ -70,7 +70,7 @@ Video/Animation Playback Methods Comparison
 
     > https://kwiksher.com/blog/2019/08/28/character-animator-png-sequence/
 
-- spritehseets
+- spritesheets
     - uniform-sized image
         - sprites.png
         - sprites@2x.png
@@ -104,7 +104,7 @@ the plugin able to render qoi, svg and webp.
 
 ## Sample Project
 
-The sample project: videoBook is here, and it contains two video files and two spritehseet files, and one sequentail png files
+The sample project: videoBook is here, and it contains two video files and two spritesheet files, and one sequential png files
 
 * https://kwiksher.com/tutorials/Kwik5/VideoBook.zip
 
@@ -114,7 +114,7 @@ The sample project: videoBook is here, and it contains two video files and two s
         - movie-hevc.mov (transparent background)
 
 
-### Navigaton
+### Navigation
 Create navigation is checked and the navigation panel will be displayed when the video finished on page4
 
 by pressing Configure button, you will see
@@ -143,7 +143,7 @@ layer and replacements > Video for videoFrame. You can choose a video URL on the
 ---
 ### Page2 - media play video
 
-External code is set to playBtn on page2. No layer relacment is used.
+External code is set to playBtn on page2. No layer replacement is used.
 
 * code > External Code.
 
@@ -183,12 +183,12 @@ Layer and Replacement to webFrame layer
 * In Web View Replacement Window, http://kwiksher.com/tutorials/Video/youtube.html is set. This html plays youtube video inline.
 
 
-* If you want to incude the html in the app, set the html file path. Kwik copies it and set it to build/ folder
+* If you want to include the html in the app, set the html file path. Kwik copies it and set it to build/ folder
 
 
 #### Go to URL
 
-To open browser app on device, use Go o URL in button's interactions.
+To open browser app on device, use Go to URL in button's interactions.
 
 * Add Button > Web > Go to URL. https://www.youtube.com URL is set
 
@@ -206,7 +206,7 @@ when native play video ends, let's trigger an action which contains linear anima
 
 ###  staticImage Linear Animation.
 
- Just tranparent 0% to 100% and Wait request.
+ Just transparent 0% to 100% and Wait request.
 
 
 #### Create an Action

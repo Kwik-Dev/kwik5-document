@@ -221,7 +221,7 @@ The Project Root folder is configured in the Settings tab.
  - {book name}
  - Create
 
-    it scafolds the files and folders of Solar2D template-project
+    it scaffolds the files and folders of Solar2D template-project
 
     {{<img src="./img/2024-04-30-20-35-55.png" width="400" class="popup-image">}}
 
@@ -237,7 +237,7 @@ The Project Root folder is configured in the Settings tab.
 
 ### History
 
-The history panel shows the recenet photoshop folder.
+The history panel shows the recent photoshop folder.
 
 double click it to change it.  The list of photoshop files are updated in the main panel
 

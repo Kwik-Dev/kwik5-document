@@ -5,7 +5,7 @@ weight: 50
 
 ## startSolar2D
 
-When editing in Kwik editor, you may change default scale 1 or 2 if you like to zomm it, and use Kwik Editor Landscape 2x skin in Solar2D simulator. The simulator uses 1180x1920 for kwik editing
+When editing in Kwik editor, you may change default scale 1 or 2 if you like to zoom it, and use Kwik Editor Landscape 2x skin in Solar2D simulator. The simulator uses 1180x1920 for kwik editing
 
 [get_started/step2_editor/#simulator-skin](get_started/step2_editor/#simulator-skin)
 
@@ -61,7 +61,7 @@ The usage is toggle_mode.command debug|dev|prod, and main.lua's env.mode and con
 
 ## fetch_goog;e_fonts
 
-The follwoing Google fonts are saved to Solar2D/fonts directory
+The following Google fonts are saved to Solar2D/fonts directory
 
 ``` bash
 TARGET_DIR="Solar2D/fonts"

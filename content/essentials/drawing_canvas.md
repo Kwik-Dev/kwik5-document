@@ -32,7 +32,7 @@ Published images on the simulator
 
 bigCandeice layer in canvas.psd is the canvas for user to draw with a simple brush. There is one trick for kwik-exporter to detect the canvas size from the layer.
 
-Please be aware there are small squares on the left top corner and the right bottm corner of bigCandice layer. Because photoshop script does not let kwik-exporter to know the width and height of a layer if layer is completely transparent, Kwik needs the small squares to know the width and height.
+Please be aware there are small squares on the left top corner and the right bottom corner of bigCandice layer. Because photoshop script does not let kwik-exporter to know the width and height of a layer if layer is completely transparent, Kwik needs the small squares to know the width and height.
 
 {{<img src="./img/canvas_psd___100___Layer_1__RGB_8___big.jpg" width="600"  class="popup-image">}}
 
@@ -53,7 +53,7 @@ In the properties table, you can use default properties of brush size, brush col
 - brushSize:10
 - canvasColor:255,255,255,1
 
-Color pikcer by clicking the labels of brushColro and canvasColor
+Color picker by clicking the labels of brushColro and canvasColor
 
 {{<img src="./img/2025-08-24-11-49-44.png" width="300" class="popup-image">}}
 
@@ -70,7 +70,7 @@ these buttons are created and if user shakes the device, it also erase the canva
 * button for screenshot to save the drawings to device's photo galley
 * shake of device to erase the canvas
 
-### Bursh Size Button
+### Brush Size Button
 
 - butMedium layer
 
@@ -82,7 +82,7 @@ these buttons are created and if user shakes the device, it also erase the canva
 
 - butLarge
 
-  Bursh Size is 30 and Alpha is 15% for but_large
+  Brush Size is 30 and Alpha is 15% for but_large
 
 ### Take Screenshot Button
 
@@ -93,13 +93,13 @@ these buttons are created and if user shakes the device, it also erase the canva
          -  Interaction > Canvas > **Screenshot**
 
 
-  To take a screenshot and to save it to device's photo folder, selet butCamera layer and create a button for screenshot.
+  To take a screenshot and to save it to device's photo folder, select butCamera layer and create a button for screenshot.
 
 
 ### Color Button
 - butOrange
 
-  Next Coloring brush, select butOrange and create a button wtih Brush Color
+  Next Coloring brush, select butOrange and create a button with Brush Color
 
 
   Brush Color with orange is created

@@ -45,7 +45,7 @@ this .psd is 768 x 1024 of Kwik4, so it should be enlarged 1920x1280, you may us
 
 ### Check Export PNG
 
-You need to test export png work or not before publsihing images with Kwik exporter.
+You need to test export png work or not before publishing images with Kwik exporter.
 
 1. Select hat layer and then right click to show the context menu
 1. Choose Quick Export as PNG
@@ -58,7 +58,7 @@ select the psd files with check marks
 
 {{<img src="./img/2025-08-05-10-45-23.png" width="400" class="popup-image">}}
 
-or set the checbox of **all** checked
+or set the checkbox of **all** checked
 
 {{<img src="./img/2025-08-05-10-46-19.png" width="400" class="popup-image">}}
 
@@ -72,7 +72,7 @@ the dialog appears, select **Continue**
 
 {{<img src="./img/2025-08-05-10-49-21.png" width="400" class="popup-image">}}
 
-the settign dialog appears, select **Export**
+the setting dialog appears, select **Export**
 
 {{<img src="./img/2025-08-05-10-50-14.png" width="400" class="popup-image">}}
 
@@ -113,9 +113,9 @@ these are main layers
 {{<img src="./img/snowman 0001.jpg" width="300"  class="popup-image">}}
 
 #### House
-The house layer is under construction so we like to ignore while publish images with Kwik.
+The house layer is under construction so we like to ignore while publishing images with Kwik.
 
-* add a dash symbole **-** before the layer name, the layer with **-** won't be published
+* add a dash symbol **-** before the layer name, the layer with **-** won't be published
 
     {{<img src="./img/snowman 0015.jpg" width="350" class="popup-image">}}
 
@@ -143,12 +143,12 @@ the tree image is reused for other tree layers.
 
 ### Snowman animation
 
-Try the followin settings with Tremble(Shake), select `snowman` layer in the layer table view
+Try the following settings with Tremble(Shake), select `snowman` layer in the layer table view
 
 
 {{<img src="./img/2025-08-07-10-49-48.png" width="600" class="popup-image">}}
 
-Animation > Treamble
+Animation > Tremble
 
 {{<img src="./img/icons/animShakeColor_over.png" width="48" class="popup-image">}}
 
@@ -176,7 +176,7 @@ this action will be kicked to start from the audio sync with text at the timing 
 * Name:**action_sman**
 * play animation
 
-the action name is "action_sman" is used later.
+the action name "action_sman" is used later.
 
 1. select `Action` icon
 1. select `New`
@@ -220,7 +220,7 @@ Layer Replacement > Multiplier
 * interval 0.5 sec
 * number of copies : 40
 * rotation max : 45
-* rotaion min : 0
+* rotation min : 0
 * play forever
 * xEnd : 1920
 * xStart: 0
@@ -229,7 +229,7 @@ Layer Replacement > Multiplier
 
 {{<img src="./img/2025-08-07-11-46-06.png" width="300" class="popup-image">}}
 
-You may directly edit the properites to make the multipier aniamtion better in vs code
+You may directly edit the properties to make the multiplier animation better in vs code
 
 {{<img src="./img/2025-08-07-11-48-05.png" width="300" class="popup-image">}}
 
@@ -307,7 +307,7 @@ In the assetTable view, you see ohno.txt and ohno.mp3 in SyncAudio
 
 {{<img src="./img/2025-08-07-13-56-22.png" width="400" class="popup-image">}}
 
-#### Kwik edtior
+#### Kwik editor
 
 Let's add ohno.mp3 ohno.txt for sync audio & text
 
@@ -320,13 +320,13 @@ for text
 - filename : ohno.txt
 - fontSize : 24
 
-Select `mytext` in layer table view, and click Relacement > Sync icon
+Select `mytext` in layer table view, and click Replacement > Sync icon
 
 {{<img src="./img/2025-08-07-14-03-26.png" width="800" class="popup-image">}}
 
 Now you can set audio and text properties, click the label of `_filanme`, it will show the asset sync&text table for you to choose either .mp3 or .txt
 
-when ohno.txt is selected, it is autmatically parsed to fill the word-timecode table.
+when ohno.txt is selected, it is automatically parsed to fill the word-timecode table.
 
 {{<img src="./img/2025-08-07-14-32-10.png" width="800" class="popup-image">}}
 
@@ -347,13 +347,13 @@ Let's set at`snowman`word to kick the action `action_sman`
 
 #### Audacity
 
-To create the timecode file, use Lavel function in Audacity. You can download Audacity from here https://sourceforge.net/projects/audacity/
+To create the timecode file, use Label function in Audacity. You can download Audacity from here https://sourceforge.net/projects/audacity/
 
 * Open an audio file
 * Drag the time with mouse to select the wave area.
-* Tracks > Add lable at selection (Command + B on Mac, Ctr+B on Win)
+* Tracks > Add label at selection (Command + B on Mac, Ctr+B on Win)
 * File > Export
-* File > Export Lable
+* File > Export Label
 
     {{<img src="./img/snowman 0014.jpg" width="450" class="popup-image">}}
 
@@ -417,19 +417,19 @@ Path Animation
 
 {{<img src="./img/2025-08-08-13-31-11.png" width="300" class="popup-image">}}
 
-#### Breadclumbs
+#### Breadcrumbs
 
 {{<img src="./img/2025-08-08-15-53-26.png" width="600" class="popup-image">}}
 
-- Breadclumbs porperties
+- Breadcrumbs properties
 
   it is hidden, so tap the text label to show it , and tap it again to hide it.
 
   {{<img src="./img/2025-08-08-15-56-09.png" width="300" class="popup-image">}}
 
-- **_filenme** label in path properrites
+- **_filenme** label in path properties
 
-  if you click the `_filename` label, it will open the dialog to select a path json file. When you create a path in Photoshop, Kwik exporter publish it as a json file.
+  if you click the `_filename` label, it will open the dialog to select a path json file. When you create a path in Photoshop, Kwik exporter publishes it as a json file.
 
   Select Path1_open.json for the path animation
 
@@ -446,7 +446,7 @@ you can put hat and snowman into a group. Click `Group` at the top bar
 
 {{<img src="./img/2025-08-08-19-44-57.png" width="800" class="popup-image">}}
 
-Then click the grooup add icon
+Then click the group add icon
 
 {{<img src="./img/2025-08-08-19-46-40.png" width="400" class="popup-image">}}
 
@@ -459,11 +459,11 @@ Select hat and snowman layer together, and click the add arrow
 {{<img src="./img/2025-08-08-19-55-17.png" width="1600" class="popup-image">}}
 
 
-Setting Linear animation to the group, the hat and the snowman moves together.
+Setting Linear animation to the group, the hat and the snowman move together.
 
 * _name: gp_hat_snowmn
 
-Save it with `Save` button at the bottom of Kwik editor, the simulator reload automatically.
+Save it with `Save` button at the bottom of Kwik editor, the simulator reloads automatically.
 
 Navigate to the component view, and click `Group' shows the `gp_hat_snowman' in the group table view
 
@@ -491,7 +491,7 @@ the hat is slanted a little
 {{<img src="./img/2025-08-09-10-01-52.png" width="1000" class="popup-image">}}
 
 >[!CAUTION]
-> the hat is belonged to the hat and snwoman group, and the group has been configured with the linear animation. It is not good to move the x, y of the hat by the hat animation, so the x and y values of from A, B are emtpy(nil)
+> the hat belongs to the hat and snowman group, and the group has been configured with the linear animation. It is not good to move the x, y of the hat by the hat animation, so the x and y values of from A, B are empty(nil)
 
 ----
 

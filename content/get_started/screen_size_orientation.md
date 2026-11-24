@@ -12,7 +12,7 @@ weight: 2
 
   {{<img src="./img/2024-04-12-15-05-38.png" width="300" class="popup-image">}}
 
-  you can install it from Actions panel's sub menu (Humberger icon) > Load Actions
+  you can install it from Actions panel's sub menu (Hamburger icon) > Load Actions
 
   {{<img src="./img/2024-11-16-22-53-59.png" width="600" class="popup-image">}}
 
@@ -60,7 +60,7 @@ scale = "letterBox"
 
 - https://forums.solar2d.com/t/image-scaling/150116/
 
-  The 1.5 is a subtile change, but but instead of waiting until you have a 2160 to use the 2x images, you use them starting at 1620px screens
+  The 1.5 is a subtle change, but instead of waiting until you have a 2160 to use the 2x images, you use them starting at 1620px screens
 
 - https://github.com/SpyricGames/Solar2D-Plugins-Public
 

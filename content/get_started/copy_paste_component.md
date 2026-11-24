@@ -6,9 +6,9 @@ weight: 14
 
 ## how to work with copy & paste
 
-1. A page editing references a base page as a master template, or a desing patterns for animations, buttons
+1. A page editing references a base page as a master template, or a design pattern for animations, buttons
 
-    Copy a component such as animation(liner spin etc), button, sprite, audio, and action etc from a master or template page to another page.
+    Copy a component such as animation(linear spin etc), button, sprite, audio, and action etc from a master or template page to another page.
 
     reuse a consistent set of layered components across different destinations.
 
@@ -25,7 +25,7 @@ weight: 14
 
     You can select multiple components (classes) in a layer. For example, if a layer contains "linear", "button", and "sprite", you can paste those components into the selected layers of the destination page.
 
-5. Select mutiple actions, audios, varibales, timers, groups, joints
+5. Select multiple actions, audios, variables, timers, groups, joints
 
    For groups and joints, the destination must contain the same layers as their member components.
 
@@ -52,11 +52,11 @@ weight: 14
 
 - Layers themselves are not copied. Only the layer's properties or classes (components) can be copied.
 
-  For example, if one layer has linear, button, and sprite classes, those classes will be be copied and pasted to another layer.
+  For example, if one layer has linear, button, and sprite classes, those classes will be copied and pasted to another layer.
 
 - Multiple-copy is supported for audio, variables, timers, and actions.
 
-  If an audio or timer component has an onComplete action, don't forget to copy the action for the onComplete or make sure to assing an exisitng action for onComplete.
+  If an audio or timer component has an onComplete action, don't forget to copy the action for the onComplete or make sure to assign an existing action for onComplete.
 
 - Copying a page duplicates all of its components and creates a new page name with `_copied`. For example, `page1` becomes `page1_copied`, and you can rename it afterward.
 
@@ -84,10 +84,10 @@ A simple demonstration, you will have three components on page1, and then copy e
 
 page1
   - layer animation 1A
-  - acion 1B
+  - action 1B
   - layer button 1C
 
-1. make an animaton for a layer -- 1A
+1. make an animation for a layer -- 1A
     1. select a layer
     1. click Animation icon > linear
     1. animation props
@@ -96,7 +96,7 @@ page1
 
 1. make an action -- 1B
     1. click Action icon
-    1. selec Animation command
+    1. select Animation command
         - play animation 1A
 
 1. make a button -- 1C
@@ -165,7 +165,7 @@ button -. copy & paste to layer2C .-> layer2C
 action1B -. copy & paste to page2, rename it to action2B .-> page2
 ```
 
-Manually change the play aniamtion argument
+Manually change the play animation argument
 
 -  action2B in page2
     -  play Animation
@@ -194,12 +194,12 @@ copy & paste a component allowed from page to page
 
 ----
 
-### idea: storybook(UI catalogue)
+### idea: storybook(UI catalog)
 
 Example:
 
-- A Storybook page acts as a component catalogue for a project.
-- Each page in the catalogue stores a design pattern, such as a button style, animation preset, audio setup, or action workflow.
+- A Storybook page acts as a component catalog for a project.
+- Each page in the catalog stores a design pattern, such as a button style, animation preset, audio setup, or action workflow.
 - When building a new page, the user copies a pattern from Storybook, pastes it into the destination page, and then adjusts the copied properties.
 - This makes Storybook useful as a reference library for consistent component reuse across the app.
 

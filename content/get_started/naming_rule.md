@@ -3,7 +3,7 @@ title: PSD Naming Rule
 weight: 1
 ---
 
-Naming .psd file anad layers in documents
+Naming .psd file and layers in documents
 
 1. Project and file names
 
@@ -13,7 +13,7 @@ Naming .psd file anad layers in documents
 
     Before you start adding buttons and animations, follow the rules below. It is much easier to add interactivity with finalized names rather than to edit all of them afterward. Basic rules include:
 
-    * Only user Western characters are allowed for layer names.
+    * Only Western characters are allowed for layer names.
 
         * DO NOT use characters such as + - <> %,#;!. for naming layers
 
