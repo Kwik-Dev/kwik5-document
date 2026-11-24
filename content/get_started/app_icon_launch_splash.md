@@ -32,6 +32,9 @@ kwik icon install Photoshop/icon          # copy into Solar2D/ (Images.xcassets,
 kwik icon check Photoshop/icon            # sizes + the iOS no-alpha rule (exit 3)
 ```
 
+Every subcommand, flag and exit code is in the command reference:
+[`kwik icon`]({{% relref "/kwik_CLI/utilities#kwik-icon" %}}).
+
 * **The PSD is the source of truth.** `icon.psd` (1024 × 1024) is layered with reserved
   names — `background`, `icon`, and optionally `foreground` (Android ≥ 26) and `splash`;
   layers starting with `_` are ignored, so the 66/108 safe-zone guides live in the file.
