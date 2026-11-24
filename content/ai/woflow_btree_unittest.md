@@ -1,5 +1,5 @@
 ---
-title: Behaviour Tree - unit test
+title: Behavior Tree - unit test
 weight: 2
 ---
 
@@ -22,7 +22,7 @@ weight: 2
     env.page = "animation"
     ```
 
-- [ ] set beheviorTree module and unitest .tree files for animtion and button page
+- [ ] set beheviorTree module and unitest .tree files for animation and button page
 
     - [ ] generate actions/conditions/views files from .tree
 
@@ -30,7 +30,7 @@ weight: 2
 
     - [ ] remove TheLastSpark files like cabin_scene.tree, forst_scene.lua etc
 
-    - [ ]  create a github repositoy
+    - [ ]  create a github repository
 
       kwik5-sample-books/Solar2D/App/TheLastSpark/behaviorTree
 

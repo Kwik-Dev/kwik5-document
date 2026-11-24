@@ -16,7 +16,7 @@ how to get a video file
 - [x] bug select action for button onTap not working?
 - [x] bug? create button default is touch?
 
-## 1. Generative Proccess
+## 1. Generative Process
 
 - input: images, text for prompts to LLM
 - output: generated .png/.mp4 files
@@ -35,7 +35,7 @@ Change the girl's head orientation so she is looking straight at the camera. Her
 
 
 
-### Photsohop natural filter super zoom
+### Photoshop natural filter super zoom
 
   {{IMG}}
 
@@ -79,7 +79,7 @@ A girl pets her kitten
 
 ----
 
-## 2. Level Design Process in Photsohop - Kwik Exporter
+## 2. Level Design Process in Photoshop - Kwik Exporter
 
   - input: .psd files
   - output: .png and .lua files for Solar2D
@@ -120,7 +120,7 @@ Appendix
 
     https://www.adobe.com/products/firefly/plans.html
 
-- replcate > framepack default 3 seconds,  $0.42 to run on Replicate
+- Replicate > framepack default 3 seconds,  $0.42 to run on Replicate
 
   https://replicate.com/zsxkib/framepack?prediction=v82r69jz35rj20cqrf2ac0y37g
 

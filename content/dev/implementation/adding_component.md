@@ -60,7 +60,7 @@ selectors.lua handles to read values of UI.scene.model.components for xxxTable.
 
     ```
 
-    action' icon/module ared loaded with **action/index.lua**. It is called by editor/index.lua
+    action' icon/module are loaded with **action/index.lua**. It is called by editor/index.lua
 
     ```lua
       local actionIcon = muiIcon:create {
@@ -264,7 +264,7 @@ selectors.lua handles to read values of UI.scene.model.components for xxxTable.
 
 1. editor.animation.controller
 
-  each contoller of components is based on editor.controller.index
+  each controller of components is based on editor.controller.index
 
   ```lua
   local M = require("editor.controller.index").new("animation")

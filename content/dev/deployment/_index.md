@@ -294,7 +294,7 @@ https://github.com/kwiksher/kwik5-project-template/releases
 
   <img src="./img/2025-03-20-20-28-01.png" width="600" class="popup-image">
 
-the ccx is created by .github/workflows/release.yaml, and the plugin.data.tgz is manullay built locally and uploaded by build.sh in kwik5-plugin_build to append it to the latest release
+the ccx is created by .github/workflows/release.yaml, and the plugin.data.tgz is manually built locally and uploaded by build.sh in kwik5-plugin_build to append it to the latest release
 
 the user installs the modules with the **`kwik` CLI** ([`kwik install`]({{% relref "/kwik_CLI/utilities" %}})) instead of the retired `update_kwik.sh`.
 

@@ -210,7 +210,7 @@ Yawning Cat Stretch Remix waking up on feet, yawning, stretching self
 
   <img src="./img/2025-05-10-11-21-53.png" width="600" class="popup-image">
 
-  fixed propmpt
+  fixed prompt
   ```
    a simple illustrative cartoon of a white cat, sleepy, just woken up, and yawning, with slant eyes, feet, and tail
   ```

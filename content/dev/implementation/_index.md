@@ -155,7 +155,7 @@ See editor.parts.controller directory. selectXXX lua reads json and displays a U
       end
       ```
 
-    For layer's class, the json is retrived by **tool.controller:read** above and the read function calls setValue(decoded) inside to display the data to controlProps table.
+    For layer's class, the json is retrieved by **tool.controller:read** above and the read function calls setValue(decoded) inside to display the data to controlProps table.
 
     - editor.controller.index
 

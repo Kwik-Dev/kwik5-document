@@ -89,7 +89,7 @@ timer
 
 - components.editor.timer.defaults
 
-  >  the order of the table must be as same as the model.props table in index and must be sorted in alphavetical order
+  >  the order of the table must be as same as the model.props table in index and must be sorted in alphabetical order
 
   ```lua
   local M = {

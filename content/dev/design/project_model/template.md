@@ -1,5 +1,5 @@
 ---
-title: "Template strurcture"
+title: "Template structure"
 chapter: true
 weight: 40
 ---

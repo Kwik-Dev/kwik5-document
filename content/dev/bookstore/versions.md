@@ -87,7 +87,7 @@ when user purchase template,  user can download the default of template or en, j
 * library.psd
   -  purchase button is not available in library page. It is removed (alpha=0)
 
-  -  user can not directly open a book from a thumbnail icon. Click the icon to pop up the dilaog, and then user choose one of version of a book
+  -  user can not directly open a book from a thumbnail icon. Click the icon to pop up the dialog, and then user choose one of version of a book
 
 
   * from dialog, user can open a book if it has been purchased and been downloaded in the app

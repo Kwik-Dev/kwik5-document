@@ -141,14 +141,14 @@ weight: 2
   - Photoshop
   - generative AI
     - firefly
-    - elventhlab
+    - ElevenLabs
     - nano banana/sara etc
 
 ### Spec2 - composition
-  - inial states
+  - initial states
     - App/{BOOk}/components/index.lua
 
-        - object states are implemented as animations or can be as spritehseet
+        - object states are implemented as animations or can be as spritesheet
         - sfx is to play audio
         -
     - App/{BOOk}/components/{PAGE}/layers/*.lua
@@ -171,7 +171,7 @@ weight: 2
 
    each entry of dialogue can be matched to one of kwik components
 
-   - object(image) + class(animation, button, spritehseet, physics body)
+   - object(image) + class(animation, button, spritesheet, physics body)
 
    so a class with props is a pattern?
 
@@ -179,7 +179,7 @@ weight: 2
 
     each narration brings new states to objects or sfx(audio) etc
 
-    object states can be changed by an action which calls objett's class function ex animation:play(), spriets:play()
+    object states can be changed by an action which calls objett's class function ex animation:play(), sprites:play()
 
 ### Spec5 model.md
 

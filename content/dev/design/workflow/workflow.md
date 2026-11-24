@@ -17,7 +17,7 @@ weight: 10
 	- shape2
 
 	Tool
-	- Finder/File Expolorer
+	- Finder/File Explorer
 	- Plugin for Photoshop or XD will export images
 	- Editor
 		- html post image form
@@ -37,7 +37,7 @@ weight: 10
 
     frontEnd uses **Adobe React Spectrum** (in future, support screen reader etc)
 
-	  REST API to get the list of images and post the orderd list back
+	  REST API to get the list of images and post the ordered list back
 
     GET /layers
 
@@ -88,7 +88,7 @@ weight: 10
           iterations: 0
       ```
 
-    **GUI** in Edtior(Solar2D) for transformation, draggable to set a position
+    **GUI** in Editor(Solar2D) for transformation, draggable to set a position
 
     ```yaml
     POST /layers/panel/button

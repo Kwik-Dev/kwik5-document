@@ -177,7 +177,7 @@ weight: 10
 
   assetTable lists media files and use can select one and then click then the icon on the left top corner for creating a component.
 
-  When clicking the icon, editor pass the media file proprs to a layer component tool
+  When clicking the icon, editor pass the media file props to a layer component tool
 
   {{<img src="./img/2023-09-17-13-55-36.png" width="300" class="popup-image">}} {{<img src="./img/2023-09-17-13-54-35.png" width="400" class="popup-image">}}
 

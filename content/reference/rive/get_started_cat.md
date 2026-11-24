@@ -15,11 +15,11 @@ Step
 
     timelines
     - portrait
-    - landscale
+    - landscape
 
-    => export to the two movies or png sequeneens
+    => export to the two movies or png sequences
 
-1. replace backgrund png for the main svg content: cat with headphone
+1. replace background png for the main svg content: cat with headphone
 1. can make the cat face forward? then make it like a robot
 
   [interactive robot in Rive](https://www.youtube.com/watch?v=r_468Xu6TNA)
@@ -42,7 +42,7 @@ rive
 
   > Firefly_cat3
 
-- cusor as target
+- cursor as target
 - control_front as group
   - constraints > translation
     - strength
@@ -66,7 +66,7 @@ rive
   - ChooseBuyScellenln
   - ChooseFlavor_mainSreen
   - QtyPrice
-  - Pluse
+  - Pulse
   - Minus
   - Get
   - Cancel
@@ -79,7 +79,7 @@ rive
   - choose by screen
   - choose flavor main screen
 
-  #### Get Cacnel Screen
+  #### Get Cancel Screen
 
   {{<img src="./img/2025-05-17-20-07-21.png" width="600" class="popup-image">}}
 
@@ -87,7 +87,7 @@ rive
 
   #### Enjoy screen
 
-  - Listenr:
+  - Listener:
   {{<img src="./img/2025-05-17-20-00-50.png" width="600" class="popup-image">}}
 
   {{<img src="./img/2025-05-17-19-46-50.png" width="800" class="popup-image">}}

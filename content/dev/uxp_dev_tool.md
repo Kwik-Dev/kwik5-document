@@ -4,7 +4,7 @@ chapter: true
 weight: 200
 ---
 
-To debug kwik expoert, use UXP Developer Tool
+To debug kwik exporter, use UXP Developer Tool
 
 ## UXP/kwik-exporter
 
@@ -16,7 +16,7 @@ To debug kwik expoert, use UXP Developer Tool
 
     Add Plugin to select develop/UXP/kwik-exporter/dist
 
-    > TODO alpla release folder structure may be different to the current develop
+    > TODO alpha release folder structure may be different to the current develop
 
     {{<img src="./img/2022-07-02-20-29-05.png" width="600" class="popup-image">}}
 
@@ -27,6 +27,6 @@ To debug kwik expoert, use UXP Developer Tool
 
     Add Plugin by selecting develop/UXP/kwik-exporter/dist/manifest.json
 
-    Kwik Exporter Panel apppears
+    Kwik Exporter Panel appears
 
     {{<img src="./img/2022-07-23-20-05-50.png" width="1080" class="popup-image">}}

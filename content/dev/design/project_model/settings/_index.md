@@ -12,7 +12,7 @@ https://docs.coronalabs.com/guide/distribution/advancedSettings/index.html
 
 When orientation supports both of landscape and portrait, the main content area (a display group) should be translated to the center of screen.
 
-each layers generated from Photoshop has fixed number of coordiate (x, y),
+each layers generated from Photoshop has fixed number of coordinate (x, y),
 for instance the center position of landscape 1920x1080 is at (1920/2, 1080/2) in landscape. If the actual device is rotated to portrait, the center position is (1080/2, 1920/2), for screen rotation event is detected,
 let's move each layer by (1920/2 - 1080/2, 1080/2- 1920/2)
 
@@ -31,7 +31,7 @@ let's move each layer by (1920/2 - 1080/2, 1080/2- 1920/2)
         "landscapeLeft", "landscapeRight"
       },
     ```
-  - plguins
+  - plugins
 
   - splashScreen
 

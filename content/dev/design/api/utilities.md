@@ -8,7 +8,7 @@ weight: 50
 
 - /develop/Solar2D/tools/yaml2lua
 
-  > there is a vscode extention to convert [yaml to json ](https://marketplace.visualstudio.com/items?itemName=petli-full.json-to-yaml-and-more), json to yaml etc
+  > there is a vscode extension to convert [yaml to json ](https://marketplace.visualstudio.com/items?itemName=petli-full.json-to-yaml-and-more), json to yaml etc
 
 
   ```yml
@@ -92,6 +92,6 @@ weight: 50
     - App/contentX/components/pageX
     - App/conentX/commands/pageX
 
-  - scafolding (optional)
+  - scaffolding (optional)
 
     it outputs .lua files to components and commands folder by reading scene/pageX/index.lua

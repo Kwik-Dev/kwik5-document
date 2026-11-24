@@ -112,7 +112,7 @@ end
 ----
 ### Transition2.page
 
-App/Transition2 is a normal page of Solar2D composer. It does not have a model of index.lua. We coulld load Transition2.page with composer.gotoScene but this way does not work with kwik model with compoennts/commands.
+App/Transition2 is a normal page of Solar2D composer. It does not have a model of index.lua. We could load Transition2.page with composer.gotoScene but this way does not work with kwik model with components/commands.
 
 So let's define I/F.
 
@@ -128,7 +128,7 @@ GET /Transition2/page/character
 POST /Transition2/page/character/transition2.to
 ```
 
-If index.lua is not found, it is a noraml composer page, and the following I/F are used for doGet and doPost
+If index.lua is not found, it is a normal composer page, and the following I/F are used for doGet and doPost
 
 page.lua
 ```lua

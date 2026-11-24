@@ -17,13 +17,13 @@ create timecodes from fountain script
     end
     ```
 
-create a wav and convert with fmpeg to mp3
+create a wav and convert with ffmpeg to mp3
 
 - develop/Misc/espeak_ng
 
 ## suite_lingual_page2.lua test_timecodes
 
-  foutnain text
+  fountain text
 
   ```
   NEO
@@ -54,7 +54,7 @@ create a wav and convert with fmpeg to mp3
   Shitshitshit.
   ```
 
-ttimecodes by characters
+timecodes by characters
 
   ```
   NEO

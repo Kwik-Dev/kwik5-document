@@ -3,7 +3,7 @@ title: Model to Asset generation
 weight: 3
 ---
 
-extract layers and audio specificatios from Model
+extract layers and audio specifications from Model
 
 - kwik5-sample-books/Solar2D/App/TheLastSpark/asset_guide_and_yamls.prompt.md
 
@@ -84,7 +84,7 @@ Mockup audio and images are created by the following script. These mockup files 
 
   This script reads a YAML file containing entries with names and optional descriptions, then uses espeak-ng to generate spoken audio files (WAV or MP3) for each entry. The output files are named after the entry names.
 
-  it means sfx_rustling_cloth.wav is created by inputing "sfx reusling cloth" text to speech
+  it means sfx_rustling_cloth.wav is created by inputting "sfx rustling cloth" text to speech
 
   > eSpeak ng is tts https://github.com/espeak-ng/espeak-ng
 

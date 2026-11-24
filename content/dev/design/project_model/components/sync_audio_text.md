@@ -93,7 +93,7 @@ local scene = require('controller.scene').new(sceneName, {
 return scene
 ```
 
-files(mp3 and text) are structeud in the  following patterns A-D. See the examples of sync audio text in page3/index.lua
+files(mp3 and text) are structured in the  following patterns A-D. See the examples of sync audio text in page3/index.lua
 
 - A: alphabet
 
@@ -117,7 +117,7 @@ files(mp3 and text) are structeud in the  following patterns A-D. See the exampl
 - B: iamcat
 
   - en and jp
-  - word touch enabeld and mp3 files of words are in i_am_cat folder
+  - word touch enabled and mp3 files of words are in i_am_cat folder
 
   ```
   ── sync

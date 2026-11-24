@@ -99,7 +99,7 @@ return scene
     return _M
     ```
 
-    > '_M.weight = num' controlls the order of display objects for  **kwik-genereate-index** tool that outputs scenes/pageX/index.lua
+    > '_M.weight = num' controls the order of display objects for  **kwik-genereate-index** tool that outputs scenes/pageX/index.lua
 
 - scenes/pageX/groupOne/index.lua
 

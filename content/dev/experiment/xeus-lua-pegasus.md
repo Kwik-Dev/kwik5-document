@@ -4,7 +4,7 @@ chapter: true
 weight: 61
 ---
 
-You can send a lua code from jupyter notebook to Solar2D simulator. http post from jupyter lua kernal to lua http-server running on the simulator.
+You can send a lua code from jupyter notebook to Solar2D simulator. http post from jupyter lua kernel to lua http-server running on the simulator.
 
 {{<img src="./img/2024-07-06-18-10-15.png" width="1080" class="popup-image">}}
 
@@ -98,7 +98,7 @@ Solar2D runs a http-server.
 
 - https://github.com/EvandroLG/pegasus.lua
 
-pegasus/init.lua has been modifed to use enterFrame of Solar2D with server:settimeout(0)
+pegasus/init.lua has been modified to use enterFrame of Solar2D with server:settimeout(0)
 
 ```lua
 function Pegasus:start(callback)

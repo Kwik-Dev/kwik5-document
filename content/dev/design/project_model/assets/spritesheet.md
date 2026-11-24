@@ -4,14 +4,14 @@ chapter: true
 weight: 14
 ---
 
-Spritsheet asset
+Spritesheet asset
 
 
 > TODO rename it as Imagesheet?
 
 - Sample slots.png
 
-  > slots imagesheet is donwloaded from https://roaminggamer.github.io/RGDocs/pages/Plugins/texturepackerhelpers/
+  > slots imagesheet is downloaded from https://roaminggamer.github.io/RGDocs/pages/Plugins/texturepackerhelpers/
   https://github.com/roaminggamer/RG_FreeStuff/raw/master/myPluginSamples/texturepackerhelpers/sample.zip
 
   {{<img src="./img/2023-07-08-20-17-29.png" width="200" class="popup-image">}}
@@ -43,7 +43,7 @@ Spritsheet asset
     }
     ```
 
-  the above example has sheetInfo value but it could be empty for the first time when user just puts an imagesheet file in the assets folder. The sheet info is specified by Spritesheet replacment tool in editor later.
+  the above example has sheetInfo value but it could be empty for the first time when user just puts an imagesheet file in the assets folder. The sheet info is specified by Spritesheet replacement tool in editor later.
 
 
 

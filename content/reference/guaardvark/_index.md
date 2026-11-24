@@ -3,7 +3,7 @@ title: Guaardvark
 weight: 35
 ---
 
-![Guaaardvark](img/guaardvark-banner-light.png)
+![Guaardvark](img/guaardvark-banner-light.png)
 
 **The self-hosted AI studio.** Guaardvark runs entirely on your own machine — no
 cloud APIs required by default — and combines a coding agent and 20-agent
@@ -25,7 +25,7 @@ data. Your rules.
 
 ## What it is
 
-Guaaardvark is a **self-hosted, offline-first AI workstation**. It runs entirely
+Guaardvark is a **self-hosted, offline-first AI workstation**. It runs entirely
 on your hardware and brings together:
 
 - **Chat & agents** — an AI assistant with a three-tier brain, plus autonomous
@@ -93,7 +93,7 @@ The originals live in the Guaardvark repositories, so they are never stale here:
 
 ## Credits
 
-Guaaardvark is created and maintained by the Guaardvark project
+Guaardvark is created and maintained by the Guaardvark project
 ([guaardvark.com](https://guaardvark.com/) ·
 [github.com/guaardvark/guaardvark](https://github.com/guaardvark/guaardvark)).
 The fork referenced here is published at

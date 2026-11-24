@@ -1,5 +1,5 @@
 ---
-title: "Expeiment"
+title: "Experiment"
 chapter: true
 weight: 50
 ---
@@ -28,7 +28,7 @@ Solar2D/tests
 
 You can post params with httpYac in VS Code to a Solar2D project
 
-TODO  set Layer varaible with samples
+TODO  set Layer variable with samples
 
 TODO  create models: animation, transition2, button ..., and pegasus-receiver in kwik-editor ⭐️
 
@@ -49,7 +49,7 @@ TODO  create models: animation, transition2, button ..., and pegasus-receiver in
 ## generate_scene_index tool
 
 1. create .lua for commands or components
-1. run the follwoing tool to update scenes/pageX/index.lua to append the new .lua to the index.lua
+1. run the following tool to update scenes/pageX/index.lua to append the new .lua to the index.lua
 
     **/develop/Solar2D/tools/generate_scene_index** is a Solar2D application. You can open the main.lua in Solar2D simulator.
 
@@ -62,7 +62,7 @@ TODO  create models: animation, transition2, button ..., and pegasus-receiver in
   - commands/pageX/*.lua
   - components/pageX/layers/*.lua
 
-  Kwik Exporter traverses folders of Solar2D project to integrate your additons. Or you can manually add the file names to components/pageX/index.lua
+  Kwik Exporter traverses folders of Solar2D project to integrate your additions. Or you can manually add the file names to components/pageX/index.lua
 
 
   <img src="./img/2022-12-01-19-18-25.png" width="300" class="popup-image">
@@ -70,7 +70,7 @@ TODO  create models: animation, transition2, button ..., and pegasus-receiver in
 
 for instance, myrect.lua calls myEvents.testHandler when user taps the rect.
 
-The $weight in a comment line at the top is a variable for Kwik. A scene componet(layer or your custom code)with lower value will be placed upper. The top layer from Photoshop is zero. Then values are increases to until the background layer. For your custom code , you can use minus or positive with decimal. For example, myrect is -2, mycircle is -1. If you change weight values of custom code files, don't forget to publish code again.
+The $weight in a comment line at the top is a variable for Kwik. A scene component(layer or your custom code)with lower value will be placed upper. The top layer from Photoshop is zero. Then values are increased until the background layer. For your custom code , you can use minus or positive with decimal. For example, myrect is -2, mycircle is -1. If you change weight values of custom code files, don't forget to publish code again.
 
   ```lua
   -- $weight=-2

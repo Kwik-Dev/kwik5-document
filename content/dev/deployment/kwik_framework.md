@@ -4,11 +4,11 @@ chapter: true
 weight: 11
 ---
 
-development for the kwwik exporter(UXP), the kwik plugin with kwik editor, web editor
+development for the kwik exporter(UXP), the kwik plugin with kwik editor, web editor
 
 - kwik5-webEditor: react is linked to kwik5-pluing/kwik/server/webEditor
 
-  when kwik5-webEditor is built locally, the built files are commited in kwik5-plugin repo
+  when kwik5-webEditor is built locally, the built files are committed in kwik5-plugin repo
 
 - kwik5-plugin_build: lua is linked to kwik5-plugin
 

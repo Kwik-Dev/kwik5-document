@@ -10,8 +10,8 @@ weight: 40
 
 ### listbox and listButtons for syncText and Spreadsheet
 
-User can create mutliple sprites as seqeunce data from a spresheet(imageSheet) , and for Sync Audio & Text, one line of text consists of words.
-- spitesheet model
+User can create multiple sprites as sequence data from a spritesheet(imageSheet) , and for Sync Audio & Text, one line of text consists of words.
+- spritesheet model
 
   ```lua
   sequenceData = {

@@ -14,7 +14,7 @@ httpYac in vscode to send a REST request to editor.pegasus
 
 - selectPage.http
 
-  this calls these commnands in editor
+  this calls these commands in editor
 
   ```
   selectApp
@@ -27,9 +27,9 @@ httpYac in vscode to send a REST request to editor.pegasus
   1. pegasus harness receives the request in REST format (json)
   1. dispatch events to commands
 
-      > selectXXX reads App/bookX/pageX/index.lua or models/pageX/.json files, and the data are stored in nanstores for components such bookStore, pageStore, layerStore, audioStore
+      > selectXXX reads App/bookX/pageX/index.lua or models/pageX/.json files, and the data are stored in nanostores for components such bookStore, pageStore, layerStore, audioStore
 
-  1. Response of http Rest in pegasus are retreived by nanostores:get(xxxStore)
+  1. Response of http Rest in pegasus are retrieved by nanostores:get(xxxStore)
 
 - selectLayer.http - Read
 

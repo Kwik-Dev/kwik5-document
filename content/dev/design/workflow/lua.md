@@ -12,7 +12,7 @@ you don't need to use kwik-generate-model nor kwik-editor to output lua files. Y
 - commands/pageX/**/*.lua
 - components/pageX/**/*.lua
 
-At runtime, Kwik Code Framework reads scenes/pageX/index.lua to load each .lua files of pageX. The object names for commands, compnents, scenes are defined in the index.lua.
+At runtime, Kwik Code Framework reads scenes/pageX/index.lua to load each .lua files of pageX. The object names for commands, components, scenes are defined in the index.lua.
 
 - components/pageX/index.lua
 
@@ -23,18 +23,18 @@ At runtime, Kwik Code Framework reads scenes/pageX/index.lua to load each .lua f
 
 > you don't need to use kwik-generate-index tool. You can manually edit it but it would be better to generate the index.lua with the tool.
 
-> Alternatively, there is another tool named **kwik-scaffold-lua**. This tool scafolds .lua files from components/pageX/index.lua. The tool does not overwrite .lua if exists, and may delete .lua if not defined in index.lua
+> Alternatively, there is another tool named **kwik-scaffold-lua**. This tool scaffolds .lua files from components/pageX/index.lua. The tool does not overwrite .lua if exists, and may delete .lua if not defined in index.lua
 
 Which Workflow do you like?
 
 - A
 
-    use kwik-generate-index everytime after you update commands, components, senes lua files.
+    use kwik-generate-index everytime after you update commands, components, scenes lua files.
 
 - B
 
     use kwik-scaffold-lua to create a lua for commands, components then edit the lua file.
 
-> I like A because thinking about files/folders strcure with a file explorer, and coping/pasting an exsiting file could be easier when coding is in progress.
+> I like A because thinking about files/folders structure with a file explorer, and copying/pasting an existing file could be easier when coding is in progress.
 
-> To initiate a project, B would work quicky to make a skelton structure.
+> To initiate a project, B would work quickly to make a skeleton structure.

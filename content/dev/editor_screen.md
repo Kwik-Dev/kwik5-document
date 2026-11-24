@@ -35,6 +35,6 @@ function scene:create(event)
 
 {{<img src="../dev/img/2023-11-25-19-06-19.png" width="600" class="popup-image">}}
 
-The editable tables for spritesheet, and sync text&audio looks lik this
+The editable tables for spritesheet, and sync text&audio looks like this
 
 {{<img src="../dev/img/2023-11-26-12-14-23.png" width="600" class="popup-image">}}

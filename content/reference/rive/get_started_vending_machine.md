@@ -15,7 +15,7 @@ https://rive.app/marketplace/11435-28552-vending-machine-ui/
   - ChooseBuyScellenln
   - ChooseFlavor_mainSreen
   - QtyPrice
-  - Pluse
+  - Pulse
   - Minus
   - Get
   - Cancel
@@ -28,7 +28,7 @@ https://rive.app/marketplace/11435-28552-vending-machine-ui/
   - choose by screen
   - choose flavor main screen
 
-  #### Get Cacnel Screen
+  #### Get Cancel Screen
 
   {{<img src="./img/2025-05-17-20-07-21.png" width="600" class="popup-image">}}
 
@@ -36,7 +36,7 @@ https://rive.app/marketplace/11435-28552-vending-machine-ui/
 
   #### Enjoy screen
 
-  - Listenr:
+  - Listener:
   {{<img src="./img/2025-05-17-20-00-50.png" width="600" class="popup-image">}}
 
   {{<img src="./img/2025-05-17-19-46-50.png" width="800" class="popup-image">}}

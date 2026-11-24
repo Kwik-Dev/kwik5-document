@@ -17,7 +17,7 @@ how to get an audio file
 
   https://suno.com/home
 
-- TODO Elenglab
+- TODO ElevenLabs
 
   https://elevenlabs.io/music
 
@@ -73,7 +73,7 @@ tts
 
 online
 
-- [elevnlabs](https://elevenlabs.io/text-to-speech)
+- [ElevenLabs](https://elevenlabs.io/text-to-speech)
 
 offline
 

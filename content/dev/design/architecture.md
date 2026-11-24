@@ -1,10 +1,10 @@
 ---
-title: "Architecure"
+title: "Architecture"
 chapter: true
 weight: 10
 ---
 
-## Architecure
+## Architecture
 
 UXP panel
 
@@ -63,7 +63,7 @@ Developer --- VSCode
 
 Rest api
 
-> pegasus is runningin Editor
+> pegasus is running in Editor
 
 1. run Editor
 

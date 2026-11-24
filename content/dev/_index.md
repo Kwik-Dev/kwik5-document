@@ -15,7 +15,7 @@ weight: 200
       - 個人のAppleIDを組織のApple Developer Programに招待
     - Distribution Profile
       - ローカル
-        AppStoreConnectの「User and Access」 > Access to to Cloud Managed Distribution Certificate」にチェック
+        AppStoreConnectの「User and Access」 > Access to Cloud Managed Distribution Certificate」にチェック
       - CI/CDサービスでの利用
         Admin権限のAPIキーを発行
 

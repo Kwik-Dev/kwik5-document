@@ -169,7 +169,7 @@ Adobe -. publish .-> assets
 
   ```
 
-  > links are updated when creating/deleting a compoenet(audio, video etc) in kwik editor
+  > links are updated when creating/deleting a component(audio, video etc) in kwik editor
   >
   > read with self.assetsSelector:onClick or selectBook.loadPage()
 

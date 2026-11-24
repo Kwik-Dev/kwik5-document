@@ -106,7 +106,7 @@ https://gitlab.com/freedesktop-sdk/freedesktop-sdk/-/releases
 
 ---
 
-bookworm uses wayland. raspi-config > Advanced to swich X11
+bookworm uses wayland. raspi-config > Advanced to switch X11
 
 ```
 sudo raspi-config nonint do_wayland W1

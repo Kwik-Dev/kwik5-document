@@ -10,7 +10,7 @@ Icon
 
 * assets/DeskTopIcon/Icon-osx.icns
 
-these .ico and .icns files are created with the following commands in Termnal app. Plese make icon_xx.png files and install image magic to Window PC
+these .ico and .icns files are created with the following commands in Terminal app. Please make icon_xx.png files and install image magic to Window PC
 
 
 * mac_icon.command

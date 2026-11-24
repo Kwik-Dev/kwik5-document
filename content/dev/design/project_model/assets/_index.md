@@ -74,7 +74,7 @@ TBI
 
   Kwik4 how to use a normal map for dynamic lighting effect
 
-  Spirte Illuminator to create a normal map
+  Sprite Illuminator to create a normal map
   https://www.codeandweb.com/spriteilluminator
 
   1. Create a normal map in sprite illuminator
@@ -145,7 +145,7 @@ TBI
 
   <=> chatGPT ⭐️
 
-- Storyboad Editor
+- Storyboard Editor
 
   - markdown
   - json
@@ -156,14 +156,14 @@ TBI
 
   https://wonderunit.com/
 
-  - storyboader
+  - storyboarder
 
     https://wonderunit.com/storyboarder/
 
     <=> StableDiffusion ⭐️
 
-  - charecterizer
-  - script assitaant
+  - characterizer
+  - script assistant
 
 - Comic
 
@@ -214,7 +214,7 @@ Create a new layer with a selected media
     preview video?
 
 1. select the icon on the top of asset table
-    swith component view.
+    switch component view.
 
     <img src="./img/2023-07-05-14-17-23.png" width="600" class="popup-image">
 
@@ -226,9 +226,9 @@ Create a new layer with a selected media
 
     > renaming  a layer needs to update layerName_class.lua, models and the entry in layers table in index.lua. Use layer properties for renaming
 
-1. edit cotnrol props
+1. edit control props
 
-    > TODO hide the icons of assset table
+    > TODO hide the icons of asset table
 
     > TODO update video props
 
@@ -244,7 +244,7 @@ Create a new layer with a selected media
 ### REST API
 
 editor asset
-selectors.tree new, modiy, delete (hide filter for selectbox)
+selectors.tree new, modify, delete (hide filter for selectbox)
 show (doGet)  > assetsTable
 
 ```
@@ -314,7 +314,7 @@ editor > assets
 
   - add
 
-      a new layer is added to index.lua with the asset class with deafult props on a current page
+      a new layer is added to index.lua with the asset class with default props on a current page
 
   - modify
 

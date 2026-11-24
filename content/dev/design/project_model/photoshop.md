@@ -19,7 +19,7 @@ iPhone 13 Pro Max	1284x2778
 
     https://forums.solar2d.com/t/iphone-11-pro-max-screen-shots-in-simulator/151266/11
 
-Kwik4 Ulitimate Config
+Kwik4 Ultimate Config
 
 -  1280 x 1920
 

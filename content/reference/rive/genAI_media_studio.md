@@ -5,7 +5,7 @@ https://console.cloud.google.com/vertex-ai/studio/media
 Close-up portrait of an Asian fashion model with bob hair, she is wearing a sleeveless A-line summer dress with square neck, medium-width shoulder straps. Fabric is pale yellow with small African violets. Semi formal. She is wearing pearl studs
 ```
 
-1. promot
+1. prompt
 ```
 Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sleeveless A-line summer dress with square neck, medium-width shoulder straps. Fabric is dark blue with white polkadots . Semi formal. She is wearing  pearl studs
 ```
@@ -19,9 +19,9 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
 
   {{<img src="./img/2025-05-10-19-19-55.png" width="600" class="popup-image">}}
 
-1. inpait with
+1. inpaint with
 
-  - use the expoted image
+  - use the exported image
   - inpaint
 
     ```
@@ -36,7 +36,7 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
     Long shot photo of a fashion model [1] wearing a midi floral dress in glamour pose.
     ```
 
-    Enhance (Replace propmpt)
+    Enhance (Replace prompt)
 
     ```
     A long shot photo of a fashion model, pos sibly of Southeast Asian descent, with long, dark, slightly wavy hair styled in loose curls, wearing a vibrant midi floral dress. The dress has a fitted bodice and a flowing skirt with a high waist and bold floral patterns in deep reds and blues, against a bright white background. The model is posed in a glamour shot with a graceful, confident stance, one leg slightly bent at the knee. Her expression is radiant with a soft, gentle smile, and her makeup is sophisticated and radiant with highlighters. The scene is bathed in soft, natural light that enhances her features and the intricate details of her dress. The background is a minimalist white space that creates a stark contrast against the vibrant tones of the dress and the fashion model. The overall impression is a photo that is both elegant and captivating.
@@ -67,9 +67,9 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
     Outdoor setting of a botanical garden with a nature-inspired theme
     ```
 
-    - change portrait to landscale 16:9
+    - change portrait to landscape 16:9
 
-1. veo2 in AI stduio
+1. veo2 in AI studio
 
     https://aistudio.google.com/generate-video
 
@@ -96,7 +96,7 @@ Photoshop
 
 1. merge the layers in a new psd
 
-  - content aware fill for inpaiting to fix parts
+  - content aware fill for inpainting to fix parts
 
   {{<img src="./img/2025-05-11-12-46-00.png" width="600" class="popup-image">}}
 

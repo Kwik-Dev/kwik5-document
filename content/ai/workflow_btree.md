@@ -1,5 +1,5 @@
 ---
-title: A Workflow Behaviour Tree
+title: A Workflow Behavior Tree
 weight: 2
 ---
 

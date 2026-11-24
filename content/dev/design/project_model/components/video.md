@@ -28,7 +28,7 @@ template
   return require("components.kwik.layer_video").new(props)
   ```
 
-Video Replacement allows you to configure a video that will appear in replacement of an image layer.  For example, you can draw a blank rectangle image in photoshop, and then you publish images to Solar2D project.In Kwik visiual editor, select the blank rectanglelayer you want to replace for a video and click Video replacement on Kwik editor.
+Video Replacement allows you to configure a video that will appear in replacement of an image layer.  For example, you can draw a blank rectangle image in photoshop, and then you publish images to Solar2D project.In Kwik visual editor, select the blank rectanglelayer you want to replace for a video and click Video replacement on Kwik editor.
 
 
 Properties about the current layer content will appear when you click a layer in the list. It is important to match the same layer content size and position with the final video size.
@@ -95,7 +95,7 @@ module
 
 - components.editor.video.defaults
 
-  >  the order of the table must be as same as the model.props table in index and must be sorted in alphavetical order
+  >  the order of the table must be as same as the model.props table in index and must be sorted in alphabetical order
 
   ```lua
   local M = {

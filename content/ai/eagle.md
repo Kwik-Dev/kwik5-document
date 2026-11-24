@@ -17,7 +17,7 @@ Eagle
 
   "-@" excludes @2x, @4x
 
-- shortcut for search is commnad + F
+- shortcut for search is command + F
 
   {{<img src="./img/2024-10-29-15-02-51.png" width="1080" class="popup-image">}}
 

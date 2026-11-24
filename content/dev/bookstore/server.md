@@ -38,7 +38,7 @@ local onLineImages = {
 ```
 
 
-Notice: For bookstoe with multiple languaes, and Use Online Image is true, a thumbnail image from online server will be requested with lang ID. For instance,
+Notice: For bookstore with multiple languages, and Use Online Image is true, a thumbnail image from online server will be requested with lang ID. For instance,
 
 * http://localserver:8080/bookshefl/book01en/bg.png
 

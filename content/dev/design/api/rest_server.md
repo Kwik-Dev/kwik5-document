@@ -55,7 +55,7 @@ Content-Type: application/yaml
 ---
 PUT
 
-creates a new lua file in App directory if not exist. scafolding a lua file
+creates a new lua file in App directory if not exist. scaffolding a lua file
 
 ```
 GET /app

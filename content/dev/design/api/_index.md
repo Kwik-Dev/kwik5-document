@@ -6,7 +6,7 @@ weight: 10
 
 ## Tools
 
-Exporrter plugin for PS, XD
+Exporter plugin for PS, XD
 
   - UXP
 
@@ -19,13 +19,13 @@ Exporrter plugin for PS, XD
           > kwik-exporter\src\photoshop\publishCode.ts
 
       1. traverse App/contentX/
-         - commands/pageX/ for envets
+         - commands/pageX/ for events
          - components/pageX for components such as audios,groups ..
          - components/pageX/layers from Photoshop and attached animation, button
 
           > generate_scene_index\generate_models.lua
 
-      1. merge the both results to ouput components/pageX/index.lua ⭐️
+      1. merge the both results to output components/pageX/index.lua ⭐️
 
 
           ```lua
@@ -50,7 +50,7 @@ Exporrter plugin for PS, XD
 
   - develop/UXP/kwik-exporter
 
-     A layer set is exported as one single image if assets/images/pageX has the foler with the same name of the layer set.
+     A layer set is exported as one single image if assets/images/pageX has the folder with the same name of the layer set.
 
     - export images
 
@@ -151,9 +151,9 @@ Utilities
 
   - generating scene/pageX/index.lua
 
-    the table in the index.lua is created by interating files in editor.template/components and template/commands
+    the table in the index.lua is created by iterating files in editor.template/components and template/commands
 
-  - scafolding (optional)
+  - scaffolding (optional)
 
     it outputs .lua files to components and commands folder by reading scene/pageX/index.lua
 

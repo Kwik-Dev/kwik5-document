@@ -114,10 +114,10 @@ Visual Live Editor(Solar2D)
         - user select Animation
           - [ ] list animations
             - user select an animation, select an operation
-            - editt props
+            - edit props
       - Drag & Drop to change the order of commands
 
-  > Pegasus & httpYac to get/post properteis of components and actions?
+  > Pegasus & httpYac to get/post properties of components and actions?
   > yaml props in .http
 
 
@@ -208,7 +208,7 @@ Visual Live Editor(Solar2D)
 ---
 
   - [ ] create 'select book/page/layer' menu at the bottom
-    - [ ] layers table for a seclection . showOverlay?
+    - [ ] layers table for a selection . showOverlay?
 
     - [ ] layer name with 'Add Class' button?
   - [ ] create tools/actions with icons at the bottom

@@ -35,7 +35,7 @@ Parallax Previewer App
 
 - https://developer.apple.com/library/tvos/documentation/General/Conceptual/AppleTV_PG/CreatingParallaxArtwork.html#//apple_ref/doc/uid/TP40015241-CH19-SW1
 
-Solar2D does not need .lsr file to buld TVOS app. it needs those *Logo*.png
+Solar2D does not need .lsr file to build TVOS app. it needs those *Logo*.png
 
 PSD files - Image assets from layers
 

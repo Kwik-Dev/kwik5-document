@@ -24,7 +24,7 @@ refer to @workspace/Solar2D-plugin_movie_kwiksher about the folder structure, ca
 ---
 ## mac_template
 
-it is a skelton plugin for testing
+it is a skeleton plugin for testing
 
 - build.sh
 - plugin_gfxe.lua
@@ -167,7 +167,7 @@ Output:  ~/Library/Developer/Xcode/DerivedData/App-dzzooqwanjxnzvcwhdqllxdmfqxz/
 
 ## Simulator
 
-> you may comment out the plugin gfxe in **build.settings** for testring
+> you may comment out the plugin gfxe in **build.settings** for testing
 
 Corona/main.lua
 

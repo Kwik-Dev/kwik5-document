@@ -67,7 +67,7 @@ controller/
 - sceneHandler.lua
 
 
-## Boostrap
+## Bootstrap
 
 1. Initiating an app
 
@@ -88,9 +88,9 @@ controller/
 
    Context.new --o robotlegs
    ```
-   - new medaitros from **scenes** in book/index.lua
+   - new mediators from **scenes** in book/index.lua
 
-   - when mediators are regsitered, let's show one of the view
+   - when mediators are registered, let's show one of the view
 
    ```lua
    function context:init(scens, props)

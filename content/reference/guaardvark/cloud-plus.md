@@ -5,7 +5,7 @@ weight: 36
 
 # What `cloud-plus` adds over upstream
 
-Guaaardvark upstream went **local-only**: commit `001d960c` (*"remove(chat): cloud
+Guaardvark upstream went **local-only**: commit `001d960c` (*"remove(chat): cloud
 chat providers and the master cloud switch"*, merged as `4fe7406a`) deleted the
 Mistral provider, the provider-selection API, the `cloud_models_enabled` switch,
 and the OpenAI-compatible route, on the position that *"Uncle Claude and the MCP

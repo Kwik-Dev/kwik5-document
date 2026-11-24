@@ -4,7 +4,7 @@ chapter: true
 weight: 10
 ---
 
-cloneed the following repositories from github/kwiksher
+cloned the following repositories from github/kwiksher
 
 ```
 ~/Documents/GitHub/kwik5-plugin

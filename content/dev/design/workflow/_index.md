@@ -22,9 +22,9 @@ Overview
 
     you can edit props or positions of images or attach a type of class such as animation, button ...
 
-    you can creat an event and a corresponding action of code such as playAnimation, hideLayer, playAudio ...
+    you can create an event and a corresponding action of code such as playAnimation, hideLayer, playAudio ...
 
-    > if you manually add a .lua file, you need to update scenes/pageX/index.lua too. You can use kwik-generate-index that traverses pageX folder of commands, components and scenes for synclonizing the lisf of .lua for pageX context defined in the index.lua.
+    > if you manually add a .lua file, you need to update scenes/pageX/index.lua too. You can use kwik-generate-index that traverses pageX folder of commands, components and scenes for synchronizing the list of .lua for pageX context defined in the index.lua.
 
 ## 1. assets
 

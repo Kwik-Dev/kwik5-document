@@ -1,10 +1,10 @@
 ---
-title: "Asset and Component Releation"
+title: "Asset and Component Relation"
 chapter: true
 weight: 11
 ---
 
-Asset and Component Releation
+Asset and Component Relation
 
 ```mermaid
 graph RL
@@ -90,7 +90,7 @@ Four ways to compose layers with assets.
 
         the selected layer is linked to the selected media
 
-    1. pubish
+    1. publish
 
 
  //TODO screenshots
@@ -171,7 +171,7 @@ Four ways to compose layers with assets.
 ---
 ## vs code to compose assets.json
 
-you can scafold .lua files with the asset command/bat. The asset_lua_generator(.command/.bat) generates lua files into the following directories with assets.json/yml/lua
+you can scaffold .lua files with the asset command/bat. The asset_lua_generator(.command/.bat) generates lua files into the following directories with assets.json/yml/lua
 
 - App/booxX/components/pageX/index.lua
 - App/booX/comonents/pageX/layers/layerX.lua
@@ -198,9 +198,9 @@ you can scafold .lua files with the asset command/bat. The asset_lua_generator(.
 
 1. put media files into App.bookX/assets folder
 
-1. prepare assets.json (yml, lua are supported) to spefify layers with media files
+1. prepare assets.json (yml, lua are supported) to specify layers with media files
 
-1. scafold with the asset_lua_generator in the vs code terminal
+1. scaffold with the asset_lua_generator in the vs code terminal
 
 1. edit each lua manually for positions and props
 
@@ -214,13 +214,13 @@ you can scafold .lua files with the asset command/bat. The asset_lua_generator(.
 
 ### note
 
-if you don't use kwik plugin in Photoshop, scafolding with assets.json will help you work wtih media files
+if you don't use kwik plugin in Photoshop, scaffolding with assets.json will help you work with media files
 
-if layes are not found in page/index.lua, sset_lua_generator will add them to index.lua
+if layers are not found in page/index.lua, sset_lua_generator will add them to index.lua
 
-> you can use asset_lua_generator after publshing images/lua files from Kwik plugin in Photoshop, and then manually associateing layers and media files for replacements
+> you can use asset_lua_generator after publishing images/lua files from Kwik plugin in Photoshop, and then manually associating layers and media files for replacements
 
-if you run asset_lua_generator for the second time, it will not overwirte existing lua files. It will scafold a new lua file for a new component which is not found in pageX/index.lua
+if you run asset_lua_generator for the second time, it will not overwrite existing lua files. It will scaffold a new lua file for a new component which is not found in pageX/index.lua
 
 
 ---

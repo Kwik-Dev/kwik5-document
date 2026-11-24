@@ -6,7 +6,7 @@ weight: 2
 
 ## Behavior Tree in Editor
 
-> This is experimental. A Behavior tree implemetation enables a conditional call for an action node. If conditions are not satisfied for a button, the associated action to the button will not be executed when user clicks it
+> This is experimental. A Behavior tree implementation enables a conditional call for an action node. If conditions are not satisfied for a button, the associated action to the button will not be executed when user clicks it
 
 editor/controller/BTree/selectors.tree
 
@@ -136,7 +136,7 @@ BTree calls BThandler when actionNode is activated. The parameters are stored in
       - true to skip **ticking**
       - bt.FAILED proceeds the next condition node of Or grouped nodes.
 
-        > in vs code bt extesion's prview, click with holding shift key to change the status to fail
+        > in vs code bt extesion's preview, click with holding shift key to change the status to fail
 
       ```lua
       tree.backboard = {
@@ -162,9 +162,9 @@ BTree calls BThandler when actionNode is activated. The parameters are stored in
 
   - assetTable does not use the bt. See assetTableListener:touchHandler()
 
-> BT will be better if add key-event conditions, and then handler fucntions could remove 'if'.  All the props of handlers should be put in backboard, if all the conditions are defined in the tree, BT handler aggrigates all conditions with bt.SUCESS and actionStatus with bt.Running to rertive a final action node. Then action node is processed in a command function by eventDispatch
+> BT will be better if add key-event conditions, and then handler functions could remove 'if'.  All the props of handlers should be put in backboard, if all the conditions are defined in the tree, BT handler aggregates all conditions with bt.SUCESS and actionStatus with bt.Running to retrieve a final action node. Then action node is processed in a command function by eventDispatch
 
 > BT will be useful for an async event. Until a setCondition with true of an async event, BT won't fire an action.
 
-> event input from buttons or any functions, handler just use setCondition, BT will retrive an action node.
+> event input from buttons or any functions, handler just use setCondition, BT will retrieve an action node.
 

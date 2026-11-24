@@ -22,7 +22,7 @@ index
 
 -  App/bookFree/canvas
 
-  > genereated from editor.template.componetns/pageX/index.lua
+  > generated from editor.template.componetns/pageX/index.lua
 
   ```lua
   {

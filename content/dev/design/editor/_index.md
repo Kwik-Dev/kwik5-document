@@ -16,7 +16,7 @@ Kwik functions
     * File
         * (TBI) Project New
 
-          scafold app/bookX
+          scaffold app/bookX
 
         * ~~Project Open~~
         * ~~Project Recent~~
@@ -73,11 +73,11 @@ Kwik functions
 
         <img src="./img/2023-12-24-13-07-44.png" width="600" class="popup-image">
 
-        In vscode menu, howerver you can open App/bookX/components/pageX/index.lua. You should not manually edit the order of layers in the index.lua. Instead change the weight of each .lua, and then you can use index generator tool to updat the index.lua
+        In vscode menu, however you can open App/bookX/components/pageX/index.lua. You should not manually edit the order of layers in the index.lua. Instead change the weight of each .lua, and then you can use index generator tool to update the index.lua
 
-        > A nested/tree structure of App/bookX/components/pageX/layers is capable for manging files there manually by file editor like Finder(Mac) or FileExplorer(Windows). The index generator tool is better to use for composing manually files/folders.
+        > A nested/tree structure of App/bookX/components/pageX/layers is capable for managing files there manually by file editor like Finder(Mac) or FileExplorer(Windows). The index generator tool is better to use for composing manually files/folders.
 
-        > It is not reccomended editing index.lua at first and then try to match the file and folder structure in Finder or File explorer
+        > It is not recommended editing index.lua at first and then try to match the file and folder structure in Finder or File explorer
 
         > The order of files in a folder is specified in $weight value in a .lua file. The index generator tool read $weight for making the table(array) in index.lua
 
@@ -181,7 +181,7 @@ Kwik functions
                 * Debug
                     * show memory
                     * (trace/print control)
-                * Spritsheet @2x
+                * Spritesheet @2x
 
     * Importer for a Kwik3 project
 
@@ -232,7 +232,7 @@ Structure
         * embedded
             * normal or versions
     * Languages -- TBI as State in kwik5, global
-    * Upate Template
+    * Update Template
 
 * Extended
     * Normal or Component
@@ -306,12 +306,12 @@ Structure
                 * Audio with
                 * Variable with
             * States
-                * Gloabl
+                * Global
                 * Local
                 * Object
-            * Extenal Code - self
+            * External Code - self
 
-        * Set Language -- TBI as State function gloal, local, object
+        * Set Language -- TBI as State function global, local, object
         * Animation
             * Linear
             * Path

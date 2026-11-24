@@ -38,17 +38,17 @@ rive bone bindings
 nested artboard
   https://www.youtube.com/watch?v=HHGFkbEr_PI
 
-orgin %
+origin %
 
 - https://youtu.be/20aS5ZOkNpI?si=vtbp2D5AraEEYjNC&t=221
 
    why group of group?
-   usecase: change scale in animaion to group
+   usecase: change scale in animation to group
    - animated group + shape
-     the origine is 0,0
+     the origin is 0,0
    - new group of the animated group and the shape
      this makes origin for animation is set to the new group, it breaks the animation
-   - redifne the origine
+   - redefine the origin
 
 raster
   - https://www.youtube.com/watch?v=zrK6zMy2uZg
@@ -87,7 +87,7 @@ trim path for stroke animation and dash animation
   https://rive.app/docs/editor/manipulating-shapes/trim-path
 
 
-joystick with translation constrain - cusor
+joystick with translation constrain - cursor
   - https://www.youtube.com/watch?v=PvZYDAUnLXE&t=239s
 
   translation constrain
@@ -97,7 +97,7 @@ joystick with translation constrain - cusor
   keep showing joystick in animation needs a timeline
    - https://youtu.be/PvZYDAUnLXE?si=ATsccdeMvqKYt3-8&t=318
 
-  when creaatign a new time line, make sure the default keys are created automatically, so you need to remove the keys which are not your tagret for animation
+  when creating a new time line, make sure the default keys are created automatically, so you need to remove the keys which are not your target for animation
   - https://youtu.be/PvZYDAUnLXE?si=LxeHQcB3w5GRpxBC&t=418
 
 group as target for constrain
@@ -113,8 +113,8 @@ test style multiple fills/strokes
 text modifier for bouncing text
   - https://youtu.be/V-QzXkhMu20?si=eq82YE7FBzCjd75k&t=78
 
-  text modifer range
-    - charecater, words, lines
+  text modifier range
+    - character, words, lines
     - percent or index
 
 constraints
@@ -122,7 +122,7 @@ constraints
     - closer, further, exactly
   - path
     - https://youtu.be/9Gp_Kz-ylT4?si=-U6NrUJtkCupIrpI&t=59a
-      - distance percenet is used for positioning
+      - distance percent is used for positioning
       - select a vertex for starting point
     - https://youtu.be/9Gp_Kz-ylT4?si=IWCqGz-DeM62wLM_&t=236
       - jumps to different paths
@@ -145,18 +145,18 @@ draw order
 state machine
   - F key to reset the view position of graph at center
 
-  - multiple **layers** if you wish to mix multiple animations or add additional interactions to a staate machine
+  - multiple **layers** if you wish to mix multiple animations or add additional interactions to a state machine
 
   - **transition** moves to another animation with **duration**, **conditions** and **events**
     - duration  ms
     - exit time %
 
-  - **inputs** for conditions of the transiotn
+  - **inputs** for conditions of the transition
     - boolean
     - number
     - trigger is an event that invokes the transition
 
-  - **listner** is listening a target event of mouse (point), and then do action below
+  - **listener** is listening a target event of mouse (point), and then do action below
     - input change
     - align target
       - **point move** then it makes dragging the target
@@ -175,7 +175,7 @@ state machine
   - options menu
     - https://www.youtube.com/watch?v=oyrSorfUgPk
 
-  - expose inputs to parent artboard from nestd artboard
+  - expose inputs to parent artboard from nested artboard
     - https://youtu.be/D4IlF5KOeSc?si=ZFx37dTkhUMQ-tzL&t=111
 
   - inputs are updated at keys of timeline, use hold interpolation
@@ -195,9 +195,9 @@ audio
 
 layout
   - hug
-    - [8.3 dynmic button with text input(run)](https://youtu.be/dx63jfWJtLQ?si=imwj1Avg228S296N)
+    - [8.3 dynamic button with text input(run)](https://youtu.be/dx63jfWJtLQ?si=imwj1Avg228S296N)
   - view port(row) > content(column)
-    - swith off absolute position to use **Fill**
+    - switch off absolute position to use **Fill**
     - fixed pt, fixed %, hug and fill
       - fill ratio for each element in fill
 
@@ -208,10 +208,10 @@ layout
       1. input number
       1. condition: left to right
       1. duration
-      1. listner for each element
+      1. listener for each element
         - pointer enter event to set the number
 
-  - [8.5 Reflow: separete artboard for background image](https://youtu.be/_dE4ndRZB6U?si=o_LQXBDpr9HbV_t8&t=283)
+  - [8.5 Reflow: separate artboard for background image](https://youtu.be/_dE4ndRZB6U?si=o_LQXBDpr9HbV_t8&t=283)
     - text box: auto height
     - empty layout with fill for gap
     - Hug makes elements to go outside the bound, use **Fill**
@@ -232,7 +232,7 @@ layout
 
 [data binding ](https://www.youtube.com/watch?v=G6IWCZ1IG10&t=1s)
 
-- viewmodel > data biniding > target to source
+- viewmodel > data binding > target to source
 - converter can have data binding as a kind of argument
 
 - [math for multi-gears](https://x.com/rive_app/status/1916887698083860982)
@@ -352,7 +352,7 @@ Based on the image provided, here's a breakdown of the colors and patterns of th
     * **Pattern:** No specific pattern within the eye color itself, other than the natural coloration of the iris and pupil.
 
 4.  **Forehead:**
-    * **Color:** Brown, black, grey, and white.
+    * **Color:** Brown, black, gray, and white.
     * **Pattern:** Classic brown tabby markings, featuring stripes of darker brown/black on a lighter greyish-brown background. A distinct dark 'M' marking is visible on the forehead, characteristic of tabby cats. There is a patch of white fur extending up from the muzzle onto the lower part of the forehead between the eyes.
 
 5.  **Cheeks:**
@@ -379,14 +379,14 @@ Generate SVG code for a simple, illustrative cat face.
 The cat face should have the following elements based on a common tabby cat appearance:
 
 - Head: A rounded shape, wider at the top and slightly narrower towards the bottom. Use a base color representing tabby fur (e.g., a mid-grey or light brown).
-- Ears: Two simple triangular shapes positioned at the top of the head, slightly pointed upwards. Use the same color as the head, maybe with a slightly lighter inner ear color (e.g., light pink or pale grey).
+- Ears: Two simple triangular shapes positioned at the top of the head, slightly pointed upwards. Use the same color as the head, maybe with a slightly lighter inner ear color (e.g., light pink or pale gray).
 - Eyes: Two simple shapes (like circles or rounded ovals) placed in the upper half of the face. Color the irises a yellowish-green or greenish-gold. You can represent pupils as simple vertical lines or small ovals within the irises.
 - Nose: A small, simple shape (like a triangle or rounded point) positioned below and between the eyes. Color it light pink.
 - Muzzle and Chin: A distinct white area below the nose, extending downwards to form the chin. This should cover the area where the mouth would be.
-- Whiskers: A few simple lines extending outwards from the sides of the white muzzle area. Use a light color like white or light grey for the strokes.
+- Whiskers: A few simple lines extending outwards from the sides of the white muzzle area. Use a light color like white or light gray for the strokes.
 - Optional (Simple Pattern): You can add a very basic representation of tabby markings using a few simple shapes or lines on the forehead and cheeks if possible, but keep it very minimal and simple, not detailed stripes.
 
-The output must be valid SVG code.The overall style should be clean and graphic, like a simple icon or a flat design illustration, not realistic or hand-drawn, use shapes like ovlas, triagnles and rectagnles or polygones as much as possible insead of paths. Create a group element for each face element. tUse solid colors or simple gradients where appropriate for the style.
+The output must be valid SVG code.The overall style should be clean and graphic, like a simple icon or a flat design illustration, not realistic or hand-drawn, use shapes like ovals, triangles and rectangles or polygons as much as possible instead of paths. Create a group element for each face element. tUse solid colors or simple gradients where appropriate for the style.
 
 https://replicate.delivery/xezq/pDgHockV6o4BDdVvDsehfknlkL1y7sNi6zOLBP151f0AsZIpA/tmpddqow8li.svg
 

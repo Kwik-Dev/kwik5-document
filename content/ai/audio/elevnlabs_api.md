@@ -13,7 +13,7 @@ weight: 40
 
     - [requestAnimationFrame video/audio 要素の timeupdate イベントを高頻度にする ](https://lowreal.net/2016/06/04/1)
 
-- wss endpoit
+- wss endpoint
 
   ```
   wss://api.elevenlabs.io/v1/text-to-speech/{voice_id}/stream-input?model_id={model_id}

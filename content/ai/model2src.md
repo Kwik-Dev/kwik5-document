@@ -3,7 +3,7 @@ title: Model to Source code
 weight: 4
 ---
 
-For instance, frest_scene.model.md contains the sections such Game/Variables, Player Choices and Scene Flow/Event seqence. [Kwik components](../kwik_editor/components) like timer, variable, button, animation, audio are controlled by [kwik actions](../kwik_editor/actions): audio.play, audio.pause, edit variable, if condition etc
+For instance, frest_scene.model.md contains the sections such Game/Variables, Player Choices and Scene Flow/Event sequence. [Kwik components](../kwik_editor/components) like timer, variable, button, animation, audio are controlled by [kwik actions](../kwik_editor/actions): audio.play, audio.pause, edit variable, if condition etc
 
 
 
@@ -49,8 +49,8 @@ For instance, frest_scene.model.md contains the sections such Game/Variables, Pl
     15. **Choice** → Present player with three options
     ```
 
-- [ ] varaibles
-    -  gloabl game data?
+- [ ] variables
+    -  global game data?
 - [ ] actions
   - [ ] goto page
   - [ ] show/hide
@@ -60,7 +60,7 @@ For instance, frest_scene.model.md contains the sections such Game/Variables, Pl
 
 ## Behavior Tree
 
-In A Workflow with AI,  the scene flow is implemented in [forestScene,lua](workflow_example/#scenesforestscenelua), it handles the flow seqeuntially but more sophisticated implementation can be done by Behavior Tree
+In A Workflow with AI,  the scene flow is implemented in [forestScene,lua](workflow_example/#scenesforestscenelua), it handles the flow sequentially but more sophisticated implementation can be done by Behavior Tree
 
 ```
 can you create a behavipr tree from cabin scene model md? Use the syntax of https://github.com/0xabad/behavior_tree/

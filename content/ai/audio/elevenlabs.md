@@ -56,13 +56,13 @@ mecab
    以下 の 再生 ボタン を クリック し て 、 この テキスト を 日本語 の 音声 に 変換 し て ください 。 ドロップダウンメニュー を 使用 し て 、 自分 の テキスト を 追加 し たり 、 声 を カスタマイズ し たり でき ます 。
    ```
 
-1. escape linbreaks with \n
+1. escape linebreaks with \n
 
    ```
    Elevenlabs へ ようこそ ！ \n以下 の 再生 ボタン を クリック し て 、 この テキスト を 日本語 の 音声 に 変換 し て ください 。\n ドロップダウンメニュー を 使用 し て 、 自分 の テキスト を 追加 し たり 、 声 を カスタマイズ し たり でき ます 。
    ```
 
-1. convert it to timecodes with elevanlabs
+1. convert it to timecodes with ElevenLabs
 
 
     httpYac

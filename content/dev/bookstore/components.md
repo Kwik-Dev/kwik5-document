@@ -209,7 +209,7 @@ Please fill the bookstore model with values of each book
 
   - URL
 
-    if book assets are downlodable, please set the server url
+    if book assets are downloadable, please set the server url
 
   - LIBRARY_PAGES
 
@@ -221,7 +221,7 @@ Please fill the bookstore model with values of each book
 
   - name
 
-    the name for IAP catalog. You may create another model.lua with a differnet name
+    the name for IAP catalog. You may create another model.lua with a different name
 
   - books
 
@@ -232,7 +232,7 @@ Please fill the bookstore model with values of each book
       you can put language codes for multilingual books.
 
       > you may invent a new lang code for versions.
-      For example, instead of language code, use blue, red, gree of colors as version
+      For example, instead of language code, use blue, red, green of colors as version
 
     - titles
 
@@ -240,7 +240,7 @@ Please fill the bookstore model with values of each book
 
     - isFree
 
-      true or falase
+      true or false
 
     - isOnlineImg
 
