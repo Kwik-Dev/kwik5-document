@@ -91,7 +91,7 @@ For instance, transition2.lua is a custom class and it has functions like "to", 
 
 {{<img src="./img/2023-06-03-13-42-21.png" width="200" class="popup-image">}}
 
-you can speficy a function name as classoption with "." in App/bookX/components/pageX/index.lua
+you can specify a function name as classoption with "." in App/bookX/components/pageX/index.lua
 
 - syntax is className.classOption
 
@@ -155,7 +155,7 @@ you can speficy a function name as classoption with "." in App/bookX/components/
     return M
     ```
 
--  self.params for transition2.lua should be defined in in App/bookX/pageX/layers/title_transiton2.lua
+-  self.params for transition2.lua should be defined in App/bookX/pageX/layers/title_transiton2.lua
 
   {{<img src="./img/2023-06-03-12-47-20.png" width="300" class="popup-image">}}
 
@@ -175,7 +175,7 @@ you can speficy a function name as classoption with "." in App/bookX/components/
 
 ### for imported class
 
-use classOption with an opion value for instance "to" for trasition2 in M.props
+use classOption with an option value for instance "to" for transition2 in M.props
 
 ```lua
 local M={

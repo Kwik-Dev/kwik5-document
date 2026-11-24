@@ -348,7 +348,7 @@ layers = {
 
 rectCopied_imported.lua, it recycles the layer specified in props.path, and assigns a new different properties.
 
-for instance, buttonGroup/redRect exsists in parts.psd, and imported into page1 index.lua
+for instance, buttonGroup/redRect exists in parts.psd, and imported into page1 index.lua
 
 ```lua
 local props={

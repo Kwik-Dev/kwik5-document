@@ -140,7 +140,7 @@ The Kwik editor lets you edit your project with little or no code.
   - **Action icon:** Shows actions. You can create or edit actions.
   - **Asset icon:** Lists files in the App/book/assets folder (audio, video, spritesheets, etc.) for use in your project.
 
-For examples, with Group component you can create a group of display.newGroup in Kwik editor
+For example, with Group component you can create a group of display.newGroup in Kwik editor
 
   ```
   groupA
@@ -217,13 +217,13 @@ Sometimes it's faster to edit or add code snippets directly to your `.lua` files
 
 ## main.lua
 
-A Solar2D project is loaded into Solar2D simulator by specifing main.lua file
+A Solar2D project is loaded into Solar2D simulator by specifying main.lua file
 
 - [Solar2D Documentation  ▸  Developer Guides  ▸  Getting Started > Chapter 1 — Creating a project](https://docs.coronalabs.com/guide/programming/01/index.html)
 
   - [Step 3 – Solar2D Simulator > main.lua](introduction/#step-3--solar2d-simulator--mainlua)
 
-  - [Solar2D Welcom Window > Open Project](get_started/step2_editor/)
+  - [Solar2D Welcome Window > Open Project](get_started/step2_editor/)
 
 To load a book project of Kwik, set env.book and env.gotoPage with your default book name and page.
 
@@ -637,7 +637,7 @@ Images and Lua files from a PSD are published under the **App** folder by Kwik e
 
 ----
 
-## Photoshop Layers fro mutiple languages
+## Photoshop Layers for multiple languages
 
 - normal
 
@@ -651,7 +651,7 @@ Images and Lua files from a PSD are published under the **App** folder by Kwik e
     page2.psd
   ```
 
-  one .psd makes a omposer.scene of Solar2D
+  one .psd makes a composer.scene of Solar2D
 
 - lang code
 
@@ -665,5 +665,5 @@ Images and Lua files from a PSD are published under the **App** folder by Kwik e
       layer2
   ```
 
-  layer is displayed according to language choise of user.
+  layer is displayed according to language choice of user.
 

@@ -13,11 +13,11 @@ merge is done by reading index table from two pages
 - components/page1/index.lua
 - components/page2/index.lua
 
-then user select which layers, events, audio, groups are mergerd in a tool.
+then user select which layers, events, audio, groups are merged in a tool.
 
 the tool creates a copy.commnad(mac) or .bat(win) to make a new page with new index.lua. All the files and images in asset folders are copied to new folders of the page.
 
-> You may manully merge the two index.lua into one
+> You may manually merge the two index.lua into one
 
 > copied lua files of page1, page2 in components/pageNew/layres are referencing assets/images/page1, page2/*.png
 

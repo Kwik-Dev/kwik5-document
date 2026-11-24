@@ -118,7 +118,7 @@ local common = {commands = {"myEvent"}, components = {"ground"}}
 ...
 ```
 
-then set isSharedAsset property true in in custom/components/hat.lua. then hat will be called envery page in snowMan book. custom components are called after the calls to each layer module, so the hat will be front.
+then set isSharedAsset property true in custom/components/hat.lua. then hat will be called every page in snowMan book. custom components are called after the calls to each layer module, so the hat will be front.
 
 ```lua
 ...

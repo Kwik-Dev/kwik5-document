@@ -9,7 +9,7 @@ you can check out App/book folder from github instead of using Kwik UXP plugin t
 
 // TODO github url
 
-The checked out book folder has page1 folder without any *.lua nor image files. If you want to rename the page name, just use Finder or File Explorerer, and change the table value in index.lua
+The checked out book folder has page1 folder without any *.lua nor image files. If you want to rename the page name, just use Finder or File Explorer, and change the table value in index.lua
 
 - assets/images/page1
 - commands/page1

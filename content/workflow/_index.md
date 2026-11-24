@@ -4,7 +4,7 @@ chapter: true
 weight: 1
 ---
 
-Marketing Authoring/Developing Deployyin
+Marketing Authoring/Developing Deploying
 
 ## TODO Storytelling
 
@@ -84,7 +84,7 @@ ref: https://www.theknowledgeacademy.com/blog/game-development-process/
 
 1) Pre-production phase
 
-   - Game idea conceptualisation:
+   - Game idea conceptualization:
    - Market research and target audience analysis
    - Game Design Document (GDD) creation
    - Game concept art development and visual styling
@@ -100,9 +100,9 @@ ref: https://www.theknowledgeacademy.com/blog/game-development-process/
 
 3)  Post-production phase
 
-      - Game polishing and optimisation
+      - Game polishing and optimization
       - Playtesting and iteration
-      - Finalising game assets
+      - Finalizing game assets
 
 
 Best practices for the Game Development Process

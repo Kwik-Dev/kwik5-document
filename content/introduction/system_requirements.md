@@ -33,9 +33,9 @@ Install Adobe photoshop and Solar2D
 
     https://code.visualstudio.com/download
 
-    there is a command in Kwik editor to open a .lua file for editing in vscode. So please use Visual Studo Code for editing a Solar2D project
+    there is a command in Kwik editor to open a .lua file for editing in vscode. So please use Visual Studio Code for editing a Solar2D project
 
-## Photshop preference
+## Photoshop preference
 
 Preferences > Plugins
 

@@ -116,13 +116,13 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
       <img src="./img/2026-10-27-16-36-50.png" width="600" class="popup-image">
 
 
-  More details in [Kwik Expoter > Menu](kwik_exporter#Menu), you also find [Publish Section](kwik_exporter#Publishing) in Kwik Exporter page
+  More details in [Kwik Exporter > Menu](kwik_exporter#Menu), you also find [Publish Section](kwik_exporter#Publishing) in Kwik Exporter page
 
 ---
 
 ## Step 3 – Solar2D Simulator > main.lua
 
-After publishing images and assoicated lua files for a Solar2D project with Kwik Exporter in Photoshop, you can open the solar2d project in Solar2D simulator.
+After publishing images and associated lua files for a Solar2D project with Kwik Exporter in Photoshop, you can open the solar2d project in Solar2D simulator.
 
 Kwik Exporter has a button to open Solar2D simulator, you can use it or manually open Solar2D simulator app then select the `main.lua` file
 
@@ -132,7 +132,7 @@ Kwik Exporter has a button to open Solar2D simulator, you can use it or manually
 
 ### Main.lua
 
-> Use vscode to edit the follwoing configuration
+> Use vscode to edit the following configuration
 
 For development, set `main.lua` to development mode and `config.lua` to adaptive. For production (device build), switch to production mode and set `config.lua` to letterbox. In production, you don't need the Kwik editor, so don't use development mode.
 

@@ -12,7 +12,7 @@ keytool -genkey -v -keyalg RSA -keystore ‾yyyyy/xxxx.keystore -alias [app name
 
 adb devices
 
-> if unautohried, enable usb debug and then try it again
+> if unauthorized, enable usb debug and then try it again
 
 adb install -r .apk
 

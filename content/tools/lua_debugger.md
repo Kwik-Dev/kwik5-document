@@ -6,18 +6,18 @@ weight: 80
 
 ## Local Lua Debugger
 
-For debugging with Local Lua Deubgger, launch.json should be placed in your workspace folder. For instance,
+For debugging with Local Lua Debugger, launch.json should be placed in your workspace folder. For instance,
 
 {{<img src="./img/2022-12-26-13-41-14.png" width="600" class="popup-image">}}
 
 {{<img src="./img/2022-12-26-13-41-51.png" width="600" class="popup-image">}}
 
 
-Assuming Kwik projects are located in ~/Kwik folder and this is your workplace folder of Visual Studio Code. launch.json will be created under .vscode/ folder
+Assuming Kwik projects are located in ~/Kwik folder and this is your workspace folder of Visual Studio Code. launch.json will be created under .vscode/ folder
 
 - ~/Kwik/.vscode/launch.json
 
-  > Corona Simulator.app is specified and ${file} is in the last argurment
+  > Corona Simulator.app is specified and ${file} is in the last argument
 
   this is for Mac
 
@@ -44,7 +44,7 @@ Assuming Kwik projects are located in ~/Kwik folder and this is your workplace f
   }
   ```
 
-  for Windwos
+  for Windows
 
   ```json
   {

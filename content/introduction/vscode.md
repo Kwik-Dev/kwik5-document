@@ -23,7 +23,7 @@ URLs
   ```
 
 ### extensions
-the following extensions helps your coding with Solar2D simulator.
+the following extensions help your coding with Solar2D simulator.
 
 - Solar2D Autocomplete
 - Solar2d Companion for Visual Studio Code
@@ -77,7 +77,7 @@ for Mac
 
 ## Terminal Color
 
-User or Worskpace settings > workbench.colorCustomizations, then edit in settings.json
+User or Workspace settings > workbench.colorCustomizations, then edit in settings.json
 
 - https://glitchbone.github.io/vscode-base16-term/#/google-light
 

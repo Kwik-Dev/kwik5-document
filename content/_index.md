@@ -40,7 +40,7 @@ It exports PNG images in multiple sizes (1x, 2x, 4x) and Lua files describing la
 
 ## **Kwik editor** for Solar2D
 
-Kwik editor in Solar2D simulator is a no-code/low-code tool to create animations, buttons, video/spritesheet repleacement etc.
+Kwik editor in Solar2D simulator is a no-code/low-code tool to create animations, buttons, video/spritesheet replacement etc.
 
 - page editing
 
@@ -50,18 +50,18 @@ Kwik editor in Solar2D simulator is a no-code/low-code tool to create animations
 
 - component editing
 
-  for instance, you can add an animation, button etc to a layer. The editor updates the project codes(lua files) when you save each properteis of such components/events(actions).
+  for instance, you can add an animation, button etc to a layer. The editor updates the project codes(lua files) when you save each properties of such components/events(actions).
 
   the image below is Candice layer is selected for creating Linear animation.
 
   <img src="./img/2024-11-15-14-51-09.png" width="1080" class="popup-image">
 
-  > circled A, B images are helper objects of Kwik editor to specify a Layer Animation position from pos A to pos B. You can drag A to starting position, B to ending podistion of a target layer.
+  > circled A, B images are helper objects of Kwik editor to specify a Layer Animation position from pos A to pos B. You can drag A to starting position, B to ending position of a target layer.
 
   > Solar2D simulator automatically reloads itself when code is updated.
 
   >[!primary] Kwik4 vs Kwik5
-  >Kwik4 needed publsihing code to update a solar2d project but Kwik5 does not need publish procces when editing components like animations, buttons etc.
+  >Kwik4 needed publishing code to update a solar2d project but Kwik5 does not need publish process when editing components like animations, buttons etc.
 
 ### Multiple books
 
@@ -93,10 +93,10 @@ Kwik exporter > Settings
   <img src="./img/2025-07-18-12-15-03.png" width="200" class="popup-image">
 
 - New Project
-  - {projet name}
+  - {project name}
   - {book name}
 
-  You can work each book folder one by one with Kwik exporter to publsih images of psd files of each book. So please select one of book folder when you use Kwik exporter
+  You can work each book folder one by one with Kwik exporter to publish images of psd files of each book. So please select one of book folder when you use Kwik exporter
 
 
   <img src="./img/2024-11-22-12-48-30.png" width="600" class="popup-image">
@@ -104,4 +104,4 @@ Kwik exporter > Settings
   <img src="./img/2022-10-22-22-16-08.png" width="300" class="popup-image">
 
   >[!primary] Kwik4 vs Kwik5
-  > Kwik5 you can publsih each book under App folder directly. Kwik4 needed to collect each book project to App folder from build4 folder by a batch file for making a bookshelf app.
+  > Kwik5 you can publish each book under App folder directly. Kwik4 needed to collect each book project to App folder from build4 folder by a batch file for making a bookshelf app.

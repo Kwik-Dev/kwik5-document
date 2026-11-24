@@ -8,7 +8,7 @@ weight: 11
 
 ## For an event for a page in a book
 
-commands/myAction.lua are triggeded  with a dispatchEvent fucntion
+commands/myAction.lua are triggered  with a dispatchEvent function
 
 ```lua
   UI:dispatchEvent({
@@ -19,7 +19,7 @@ commands/myAction.lua are triggeded  with a dispatchEvent fucntion
 
 this myAction is defined in commands table in components/pageX/index.lua
 
-For a button, you see in components/pageX/index.lua, buttonOne layer has two events. they are tap and drag. These tap and drag events are handleld with commands/buttonOne/tap.lua and commands/buttonOne/drag.lua
+For a button, you see in components/pageX/index.lua, buttonOne layer has two events. they are tap and drag. These tap and drag events are handled with commands/buttonOne/tap.lua and commands/buttonOne/drag.lua
 
 commands are called as Action in Kwik. You can dispatchEvent with params to myAction.lua, myEvents.testHandler.lua
 
@@ -43,7 +43,7 @@ commands are called as Action in Kwik. You can dispatchEvent with params to myAc
 }
 ```
 
-The assicated lua files are located in the commands folder
+The associated lua files are located in the commands folder
 
 - editor.template/commands/pageX
   - buttonOne
@@ -84,9 +84,9 @@ require("controller.index").bootstrap({
 
 ```
 
-context:init function of controller/ApplicationContext.lua automtaically adds it
+context:init function of controller/ApplicationContext.lua automatically adds it
 
-this context init is called everytime when a scene is loaded. You can dispatch an event to executre myEvent.lua like this
+this context init is called everytime when a scene is loaded. You can dispatch an event to execute myEvent.lua like this
 
   ```lua
   UI:dispatchEvent({
