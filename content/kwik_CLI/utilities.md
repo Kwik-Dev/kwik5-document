@@ -114,6 +114,23 @@ writer and a text rasterizer, which would expand the thin Go host. `kwik psd` wr
 A missing interpreter or dependency is a **diagnosed** failure. A Python error is exit
 8; a bad config is 1 or 3.
 
+## `kwik icon`
+
+```text
+kwik icon [list]
+kwik icon new <source.png> [--out <dir>] [--target …] [--fit …] [--padding %] [--dry-run] [--json]
+kwik icon render <dir|psd>      # re-cut every image from the edited PSD
+kwik icon check <dir>           # sizes + the iOS no-alpha rule (exit 3)
+kwik icon install <dir>         # copy into Solar2D/ (Images.xcassets, AndroidResources/res, …)
+```
+
+SPEC.md §29 and `docs/ICONS.md` in `kwik5-CLI`. It turns one square artwork into the layered
+`icon.psd`, every icon image for iOS / Android / launch / splash / desktop, and installs them.
+`check` is native (no Python); `new`/`render` need `pillow`, `numpy` and `psd-tools`. The PSD's reserved layer names (`background`, `icon`,
+`foreground`, `splash`) make it the source of truth, so `render` always agrees with Photoshop.
+See [App Icon Launch/Splash image]({{% relref "/get_started/app_icon_launch_splash" %}}) for the
+size tables it automates, and [Commands]({{% relref "/kwik_CLI/commands" %}}) for the flags.
+
 ## Errors and flags
 
 §13's taxonomy, unchanged:

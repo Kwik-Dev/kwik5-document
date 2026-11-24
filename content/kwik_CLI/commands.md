@@ -41,6 +41,7 @@ kwik record [path] [flags]          Record the running Simulator to a video file
 kwik install [path] [flags]         Install/refresh plugin modules and Simulator skins
 kwik font [list|fetch] [flags]      List or fetch the pinned Google fonts
 kwik psd [new|check] <config>       Create a layered PSD from a YAML scene spec
+kwik icon [list|new|render|check|install]  Icon PSDs + every icon image (SPEC.md §29)
 kwik exporter <sub> [flags]         Drive the Photoshop exporter panel (SPEC.md §28)
 kwik exporter config [write|clear]  Read/write kwik.json — the panel's startup folders
 kwik help [topic]                   Usage, or the action/class syntax reference
@@ -131,6 +132,15 @@ font fetch   --font <name>   --target <dir>   --force   --dry-run   --json
 psd       <config.yaml>   --out <scene.psd>   --layers-dir <dir>   --size WxH
           --script <path>   --dry-run   --json
 psd check <config.yaml>   --json
+icon      [list]   --json
+icon new  <source>   --out <dir>   --target <t>[,…]   --fit contain|cover|stretch|none
+          --padding <pct>   --background <#rrggbb|none|<image>>   --mask none|rounded|squircle|circle
+          --radius <pct>   --foreground <image>   --splash <image>   --splash-scale <pct>
+          --adaptive-background color|image   --ios-opaque|--no-ios-opaque
+          --no-psd|--psd-only   --force   --dry-run   --json
+icon render <dir|psd>   --out <dir>   --force   --dry-run   --json
+icon check  <dir>   --json
+icon install <dir>   --project <path>   --force   --dry-run   --json
 exporter  status   --path <Photoshop.app>   --json
           verbs|ping|result    --wait <s>   --json
           run <verb>   --arg k=v | --arg k:=<json>   --wait <s>   --dry-run   --json

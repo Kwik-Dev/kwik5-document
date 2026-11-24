@@ -16,6 +16,49 @@ Sample files
 
   {{<img src="./img/2024-11-14-12-08-10.png" width="400" class="popup-image">}}
 
+> **Status: implemented.** `kwik icon` (SPEC.md §29, `docs/ICONS.md` in `kwik5-CLI`)
+> generates everything on this page from one source image. The tables below are what
+> it writes; they are also the reference if you prefer to cut the images by hand.
+
+## One source image → every icon (`kwik icon`)
+
+The tables below are the target matrix, not a workflow. The CLI owns it, from a
+single square source image:
+
+```bash
+kwik icon new art/app-icon.png            # writes Photoshop/icon/ (PSD + every image)
+kwik icon render Photoshop/icon           # re-cut everything after editing the PSD
+kwik icon install Photoshop/icon          # copy into Solar2D/ (Images.xcassets, res/, …)
+kwik icon check Photoshop/icon            # sizes + the iOS no-alpha rule (exit 3)
+```
+
+* **The PSD is the source of truth.** `icon.psd` (1024 × 1024) is layered with reserved
+  names — `background`, `icon`, and optionally `foreground` (Android ≥ 26) and `splash`;
+  layers starting with `_` are ignored, so the 66/108 safe-zone guides live in the file.
+  Edit it in Photoshop, run `kwik icon render`, and every image is re-cut from it.
+* **Two Android icon sets, not one.** `< 26` gets `ic_launcher.png` (48–192 px);
+  `≥ 26` gets `ic_launcher_foreground.png` (108–432 px) whose artwork is pre-scaled into
+  the 66/108 safe zone, plus `mipmap-anydpi-v26/ic_launcher.xml` and the background
+  colour in `values/values.xml`.
+* **iOS icons are written opaque**, because the App Store rejects an alpha channel in
+  `Icon-1024.png` — the one rule that silently fails a submission.
+* **`Icon-osx.icns` needs `iconutil`** (macOS only), so the CLI builds it on a Mac and
+  leaves `desktop/icon.iconset/` for anyone who has to do it elsewhere.
+
+| target | what it writes |
+|:--|:--|
+| `ios` | `Icon-{40,58,76,80,87,120,152,167,180,1024}.png` + `Contents.json` |
+| `android` | the two `mipmap-*` sets above, `mipmap-anydpi-v26/ic_launcher.xml`, `values/values.xml` |
+| `launch` | `Launch.png` 512, `Launch@2x.png` 1024, `Launch@3x.png` 1536 |
+| `splash` | `mySplashScreen.png` 1536 × 1536 |
+| `desktop` | `icon_16…1024.png`, `icon.iconset/`, `Icon-osx.icns`, `Icon-win32.ico` |
+| `store` (opt-in) | `AppStore-1024.png`, `PlayStore-512.png`, `play-feature-1024x500.png` |
+
+Defaults are `10 %` padding, `contain` fit, no baked rounded corners (iOS and the Android
+adaptive foreground mask themselves), so a full-bleed logo — the most common icon
+mistake — takes an explicit flag.
+
+
 ## iOS
 
   [Managing Xcode Assets](https://docs.coronalabs.com/guide/distribution/xcAssets/index.html)
