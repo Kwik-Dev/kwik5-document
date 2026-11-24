@@ -100,7 +100,7 @@ kwik record clip.mp4 --seconds 5
 | `page [list\|add\|rename\|remove]` | manage pages; `page add --layer <f>[@<class>]` is repeatable |
 | `layer [list\|add\|set\|get\|diff\|rename\|remove]` | layer CRUD; nested via `--parent` (address `parent/child`) |
 | `command [list\|add\|set\|remove\|diff]` | page command actions (`--from` module, `--actions` JSON, `--empty`) |
-| `asset [list\|show\|check\|link\|unlink\|sync\|html]` | `assets/model.lua` links; `check` exits 3 on problems; `html` writes `<book>/DESIGN-BOOK-ASSET.html` — every asset with pixel size, colour count and duration |
+| `asset [list\|show\|check\|link\|unlink\|sync\|html]` | `assets/model.lua` links; `check` exits 3 on problems; `html` writes `<book>/DESIGN-BOOK-ASSET.html` — every asset with pixel size, color count and duration |
 | `interact [list\|send\|sequence]` | dispatch synthetic events to the running Simulator's HTTP endpoint |
 | `request <method> <url>` | one HTTP request, prints the response |
 | `screenshot [path]` / `record [path]` | PNG snapshot / ffmpeg recording of the running Simulator |

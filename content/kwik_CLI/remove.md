@@ -26,7 +26,7 @@ have no code yet.
   is worse than a refusal.
 - **No `.bak` files.** The editor's own `delete_pages` writes `index.lua.bak` and
   its page rename leaves `main.lua.bak`; the CLI relies on git for undo and leaves
-  no artefacts.
+  no artifacts.
 - Exit 3 when a target does not exist, naming what does exist instead.
 
 ## `kwik layer remove`

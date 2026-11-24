@@ -78,7 +78,7 @@ value of every parameter, which is what help must print.
 
 - **No network, no writes.** Help only reads the installed plugin; it never touches
   `App/`, never needs the Simulator, and exits 0.
-- `commands` / `classes` list the whole catalogue (what the plugin provides), not
+- `commands` / `classes` list the whole catalog (what the plugin provides), not
   just the classes a given page uses — the question being answered is "what can I
   write", not "what exists here".
 

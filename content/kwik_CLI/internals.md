@@ -23,12 +23,12 @@ kwik5-CLI/
 ```
 
 The Go side is deliberately dumb: it owns the VM, the embed, and OS primitives.
-Subcommand behaviour, option parsing, messages, prompts and exit codes are Lua.
+Subcommand behavior, option parsing, messages, prompts and exit codes are Lua.
 Adding a command means adding a `.lua` file.
 
 ## Host API (Go → Lua)
 
-| Lua | Behaviour |
+| Lua | Behavior |
 |---|---|
 | `kwik.platform()` | `{os="darwin"\|"windows"\|"linux", arch=...}` |
 | `kwik.exec(cmd, opts)` | `{code, stdout, stderr}` — non-streaming; `opts.cwd`, `opts.env` |

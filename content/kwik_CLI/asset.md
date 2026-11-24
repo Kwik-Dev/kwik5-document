@@ -185,7 +185,7 @@ never overwrites an existing file without `--force`.
 `kwik asset html [<book>]` writes `<book>/DESIGN-BOOK-ASSET.html`: every file under
 `<book>/assets/`, grouped the way a reviewer reads it, carrying the three facts
 `ls` cannot show — **pixel size** (a sheet that is not 1280×960 is a build defect),
-**unique colours** (a PNG with one colour is a failed render, not art) and
+**unique colors** (a PNG with one color is a failed render, not art) and
 **duration** (`ffprobe`; a 0.2 s ambience is not a 20 s loop).
 
 ```bash
@@ -200,14 +200,14 @@ The sections are fixed, in this order:
 | Section | What it shows |
 |---|---|
 | **Summary** | files, total size, and the counts by kind |
-| **Spritesheets** | each sheet with `width × height`, bytes and colour count — the one row a wrong-size sheet fails on |
+| **Spritesheets** | each sheet with `width × height`, bytes and color count — the one row a wrong-size sheet fails on |
 | **Video** | a player per file with the `ffprobe` duration, then `design_seq/` PNG frames counted separately |
 | **Audio** | a table of duration / size / player, one row per file |
 | **Thumbnails**, **Shared images** | the `thumbnails/` and `images/shared/` folders, since neither belongs to a page |
 | **Page images** | one block per page folder, plus a warning naming every page folder that holds **no** images at all (normal for a shape-only or text-only page) |
 | **Sidecars** | every `.lua` / `.json` / `.yaml` / `.md5` / … file with its size |
 
-A PNG with a single colour gets a **red border** — almost always a failed render.
+A PNG with a single color gets a **red border** — almost always a failed render.
 Paths in the page are relative (`assets/…`), so it opens straight from the file
 system with no server; images are `loading="lazy"` and nothing is base64-embedded,
 because the tree is tens of megabytes and an embedded copy would be stale after the
@@ -226,7 +226,7 @@ Flags:
 
 The page is built by `lib.asset_html.build()`, which does no printing, so the editor
 can call the same function later. Two host primitives were added for it and are
-usable on their own: `kwik.image.info(path)` (width, height, format, colour count —
+usable on their own: `kwik.image.info(path)` (width, height, format, color count —
 Go's decoders, because Lua 5.1 cannot decode a multi-megapixel PNG) and
 `kwik.fs.stat(path)` (bytes / is-dir / mtime, so a report can size a tree without
 reading it). Probing an external tool is `lib.shell.which(name)`, **not**

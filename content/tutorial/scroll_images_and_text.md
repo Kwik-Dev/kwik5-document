@@ -16,7 +16,7 @@ Learn how to use features: Scroll and Text replacements. You can find a sample p
 
    {{<img src="./img/2025-02-03-21-27-46.png" width="1000" class="popup-image">}}
 
-   Save it. The name is "group0" (defalut name automatically assigned)
+   Save it. The name is "group0" (default name automatically assigned)
 
    {{<img src="./img/2025-02-03-21-29-38.png" width="1000" class="popup-image">}}
 
@@ -38,7 +38,7 @@ the pink rectangle at the center is the view area of scroll object.
 
 The width and height of rect2, and the position is used to create a scrollWiget.
 
-- Input a group name to **"contents"** field. We have create a group named **"group0", so let's use it.
+- Input a group name to **"contents"** field. We have created a group named **"group0", so let's use it.
 
   > TODO select a group from groupTable for _type:group. For a layer image, _type is **"layer"**
 
@@ -46,11 +46,11 @@ The width and height of rect2, and the position is used to create a scrollWiget.
 
     - target : "rect2",
     - type  : "group",
-    - height : (automaticall set)
-    - width : (automaticall set)
+    - height : (automatically set)
+    - width : (automatically set)
     - area     : "layer",
 
-        area: "page" is available if you want to use the entire page instead of a specified rectanlge of a layer.
+        area: "page" is available if you want to use the entire page instead of a specified rectangle of a layer.
 
     - contents  : "group0", <===== please set this field
     - hideBackGround : true,

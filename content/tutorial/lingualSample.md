@@ -3,16 +3,16 @@ title: Multi-lingual sample
 weight: 30
 ---
 
-- [ ] Fix to retrive font name to kwik editor's textProps
+- [ ] Fix to retrieve font name to kwik editor's textProps
 
 ## Page2
 
 ### Photoshop
 {{<img src="./img/icons/setLangColor_over.png" width="48">}}
 
-Before using multi-Language feature in kwik editor, it is necessary for kwik exporter in Photoshop publishes images for each langauge.
+Before using multi-Language feature in kwik editor, it is necessary for kwik exporter in Photoshop to publish images for each language.
 
-1. create  a layer group, and create layers nameed with languiage codes
+1. create  a layer group, and create layers named with language codes
 2. select a layer group and use kwik exporter: Layer Groups > Unmerge
 
 For example, lingualSample/page2.psd has four layer groups:father, flyOver, fly and which. All of them have "en", "jp", "sp" and "pt" layer
@@ -55,11 +55,11 @@ When you publish, page2.psd with kwik exporter, you can get contents of text lay
   }
   ```
 
-- Create .mp3 and .txt of time codes, and put thme into App/lingalSample/assets/audios/sync folder
+- Create .mp3 and .txt of time codes, and put them into App/lingalSample/assets/audios/sync folder
 
   > use 3rd parties tools or AI to create audio(mp3, wav etc) or timecodes, and put them into App/{book}/assets/audios folder
 
-  you can find some tools like text2audio services on web, Audacity are available to create .mp3 or time codes text
+  you can find some tools like text2audio services on web, Audacity is available to create .mp3 or time codes text
 
   - [Audacity](../get_started/tools/audacity.md)
 
@@ -67,7 +67,7 @@ When you publish, page2.psd with kwik exporter, you can get contents of text lay
 
   - [Fountain script > eSpeak NG](../reference/ai/audio/espeak-ng.md)
 
-    from a fountain script, lib/timecodes.lua calcurates timecodes. eSpeak NG is a compact open source software text-to-speech synthesizer
+    from a fountain script, lib/timecodes.lua calculates timecodes. eSpeak NG is a compact open source software text-to-speech synthesizer
 
   - [Online services](../reference/ai/audio/_index.md)
 
@@ -88,7 +88,7 @@ In kwik editor, select **fathe**r layer then click Language icon
 
 - langClassDeleget: true
 
-  if you set it false, you can assign each layer in a layer group, different animation or buttons etc. If true, you can set a class to the 1-st children of layer group, and then kwik appilies the class to the rest of chidlren.
+  if you set it false, you can assign each layer in a layer group, different animation or buttons etc. If true, you can set a class to the 1-st children of layer group, and then kwik applies the class to the rest of children.
 
   {{<img src="./img/2025-02-27-11-20-59.png" width="600">}}
 
@@ -96,14 +96,14 @@ Save it. And only the layer according to the language code (default is set in ma
 
   {{<img src="./img/2025-02-27-11-24-56.png" width="600">}}
 
-Set the rest of witch, fly and flyOver **langauge** class of kwik as same as father layer. Then it looks like this
+Set the rest of witch, fly and flyOver **language** class of kwik as same as father layer. Then it looks like this
 
 
 {{<img src="./img/2025-02-27-12-23-02.png" width="600">}}
 
 #### main.lua
 
-Set the language property as "en", this is default langauge and if langClassDelegete is used, the class(components like animation, button ..) is delegated from the class set to the default layer.
+Set the language property as "en", this is default language and if langClassDelegete is used, the class(components like animation, button ..) is delegated from the class set to the default layer.
 
 ```lua
 require("controller.index").bootstrap{

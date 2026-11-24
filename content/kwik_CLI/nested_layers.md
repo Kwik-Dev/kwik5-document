@@ -14,7 +14,7 @@ another one — the reference's `interaction/button` page has a `readMe` parent
 holding `en`, `ja`, `pt`, `sp` — and the runtime addresses the child by its **full
 path** (`readMe/en`).
 
-The CLI reads, creates and edits those layers, and the flat behaviour every other
+The CLI reads, creates and edits those layers, and the flat behavior every other
 command relies on is unchanged.
 
 ## The scene shape

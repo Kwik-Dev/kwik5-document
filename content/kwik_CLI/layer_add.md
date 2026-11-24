@@ -55,7 +55,7 @@ never reads the exporter's output on its own initiative.**
 | whose file is it afterwards | the CLI's: `layer set` owns its `_properties.lua`, `add --force` replaces it | the exporter's: the first line is `-- $weight=…`, it is unsafe to edit, and **the next export rewrites it** |
 
 The import path exists because an exporter-generated layer carries geometry — the
-PSD's bounds, x/y, colour, sprite type — that the CLI has no way to invent. It is
+PSD's bounds, x/y, color, sprite type — that the CLI has no way to invent. It is
 **always an explicit request**: the CLI does not scan `components/<page>/layers/`
 looking for files to adopt, and it never opens the exporter's output unless a
 `--layer` argument points at it.
@@ -109,7 +109,7 @@ In order:
    file alone is still the image, and none of them is touched.
 2. Otherwise **generate a dummy**, so the layer renders immediately and can be
    replaced later by dropping a real file of the same name. It is a flat image,
-   sized and coloured by flag:
+   sized and colored by flag:
 
    | Flag | Values | Default |
    |---|---|---|
@@ -140,14 +140,14 @@ shown:
 The chosen size is also written into the new layer's `width`/`height` (design
 units), so the dummy is not stretched, and `--dummy-size 800x600` overrides the
 presets — the presets are a shorthand, not a constraint. `magenta` is the default
-colour because a dummy that has not been replaced yet should be impossible to
+color because a dummy that has not been replaced yet should be impossible to
 miss.
 
 The dummy is written at the chosen size **and at 2× and 4×**, as
 `<layer>@2x.png` / `<layer>@4x.png`, matching the `imageSuffix` the project's
 `config.lua` declares (`{["@2x"]=2.0, ["@4x"]=4.0}`), so it is scale-correct. Past
 a 4096 px long edge the `@4x` file is written at the cap instead — for a flat
-colour that is visually identical, and it keeps an `ll` dummy from being a
+color that is visually identical, and it keeps an `ll` dummy from being a
 7680 × 5120 allocation.
 
 `--no-dummy` refuses instead (exit 3), for a caller that would rather be told than
@@ -169,10 +169,10 @@ An existing file is left alone, and `--dry-run` plans both files.
 
 ## Placement tiles the page
 
-A generated layer is **centred in the next cell** of the largest grid of
+A generated layer is **centered in the next cell** of the largest grid of
 `<width> × <height>` cells that fits the canvas (2 × 2 for the default `m`), in
 scene order, so a page built one `layer add` at a time does not stack every layer
-on the centre.
+on the center.
 
 - `--force` replacing a layer **keeps its slot**.
 - Once the grid is full the next pass **cascades** by a small step, so no two
@@ -184,7 +184,7 @@ on the centre.
 > Generating the dummy, rather than copying a shipped file, is deliberate: the
 > plugin's own `resources/template/assets/images/pageX/bg.png` is 1000 × 520, its
 > `@2x`/`@4x` are byte-identical to the 1x (so not scale-correct), and it can be
-> neither sized nor coloured per layer.
+> neither sized nor colored per layer.
 
 The dummy is only ever written for a layer that has no image, and an existing
 asset is never overwritten.
@@ -241,7 +241,7 @@ The exporter writes the real name from the editor (`onTap = "actWitch"`);
 
 `--color` sets the fill of a generated **shape**; `--dummy-color` sets the fill of
 the **placeholder image** written for an `--image` layer. Both accept a named
-colour (`magenta`, `gray`, `white`, `black`, `red`, `green`, `blue`, `yellow`,
+color (`magenta`, `gray`, `white`, `black`, `red`, `green`, `blue`, `yellow`,
 `cyan`) or `#rrggbb` / `#rrggbbaa`.
 
 ### A class file must be runnable, not just parseable

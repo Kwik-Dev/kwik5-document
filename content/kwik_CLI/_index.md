@@ -36,7 +36,7 @@ skins. `kwik new` and `kwik update` call it, and there is no script path: passin
 | [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) | `kwik interact` — list a project's layer objects and dispatch a synthetic event |
 | [HTTP requests]({{% relref "/kwik_CLI/request" %}}) | `kwik request` — one HTTP request, and the `kwik.http.request` binding |
 | [Screenshots]({{% relref "/kwik_CLI/screenshot" %}}) | `kwik screenshot` — save a PNG of the running Simulator's screen |
-| [Asset library]({{% relref "/kwik_CLI/asset" %}}) | `kwik asset` — `model.lua` links, `check`/`sync`, the HTML catalogue, the `--asset` shortcut |
+| [Asset library]({{% relref "/kwik_CLI/asset" %}}) | `kwik asset` — `model.lua` links, `check`/`sync`, the HTML catalog, the `--asset` shortcut |
 | [Syntax help]({{% relref "/kwik_CLI/help" %}}) | `kwik help commands` / `classes`, the syntax sources |
 | [Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}) | `parent/child` addressing, `layer add --parent`, the file layout |
 | [Recording]({{% relref "/kwik_CLI/record" %}}) | `kwik record` — capture the Simulator to a video, via `ffmpeg` |

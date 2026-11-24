@@ -16,7 +16,7 @@ must initiate.
 
 Making the panel an HTTP client of the CLI would cost a `network.domains` grant for
 loopback, a port, a token, a discovery file, and it would inherit UXP's
-version-dependent localhost behaviour. **A directory costs none of that.**
+version-dependent localhost behavior. **A directory costs none of that.**
 
 The panel already holds `localFileSystem: "fullAccess"`, so the CLI **writes a
 command file** and the panel **answers with a result file** — a mailbox.
@@ -277,7 +277,7 @@ mismatch is reported as a mismatch rather than as a vague "not connected".
 
 ## Host primitives
 
-| Lua | Behaviour |
+| Lua | Behavior |
 |---|---|
 | `kwik.exporter.paths(root)` | the mailbox layout, so the two sides cannot drift |
 | `kwik.exporter.heartbeat(root)` | `plugin.json` plus derived `fresh` / `age_s`; `nil, err` when absent |

@@ -37,7 +37,7 @@ click the Var icon
 
 * LCD
 
-    1. input name as LCD then press Conitnue
+    1. input name as LCD then press Continue
     2. select "string"
 
     {{<img src="./img/2024-10-31-19-12-13.png" width="400" class="popup-image">}}
@@ -85,7 +85,7 @@ Let's assign the variables to **Textto** and **textodica** layer
 
 {{<img src="./img/icons/addCode_over.png" width="64" class="popup-image">}}
 
-We are going to intiate value to numDica. The value is random 8 digits.
+We are going to initiate value to numDica. The value is random 8 digits.
 
 ```lua
 UI.numDica = math.random(1,3)..math.random(1,3)..math.random(1,3)..math.random(1,3)..math.random(1,3)..math.random(1,3)..math.random(1,3)..math.random(1,3)
@@ -171,7 +171,7 @@ OK button checks  LCD variable equals to the numDica variable. Clear button clea
 
 "ok" layer as Button, and the button action checking LCD value equals to numDica.
 
-Here let's create "__if" statement, "Show Win" action, "end" statament in kwik editor.
+Here let's create "__if" statement, "Show Win" action, "end" statement in kwik editor.
 
 ```lua
 if LCD == numDica then
@@ -187,7 +187,7 @@ end
 
    {{<img src="./img/2024-11-05-12-02-37.png" width="600" class="popup-image">}}
 
-    In Photsoshop, make sure the over layer for pressing down should be under ok button.
+    In Photoshop, make sure the over layer for pressing down should be under ok button.
 
    {{<img src="./img/2024-11-05-15-59-17.png" width="400" class="popup-image">}}
 
@@ -275,7 +275,7 @@ end
 
 1. From ActionCommandView, select **Condition > _end**
 
-    > this is the end statament of if
+    > this is the end statement of if
 
      save it
 
@@ -315,7 +315,7 @@ it clears LCD variable to empty string.
 
 {{<img src="./img/2024-11-04-12-44-12.png" width="1080" class="popup-image">}}
 
-We use kwik edtior to create actions for N01, N02, N03 buttons. The action will be rendered like this, LCD variable is updated with checkLCD function. checkLCD is a function loaded in keyboard.mycode library.
+We use kwik editor to create actions for N01, N02, N03 buttons. The action will be rendered like this, LCD variable is updated with checkLCD function. checkLCD is a function loaded in keyboard.mycode library.
 
 ```lua
 function M.checkLCD(value)
@@ -341,7 +341,7 @@ end
    {{<img src="./img/2024-11-04-13-07-46.png" width="400" class="popup-image">}}
 
 1. click **"New"**
-1. Input an new action name, and click Continue
+1. Input a new action name, and click Continue
 
     - name: onN01
 
@@ -366,12 +366,12 @@ end
 
 1. "LCD" has been set to _target, then click the text field of value
 
-   manually copy the value above in this tutotrial, and paste it to the text field.
+   manually copy the value above in this tutorial, and paste it to the text field.
 
    {{<img src="./img/2024-11-04-13-39-40.png" width="800" class="popup-image">}}
 
 
-2. Click **"Save"** button on the rihgt bottom for action editVar
+2. Click **"Save"** button on the right bottom for action editVar
 
    {{<img src="./img/2024-11-04-13-44-56.png" width="400" class="popup-image">}}
 

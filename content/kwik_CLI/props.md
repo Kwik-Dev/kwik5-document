@@ -32,7 +32,7 @@ file the CLI writes decides whether the change survives the next export.
 |---|---|---|---|---|
 | Generated layer | `components/<page>/layers/bg.lua` | `-- $weight=4` | the exporter, from the PSD | **no** — every export rewrites it. Its kind is in the file: `kind`/`type` for an image, `shapedWith` for a shape |
 | Layer property override | `components/<page>/layers/bg_properties.lua` | `local parent,root, M = newModule(...)` | hand-authored; read by the plugin and the editor | **yes** — the exporter never mentions `_properties` (verified: zero occurrences in `kwik5-exporter`) |
-| Class file | `components/<page>/layers/bg_button.lua` | `local parent,root, M = newModule(...)` | hand-authored or copied; `M.class = "button"` | **yes** — a class is behaviour, not exported geometry |
+| Class file | `components/<page>/layers/bg_button.lua` | `local parent,root, M = newModule(...)` | hand-authored or copied; `M.class = "button"` | **yes** — a class is behavior, not exported geometry |
 | Page scene | `<page>.lua` | `local sceneName = ...` | the exporter / editor | **unknown — assume no** |
 | Book scene list | `index.lua` | `local scenes = {` | `create_book`, the editor | merge only |
 
