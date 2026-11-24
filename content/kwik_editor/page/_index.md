@@ -27,7 +27,7 @@ local M = {
 
 ### main.lua
 
-  Click the text lable, main.lua is opened in Visual Studio Code(vscode)
+  Click the text label, main.lua is opened in Visual Studio Code(vscode)
 
  <img src="./img/2025-08-06-12-49-59.png" width="300" class="popup-image">
   <img src="./img/2025-08-06-12-48-47.png" width="600" class="popup-image">

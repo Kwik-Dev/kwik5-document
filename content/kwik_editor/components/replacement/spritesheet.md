@@ -12,7 +12,7 @@ There are two ways to begin making a sprite.
  2. select a layer for spritesheet replacement, then click spritesheet replacement tool, and select a spritesheet image by clicking **_filename** property.
 
 
-Spitesheet has one of sheetType
+Spritesheet has one of sheetType
 - uniform-sized
 
   a png file. you need to set each width/height of sprite manually in the properties panel.
@@ -22,7 +22,7 @@ Spitesheet has one of sheetType
    the pair if imagesheet png and lua (frames data). You can specify the lua file in **sheetInfo** property.
 
 ---
-## With sheetInfo lua (Teture Packer)
+## With sheetInfo lua (Texture Packer)
 
 The previous example of uniform-sized spritesheet uses **_filename** property to calculate each sprite's width and height. For spritesheets from texture packer, there is a lua file for spritesheet information. Click **sheetInfo** property to select a spritesheet image instead of _filename
 
@@ -30,7 +30,7 @@ From layer table, we set rect_0 with spritesheet replacement
 
 {{<img src="img/icons/repSpriteColor_over.png" width="48" class="popup-image">}}
 
-1. Replacmenet > Spritesheet
+1. Replacement > Spritesheet
 
     Default value is displayed. (template/components/pageX/replacement/defaults/sprite.lua).
 
@@ -72,9 +72,9 @@ From layer table, we set rect_0 with spritesheet replacement
       ```
 
 
-   a spritesheet consists of an imagesheet png in assets/sprites folder, properties like sequence data are defined in layerA_sprite.lua in components/page/layers folder, and components/page/index.lua declears the sprite class for layerA
+   a spritesheet consists of an imagesheet png in assets/sprites folder, properties like sequence data are defined in layerA_sprite.lua in components/page/layers folder, and components/page/index.lua declares the sprite class for layerA
 
-3.  select **default** sprite in seqeucnce data table, and you need to set a correct number of frame count. For instance, uma.png has 8 frames.
+3.  select **default** sprite in sequence data table, and you need to set a correct number of frame count. For instance, uma.png has 8 frames.
 
     {{<img src="./img/2025-02-25-17-55-18.png" width="800" class="popup-image">}}
 
@@ -84,16 +84,16 @@ From layer table, we set rect_0 with spritesheet replacement
 
    {{<img src="./img/2024-11-26-13-23-59.png" width="600" class="popup-image">}}
 
-5. the simualtor reloads by itself. With holding **option** key, mouse click **sprite* of star layer.
+5. the simulator reloads by itself. With holding **option** key, mouse click **sprite* of star layer.
 
-    it will show the sprite properites for edting.
+    it will show the sprite properties for editing.
 
     {{<img src="./img/2025-02-25-17-57-42.png" width="1600" class="popup-image">}}
 
 ---
 ## Uniform-sized spritesheet
 
-from asset table, selecta sprites.png
+from asset table, select a sprites.png
 
 {{<img src="./img/2025-02-25-14-35-19.png" width="1600" class="popup-image">}}
 
@@ -111,7 +111,7 @@ from asset table, selecta sprites.png
 
    {{<img src="./img/2025-02-25-14-40-31.png" width="600" class="popup-image">}}
 
-3. Click **numFrames** label, it will update _width and _height calculated from numFrames with sprtehseet image size
+3. Click **numFrames** label, it will update _width and _height calculated from numFrames with spritesheet image size
 
     - height: 50
     - width: 50
@@ -119,13 +119,13 @@ from asset table, selecta sprites.png
    {{<img src="./img/2025-02-25-14-42-51.png" width="600" class="popup-image">}}
 
 
-4. Next select the defaul row of sequence data table.
+4. Next select the default row of sequence data table.
 
    {{<img src="./img/2025-02-25-17-42-06.png" width="600" class="popup-image">}}
 
    each sprite has 4 frames, so please input 4 to **count** input field
 
-5. Click **Preview** to see the sprite animation, and Save the seqence data. It appears at the top
+5. Click **Preview** to see the sprite animation, and Save the sequence data. It appears at the top
 
    {{<img src="./img/2025-02-25-17-53-17.png" width="600" class="popup-image">}}
 
@@ -139,7 +139,7 @@ from asset table, selecta sprites.png
    {{<img src="./img/2024-11-26-12-35-52.png" width="600" class="popup-image">}}
 
 
-7. Save it,  the simulator is reloaded, and you see **spirte** in layer table.
+7. Save it,  the simulator is reloaded, and you see **sprite** in layer table.
 
    {{<img src="./img/2024-11-26-12-39-11.png" width="600" class="popup-image">}}
 
@@ -147,7 +147,7 @@ from asset table, selecta sprites.png
    by holding "option" button(mac), mouse click to show the sprite properties.
 
 ---
-### What is a seqeunce data?
+### What is a sequence data?
 
 https://docs.coronalabs.com/api/library/display/newSprite.html
 

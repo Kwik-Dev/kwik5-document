@@ -5,7 +5,7 @@ weight: 1
 ---
 
 - [ ] properties
-  - [ ] inifinty
+  - [ ] infinity
     - [ ] orientation
   - [ ] layerAsBg
   - [ ] rendering as jpeg
@@ -61,9 +61,9 @@ weight: 1
 
 <img src="./img/icons/setLangColor_over.png" width="48" class="popup-image">
 
-Before using multi-Language feature in kwik editor, it is necessary for kwik exporter in Photoshop publishes images for each langauge.
+Before using multi-Language feature in kwik editor, it is necessary for kwik exporter in Photoshop to publish images for each language.
 
-1. create  a layer group, and create layers nameed with languiage codes
+1. create  a layer group, and create layers named with language codes
 2. select a layer group and use kwik exporter: Layer Groups > Unmerge
 
 For example, lingualSample/page2.psd has four layer groups:father, flyOver, fly and which. All of them have "en", "jp", "sp" and "pt" layer
@@ -78,7 +78,7 @@ In kwik editor, select father layer then click Language icon
 
 - langClassDeleget: true
 
-  if you set it false, you can assign each layer in a layer group, different animation or buttons etc. If true, you can set a class to the 1-st children of layer group, and then kwik appilies the class to the rest of chidlren.
+  if you set it false, you can assign each layer in a layer group, different animation or buttons etc. If true, you can set a class to the 1-st children of layer group, and then kwik applies the class to the rest of children.
 
   <img src="./img/2025-02-27-11-20-59.png" width="600" class="popup-image">
 

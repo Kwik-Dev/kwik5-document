@@ -28,10 +28,10 @@ for instance, you can create a rotation animation to a layer as member of a grou
 
 ### Animation to a layer
 
-for instance a red triagnle will rotate 720 degree.
+for instance a red triangle will rotate 720 degree.
 - To
   - x, y: nil
-  - roation: 720
+  - rotation: 720
   - scale: 0.2
 
   <img src="./img/2024-12-24-21-20-02.png" width="1600" class="popup-image">

@@ -5,12 +5,12 @@ weight: 5
 ---
 
 
-A Kwik project template for Solar2D is scafold from Kwik expoert in Photoshop
+A Kwik project template for Solar2D is scaffolded from Kwik exporter in Photoshop
 
-- [introduction/#step-2--using-the-kwik-exporter-in-photoshopa](introduction/#step-2--using-the-kwik-exporter-in-photoshop)
+- [introduction/#step-2--using-the-kwik-exporter-in-photoshop](introduction/#step-2--using-the-kwik-exporter-in-photoshop)
 
 
-Altenatively it is available from github
+Alternatively it is available from github
 
 - https://github.com/kwiksher/kwik5-project-template/tree/develop
 

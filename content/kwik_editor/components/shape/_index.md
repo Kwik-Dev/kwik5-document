@@ -25,11 +25,11 @@ Classes
 
 ### Image picker for rectangle
 
-for insntace, you can set an image (.png) to image > imageFile property with the imageFolder
+for instance, you can set an image (.png) to image > imageFile property with the imageFolder
 
 - imageFile: title2.png
 - imageFolder: App/shape/asset/image
 
-For convinience, you can click imageFile property, and Thumnail appears for you to select one. The images in the thumbnail panel are retrived from App/{{book}}/assets/{{page}}/images folder. You can manually copy&paste your images to the assets/{{page}}/images folder
+For convenience, you can click imageFile property, and Thumbnail appears for you to select one. The images in the thumbnail panel are retrieved from App/{{book}}/assets/{{page}}/images folder. You can manually copy&paste your images to the assets/{{page}}/images folder
 
   <img src="./img/2025-01-10-11-08-44.png" width="1600" class="popup-image">

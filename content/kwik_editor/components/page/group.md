@@ -127,4 +127,4 @@ All animations: Linear Blink Bounce Pulse Rotation Tremble Switch Filter Path wi
 
 Interactions: Button, Drag, Pinch, Swipe works with a group.
 
-Layer replacements (spritesheet etc) are not supprted
+Layer replacements (spritesheet etc) are not supported

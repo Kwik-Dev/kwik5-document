@@ -38,7 +38,7 @@ Classes
 https://docs.coronalabs.com/guide/media/imageMask/index.html
 - Hit Masking
 
-interactins/book.psd will be publsed with each button of ReadMe layer group in the psd file
+interactins/book.psd will be published with each button of ReadMe layer group in the psd file
 
 - layer group: ReadMe
   - sp
@@ -62,6 +62,6 @@ In Kwik exporter panel > Layer Groups
     it refreshes the current export settings of layer groups
 
 
-kwikmask layer is used to speficy a button area of kwkwitch where user is able to touch it
+kwikmask layer is used to specify a button area of kwkwitch where user is able to touch it
 
 <img src="./img/2025-01-28-15-54-37.png" width="300" class="popup-image">

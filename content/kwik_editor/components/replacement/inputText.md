@@ -25,9 +25,9 @@ The Text Input Replacement window allows you to configure a text input field tha
     * email: shows a keyboard with keys only for email address entry;
     * no-emoji: the default keyboard, supporting general text, numbers and punctuation but does not allow emoji to be typed.
 
-the value user typed in with input text filed is accesible by setting a variable name. Or show it in a dynamicText
+the value user typed in with input text field is accessible by setting a variable name. Or show it in a dynamicText
 
-* variable: the value will be saved in Applicatin Support directory.
+* variable: the value will be saved in Application Support directory.
 
 * dynamixText: the value can be automatically reflected to a dynamic text
 

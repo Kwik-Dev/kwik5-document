@@ -67,7 +67,7 @@ chapter: true
 |<img src="./img/icons/inter_In-App_Purchase.png" />|In App Purchase|
 |<img src="./img/icons/inter_Languages.png" />|Languages|
 |<img src="./img/icons/inter_Monetization.png" />|Monetization|
-|<img src="./img/icons/inter_Multipliers.png" />|Multipilers|
+|<img src="./img/icons/inter_Multipliers.png" />|Multipliers|
 |<img src="./img/icons/inter_Particles.png" />|Particles|
 |<img src="./img/icons/inter_Physics.png" />|Physics|
 |<img src="./img/icons/inter_Sprites.png" />|Sprites|

@@ -20,13 +20,13 @@ Select the layer you want to add the Dynamic Text feature and click the Dynamic 
 
   {{<img src="./img/2025-02-17-13-42-55.png" width="600" class="popup-image">}}
 
-- Propperties
+- Properties
 
   {{<img src="./img/2025-02-17-13-34-49.png" width="600" class="popup-image">}}
 
 * variable: specify a variable name whose value will be set to this dynamic text object
 
-* font: defaulut is native system, specify a font name
+* font: default is native system, specify a font name
 
    - [ ] TODO select font dialog
 

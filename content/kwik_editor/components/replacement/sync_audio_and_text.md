@@ -140,7 +140,7 @@ Select the layer you want to add the Sync feature and click the Sync audio and t
     > after importing an Audacity file for time codes, make sure the table shows all label words and their respective positions, otherwise you may have errors in the final code. Read the Working with Audacity below for more info.
 
 
- #### Word Tuch
+ #### Word Touch
 
   * wordTouch: true
 
@@ -157,7 +157,7 @@ If you are creating a multilingual project and the text “I love you” is set 
 * only mp3 file format is accepted with this feature.
 * each file name is lower case
 
-For "my fother is nice", the words “my”, “father” and “nice” will be highlighted and will play their independent audio files when pressed. The word “is” will not be considered a “word clicking” area because its file was set to blank (meaning it does not have an independent audio to be played when pressed).
+For "my father is nice", the words “my”, “father” and “nice” will be highlighted and will play their independent audio files when pressed. The word “is” will not be considered a “word clicking” area because its file was set to blank (meaning it does not have an independent audio to be played when pressed).
 
 For "A B C", you need to prepare a.mp3, b.mp3 and c.mp3
 

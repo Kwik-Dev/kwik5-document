@@ -27,7 +27,7 @@ bodyA
   - friction = 1
   - gravityScale = 1
   - **isSensor = true**
-  - radius = 0 --0 means use object width/2 if cirlce is selected
+  - radius = 0 --0 means use object width/2 if circle is selected
   - shape   ="rectangle", -- "circle", -- rectangle,  path
   - **type = "static"** -- kinematic, static, dynamic
 
@@ -37,7 +37,7 @@ bodyB
   - friction = 1
   - gravityScale = 1
   - **isSensor = false**
-  - radius = 0, --0 means use object width/2 if cirlce is selected
+  - radius = 0, --0 means use object width/2 if circle is selected
   - shape   ="rectangle", -- "circle", -- rectangle,  path
   - **type = "dynamic"**, -- kinematic, static, dynamic
 
@@ -45,7 +45,7 @@ joint A B
 
     - bodyA = "rect_0"
     - bodyB = "rect_1"
-    - type = "pivot", --pistoin, distance, pulle, + defaultSet
+    - type = "pivot", --piston, distance, pulley, + defaultSet
     - anchor_x = rect_0.x + rect_0.width/2
     - anchor_y = rect_0.y + rect_0.height/2
     - isMotorEnabled= true
