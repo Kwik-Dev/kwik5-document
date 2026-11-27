@@ -57,7 +57,7 @@ You can manually open Solar2D simulator with Solar2D/main.lua usually when not u
      for instance, you can run it in mac like this, this will open the simulator with 1x skin, if you omit --singleton means, if another simulator is already running, it will be killed and then starting a new simulator.
 
       ```
-      bash ./Scripts/startSolar2D.command --scale 1x --singleton
+      kwik run --editor --scale 1x --singleton
       ```
 
 
@@ -80,7 +80,7 @@ The install skin is located in the following folder in Mac
   for development or debug, you may use the skin 2x
 
   ```
-  bash ./Scripts/startSolar2D.command --scale 2x --singleton
+  kwik run --editor --scale 2x --singleton
   ```
 
 
@@ -197,13 +197,13 @@ You can use toogle_mode.command for mac, and toogle_mode.bat for win in [kwik5-p
  - Set env.mode=production and scale=letterbox
 
     ```
-    bash ./Scripts/toggle_mode.command prod
+    kwik run
     ```
 
 - Set env.mode=development and scale=adaptive
 
     ```
-    bash ./Scripts/toggle_mode.command dev
+    kwik run --editor
     ```
 
     {{<img src="./img/2026-03-22-10-59-33.png" width="600" class="popup-image">}}

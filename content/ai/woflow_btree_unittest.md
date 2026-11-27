@@ -13,7 +13,7 @@ weight: 2
   - [New Project Manually](introduction/kwik_editor/#new-project-manually)
 
     ```bash
-    ./Scripts/create_book.command Solar2D MyTest "animation button"
+    kwik book new Solar2D MyTest "animation button"
     ```
   - [ ] set env.book and env.gotoPage with the unit test book's name
 

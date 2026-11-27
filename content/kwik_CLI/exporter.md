@@ -199,7 +199,7 @@ strip of pages rather than a list of file names. Two sources, in this order:
 1. **the preview Photoshop embeds in the `.psd`** — free for any file Photoshop
    itself saved (resource id 1036 / 1057, parsed in `psdThumbnail.ts`);
 2. **a preview *next to* the page** — what a pipeline-generated PSD has:
-   `Scripts/psd_thumbnails.py` writes `<page>/thumbnail.png`, and the plate under
+   `kwik script run psd_thumbnails` writes `<page>/thumbnail.png`, and the plate under
    `<page>/art/` (`bg-large.png`, then `bg.png`) is the last resort. PSDs written
    by `create_layered_psd.py` carry only an ICC profile, so without this every row
    in a generated book would be a placeholder.

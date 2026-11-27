@@ -11,12 +11,12 @@ When editing in Kwik editor, you may change default scale 1 or 2 if you like to 
 
 Mac
 ```
-bash ./Scripts/startSolar2D.command --scale 2x --singleton
+kwik run --editor --scale 2x --singleton
 ```
 
 Win
 ```
-./Scripts/startSolar2D.bat --scale 2x --singleton
+kwik run --editor --scale 2x --singleton
 ```
 
 ```lua

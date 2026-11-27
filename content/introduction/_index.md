@@ -93,7 +93,7 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
 
         <img src="./img/2025-07-18-10-27-19.png" width="600" class="popup-image">
 
-        [Solar2D URL scheme](https://github.com/kwiksher/kwik5-project-template/blob/main/Scripts/readme.md)
+        [Solar2D URL scheme](https://github.com/kwiksher/kwik5-project-template/blob/main/README.md)
 
         You can enter a URL like this in your browser on Windows:
 

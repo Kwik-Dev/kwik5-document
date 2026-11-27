@@ -15,8 +15,8 @@ Three commands that replace three scripts which used to ship in the
 | Old script | Command |
 |---|---|
 | `update_kwik.sh` / `.bat` | **`kwik install`** — retired |
-| `Scripts/fetch_google_fonts.sh` | `kwik font` |
-| `Scripts/create_layered_psd.py` | `kwik psd` |
+| `fetch_google_fonts.sh` | `kwik font` |
+| `create_layered_psd.py` | `kwik psd` |
 
 > **The `update_kwik` scripts are gone.** Module installation is now **native to the
 > CLI**: `kwik install` resolves the release, verifies the asset's sha256, extracts

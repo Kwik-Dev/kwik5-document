@@ -91,8 +91,8 @@ Before launching, `run` checks in order:
 
 The default is deliberately bare — it launches the Simulator on the project's
 `main.lua` and does nothing else. Book development needs more, and
-`kwik5-sample-books/Scripts/startSolar2D.command` already encodes that workflow,
-so `--editor` reproduces it instead of inventing a second one:
+the sample books' `startSolar2D.command` already encoded that workflow, so
+`--editor` reproduces it instead of inventing a second one:
 
 ```bash
 $K run MyBook --editor --scale 2x      # KwikEditorLandscape2x, main.lua scale set to 2

@@ -121,8 +121,8 @@ The canvas is the Kwik/PSD coordinate space the layer's `x`/`y`/`width`/`height`
 already live in: **1920 × 1280** for the template's landscape default
 (`build.settings` `orientation.default = "landscapeRight"`), **1280 × 1920** for
 portrait. It is 4 × Solar2D's `config.lua` content size (`320 × 480`) — exactly
-what `app.getPosition`'s `x * 0.25` maps onto, and what `Scripts/background.lua`
-hard-codes as `1920/4, 1280/4`.
+what `app.getPosition`'s `x * 0.25` maps onto, and what the `background` layer template
+hard-codes as `1920/4, 1280/4` (that template is embedded in `kwik`: `kwik script which background`).
 
 Each preset is a fraction of that canvas, keeping its aspect ratio — except `ss`,
 which is a fixed small swatch (the reference's own `rect_0` / `ellipse_0` are

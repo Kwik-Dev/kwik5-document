@@ -6,8 +6,8 @@ weight: 4
 
 # Books and pages
 
-`kwik book` and `kwik page` port `Scripts/create_book.command` and
-`Scripts/create_book_class.command`, without the shell scripts and without their
+`kwik book` and `kwik page` replace the old `create_book.command` and
+`create_book_class.command` launchers, without the shell scripts and without their
 platform divergence. They lay down **code only**: no PSDs, images, audio or
 video. Assets are yours (or a coding agent's) to copy in.
 
@@ -120,8 +120,8 @@ command, and the CLI already knows `<project>/Solar2D`.
 
 Two shapes for a page's `layers` entry:
 
-- **no `--layer`** — the default layer: copy `<project>/Scripts/background.lua` to
-  `components/<page>/layers/background.lua` and emit
+- **no `--layer`** — the default layer: write the embedded `background` template
+  (`kwik script which background`) to `components/<page>/layers/background.lua` and emit
   `layers = { { background={} } }` (`create_book` parity). `--no-layer` skips even
   that, for a bare skeleton.
 - **`--layer <file.lua>`** — copy it to
