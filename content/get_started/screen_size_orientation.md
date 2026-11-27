@@ -48,7 +48,7 @@ scale = "letterBox"
 
 - https://forums.solar2d.com/t/content-positioning/355677/11
 
-- https://forums.solar2d.com/t/image-scaling/150116/10?u=ymmtny
+- https://forums.solar2d.com/t/image-scaling/150116/10
 
   width 1080, height 1620
 

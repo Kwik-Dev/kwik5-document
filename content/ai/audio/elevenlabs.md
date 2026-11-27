@@ -26,7 +26,7 @@ Steps
 steaming
 
 - https://scotth.tech/plugin/musicStreaming
-  - https://forums.solar2d.com/t/streaming-audio-from-remote-location/307364/8?u=ymmtny
+  - https://forums.solar2d.com/t/streaming-audio-from-remote-location/307364/8
 
 video
 

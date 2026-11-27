@@ -16,7 +16,7 @@ https://gitlab.com/freedesktop-sdk/freedesktop-sdk/-/releases
 > ubuntu 22.08 (Kinetic): Based on Debian 12 (Bookworm)  GNOME 43
 
 
-/Users/ymmtny/Documents/work/Solar2DTux/
+<PATH_TO_HOME>/Documents/work/Solar2DTux/
 - platform/linux/Solar2DBuilder/test
   - hello
 
@@ -199,7 +199,7 @@ snap
   lxd init  --minimal
   snapcraft --use-lxd
   ```
-  sudo usermod -aG ymmtny lxd
+  sudo usermod -aG <you> lxd
 
   > sudo gpasswd lxd
 
@@ -684,9 +684,9 @@ gcc
 kwiksher-solar2d.loca
 
 
-- /Users/ymmtny/Documents/GitHub/making-iot/Koi/doc/setup_memo_raspi_yolo.md
+- <PATH_TO_HOME>/Documents/GitHub/making-iot/Koi/doc/setup_memo_raspi_yolo.md
 
-  /Users/ymmtny/Documents/GitHub/AI-RC/backup
+  <PATH_TO_HOME>/Documents/GitHub/AI-RC/backup
 
     - cmdline.txt
     - config.txt

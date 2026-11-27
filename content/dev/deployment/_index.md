@@ -338,7 +338,7 @@ kwik-exporter.yaml
       cp -rf develop/UXP/kwik-exporter/dist/* kwik5-project-template/UXP/kwik-exporter
       cp -rf develop/UXP/kwik-exporter/plugin/* kwik5-project-template/UXP/kwik-exporter
       cd kwik5-project-template
-      git config --global user.email "yamamoto@kwiksher.com"
+      git config --global user.email "support@kwiksher.com"
       git config --global user.name "kwiksher"
       git add -f UXP/kwik-exporter/*
       git commit -m "Update kwik exporter"

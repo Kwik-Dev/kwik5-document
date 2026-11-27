@@ -68,7 +68,7 @@ cloned the following repositories from github/kwiksher
     or
     ```cmd
     REM set project root (no spaces around =)
-    SET "PROJECT_DIR=C:\Users\ymmtny\Documents\GitHub"
+    SET "PROJECT_DIR=<PATH_TO_HOME>\Documents\GitHub"
 
     REM runas with expanded %PROJECT_DIR% (runs mklink as Administrator)
     runas /user:Administrator "cmd /c mklink /D \"%PROJECT_DIR%\kwik5-sample-books\Scripts\" \"%PROJECT_DIR%\kwik5-project-template\Scripts\""
@@ -87,13 +87,13 @@ cloned the following repositories from github/kwiksher
       win **runAsAdminstrator**
 
        ```
-       mklink /D "C:\Users\ymmtny\Documents\GitHub\kwik5-sample-books\Solar2D\lua_modules\kwiksher" "C:\Users\ymmtny\Documents\GitHub\kwik5-plugin"
+       mklink /D "<PATH_TO_HOME>\Documents\GitHub\kwik5-sample-books\Solar2D\lua_modules\kwiksher" "<PATH_TO_HOME>\Documents\GitHub\kwik5-plugin"
        ```
 
        or
 
        ```
-       runas /user:Administrator "cmd /c mklink /D C:\Users\ymmtny\Documents\GitHub\kwik5-sample-books\Solar2D\lua_modules\kwiksher C:\Users\ymmtny\Documents\GitHub\kwik5-plugin"
+       runas /user:Administrator "cmd /c mklink /D <PATH_TO_HOME>\Documents\GitHub\kwik5-sample-books\Solar2D\lua_modules\kwiksher <PATH_TO_HOME>\Documents\GitHub\kwik5-plugin"
        ```
 
   3. copy the other folders in lua_modules from kwik5-project-template/lua_modules
@@ -153,7 +153,7 @@ cloned the following repositories from github/kwiksher
   _kwikPath = "plugin/kwikEditor/"
   kwikPath = system.pathForFile(kwikPath, system.ResourceDirectory)
   --
-  -- kwikPath: /Users/ymmtny/Documents/GitHub/kwik-visual-code/develop/Solar2D/kwik-editor_plugin/.
+  -- kwikPath: <PATH_TO_HOME>/Documents/GitHub/kwik-visual-code/develop/Solar2D/kwik-editor_plugin/.
   --
   kwikRoot = "plugin.kwikEditor."
   ```
