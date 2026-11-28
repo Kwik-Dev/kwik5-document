@@ -6,7 +6,8 @@ weight: 7
 
 Kwik 5 is twelve repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
 Everything a customer runs is in them; the paid product — GPU time and the credit ledger — is
-**Kwik Cloud**, which is not one of them.
+**Kwik Cloud**, which is not one of them. Nothing here needs an account, or `kwiksher.com`: see
+[Running it all locally]({{% relref "/oss/local" %}}).
 
 Not all twelve are the same kind of repository, and the difference decides what a change to them can
 break:
@@ -93,6 +94,8 @@ have none. None of them is a channel, so nothing downstream trusts them.
 ## In this chapter
 
 - [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
+- [Running it all locally]({{% relref "/oss/local" %}}) — no account, no `kwiksher.com`: the CLI against a
+  local endpoint, and the book pipeline against a local Guaardvark.
 - [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow, its trigger, its runner, and what it refuses to let
   through.
 - [Cutting a release]({{% relref "/oss/release" %}}) — the tag shapes, the order, and the version feed.
