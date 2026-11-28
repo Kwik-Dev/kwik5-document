@@ -19,8 +19,10 @@ own repository built.
 | `release.yaml` | `kwik5-project-template` | push to `main`, dispatch | `ubuntu-latest` | tag + `version.txt` |
 | `docs.yml` | `kwik5-document` | every PR, push to `main`, dispatch | `ubuntu-latest` | a built manual, as an artifact |
 
-`kwik5-guides`, `kwik5-sample-books` and `kwik5-plugin_build` have no workflow of their own: the first
-is built by the site deploy, the other two build nothing.
+`kwik5-guides`, `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home`,
+`Solar2D-Graphics-Extensions` and `kwik5-plugin_build` have no workflow of their own: the site is built
+by the deploy lane, the books and the extension build nothing that CI could assert, and the packer is
+consumed at a pinned commit inside `kwik5-plugin`'s release job.
 
 ```mermaid
 flowchart LR

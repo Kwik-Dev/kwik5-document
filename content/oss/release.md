@@ -17,6 +17,15 @@ tag whose shape says what the tag is.
 Only the template tags itself. The other three take a human's tag, because the tag is the moment
 somebody decided this tree is a release.
 
+The other seven public repositories publish no artifact that `kwik install` resolves. The deploy lane
+pins the site and this manual by **commit** instead — `deploy/guides.lock` and `deploy/reference.lock`
+in `Kwik-Dev/kwik5-siteground`.
+
+`kwikTheCat`, `biscuit-comes-home` and `Solar2D-Graphics-Extensions` carry no tag at all. The other
+four (`kwik5-plugin_build`, `kwik5-sample-books`, `kwik5-document`, `kwik5-guides`) carry the stage tag
+below; `kwik5-sample-books` additionally still has ten `2025…` tags from when it was a `base-proj`
+producer, which is the bucket that was retired.
+
 ## The order, and why
 
 1. **`kwik5-plugin`** — `git tag 20261127-1200 && git push origin 20261127-1200`. The workflow builds the
@@ -41,6 +50,17 @@ is retagged, because a moved tag breaks every project that pinned it.
 
 The exporter's dispatch takes two inputs — `tag` (required, must already exist) and `template_ref`
 (optional) — which is also how a panel is built against a template branch other than `develop`.
+
+## The stage tag
+
+Each repository in the release set also carries one tag named `YYYYMMDD-stage` — `20261128-stage` for the
+first one — published as a **pre-release**. The flag is the whole trick: `kwik install` and `kwik update`
+skip pre-releases when they resolve "the latest", so a stage tag can never be mistaken for the stable
+channel, while the stage lane can pin it **by tag**, which is an operator's explicit choice. The release
+body lists the stage set: one commit per repository, and the artifact each one contributes.
+
+A stage tag pins a lane; it does not ship anything. That is why `kwik5-document`, `kwik5-guides`,
+`kwik5-sample-books` and `kwik5-plugin_build` have a stage tag with no assets at all.
 
 ## The version feed
 
