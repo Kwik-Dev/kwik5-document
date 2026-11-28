@@ -17,14 +17,18 @@ tag whose shape says what the tag is.
 Only the template tags itself. The other three take a human's tag, because the tag is the moment
 somebody decided this tree is a release.
 
-The other seven public repositories publish no artifact that `kwik install` resolves. The deploy lane
+The other eight public repositories publish no artifact that `kwik install` resolves. The deploy lane
 pins the site and this manual by **commit** instead — `deploy/guides.lock` and `deploy/reference.lock`
 in `Kwik-Dev/kwik5-siteground`.
 
-`kwikTheCat`, `biscuit-comes-home` and `Solar2D-Graphics-Extensions` carry no tag at all. The other
-four (`kwik5-plugin_build`, `kwik5-sample-books`, `kwik5-document`, `kwik5-guides`) carry the stage tag
-below; `kwik5-sample-books` additionally still has ten `2025…` tags from when it was a `base-proj`
-producer, which is the bucket that was retired.
+Their tags, in four groups:
+
+| repositories | tags |
+|---|---|
+| `kwik5-plugin_build`, `kwik5-sample-books`, `kwik5-document`, `kwik5-guides` | the stage tag below; `kwik5-sample-books` also has ten `2025…` tags from when it was a `base-proj` producer, the bucket that was retired |
+| `plugin_movie` | `v0.1`, and two `archive/…` tags kept for history. Its `build.yml` publishes `plugin.movie-<version>.zip` on any `v*` tag, but `v0.1` predates that workflow, so the repository has no release yet |
+| `kwikTheCat`, `biscuit-comes-home` | none |
+| `Solar2D-Graphics-Extensions` | none — its branches (`dev_apple`, `master`) are the only refs |
 
 ## The order, and why
 

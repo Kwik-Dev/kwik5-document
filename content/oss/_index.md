@@ -4,11 +4,11 @@ chapter: true
 weight: 7
 ---
 
-Kwik 5 is eleven repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
+Kwik 5 is twelve repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
 Everything a customer runs is in them; the paid product — GPU time and the credit ledger — is
 **Kwik Cloud**, which is not one of them.
 
-Not all eleven are the same kind of repository, and the difference decides what a change to them can
+Not all twelve are the same kind of repository, and the difference decides what a change to them can
 break:
 
 | | repositories |
@@ -16,10 +16,10 @@ break:
 | **release channels** — publish an artifact the CLI installs | `kwik5-CLI`, `kwik5-plugin`, `kwik5-exporter`, `kwik5-project-template` |
 | **build tooling** — consumed at a pinned commit, publishes nothing | `kwik5-plugin_build` |
 | **sample books** — content, and the pipeline that makes it | `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home` |
-| **the Solar2D extension** — a native plugin, not a Kwik component | `Solar2D-Graphics-Extensions` |
+| **native Solar2D plugins** — third-party extensions, not Kwik components | `Solar2D-Graphics-Extensions`, `plugin_movie` |
 | **the sites** — built by the deploy lane, publish nothing themselves | `kwik5-document`, `kwik5-guides` |
 
-## The eleven
+## The twelve
 
 | repository | what it owns | publishes | tag |
 |---|---|---|---|
@@ -32,6 +32,7 @@ break:
 | `kwikTheCat` | a published 12-page picture book — Photoshop book + `Solar2D/App/kwikTheCat`, with `dev`/`prod` variants of `main.lua`, `config.lua` and `build.settings` | nothing | — |
 | `biscuit-comes-home` | a book *generated from text*: one Fountain screenplay drives the PSD and the Lua, with `Scripts/build_book.sh` and its gates | nothing | — |
 | `Solar2D-Graphics-Extensions` | `plugin.gfxe`: SVG 1.1/2.0, animated WEBP, QOI, PNG and JPEG decoding for Solar2D | nothing | — |
+| `plugin_movie` | `plugin.movie`: Ogg Theora video rendered to a `CoronaExternalTexture`, with synced audio — a fork of `ANSH3LL/plugin_movie`, plus the CI that builds it for four platforms | `plugin.movie-<version>.zip` on a `v*` tag | `v0.1` |
 | `kwik5-document` | this manual (Hugo, Relearn) | nothing | — |
 | `kwik5-guides` | the landing page and the `/guides` manual (Hugo, no theme) | nothing | — |
 
@@ -49,9 +50,10 @@ publishes only what it builds, and the CLI fetches each channel from the reposit
 
 Every artifact that is unpacked carries a `version.txt` (`version=`, `requires.cli=`) or a
 `plugin/manifest.json` version, so the CLI can check what it downloaded instead of inferring it from a
-tag name. Nothing else is a channel: the books, the extension, the packer and the two sites publish no
-artifact that `kwik install` resolves, and `kwik5-sample-books`' ten date tags are the retired
-`base-proj` bucket, not a live channel.
+tag name. Nothing else is a channel: the books, the two native plugins, the packer and the two sites
+publish no artifact that `kwik install` resolves — `plugin_movie`'s `plugin.movie-<version>.zip` is a
+Solar2D plugin bundle, installed the way Solar2D installs plugins, not by `kwik` — and
+`kwik5-sample-books`' ten date tags are the retired `base-proj` bucket, not a live channel.
 
 ## Stage tags
 
@@ -62,8 +64,8 @@ explicit choice.
 
 ## Branches
 
-Ten of the eleven default to **`main`** — the branch a reader lands on, and the one releases are tagged
-from. `Solar2D-Graphics-Extensions` keeps its long-standing `dev_apple` (with `master` beside it), which
+Eleven of the twelve default to **`main`** — the branch a reader lands on, and the one releases are
+tagged from. `Solar2D-Graphics-Extensions` keeps its long-standing `dev_apple` (with `master` beside it), which
 is where the extension's working code has always lived.
 
 `develop` is the integration line, and it exists where something deploys or resolves a ref: the four
@@ -83,9 +85,10 @@ manual and the site — carry the same set:
   `non_fast_forward` — because the tags are what `kwik install` trusts. Some also carry `protect main`
   or `protect shared branches`.
 
-`kwikTheCat`, `biscuit-comes-home` and `Solar2D-Graphics-Extensions` carry `LICENSE` and `README.md`
-only, and no ruleset. They publish nothing, so nothing downstream trusts them; expect their branches to
-move freely.
+The two native plugins and the two book repositories outside the release set — `plugin_movie`,
+`Solar2D-Graphics-Extensions`, `kwikTheCat`, `biscuit-comes-home` — carry `LICENSE` and `README.md` only.
+`plugin_movie` adds a `protect main` ruleset (it has a release workflow worth protecting); the other three
+have none. None of them is a channel, so nothing downstream trusts them.
 
 ## In this chapter
 

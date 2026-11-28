@@ -4,9 +4,9 @@ weight: 20
 ---
 
 
-Eight workflow files in four repositories, one job each. Two rules shape all of them: a repository
-runs the build it can prove on the runner it can prove it on, and a workflow publishes only what its
-own repository built.
+Nine workflow files in five repositories. Most are one job; the plugin's and `plugin_movie`'s are a
+matrix of them. Two rules shape all of them: a repository runs the build it can prove on the runner it
+can prove it on, and a workflow publishes only what its own repository built.
 
 | workflow | repository | trigger | runner | result |
 |---|---|---|---|---|
@@ -18,11 +18,13 @@ own repository built.
 | `kwik-exporter.yaml` | `kwik5-exporter` | `v[0-9]*` tag, dispatch | `ubuntu-latest` | `.ccx` + `version.txt` |
 | `release.yaml` | `kwik5-project-template` | push to `main`, dispatch | `ubuntu-latest` | tag + `version.txt` |
 | `docs.yml` | `kwik5-document` | every PR, push to `main`, dispatch | `ubuntu-latest` | a built manual, as an artifact |
+| `build.yml` | `plugin_movie` | push to `main`, `v*` tag, PR, dispatch | macOS ×2, Ubuntu, Windows | one zip for four platforms |
 
-`kwik5-guides`, `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home`,
-`Solar2D-Graphics-Extensions` and `kwik5-plugin_build` have no workflow of their own: the site is built
-by the deploy lane, the books and the extension build nothing that CI could assert, and the packer is
-consumed at a pinned commit inside `kwik5-plugin`'s release job.
+`kwik5-guides`, `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home`, `Solar2D-Graphics-Extensions`
+and `kwik5-plugin_build` have no workflow of their own: the site is built by the deploy lane, the books build
+nothing CI could assert, the extension is still Xcode-and-Rust work in progress, and the packer is
+consumed at a pinned commit inside `kwik5-plugin`'s release job. `plugin_movie` is the exception outside
+the release set: a four-platform native build is exactly what CI is good at.
 
 ```mermaid
 flowchart LR
@@ -153,6 +155,34 @@ via `peaceiris/actions-hugo`, then four gates:
 3. the build is not empty: more than 50 pages, an `index.html`, and a `searchindex*.js` (without it,
    search is dead on arrival).
 4. `actions/upload-artifact` of the built site, seven days, so a reviewer can open the rendered page.
+
+## `plugin_movie`
+
+**`build.yml`** — push to `main`, any `v*` tag, every pull request, and a dispatch.
+`concurrency: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true`, because a native
+build is expensive and a superseded one is worth nothing.
+
+| job | runner | proves |
+|---|---|---|
+| `macos` | `macos-latest` | `plugin_movie.dylib` is universal — `lipo -archs` must list both `arm64` and `x86_64` — and exports `luaopen_plugin_movie` |
+| `ios` | `macos-latest` | `BuiltPlugin/iphone/libplugin_movie.a` (device) and `iphone-sim`, both present |
+| `android` | `ubuntu-latest` | `libplugin.movie.so` for four ABIs, plus `android.tgz` |
+| `windows` | `windows-latest` | `plugin_movie.dll`, or a MSVC compile check when the Corona import libs are absent |
+| `package` | `ubuntu-latest` | one `plugin.movie-<version>.zip`; published only on a `v*` tag or a dispatch |
+
+Three details are the whole point of it:
+
+- **The Corona SDK is provisioned, not assumed.** `ci/corona-native.sh` builds a `CORONA_ROOT`-shaped
+  tree from a pinned Solar2D commit — headers, Lua 5.1, and `lua2c` stubs that copy the committed
+  `shared/generated/plugin_movie.c`. Nothing redistributable is needed and nothing is installed globally.
+- **The Android NDK is found, then pinned.** It uses the runner's preinstalled NDK if there is one, and
+  otherwise downloads r27c from `dl.google.com` — no third-party action in the dependency chain.
+- **The symbol check is why the macOS job is worth having.** `nm -g` is captured into a variable before
+  `grep`, because `nm | grep -q` under `set -o pipefail` fails on SIGPIPE when `grep` exits early.
+
+The Windows job is a compile check unless a `CORONA_WIN_SDK_URL` secret points at a zip of the Corona
+Windows import libs; the packaged artifact then carries `win32/BUILD-MODE.txt` saying which it was, and
+the package job warns instead of shipping a DLL that is not there.
 
 ## `kwik5-guides` and the site deploy
 
