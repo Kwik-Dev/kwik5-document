@@ -87,15 +87,6 @@ manual and the site — carry the same set:
 only, and no ruleset. They publish nothing, so nothing downstream trusts them; expect their branches to
 move freely.
 
-## What is not in this set
-
-| repository | why |
-|---|---|
-| `kwik5-siteground` | private: the deploy lane holds the SiteGround secrets and the beta gate |
-| `kwik5-cloud` | private: the paid product's worker |
-| `kwik5-copilot` | private: planning notes, not a component |
-| `kwik-visual-code`, `kwik5docs` | still under `kwiksher`; no release channel resolves either |
-
 ## In this chapter
 
 - [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
