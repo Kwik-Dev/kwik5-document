@@ -1,0 +1,67 @@
+# The manual's CI: it must build, and it must not acquire new broken tables or dead links.
+#
+# This repository had no `.github/` at all. It is not deployed from here — its consumer is
+# `Kwik-Dev/kwik5-siteground`, whose `deploy/site.sh` builds this tree from the commit
+# `deploy/reference.lock` pins and serves it at `/cloud-sandbox/reference/`. So a mistake here is
+# invisible until it is published, which is exactly what a build job is for.
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: "0.166.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The theme is a Hugo module pinned in go.mod, and `hugo` resolves it during the
+          # build. Full history is not needed; the module cache is what costs time.
+          fetch-depth: 1
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      # The baseURL is a command-line argument on purpose (hugo.toml's header explains why): the
+      # same tree is served at three addresses. CI builds the published one, so a path bug shows
+      # up here rather than on the site.
+      - name: hugo build
+        run: hugo --minify --baseURL https://kwiksher.com/cloud-sandbox/reference/ --destination "$RUNNER_TEMP/site"
+
+      # Two failure modes Hugo exits 0 on: a markdown table that renders as pipes, and an internal
+      # link that resolves to nothing. `scripts/check-docs.py` reports both, and only fails on
+      # something the committed baseline does not already accept — a hard gate over 126 imported
+      # dead links would have been switched off within a week.
+      - name: tables and internal links
+        run: python3 scripts/check-docs.py
+
+      - name: the build is not empty
+        run: |
+          set -eu
+          n=$(find "$RUNNER_TEMP/site" -name '*.html' | wc -l | tr -d ' ')
+          echo "$n page(s) built"
+          [ "$n" -gt 50 ] || { echo "::error::only $n page(s) — the content tree did not load"; exit 1; }
+          test -f "$RUNNER_TEMP/site/index.html" || { echo "::error::no index.html"; exit 1; }
+          find "$RUNNER_TEMP/site" -name 'searchindex*.js' | grep -q . \
+            || { echo "::error::no search index — search would be dead on arrival"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual
+          path: ${{ runner.temp }}/site
+          retention-days: 7

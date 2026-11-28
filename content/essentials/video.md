@@ -16,7 +16,7 @@ Video/Animation Playback Methods Comparison
 | Web View     | ✅                  | ✅                  | Any browser-supported format | Streaming services                     | YouTube or other streaming services |
 | Plugin Movie | ❌                  | ✅                  | OGV, OGG                     | Custom filters can be applied          | integration with game objects       |
 |              |                    |                    |                              |                                        |                                     |
-| Spritesheet  | ❌                  | ✅                  | PNG                          | uniform, imagesheet                                | tools available like texturepacker, Adobe Animate              |                                                                 |
+| Spritesheet  | ❌                  | ✅                  | PNG                          | uniform, imagesheet                                | tools available like texturepacker, Adobe Animate              |
 | PNG files    | ❌                  | ✅                  | Sequential PNG files         |                                                    |                                                                 |
 | Plugin Extended Image | ❌         | ✅                  | WebP                         |                                                    |    SVG/QOI are also supported in plugin_gfxe                                                              |
 
