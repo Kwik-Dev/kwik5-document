@@ -1,7 +1,7 @@
 ---
 title: "Open-source repositories"
 chapter: true
-weight: 5
+weight: 7
 ---
 
 
@@ -62,7 +62,7 @@ they are not mirrors.
 
 ## In this chapter
 
-- [Building a repository by hand]({{% relref "/dev/oss/build" %}}) — what each tree needs, in the order the dependencies run.
-- [The CI workflows]({{% relref "/dev/oss/ci" %}}) — every workflow, its trigger, its runner, and what it refuses to let
+- [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
+- [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow, its trigger, its runner, and what it refuses to let
   through.
-- [Cutting a release]({{% relref "/dev/oss/release" %}}) — the tag shapes, the order, and the version feed.
+- [Cutting a release]({{% relref "/oss/release" %}}) — the tag shapes, the order, and the version feed.

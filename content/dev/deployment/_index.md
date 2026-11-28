@@ -6,7 +6,7 @@ weight: 10
 
 > **Historical.** This page records the pipeline as it was when `kwik-visual-code` still held the
 exporter and one release carried three repositories' artifacts. The current layout — one producer per
-channel, and every workflow that publishes — is [Open-source repositories]({{% relref "/dev/oss" %}}).
+channel, and every workflow that publishes — is [Open-source repositories]({{% relref "/oss" %}}).
 Keep this page for the reasoning; do not follow its steps.
 
 ```
