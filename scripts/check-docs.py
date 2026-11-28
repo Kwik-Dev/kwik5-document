@@ -65,8 +65,9 @@ def cells(line: str) -> int:
 # 1. tables
 # ---------------------------------------------------------------------------
 
-def check_tables(path: pathlib.Path, lines: list[str]) -> list[str]:
+def check_tables(path: pathlib.Path, lines: list[str], label: str | None = None) -> list[str]:
     problems: list[str] = []
+    where = label or str(path)
 
     blocks, current, in_fence = [], [], False
     for number, line in enumerate(lines, 1):
@@ -98,13 +99,13 @@ def check_tables(path: pathlib.Path, lines: list[str]) -> list[str]:
             # a tree diagram or a stray pipe, and calling it a broken table is noise.
             widths = {cells(line) for _, line in block}
             if len(block) >= 3 and len(widths) == 1 and widths.pop() >= 2:
-                problems.append(f"{path}:{first_number}: no delimiter row under the header "
+                problems.append(f"{where}:{first_number}: no delimiter row under the header "
                                 f"(renders as text; the row is {second.strip()!r})")
             continue
         width = cells(second)
         for number, line in block[2:]:
             if cells(line) != width:
-                problems.append(f"{path}:{number}: {cells(line)} column(s) under a "
+                problems.append(f"{where}:{number}: {cells(line)} column(s) under a "
                                 f"{width}-column delimiter")
     return problems
 
@@ -138,8 +139,10 @@ def resolve(link: str, source: pathlib.Path, content: pathlib.Path) -> pathlib.P
     return candidate
 
 
-def check_links(path: pathlib.Path, lines: list[str], content: pathlib.Path) -> list[str]:
+def check_links(path: pathlib.Path, lines: list[str], content: pathlib.Path,
+                label: str | None = None) -> list[str]:
     problems: list[str] = []
+    where = label or str(path)
     in_fence = False
     for number, line in enumerate(lines, 1):
         if line.lstrip().startswith("```"):
@@ -152,7 +155,7 @@ def check_links(path: pathlib.Path, lines: list[str], content: pathlib.Path) -> 
             if candidate is None:
                 continue
             if not candidate.exists():
-                problems.append(f"{path}:{number}: link goes nowhere: {link}")
+                problems.append(f"{where}:{number}: link goes nowhere: {link}")
     return problems
 
 
@@ -173,11 +176,23 @@ def main(argv: list[str]) -> int:
         print(f"no markdown under {content}", file=sys.stderr)
         return 1
 
+    def label(path: pathlib.Path) -> str:
+        """The path as a reader of the baseline sees it: relative to the repository.
+
+        Absolute paths made the baseline useless the moment the tree was checked out
+        somewhere else — a CI runner, a second clone — because no accepted key ever
+        matched. A baseline is a statement about the file, not about this machine.
+        """
+        try:
+            return path.resolve().relative_to(root).as_posix()
+        except ValueError:
+            return path.as_posix()
+
     problems: list[str] = []
     for path in files:
         lines = path.read_text(encoding="utf-8").split("\n")
-        problems += check_tables(path, lines)
-        problems += check_links(path, lines, content)
+        problems += check_tables(path, lines, label(path))
+        problems += check_links(path, lines, content, label(path))
 
     def key(problem: str) -> str:
         """`file:link` — the identity of a problem, without its line number, so an
