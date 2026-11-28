@@ -60,3 +60,28 @@ casually.
 MIT, see `LICENSE`. The theme is MIT and belongs to its authors — see `NOTICE`.
 Image provenance is tracked separately; do not assume every screenshot in `content/` is
 covered by the MIT grant (see `NOTICE`).
+
+## Contributing a page
+
+The manual is Markdown under `content/`, built with Hugo and the
+[Relearn](https://github.com/McShelby/hugo-theme-relearn) theme, which is a **Hugo module pinned in
+`go.mod`** — upgrade it on purpose with `hugo mod get …@<commit>`, not by vendoring a copy.
+
+```bash
+hugo server                                  # → http://localhost:1313/
+hugo --minify --baseURL https://kwiksher.github.io/kwik5docs/
+```
+
+Two published targets, and they differ only by `baseURL`; every internal link is relative for that
+reason. `NOTICE` credits the theme and the vendored images that are not ours.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Questions about *using* Kwik belong in the manual: https://github.com/Kwik-Dev/kwik5-document. A vulnerability goes
+to [`SECURITY.md`](SECURITY.md), never to a public issue.
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE). Everything the customer runs is free and open source (D2). The paid
+product is **Kwik Cloud**: GPU time and the credit ledger, the one part a laptop cannot fake (D3).
