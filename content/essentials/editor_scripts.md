@@ -44,9 +44,7 @@ skin2x
 
 ## toggle_mode
 
-The template's `Scripts/toggle_mode.command` (mac) and `toogle_mode.bat` (win) are
-gone; `kwik run --mode` does the same job and edits the same two files. The
-usage is `kwik run --mode debug|dev|prod`, and `main.lua`'s `env.mode` and
+The usage is `kwik run --mode debug|dev|prod`, and `main.lua`'s `env.mode` and
 `config.lua`'s `scale` value are toggled together:
 
 -   debug
