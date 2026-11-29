@@ -4,8 +4,6 @@ chapter: true
 weight: 12
 ---
 
-# Screenshots
-
 > **Status: implemented.** `kwik screenshot` (`lua/commands/screenshot.lua`), an
 > alias `shot`, with the capture route served by the plugin's
 > `kwik/server/index.lua`.

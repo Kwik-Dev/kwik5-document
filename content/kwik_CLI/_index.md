@@ -4,7 +4,7 @@ chapter: true
 weight: 6
 ---
 
-# Kwik CLI — details
+Kwik CLI — details
 
 This section is the reference for the `kwik` command-line tool. Start with the
 [short introduction]({{% relref "/get_started/kwik_CLI" %}}) and

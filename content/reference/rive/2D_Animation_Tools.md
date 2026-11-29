@@ -1,6 +1,6 @@
-# 2D Animation Tools Comparison: Bone Rigging & Mesh Deformation
-
-
+---
+title: "2D Animation Tools Comparison: Bone Rigging & Mesh Deformation"
+---
 
 ## Overview
 

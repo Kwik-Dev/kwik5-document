@@ -4,8 +4,6 @@ chapter: true
 weight: 3
 ---
 
-# Creating a project
-
 Run this **outside** the repo, in a scratch directory:
 
 ```bash

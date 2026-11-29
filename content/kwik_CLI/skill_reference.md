@@ -4,8 +4,6 @@ chapter: true
 weight: 21
 ---
 
-# Agent skill reference
-
 The full text of `.pi/skills/kwik-cli/SKILL.md` from the CLI repo, so the guidance
 is readable here. See [Agent skill]({{% relref "/kwik_CLI/skill" %}}) for how to
 install it.

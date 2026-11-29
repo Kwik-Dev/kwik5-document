@@ -4,8 +4,6 @@ chapter: true
 weight: 2
 ---
 
-# Commands
-
 ```text
 kwik new <project-name> [flags]     Create a project from the template
 kwik update [path] [flags]          Update modules / skins / exporter (native install)

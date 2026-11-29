@@ -4,8 +4,6 @@ chapter: true
 weight: 20
 ---
 
-# Agent skill
-
 > **Status: implemented.** The skill lives in the CLI repo at
 > `.pi/skills/kwik-cli/` — `SKILL.md` plus `install-skill.sh`.
 

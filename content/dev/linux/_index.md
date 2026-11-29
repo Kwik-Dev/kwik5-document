@@ -4,8 +4,6 @@ chapter: true
 weight: 100
 ---
 
-# Solar2D Linux
-
  - raspi4 - debian 12(raspi os/bookworm) gcc-12 clang-14
  - jetson - ubuntu 20.04 Focal (skip because of gcc-9)
  - raspi5 - ubuntu 22.04 Jammy gcc-11, kernel is build with gcc-12

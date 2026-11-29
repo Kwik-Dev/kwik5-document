@@ -4,8 +4,6 @@ chapter: true
 weight: 16
 ---
 
-# Running a project
-
 ```bash
 $K doctor MyBook ; echo "exit=$?"        # all ok, exit 0
 $K update MyBook --dry-run               # show the plan, write nothing, exit 0

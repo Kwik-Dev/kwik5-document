@@ -4,8 +4,6 @@ chapter: true
 weight: 1
 ---
 
-# Installing kwik
-
 Three ways to get the `kwik` binary. A released binary needs no Go toolchain.
 
 ## Released binary

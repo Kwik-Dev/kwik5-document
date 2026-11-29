@@ -3,7 +3,7 @@ title: Fork Features
 weight: 36
 ---
 
-# What `cloud-plus` adds over upstream
+What `cloud-plus` adds over upstream
 
 Guaardvark upstream went **local-only**: commit `001d960c` (*"remove(chat): cloud
 chat providers and the master cloud switch"*, merged as `4fe7406a`) deleted the

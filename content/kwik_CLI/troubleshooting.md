@@ -4,8 +4,6 @@ chapter: true
 weight: 18
 ---
 
-# Troubleshooting
-
 ## Exit codes
 
 | Code | Meaning |

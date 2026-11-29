@@ -4,7 +4,7 @@ chapter: true
 weight: 6
 ---
 
-# Install & Setup
+Install & Setup
 
 ## Build
 

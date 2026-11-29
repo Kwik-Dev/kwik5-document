@@ -3,8 +3,6 @@ title: Steps
 weight: 2
 ---
 
-# Steps
-
 Project folders
 
 * Photsohop/bookShopX

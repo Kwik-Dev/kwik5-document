@@ -4,8 +4,6 @@ chapter: true
 weight: 19
 ---
 
-# Internals
-
 ## Architecture
 
 ```text

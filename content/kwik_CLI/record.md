@@ -4,8 +4,6 @@ chapter: true
 weight: 13
 ---
 
-# Recording
-
 > **Status: implemented and verified.** `kwik record` (SPEC.md §25), with the
 > capture routes served by the plugin's `kwik/server/` and the end-to-end
 > integration at `kwik test test/e2e --record`.
