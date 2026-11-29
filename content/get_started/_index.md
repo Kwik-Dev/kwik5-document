@@ -59,13 +59,12 @@ Kwik -.-> src
 
   | Name | Description | Path | Note |
   |:------|:------|:------|:------|
-  | kwik exporter | Photoshop extension | UXP/com.kwiksher.kwik5.exporter-ps_PS.ccx | **Double-click .ccx** to install in Photoshop |
   | psd files | Photoshop files in a folder | Photoshop/book/landscape.psd<br>Photoshop/book/portrait.psd | Open .psd files from the **Kwik Exporter extension panel** |
   | Solar2D project | Solar2D project for Kwik framework | Solar2D | Open main.lua in Solar2D folder with **Solar2D Simulator** |
 
 - **Folder structure in the kwik5 project template:**
 
-  <img src="./img/2025-01-19-13-02-32.png" width="300" class="popup-image">
+  <img src="./img/2026-11-29-16-18-14.png" width="300" class="popup-image">
 
 -----
 
