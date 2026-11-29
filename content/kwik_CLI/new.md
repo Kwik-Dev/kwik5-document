@@ -16,7 +16,7 @@ $K new MyBook --no-exporter ; echo "exit=$?"
 Expected output:
 
 ```text
-==> creating ./MyBook from https://github.com/kwiksher/kwik5-project-template.git@develop
+==> creating ./MyBook from https://github.com/Kwik-Dev/kwik5-project-template.git@develop
 Cloning into './MyBook'...
  ok cloned ./MyBook (<sha>)                    <- 49c3676e or newer
  ok removed .github, img, UXP/kwik-exporter, .git
@@ -80,7 +80,7 @@ Idempotency: `new` twice into the same path is refused (exit 3) unless `--force`
 |---|---|---|
 | `--dir <path>` | `./<name>` | Target directory |
 | `--branch <ref>` | `develop` | Template branch/tag |
-| `--template <url>` | kwiksher/kwik5-project-template | Override template (dev/testing) |
+| `--template <url>` | Kwik-Dev/kwik5-project-template | Override template (dev/testing) |
 | `--tag <tag>` | — | Pin one plugin release (native installer) |
 | `--git <mode>` | `reinit` | `reinit` \| `keep` \| `none` |
 | `--no-modules` | off | Skip the module install step |

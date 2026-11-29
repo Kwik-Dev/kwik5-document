@@ -6,7 +6,7 @@ weight: 2
 - [ ] clone kwik-project-template
 
     ```bash
-    git clone https://github.com/kwiksher/kwik5-project-template kwik-project
+    git clone https://github.com/Kwik-Dev/kwik5-project-template kwik-project
     ```
 
 - [ ] create a new book for unit testing - unitest

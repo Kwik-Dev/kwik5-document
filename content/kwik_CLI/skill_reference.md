@@ -26,7 +26,7 @@ code is implemented in Lua inside it. A kwik project is a **directory containing
 Install the released binary (macOS/Linux; no Go toolchain needed):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kwiksher/kwik5-CLI/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
 # pin a version / choose a directory:
 KWIK_VERSION=0.1.0 KWIK_INSTALL_DIR=$HOME/.local/bin sh install.sh
 ```

@@ -14,13 +14,13 @@ Keep this page for the reasoning; do not follow its steps.
 gh workflow run gh-pages.yaml --repo kwiksher/kwik-visual-code --ref develop
 
 # lua_modules/kwiksher/resouces/template
-gh workflow run kwik-base-proj.yaml --repo kwiksher/kwik5-plugin --ref develop
+gh workflow run kwik-base-proj.yaml --repo Kwik-Dev/kwik5-plugin --ref develop
 
 # UXP build main.js
 gh workflow run kwik-exporter.yaml --repo kwiksher/kwik-visual-code --ref develop
 
 # release .ccx
-gh workflow run release.yaml --repo kwiksher/kwik5-project-template --ref develop
+gh workflow run release.yaml --repo Kwik-Dev/kwik5-project-template --ref develop
 
 cd kwik5-plugin_build
 ./build.sh --debug --no-upload
@@ -37,7 +37,7 @@ gh run watch --exit-status && notify-send "Build Passed!" || notify-send "Build 
 
   ```
   # Photoshop/Solar2D
-  gh workflow run kwik-base-proj.yaml --repo kwiksher/kwik5-sample-books --ref develop
+  gh workflow run kwik-base-proj.yaml --repo Kwik-Dev/kwik5-sample-books --ref develop
   ```
 
 
@@ -290,7 +290,7 @@ Or manually build .ccx from kwik5-projec-template repo
 
 the following zip files are downloaded and updated automatically in Solar2D simulator with the editor enabled
 
-https://github.com/kwiksher/kwik5-project-template/releases
+https://github.com/Kwik-Dev/kwik5-project-template/releases
 
 
 - com.kwiksher.kwik5.exporter-ps_PS.ccx
@@ -302,7 +302,7 @@ the ccx is created by .github/workflows/release.yaml, and the plugin.data.tgz is
 the user installs the modules with the **`kwik` CLI** ([`kwik install`]({{% relref "/kwik_CLI/utilities" %}})) instead of the retired `update_kwik.sh`.
 
 
-- https://github.com/kwiksher/kwik5-project-template/releases/latest
+- https://github.com/Kwik-Dev/kwik5-project-template/releases/latest
 
   - com.kwiksher.kwik5.exporter_PS.ccx
   - plugin.data.tgz
@@ -352,7 +352,7 @@ kwik-exporter.yaml
       github_token: ${{ secrets.API_TOKEN_GITHUB }}
       branch: develop
       directory: kwik5-project-template
-      repository: kwiksher/kwik5-project-template
+      repository: Kwik-Dev/kwik5-project-template
 
 ```
 

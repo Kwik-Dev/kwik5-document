@@ -88,7 +88,7 @@ Video/Animation Playback Methods Comparison
 
 the plugin able to render qoi, svg and webp.
 
-- https://github.com/kwiksher/Solar2D-Graphics-Extensions
+- https://github.com/Kwik-Dev/Solar2D-Graphics-Extensions
 
 - https://github.com/ANSH3LL/Graphics-Extensions-for-Solar2D
 

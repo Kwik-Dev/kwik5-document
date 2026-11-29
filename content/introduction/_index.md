@@ -11,7 +11,7 @@ Kwik requires Adobe Photoshop and Solar2D, with Microsoft Visual Studio Code as 
   **Note:**
   Android Studio is optional, but **Xcode is required** for building apps on iOS/Mac.
 
-[kwik5-project-template](https://github.com/kwiksher/kwik5-project-template/releases)
+[kwik5-project-template](https://github.com/Kwik-Dev/kwik5-project-template/releases)
 
 - Step 1: Install the Kwik exporter
 - Step 2: Set up the Kwik exporter with your project folder
@@ -22,7 +22,7 @@ Kwik requires Adobe Photoshop and Solar2D, with Microsoft Visual Studio Code as 
 
 You can download the Kwik exporter plugin for Photoshop from the releases page of this repository:
 
-  - https://github.com/kwiksher/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
+  - https://github.com/Kwik-Dev/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
 
     - Download the `.ccx` file and double-click it to install.
     - The Creative Cloud app will open and prompt you to install—click the install button.
@@ -93,7 +93,7 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
 
         <img src="./img/2025-07-18-10-27-19.png" width="600" class="popup-image">
 
-        [Solar2D URL scheme](https://github.com/kwiksher/kwik5-project-template/blob/main/README.md)
+        [Solar2D URL scheme](https://github.com/Kwik-Dev/kwik5-project-template/blob/main/README.md)
 
         You can enter a URL like this in your browser on Windows:
 

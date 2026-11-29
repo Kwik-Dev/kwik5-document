@@ -18,7 +18,7 @@ kwik new MyBook
 
 What `kwik new` does for you:
 
-- clone `kwiksher/kwik5-project-template` (`develop`, `--depth 1`) into a folder you name
+- clone `Kwik-Dev/kwik5-project-template` (`develop`, `--depth 1`) into a folder you name
 - strip what a user's project doesn't need (`.github/`, `img/`, `UXP/kwik-exporter/`)
 - install the Kwik modules with the CLI's **own native installer** (no `update_kwik` script)
 - download the Photoshop exporter `.ccx` into `UXP/` for you to double-click

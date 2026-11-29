@@ -21,7 +21,7 @@ weight: 60
 
 See [snowman sample](../essentials/snowman/index.html#background-as-jpeg). The following script to convert background png to jpeg
 
-- [convert_background_to_jpeg.lua](https://github.com/kwiksher/kwik5-sample-books/blob/develop/convert_background_to_jpeg.lua)
+- [convert_background_to_jpeg.lua](https://github.com/Kwik-Dev/kwik5-sample-books/blob/develop/convert_background_to_jpeg.lua)
 
 ### rename_image.sh x.png
 

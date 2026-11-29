@@ -53,7 +53,7 @@ Kwik -.-> images
 Kwik -.-> src
 ```
 
-- [kwik5 project template](https://github.com/kwiksher/kwik5-project-template/releases)
+- [kwik5 project template](https://github.com/Kwik-Dev/kwik5-project-template/releases)
 
   You can scaffold a project template using the Kwik exporter. See [introduction/#step-2--using-the-kwik-exporter-in-photoshop](introduction/#step-2--using-the-kwik-exporter-in-photoshop)
 
@@ -73,7 +73,7 @@ Kwik -.-> src
 
 The Photoshop plugin `com.kwiksher.kwik5.exporter_PS.ccx` is available in the release tab. Please download it:
 
-- https://github.com/kwiksher/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
+- https://github.com/Kwik-Dev/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
 
 >[!TIP] For developers:
 >Use the **`kwik` CLI** to set up `lua_modules/kwiksher/kwik` etc. — `kwik install <project>`

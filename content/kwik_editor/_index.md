@@ -12,7 +12,7 @@ A Kwik project template for Solar2D is scaffolded from Kwik exporter in Photosho
 
 Alternatively it is available from github
 
-- https://github.com/kwiksher/kwik5-project-template/tree/develop
+- https://github.com/Kwik-Dev/kwik5-project-template/tree/develop
 
 
   Use `kwik install <project>` (or `kwik update <project>`) to set `lua_modules` in the Solar2D folder. The old `update_kwik.bat` / `update_kwik.sh` scripts have been retired.
