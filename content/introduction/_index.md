@@ -245,7 +245,7 @@ end
 
 ### Update Kwik modules
 
-The `update_kwik.sh` (Mac) / `update_kwik.bat` (Windows) scripts are **retired**. Use the `kwik` CLI instead — it fetches the latest release, verifies the plugin asset's sha256, and overwrites the `lua_modules` folder in Solar2D:
+Use the `kwik` CLI — it fetches the latest release, verifies the plugin asset's sha256, and overwrites the `lua_modules` folder in Solar2D:
 
 ```bash
 kwik update <project>        # add --dry-run to preview, --exporter to also refresh the .ccx
