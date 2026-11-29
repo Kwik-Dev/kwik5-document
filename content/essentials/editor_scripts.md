@@ -44,7 +44,10 @@ skin2x
 
 ## toggle_mode
 
-The usage is toggle_mode.command debug|dev|prod, and main.lua's env.mode and config.lua's scale value are toggled
+The template's `Scripts/toggle_mode.command` (mac) and `toogle_mode.bat` (win) are
+gone; `kwik run --mode` does the same job and edits the same two files. The
+usage is `kwik run --mode debug|dev|prod`, and `main.lua`'s `env.mode` and
+`config.lua`'s `scale` value are toggled together:
 
 -   debug
     mode="debug"
@@ -56,6 +59,15 @@ The usage is toggle_mode.command debug|dev|prod, and main.lua's env.mode and con
 - prod
     mode="production"
     scale="letterbox"
+
+```bash
+kwik run --mode prod     # production + letterbox
+kwik run --mode dev --editor   # development + adaptive, in the editor
+```
+
+See [Running a project > `--mode`]({{% relref "/kwik_CLI/run#--mode" %}}) for the
+refusals (a `main.lua` or `config.lua` the flag cannot patch is exit 3) and why
+the pair is written together or not at all.
 
 ---
 
