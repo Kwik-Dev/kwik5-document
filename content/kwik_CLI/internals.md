@@ -124,7 +124,8 @@ contracts (`test/internal/`) and the Simulator e2e suite (`test/e2e/`) — run b
 
 ## Distribution
 
-Single static binary `kwik`; `go install github.com/kwiksher/kwik5-CLI/cmd/kwik@latest`;
+Single static binary `kwik`; `go install github.com/Kwik-Dev/kwik5-CLI/cmd/kwik@latest`;
 GoReleaser on tag → GitHub Releases (macOS first); Homebrew tap; `install.sh`.
 
-> The repo `kwiksher/kwik5-CLI` is currently **private**.
+> The repository `Kwik-Dev/kwik5-CLI` is **public** — the whole CLI is OSS (siteground D2), so
+> `go install` and the `install.sh` one-liner work without an account.

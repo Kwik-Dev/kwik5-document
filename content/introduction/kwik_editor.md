@@ -22,58 +22,50 @@ For example, if you have `Photoshop/book/pageOne.psd`, the page is called "pageO
 
 ### New Project Manually
 
-A kwik project can be created by the following scripts. You don't need Adobe Photoshop and Kwik exporter, you may use other tools or Generative AI to make png/jpeg by your own and to create the code according to Kwik framework/components if you want to use Kwik Editor
+A book can be created by the `kwik` CLI. You don't need Adobe Photoshop and Kwik exporter, you may use other tools or Generative AI to make png/jpeg by your own and to create the code according to Kwik framework/components if you want to use Kwik Editor
 
-- create_book.command(Mac)
-- create_book.bat(Win)
+```bash
+kwik book new MyStory page1 page2 page3
+```
 
-  The create_book scripts are used to create new book projects with one layer of a blank background
+`kwik book new` creates the book skeleton with one blank background layer per page —
+the job the old `create_book.command` (Mac) and `create_book.bat` (Win) did.
 
 >[!primary] Add Page manually
->  [Kwik Editor > Page View](/kwik_editor/page/#add-page) creates a blank page, or you may use copy page too.
+>  [Kwik Editor > Page View](/kwik_editor/page/#add-page) creates a blank page, or you may use copy page too — or `kwik page add MyStory page4`.
 
 
 then edit main.lua to set the default book and the page. See [main.lua section](introduction/kwik_editor/#mainlua)
 
-### Windows (create_book.bat)
+### Usage
 
-```bat
-create_book.bat [destination] [book_name] [pages]
+```
+kwik book new <book_name> [<page>…]
 ```
 
-### macOS (create_book.command)
-
-```bash
-./create_book.command [destination] [book_name] [pages]
-```
+Run it in the project folder; `--project <path>` points it at a project elsewhere.
 
 ### Parameters
 
-1. **destination**: The target directory where your project will be created (required)
-2. **book_name**: The name of your book project (required)
-3. **pages**: One or more page names separated by spaces (optional, defaults to "page1")
+1. **book_name**: The name of your book project (required)
+2. **pages**: One or more page names (optional; without them the book gets one page, `page1`)
+
+> The old scripts also took a `destination` (usually `Solar2D`) because they were
+> shell scripts writing into one folder. `kwik` works on the project, so there is
+> no destination argument: the book lands in `Solar2D/App/<book>`.
 
 ### Examples
 
-Create a book named "MyStory" in the Solar2D directory with default page:
+Create a book named "MyStory" with one page, then with three:
 
-macOS
-
-```
-./create_book.command Solar2D MyStory
-./create_book.command Solar2D MyStory "page1 page2 page3"
-```
-
-Windows
-
-```
-create_book.bat Solar2D MyStory
-create_book.bat Solar2D MyStory "page1 page2 page3"
+```bash
+kwik book new MyStory
+kwik book new MyStory page1 page2 page3
 ```
 
 ### Directory Structure
 
-The script will create the following structure:
+The command will create the following structure under `Solar2D/App/`:
 
 ```
 Solar2D/
@@ -90,6 +82,7 @@ Solar2D/
         │       ├── audios/
         │       ├── groups/
         │       ├── layers/
+        │       │   └── bg.lua
         │       ├── page/
         │       ├── timers/
         │       ├── variables/
@@ -97,15 +90,17 @@ Solar2D/
         │       └── index.lua
         ├── models/
         │   └── page1/
+        ├── page1.lua
         └── index.lua
 ```
 
 ### Notes
 
-- On macOS, make sure the command script has execute permissions:
-  ```bash
-  chmod +x create_book.command
-  ```
+- The command lays down **code only** — no PSDs, images, audio or video. Copy the
+  art in yourself, or let `kwik asset` list what is missing
+  (see [Books and pages]({{% relref "/kwik_CLI/book_page" %}})).
+- `kwik book` (no arguments) lists the project's books, and `kwik page <book>`
+  lists one book's pages — useful for checking what was created.
 
 
 ---

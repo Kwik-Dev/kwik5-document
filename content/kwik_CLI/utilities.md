@@ -10,7 +10,7 @@ weight: 17
 > with the detail in `docs/UTILITIES.md`.
 
 Three commands that replace three scripts which used to ship in the
-`kwiksher/kwik5-project-template`:
+`Kwik-Dev/kwik5-project-template`:
 
 | Old script | Command |
 |---|---|

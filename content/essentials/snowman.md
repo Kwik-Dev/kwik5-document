@@ -17,7 +17,7 @@ You can download the tutorial file from
 
 - [ ] TODO Kwik5/SnowMan.zip
 
-  from  [kwik-sample-books](https://github.com/kwiksher/kwik5-sample-books) in github repo
+  from  [kwik-sample-books](https://github.com/Kwik-Dev/kwik5-sample-books) in github repo
 
 
 this .psd is 768 x 1024 of Kwik4, so it should be enlarged 1920x1280, you may use Kwik ATN. See [get_started/screen_size_orientation](../get_started/screen_size_orientation)
@@ -91,7 +91,7 @@ Request For Permission appears, select Allow
 
 #### Windows
 
-Click **startSolar2D.bat**
+Run **`kwik run`** in the project folder
 
 {{<img src="./img/2025-08-05-10-56-42.png" width="300" class="popup-image">}}
 
@@ -510,7 +510,7 @@ the background layers of page1 and page2 are same, and also does not need to be 
 
 you can use the following script to convert background png to jpeg
 
-- [convert_background_to_jpeg.lua](https://github.com/kwiksher/kwik5-sample-books/blob/develop/convert_background_to_jpeg.lua)
+- [convert_background_to_jpeg.lua](https://github.com/Kwik-Dev/kwik5-sample-books/blob/develop/convert_background_to_jpeg.lua)
 
   you may specify {Book}:* or {BOOK}:{Page} to skip the conversion
 
@@ -560,7 +560,7 @@ No transparency but PNG's compression still wins for this content
 
 You can use the following script to clean up PNG files for shared assets:
 
-- [cleanup_shared_assets.lua](https://github.com/kwiksher/kwik5-sample-books/blob/develop/cleanup_shared_assets.lua)
+- [cleanup_shared_assets.lua](https://github.com/Kwik-Dev/kwik5-sample-books/blob/develop/cleanup_shared_assets.lua)
 
 The script iterates through all pages and:
 1. Parses `index.lua` to find layers with "properties" class

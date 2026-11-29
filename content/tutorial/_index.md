@@ -9,7 +9,7 @@ weight: 3
 
 ## Samples
 
-https://github.com/kwiksher/kwik5-sample-books
+https://github.com/Kwik-Dev/kwik5-sample-books
 
 > Total: 93 scenes across all categories.
 >
