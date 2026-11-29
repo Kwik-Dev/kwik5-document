@@ -3,7 +3,7 @@ title: (TODO)Editor Scripts
 weight: 50
 ---
 
-## startSolar2D
+## startSolar2D → `kwik run --editor`
 
 When editing in Kwik editor, you may change default scale 1 or 2 if you like to zoom it, and use Kwik Editor Landscape 2x skin in Solar2D simulator. The simulator uses 1180x1920 for kwik editing
 

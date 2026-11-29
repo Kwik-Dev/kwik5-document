@@ -91,7 +91,7 @@ Request For Permission appears, select Allow
 
 #### Windows
 
-Click **startSolar2D.bat**
+Run **`kwik run`** in the project folder
 
 {{<img src="./img/2025-08-05-10-56-42.png" width="300" class="popup-image">}}
 

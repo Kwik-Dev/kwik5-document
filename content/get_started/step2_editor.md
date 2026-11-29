@@ -37,9 +37,9 @@ You can manually open Solar2D simulator with Solar2D/main.lua usually when not u
       },
     ```
 
- - #### startSolar2D scripts
+ - #### kwik run
 
-     for instance, you can run it in mac like this, this will open the simulator with 1x skin, if you omit --singleton means, if another simulator is already running, it will be killed and then starting a new simulator.
+     `startSolar2D.command` / `startSolar2D.bat` are gone; `kwik run` launches the same Simulator. `--singleton` stops any Simulator already running before starting this one; without it, a second Simulator simply opens alongside the first.
 
       ```
       kwik run --editor --scale 1x --singleton
