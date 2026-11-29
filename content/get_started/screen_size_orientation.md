@@ -36,7 +36,7 @@ Step2. Show 2776 x 1440
 
 ---
 
-# Solar2D
+## Solar2D
 
 ## config.lua
 

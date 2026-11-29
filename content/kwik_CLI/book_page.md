@@ -4,8 +4,6 @@ chapter: true
 weight: 4
 ---
 
-# Books and pages
-
 `kwik book` and `kwik page` replace the old `create_book.command` and
 `create_book_class.command` launchers, without the shell scripts and without their
 platform divergence. They lay down **code only**: no PSDs, images, audio or

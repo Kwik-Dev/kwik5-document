@@ -4,8 +4,6 @@ chapter: true
 weight: 5
 ---
 
-# Nested layers
-
 > **Status: implemented.** SPEC.md §26, designed from the reference book's
 > `interaction/button` page.
 

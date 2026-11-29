@@ -4,8 +4,6 @@ chapter: true
 weight: 9
 ---
 
-# Removing things
-
 ```text
 kwik layer remove <layer> [<book>] --pages <pages> [--class <name>] [--images]   done
 kwik page remove <page>…                                                        spec'd

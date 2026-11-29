@@ -67,7 +67,7 @@ creatorC((content creator)) -.-> Adobe
 
 ```
 
-# generative AI
+## generative AI
 
 
 ```mermaid

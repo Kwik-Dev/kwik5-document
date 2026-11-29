@@ -4,8 +4,6 @@ chapter: true
 weight: 11
 ---
 
-# HTTP requests
-
 `kwik request` sends one HTTP request and prints the response. It is a thin,
 scriptable front for the host's `kwik.http.request`, and it exists so the
 [interaction endpoint]({{% relref "/kwik_CLI/interact" %}}) can be driven and

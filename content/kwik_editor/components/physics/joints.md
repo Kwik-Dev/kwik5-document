@@ -54,7 +54,7 @@ joint A B
   {{<img src="./img/2025-01-01-10-01-00.png" width="1600" class="popup-image">}}
 
 
-# Handoff: Physics Joint Anchors vs Scale (App/physics)
+## Handoff: Physics Joint Anchors vs Scale (App/physics)
 
 ## Confirmed Findings
 

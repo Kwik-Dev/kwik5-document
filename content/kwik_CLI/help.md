@@ -4,8 +4,6 @@ chapter: true
 weight: 15
 ---
 
-# Syntax help
-
 > **Status: implemented.** `kwik help [topic]` (SPEC.md §24).
 
 The purpose is that an AI coding agent, or a user, can learn the **exact** syntax

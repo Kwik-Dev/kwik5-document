@@ -3,7 +3,7 @@ title: Simulator
 weight: 6
 ---
 
-# Simulator & Device Build
+Simulator & Device Build
 
 ## Run with Simulator
 * loading main.lua of BookShelfEmbedded with Corona Simulator, clicking purchase text will show up the IAP dialog

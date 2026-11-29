@@ -4,8 +4,6 @@ chapter: true
 weight: 1
 ---
 
-# Components
-
 bookstore consists of the following files and modules
 
 

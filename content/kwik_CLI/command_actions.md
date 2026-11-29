@@ -4,8 +4,6 @@ chapter: true
 weight: 8
 ---
 
-# Command actions
-
 > **Status: implemented.** `kwik command list|add|set|remove`
 > (`lua/commands/command.lua`, `lua/lib/action.lua`), with `test/specs/interaction/`
 > reproducing the reference `interaction` book.

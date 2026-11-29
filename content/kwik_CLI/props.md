@@ -4,8 +4,6 @@ chapter: true
 weight: 7
 ---
 
-# Layer properties
-
 `kwik layer set` edits a layer's *properties* without touching the geometry the
 exporter generated. It is the durable half of layer editing.
 

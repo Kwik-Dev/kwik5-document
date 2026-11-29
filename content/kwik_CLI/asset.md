@@ -4,8 +4,6 @@ chapter: true
 weight: 14
 ---
 
-# Asset library
-
 > **Status: implemented.** `kwik asset list|show|check|link|unlink|sync|html`
 > (SPEC.md §23, §23.12), plus the `--asset` shortcut on `layer add` / `layer set`.
 

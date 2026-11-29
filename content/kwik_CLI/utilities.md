@@ -4,8 +4,6 @@ chapter: true
 weight: 17
 ---
 
-# Utilities
-
 > **Status: implemented.** `kwik install`, `kwik font` and `kwik psd` (SPEC.md §27),
 > with the detail in `docs/UTILITIES.md`.
 
