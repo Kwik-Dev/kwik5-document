@@ -11,14 +11,17 @@ weight: 2
 ## Kwik Tools Overview
 
 - **Kwik Exporter extension for Photoshop**
-
-  Open from: Plugin > Kwik Exporter
+  
+  1. Open the Kwik Exporter extension from: Plugin > Kwik Exporter
+  2. Project Settings: {path to a kwik project}/kwik5-project-template
+  3. Photoshop Files Open: {path to a kwik project}/Photoshop/book
 
   <img src="./img/2026-10-27-16-23-33.png" width="1600" class="popup-image">
 
 - **Solar2D Simulator with Kwik Editor**
 
-  Open from: Window > View As > Kwik Editor Landscape
+  1. Solar2D Open Project: {path to a kwik project}/Solar2D/main.lua
+  2. Skin Open from Window > View As > Kwik Editor Landscape
 
   <img src="./img/2026-10-27-16-25-36.png" width="1600" class="popup-image">
 
