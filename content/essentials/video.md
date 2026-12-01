@@ -44,7 +44,8 @@ Video/Animation Playback Methods Comparison
     - sample_video.ogv
     - loop_test_novideo.ogg
 
-    https://github.com/ANSH3LL/plugin_movie
+    Kwik uses the fork — https://github.com/Kwik-Dev/plugin_movie (upstream: ANSH3LL/plugin_movie).
+    Why the fork, how to install it, and the size check: [Plugins and build.settings]({{% relref "/introduction/plugins" %}}#pluginmovie-the-ogg-theora-video-plugin).
 
     ```
     ffmpeg -i video.mp4 -c:v libtheora -q:v 7 -c:a libvorbis -q:a 5 -pix_fmt yuv420p video.ogv
@@ -327,7 +328,8 @@ Animation
 
 ### Plugin movie
 
-https://github.com/ANSH3LL/plugin_movie
+https://github.com/Kwik-Dev/plugin_movie — the fork Kwik uses (upstream: `ANSH3LL/plugin_movie`).
+Install and verify it as described in [Plugins and build.settings]({{% relref "/introduction/plugins" %}}#pluginmovie-the-ogg-theora-video-plugin).
 
 ```
 av_sync_test.ogv
