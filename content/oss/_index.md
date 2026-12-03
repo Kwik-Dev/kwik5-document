@@ -118,6 +118,8 @@ and the tag and ruleset machinery described above is not ours to speak for there
 - [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
 - [Running it all locally]({{% relref "/oss/local" %}}) — no account, no `kwiksher.com`: the CLI against a
   local endpoint, and the book pipeline against a local Guaardvark.
+- [The toolchain `kwik setup` asks about]({{% relref "/oss/toolchain" %}}) — the four external tools, what a probe
+  actually checks, and why ComfyUI is not one of them.
 - [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow that builds a Kwik artifact, its trigger, its
   runner, and what it refuses to let through.
 - [Cutting a release]({{% relref "/oss/release" %}}) — the tag shapes, the order, and the version feed.

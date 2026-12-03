@@ -85,7 +85,8 @@ reaches it over HTTP at run time, never by assuming a path.
 
 - `kwik setup` asks about the four **toolchain** tools it shells out to:
   `ffmpeg`, `ffprobe`, `python3` (with `psd-tools`, `pillow`, `pyyaml`, `numpy`),
-  and `iconutil` on macOS. That is the whole of it today.
+  and `iconutil` on macOS. That is the whole of it today —
+  [The toolchain `kwik setup` asks about]({{% relref "/oss/toolchain" %}}) is the long form.
 - `kwik doctor` reports those same four, read-only. Nothing in it looks for a
   Guaardvark checkout, a running server, or a ComfyUI install.
 - The backend half — `--native`/`--docker`, the model-weight menu,
