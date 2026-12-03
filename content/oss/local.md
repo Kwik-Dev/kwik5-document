@@ -116,7 +116,8 @@ which spends credits on Runpod. The self-hosted equivalent is the next section.
 
 [Guaardvark](https://github.com/Kwik-Dev/guaardvark) is the local generation box: ComfyUI, LLMs, audio and
 the art pipeline behind `biscuit-comes-home`. It is a separate project with its own install, and it is
-what the CLI's script set talks to when you ask for a render.
+what the CLI's script set talks to when you ask for a render. Its own page is
+[Guaardvark]({{% relref "/oss/guaardvark" %}}) — the fork, its branch, and where the documentation lives.
 
 ```bash
 # in a guaardvark checkout

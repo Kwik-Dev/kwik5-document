@@ -4,10 +4,15 @@ weight: 10
 ---
 
 
-Only five of the twelve produce an artifact worth publishing. The rest are built only to be run, checked
-or read — a book opens in the Simulator, a site is a `hugo` invocation, and three repositories have
-nothing to compile at all. The order below is the dependency order: the exporter reads a
-`kwik5-project-template` checkout, and the plugin tarball is packed by `kwik5-plugin_build`.
+Only five of the twelve Kwik-authored repositories produce an artifact worth publishing. The rest are
+built only to be run, checked or read — a book opens in the Simulator, a site is a `hugo` invocation,
+and three repositories have nothing to compile at all. The order below is the dependency order: the
+exporter reads a `kwik5-project-template` checkout, and the plugin tarball is packed by
+`kwik5-plugin_build`.
+
+`guaardvark` — the fork in this chapter — is not in the table: it is not built from here and publishes
+nothing, and its own installer (`./start.sh`, or the GPU compose file) is what [`Running it all
+locally`]({{% relref "/oss/local" %}}) drives.
 
 ## What each tree needs
 

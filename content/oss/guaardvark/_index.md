@@ -5,6 +5,13 @@ weight: 35
 
 ![Guaardvark](img/guaardvark-banner-light.png)
 
+> **Why this page is in the OSS chapter, not in Reference.** Guaardvark is not a Kwik component. It is
+a fork of [guaardvark/guaardvark](https://github.com/guaardvark/guaardvark), Albenze, Inc.'s MIT
+project, and it is listed beside the repositories this project does own because it is part of what a
+customer runs: the local generation backend behind `kwik script run render_*`, `kwik setup` and
+`biscuit-comes-home`. Upstream owns the substance and the documentation for it — nothing of theirs is
+copied here — so what follows is a pointer plus the fork's own delta.
+
 **The self-hosted AI studio.** Guaardvark runs entirely on your own machine — no
 cloud APIs required by default — and combines a coding agent and 20-agent
 swarms, screen agents with their own real desktop, self-tuning RAG, continuous
@@ -67,6 +74,36 @@ curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/guaardvark/cloud-plus/inst
 Runs on Linux with one NVIDIA card (16 GB for video). Apple Silicon is
 supported with GPU features arriving through Metal; Windows through WSL2 is
 being verified.
+
+## What `kwik setup` does about it — nothing, yet
+
+**Neither `kwik setup` nor `kwik doctor` installs, upgrades or even looks for
+Guaardvark.** Whether you already have it or have never installed it makes no
+difference to either command, and the order of the two installs does not matter:
+the installer above is the only thing that installs the backend, and `kwik`
+reaches it over HTTP at run time, never by assuming a path.
+
+- `kwik setup` asks about the four **toolchain** tools it shells out to:
+  `ffmpeg`, `ffprobe`, `python3` (with `psd-tools`, `pillow`, `pyyaml`, `numpy`),
+  and `iconutil` on macOS. That is the whole of it today —
+  [The toolchain `kwik setup` asks about]({{% relref "/oss/toolchain" %}}) is the long form.
+- `kwik doctor` reports those same four, read-only. Nothing in it looks for a
+  Guaardvark checkout, a running server, or a ComfyUI install.
+- The backend half — `--native`/`--docker`, the model-weight menu,
+  `--cloud-only`, `--remove` — is **specified and not built** (`SPEC.md` §30.4,
+  `media-requirements.md` REX.3–REX.6). `kwik setup --native` today is `kwik
+  setup`: the flag is ignored, not rejected, so it silently does the toolchain
+  half and none of the backend.
+
+**Already installed?** Keep it. Point the scripts at it — the four variables in
+[Running it all locally]({{% relref "/oss/local" %}}) are the whole coupling —
+and do not re-run the installer over a working tree to "register" it with `kwik`;
+there is nothing to register.
+
+**Not installed, and not planning to?** A book drawn in Photoshop needs no
+backend at all. The only things missing are the scripts that call out to
+Guaardvark (`render_pages`, `render_local`, `upscale_plates`); the rest of the
+pipeline — the PSD, the page tree, the Lua, the Simulator — never consults it.
 
 ## Documentation
 
