@@ -4,12 +4,13 @@ chapter: true
 weight: 7
 ---
 
-Kwik 5 is twelve repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
-Everything a customer runs is in them; the paid product — GPU time and the credit ledger — is
-**Kwik Cloud**, which is not one of them. Nothing here needs an account, or `kwiksher.com`: see
-[Running it all locally]({{% relref "/oss/local" %}}).
+Kwik 5 is thirteen repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
+Twelve of them are written here; the thirteenth, `guaardvark`, is a fork of somebody else's project
+and is credited as one wherever it is named. Everything a customer runs is in them; the paid product —
+GPU time and the credit ledger — is **Kwik Cloud**, which is not one of them. Nothing here needs an
+account, or `kwiksher.com`: see [Running it all locally]({{% relref "/oss/local" %}}).
 
-Not all twelve are the same kind of repository, and the difference decides what a change to them can
+Not all thirteen are the same kind of repository, and the difference decides what a change to them can
 break:
 
 | | repositories |
@@ -18,9 +19,10 @@ break:
 | **build tooling** — consumed at a pinned commit, publishes nothing | `kwik5-plugin_build` |
 | **sample books** — content, and the pipeline that makes it | `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home` |
 | **native Solar2D plugins** — third-party extensions, not Kwik components | `Solar2D-Graphics-Extensions`, `plugin_movie` |
+| **a fork** — upstream's project, our branch on top of it | `guaardvark` |
 | **the sites** — built by the deploy lane, publish nothing themselves | `kwik5-document`, `kwik5-guides` |
 
-## The twelve
+## The thirteen
 
 | repository | what it owns | publishes | tag |
 |---|---|---|---|
@@ -34,8 +36,21 @@ break:
 | `biscuit-comes-home` | a book *generated from text*: one Fountain screenplay drives the PSD and the Lua, with `Scripts/build_book.sh` and its gates | nothing | — |
 | `Solar2D-Graphics-Extensions` | `plugin.gfxe`: SVG 1.1/2.0, animated WEBP, QOI, PNG and JPEG decoding for Solar2D | nothing | — |
 | `plugin_movie` | `plugin.movie`: Ogg Theora video rendered to a `CoronaExternalTexture`, with synced audio — a fork of `ANSH3LL/plugin_movie`, plus the CI that builds it for four platforms | `plugin.movie-<version>.zip` on a `v*` tag | `v0.1` |
+| `guaardvark` | the local generation stack — upstream's AI workstation (ComfyUI, LLMs, audio, upscaling) — plus the fork's `cloud-plus` branch, which is what `kwik script run render_*` talks to | nothing: `install.sh` is fetched from the branch, and the tags are upstream's | `v3.3.0` (upstream's) |
 | `kwik5-document` | this manual (Hugo, Relearn) | nothing | — |
 | `kwik5-guides` | the landing page and the `/guides` manual (Hugo, no theme) | nothing | — |
+
+**One row is not our project.** `guaardvark` is Albenze, Inc.'s MIT-licensed AI workstation
+([upstream](https://github.com/guaardvark/guaardvark)); what is ours is the `cloud-plus` branch — the
+cloud chat providers upstream removed, the Runpod LoRA trainer, the Film Crew upgrades — and the
+responsibility for it. Upstream keeps the credit for everything beneath the fork, and this chapter says
+so rather than absorbing the project into a list of Kwik repositories. It is here because it is part of
+what a customer runs, not because it is a Kwik component: no release channel resolves it, and
+`install.sh` is fetched from the branch rather than from a tag.
+
+Its documentation is not copied here either — it lives in the repositories and is current there — so
+the page at the end of this chapter is a pointer plus the fork's own delta, not a second manual for a
+project this repository does not own.
 
 ## One producer per release channel
 
@@ -69,6 +84,10 @@ Eleven of the twelve default to **`main`** — the branch a reader lands on, and
 tagged from. `Solar2D-Graphics-Extensions` keeps its long-standing `dev_apple` (with `master` beside it), which
 is where the extension's working code has always lived.
 
+`guaardvark` is the one repository whose default is not `main`, and it is the fork that explains why:
+there `main` is a fast-forward-only mirror of upstream, so the default is `cloud-plus`, the branch that
+carries everything of ours.
+
 `develop` is the integration line, and it exists where something deploys or resolves a ref: the four
 channel repositories, `kwik5-sample-books`, `kwik5-document` and `kwik5-guides`. It does **not** exist
 in `kwik5-plugin_build`, `kwikTheCat`, `biscuit-comes-home` or `Solar2D-Graphics-Extensions` — creating
@@ -91,11 +110,16 @@ The two native plugins and the two book repositories outside the release set —
 `plugin_movie` adds a `protect main` ruleset (it has a release workflow worth protecting); the other three
 have none. None of them is a channel, so nothing downstream trusts them.
 
+The fork is outside that accounting: its licence, security policy and code of conduct are upstream's,
+and the tag and ruleset machinery described above is not ours to speak for there.
+
 ## In this chapter
 
 - [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
 - [Running it all locally]({{% relref "/oss/local" %}}) — no account, no `kwiksher.com`: the CLI against a
   local endpoint, and the book pipeline against a local Guaardvark.
-- [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow, its trigger, its runner, and what it refuses to let
-  through.
+- [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow that builds a Kwik artifact, its trigger, its
+  runner, and what it refuses to let through.
 - [Cutting a release]({{% relref "/oss/release" %}}) — the tag shapes, the order, and the version feed.
+- [Guaardvark]({{% relref "/oss/guaardvark" %}}) — the fork in this chapter: who wrote it, what
+  `cloud-plus` adds, and why its documentation stays in its own repositories.

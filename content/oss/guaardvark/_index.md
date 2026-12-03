@@ -5,6 +5,13 @@ weight: 35
 
 ![Guaardvark](img/guaardvark-banner-light.png)
 
+> **Why this page is in the OSS chapter, not in Reference.** Guaardvark is not a Kwik component. It is
+a fork of [guaardvark/guaardvark](https://github.com/guaardvark/guaardvark), Albenze, Inc.'s MIT
+project, and it is listed beside the repositories this project does own because it is part of what a
+customer runs: the local generation backend behind `kwik script run render_*`, `kwik setup` and
+`biscuit-comes-home`. Upstream owns the substance and the documentation for it — nothing of theirs is
+copied here — so what follows is a pointer plus the fork's own delta.
+
 **The self-hosted AI studio.** Guaardvark runs entirely on your own machine — no
 cloud APIs required by default — and combines a coding agent and 20-agent
 swarms, screen agents with their own real desktop, self-tuning RAG, continuous
