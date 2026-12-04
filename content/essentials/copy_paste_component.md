@@ -1,7 +1,9 @@
 ---
 title: "Copy & Paste components"
 chapter: true
-weight: 14
+weight: 31
+aliases:
+  - "/get_started/copy_paste_component/"
 ---
 
 ## how to work with copy & paste
@@ -205,4 +207,4 @@ Example:
 
 
 >[!TIP] For developers:
-> See [advanced/import_component/](../advanced/import_component)
+> See [advanced/import_component/]({{% relref "/advanced/import_component" %}})
