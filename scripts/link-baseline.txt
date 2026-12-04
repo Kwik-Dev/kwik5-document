@@ -13,8 +13,6 @@ content/essentials/snowman.md: link goes nowhere: font
 content/essentials/video.md: link goes nowhere: kwik_editor/components/replacment
 content/get_started/_index.md: link goes nowhere: introduction/#configlua
 content/get_started/_index.md: link goes nowhere: introduction/#step-2--using-the-kwik-exporter-in-photoshop
-content/get_started/copy_paste_component.md: link goes nowhere: ../advanced/import_component
-content/get_started/step2_editor.md: link goes nowhere: get_started/component_with_asset/
 content/get_started/step2_editor.md: link goes nowhere: introduction/#configlua
 content/introduction/_index.md: link goes nowhere: introduction/system_requirements/
 content/introduction/_index.md: link goes nowhere: kwik_editor

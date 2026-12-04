@@ -295,7 +295,7 @@ Then you can select a layer name to configure animation, button etc
 
 
 > [!IMPORTANT]
->  Manually copy media files to asset folders before using Kwik editor for Audio, Spritesheet, Video, Particles etc. See [The next section of Component & Asset](get_started/component_with_asset/) for more information
+>  Manually copy media files to asset folders before using Kwik editor for Audio, Spritesheet, Video, Particles etc. See [The next section of Component & Asset]({{% relref "/essentials/component_with_asset" %}}) for more information
 
 #### Audio
 

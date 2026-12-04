@@ -127,7 +127,7 @@ Solar2D
 
 - **Photoshop/icon**
 
-  This folder contains sample PSDs and files for creating app icons for iOS, Android, macOS, and Win32. See [Get Started > App Icon Launch/Splash image]({{% ref "/get_started/app_icon_launch_splash/" %}} "App Icons")
+  This folder contains sample PSDs and files for creating app icons for iOS, Android, macOS, and Win32. See [Essentials > App Icon Launch/Splash image]({{% ref "/essentials/app_icon_launch_splash/" %}} "App Icons")
 
 - **Solar2D project**
 
