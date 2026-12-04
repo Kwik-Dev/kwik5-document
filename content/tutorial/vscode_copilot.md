@@ -13,7 +13,7 @@ To open the Solar2D simulator from your terminal, navigate to a Solar2D project 
 open -a "Corona Simulator" main.lua
 ```
 
-Alternatively, use the [Run Terminal Command](../get_started/tools/vscode.md#run-terminal-command) feature in VSCode.
+Alternatively, use the [Run Terminal Command]({{% relref "/tools/vscode" %}}#run-terminal-command) feature in VSCode.
 
 To use Corona's sample code as a reference for Copilot, create a symbolic link from `/Applications/Corona/SampleCode` to your project's workspace. Open your terminal and run:
 
