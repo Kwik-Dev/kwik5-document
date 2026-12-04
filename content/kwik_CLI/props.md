@@ -1,7 +1,7 @@
 ---
 title: "Layer properties"
 chapter: true
-weight: 7
+weight: 8
 ---
 
 `kwik layer set` edits a layer's *properties* without touching the geometry the

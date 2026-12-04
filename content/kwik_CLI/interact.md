@@ -1,7 +1,7 @@
 ---
 title: "Interaction dispatch"
 chapter: true
-weight: 10
+weight: 11
 ---
 
 > **Status: implemented.** `kwik interact` and `kwik request`

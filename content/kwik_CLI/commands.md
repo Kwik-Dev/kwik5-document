@@ -1,7 +1,7 @@
 ---
 title: "Commands"
 chapter: true
-weight: 2
+weight: 3
 ---
 
 ```text
@@ -164,7 +164,9 @@ In order:
 2. `KWIK_SOLAR2D_PATH`
 3. the path remembered in the manifest
 4. the platform default
-   (`/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator`)
+   (`/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator` on
+   macOS; on Windows the CLI runs in WSL and must be pointed at
+   `Corona Simulator.exe` — see [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}))
 
 `doctor` prints every candidate it looked for when it finds nothing.
 
@@ -186,7 +188,8 @@ become the project's default.
 [Removing things]({{% relref "/kwik_CLI/remove" %}}).
 
 Also missing: `--json` for `doctor` / `update`, `--yes` (no prompts exist yet),
-`--force` / `--no-skins` for `update`, and Windows / Linux support.
+`--force` / `--no-skins` for `update`, and WSL path translation so a Windows run
+needs no workaround ([Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})).
 
 ## Next
 

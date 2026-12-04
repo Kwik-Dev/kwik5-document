@@ -1,7 +1,7 @@
 ---
 title: "Agent skill"
 chapter: true
-weight: 20
+weight: 21
 ---
 
 > **Status: implemented.** The skill lives in the CLI repo at

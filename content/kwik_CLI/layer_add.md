@@ -1,7 +1,7 @@
 ---
 title: "Adding a layer"
 chapter: true
-weight: 6
+weight: 7
 ---
 
 > **Status: implemented.** `kwik layer list`, `add`, `set` and `remove` are done

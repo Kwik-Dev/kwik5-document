@@ -1,7 +1,7 @@
 ---
 title: "Agent skill reference"
 chapter: true
-weight: 21
+weight: 22
 ---
 
 The full text of `.pi/skills/kwik-cli/SKILL.md` from the CLI repo, so the guidance

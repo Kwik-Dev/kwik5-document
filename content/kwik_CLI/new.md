@@ -1,7 +1,7 @@
 ---
 title: "Creating a project"
 chapter: true
-weight: 3
+weight: 4
 ---
 
 Run this **outside** the repo, in a scratch directory:

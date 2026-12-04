@@ -57,7 +57,10 @@ What `kwik new` does for you:
 
 ## Requirements
 
-- macOS (Windows/Linux are not supported yet)
+- macOS, or **Windows through WSL** — PowerShell and `cmd.exe` are not
+  supported terminals, and the Simulator to launch is the Windows one. Read
+  [Windows (WSL)]({{% relref "kwik_CLI/windows_wsl" %}}) before the first run.
+- Linux is not supported (there is no Simulator to drive)
 - Go 1.26+ (build only)
 - `git` and `curl` on PATH
 - Solar2D / Corona Simulator installed

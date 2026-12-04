@@ -1,7 +1,7 @@
 ---
 title: "Running a project"
 chapter: true
-weight: 16
+weight: 17
 ---
 
 ```bash
@@ -17,6 +17,11 @@ $K run MyBook ; echo "exit=$?"
 ```text
 "<simulator>" -no-console YES <path>/Solar2D/main.lua
 ```
+
+> On Windows the CLI runs inside WSL and drives the *Windows* Simulator; the
+> launch line, the path form and the flags differ there. Read
+> [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) before debugging a
+> Windows run.
 
 `-no-console YES` sends `print()` to stdout rather than a GUI window, so the
 output can be captured — which is the point of the log below.

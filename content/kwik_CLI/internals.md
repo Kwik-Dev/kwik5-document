@@ -1,7 +1,7 @@
 ---
 title: "Internals"
 chapter: true
-weight: 19
+weight: 20
 ---
 
 ## Architecture

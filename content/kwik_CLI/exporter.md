@@ -1,7 +1,7 @@
 ---
 title: "Photoshop exporter"
 chapter: true
-weight: 22
+weight: 23
 ---
 
 > **Status: implemented.** `kwik exporter` (SPEC.md §28), with the mailbox in

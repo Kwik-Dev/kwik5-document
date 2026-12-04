@@ -20,6 +20,10 @@ directory with environment variables:
 KWIK_VERSION=0.1.0 KWIK_INSTALL_DIR=$HOME/.local/bin sh install.sh
 ```
 
+On Windows, run this **inside WSL** and read
+[Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) first: it installs the Linux
+build, and the Simulator it has to drive is the Windows one.
+
 ## `go install`
 
 ```bash

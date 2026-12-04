@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 chapter: true
-weight: 18
+weight: 19
 ---
 
 ## Exit codes
@@ -88,7 +88,8 @@ does not find it exits 9 with
   script — repairing such a project needs the file removed by hand.
 - **Not implemented yet:** `--json` for `doctor` / `update`, `--yes` (no prompts
   exist), `--force` / `--no-skins` for `update`, `page remove` / `book remove` and
-  the book/page/layer **rename** commands, Windows and Linux support.
+  the book/page/layer **rename** commands, and WSL path translation (Windows is
+  usable from WSL — see [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})).
   (`kwik layer` — `list`, `add`, `set`, `remove` — is implemented:
   [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}),
   [Layer properties]({{% relref "/kwik_CLI/props" %}}),
@@ -99,7 +100,7 @@ does not find it exits 9 with
 | Platform | v1 |
 |---|---|
 | macOS (arm64/amd64) | primary, tested — Simulator at `/Applications/Corona/` |
-| Windows | the native installer only; paths/skins differ. Not exercised. |
+| Windows | **WSL only** — Linux CLI inside WSL launching the Windows Simulator; PowerShell and `cmd.exe` are not supported. Paths/skins differ. See [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}). |
 | Linux | not supported (no Simulator) |
 
 ## Non-goals (v1)

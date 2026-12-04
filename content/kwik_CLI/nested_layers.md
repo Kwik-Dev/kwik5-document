@@ -1,7 +1,7 @@
 ---
 title: "Nested layers"
 chapter: true
-weight: 5
+weight: 6
 ---
 
 > **Status: implemented.** SPEC.md §26, designed from the reference book's
