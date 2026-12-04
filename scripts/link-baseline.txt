@@ -119,4 +119,3 @@ content/tools/imagemagick.md: link goes nowhere: ../essentials/snowman/index.htm
 content/tutorial/lingualSample.md: link goes nowhere: ../get_started/tools/audacity.md
 content/tutorial/lingualSample.md: link goes nowhere: ../reference/ai/audio/_index.md
 content/tutorial/lingualSample.md: link goes nowhere: ../reference/ai/audio/espeak-ng.md
-content/tutorial/vscode_copilot.md: link goes nowhere: ../get_started/tools/vscode.md#run-terminal-command
