@@ -20,7 +20,7 @@ You can download the tutorial file from
   from  [kwik-sample-books](https://github.com/Kwik-Dev/kwik5-sample-books) in github repo
 
 
-this .psd is 768 x 1024 of Kwik4, so it should be enlarged 1920x1280, you may use Kwik ATN. See [get_started/screen_size_orientation](../get_started/screen_size_orientation)
+this .psd is 768 x 1024 of Kwik4, so it should be enlarged 1920x1280, you may use Kwik ATN. See [Photoshop/screen_size_orientation]({{% relref "/Photoshop/screen_size_orientation" %}})
 
 {{<img src="./img/2025-02-27-09-58-57.png" width="1600" class="popup-image">}}
 

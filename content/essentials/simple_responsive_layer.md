@@ -47,4 +47,4 @@ Save the layer properties!
 
 ---
 
-See  [Get Started > Screen Size Orientation](../get_started/screen_size_orientation). Review the canvas size of a PSD  to be viewed in Solar2D simulator with different device screens
+See  [Photoshop > Screen Size Orientation]({{% relref "/Photoshop/screen_size_orientation" %}}). Review the canvas size of a PSD  to be viewed in Solar2D simulator with different device screens

@@ -1,6 +1,8 @@
 ---
 title: PSD Screen Size Orientation
-weight: 2
+weight: 30
+aliases:
+  - "/get_started/screen_size_orientation/"
 ---
 
 
