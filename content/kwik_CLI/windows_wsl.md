@@ -78,6 +78,31 @@ Only a path found by **default discovery** is written into the manifest;
 the project's default. `kwik doctor` prints every candidate it tried when it finds
 nothing, which is the fastest way to see you are pointing at a snap install.
 
+## The exporter panel
+
+The same split applies to `kwik exporter`: Photoshop is a Windows program, so the
+CLI resolves its three prerequisites across the boundary rather than inside the
+distro.
+
+| | How it is answered from WSL |
+|---|---|
+| which Photoshop | the Windows installs under `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`, newest first (`--path` and `KWIK_PHOTOSHOP_PATH` still win) |
+| is it running | Windows' `tasklist`, not `pgrep` — `pgrep` cannot see a Windows process, and it *does* match a WSL command line that merely mentions the string, which reported Photoshop as running when it was not |
+| where the panel data is | `%APPDATA%` asked from `cmd.exe`, then converted with `wslpath -u`. Neither the variable nor the Windows profile name exists inside the distro |
+| starting it | `kwik exporter launch` runs the `.exe` through interop, from the drive root so it does not inherit a UNC working directory |
+
+```text
+$ kwik exporter status
+==> project .
+warn Photoshop is not running — /mnt/c/Program Files/Adobe/Adobe Photoshop 2027/Photoshop.exe
+warn exporter panel is not connected (no plugin heartbeat in .kwik/exporter)
+    open Photoshop and the Kwik Exporter panel (Window ▸ Extensions ▸ Kwik Exporter)
+```
+
+The mailbox itself never crosses the boundary: it is a directory inside the
+project (`<project>/.kwik/exporter/outbox|inbox`), which both sides read through
+the same `/mnt/c` path. See [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}).
+
 ## Where the project goes
 
 Keep projects under `/mnt/c/…`. The Simulator is a Windows process: it reads

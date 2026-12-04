@@ -67,7 +67,7 @@ kwik exporter publish [--images] [--code] [--thumbnails] [--wait <s>]
 kwik exporter code [--skip-scenes] [--wait <s>]
 kwik exporter images [--selection-only] [--wait <s>]
 kwik exporter result <id> [--json]
-kwik exporter launch [--path <Photoshop.app>]
+kwik exporter launch [--path <Photoshop.app>]      (a one-off: not remembered)
 kwik exporter serve [--port <n>] [--json]
 ```
 
@@ -131,6 +131,7 @@ The folder cannot be computed, only found: UXP stores plugin data at
 <PluginsStorage>/<HOST>/<app version>/<channel>/<plugin id>/PluginData
 # macOS    ~/Library/Application Support/Adobe/UXP/PluginsStorage
 # Windows  %APPDATA%\Adobe\UXP\PluginsStorage
+# WSL      the Windows one, above, seen through /mnt/c
 ```
 
 keyed by Photoshop version and install channel (`External` = Creative Cloud,
@@ -140,6 +141,23 @@ starts, the panel sees the file. `--storage` replaces the search root (an unusua
 install; also how the specs stay off the real tree), `--data-dir` names the
 `PluginData` folder outright. A tree with no version at all is **exit 12** with the
 hint to open the panel once, because guessing a version would only hide that.
+
+### On Windows, the panel is on the other side of WSL
+
+Photoshop is a Windows program, so on Windows the CLI is too — the Linux build
+inside WSL drives the Windows Photoshop (this page assumes that; the environment
+spec is [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})). Three things
+resolve across the boundary rather than inside the distro:
+
+| | How |
+| which Photoshop | the Windows installs under `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`, newest first |
+| whether it is running | Windows' `tasklist`, because `pgrep` cannot see it and *did* match a WSL command line that merely mentioned Photoshop |
+| where the panel data is | `%APPDATA%` asked from `cmd.exe`, then converted with `wslpath`. Neither the variable nor the profile name is available inside the distro |
+
+The mailbox itself needs none of this: it is a directory in the project, and
+`/mnt/c` projects are one tree to both sides. `kwik exporter launch` starts the
+Windows Photoshop through interop (from the drive root, so it does not inherit a
+UNC working directory it cannot use).
 
 Two properties, because they are the difference between a handshake and a foot-gun:
 
