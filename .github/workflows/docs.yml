@@ -8,8 +8,11 @@ name: docs
 
 on:
   pull_request:
+  # `develop` is the integration branch and `main` the released one, so both have
+  # to be built: a mistake caught on develop is caught before it is released, and
+  # main is what Kwik-Dev/kwik5-siteground pins in deploy/reference.lock.
   push:
-    branches: [main]
+    branches: [develop, main]
   workflow_dispatch:
 
 concurrency:
