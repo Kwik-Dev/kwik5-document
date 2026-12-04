@@ -150,6 +150,7 @@ spec is [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})). Three things
 resolve across the boundary rather than inside the distro:
 
 | | How |
+|---|---|
 | which Photoshop | the Windows installs under `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`, newest first |
 | whether it is running | Windows' `tasklist`, because `pgrep` cannot see it and *did* match a WSL command line that merely mentioned Photoshop |
 | where the panel data is | `%APPDATA%` asked from `cmd.exe`, then converted with `wslpath`. Neither the variable nor the profile name is available inside the distro |

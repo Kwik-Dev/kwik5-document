@@ -15,6 +15,7 @@ Simulator, where the project lives.
 ## The rules
 
 | | Use this | Do not use this |
+|---|---|---|
 | terminal | any WSL2 shell — bash, zsh | PowerShell, `cmd.exe`, a Windows Terminal profile that opens one of them |
 | CLI | the **Linux** build, installed inside WSL | a Windows `.exe` build of `kwik` |
 | Simulator | the **Windows** Solar2D / Corona Simulator (`Corona Simulator.exe`), launched from WSL | any **Linux** Solar2D — the snap `solar2d`, `/opt/Corona/Corona Simulator` |
