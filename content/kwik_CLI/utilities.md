@@ -126,7 +126,7 @@ SPEC.md §29 and `docs/ICONS.md` in `kwik5-CLI`. It turns one square artwork int
 `icon.psd`, every icon image for iOS / Android / launch / splash / desktop, and installs them.
 `check` is native (no Python); `new`/`render` need `pillow`, `numpy` and `psd-tools`. The PSD's reserved layer names (`background`, `icon`,
 `foreground`, `splash`) make it the source of truth, so `render` always agrees with Photoshop.
-See [App Icon Launch/Splash image]({{% relref "/get_started/app_icon_launch_splash" %}}) for the
+See [App Icon Launch/Splash image]({{% relref "/essentials/app_icon_launch_splash" %}}) for the
 size tables it automates, and [Commands]({{% relref "/kwik_CLI/commands" %}}) for the flags.
 
 ## Errors and flags

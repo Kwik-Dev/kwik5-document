@@ -1,6 +1,8 @@
 ---
 title: App Icon Launch/Splash image
-weight: 3
+weight: 20
+aliases:
+  - "/get_started/app_icon_launch_splash/"
 ---
 
 [Solar2D document: Building and Distribution

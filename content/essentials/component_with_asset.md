@@ -1,7 +1,9 @@
 ---
 title: "Component & Asset"
 chapter: true
-weight: 10
+weight: 30
+aliases:
+  - "/get_started/component_with_asset/"
 ---
 
 First of all, you need to put media files into each folder under App/book/assets. Use Finder(Mac) or File Explorer (Win), and copy&paste your pre-made files into them. The folder names under App/book/assets are fixed for kwik editor to use them, so don't change it.
