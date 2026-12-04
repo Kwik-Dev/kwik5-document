@@ -2,6 +2,11 @@
 title: "Workflow"
 chapter: true
 weight: 1
+cascade:
+  build:
+    render: never
+    list: never
+    publishResources: false
 ---
 
 Marketing Authoring/Developing Deploying

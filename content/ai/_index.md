@@ -1,6 +1,11 @@
 ---
 title: (TODO) Generative AI
 weight: 40
+cascade:
+  build:
+    render: never
+    list: never
+    publishResources: false
 ---
 
 Generative AI
