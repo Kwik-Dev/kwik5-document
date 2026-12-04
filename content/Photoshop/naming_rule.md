@@ -1,6 +1,8 @@
 ---
 title: PSD Naming Rule
-weight: 1
+weight: 20
+aliases:
+  - "/get_started/naming_rule/"
 ---
 
 Naming .psd file and layers in documents

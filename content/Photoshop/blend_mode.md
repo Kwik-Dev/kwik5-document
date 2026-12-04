@@ -1,6 +1,8 @@
 ---
 title: PSD blend mode
-weight: 1
+weight: 10
+aliases:
+  - "/get_started/blend_mode/"
 ---
 
 ## Blend Mode for Layers

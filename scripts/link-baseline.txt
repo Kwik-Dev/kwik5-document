@@ -7,8 +7,6 @@ content/ai/woflow_btree_unittest.md: link goes nowhere: introduction/kwik_editor
 content/dev/ai.md: link goes nowhere: ../ai/workflow_example
 content/dev/design/project_model/assets/_index.md: link goes nowhere: /bookstore/server/
 content/essentials/editor_scripts.md: link goes nowhere: get_started/step2_editor/#simulator-skin
-content/essentials/simple_responsive_layer.md: link goes nowhere: ../get_started/screen_size_orientation
-content/essentials/snowman.md: link goes nowhere: ../get_started/screen_size_orientation
 content/essentials/snowman.md: link goes nowhere: font
 content/essentials/video.md: link goes nowhere: kwik_editor/components/replacment
 content/get_started/_index.md: link goes nowhere: introduction/#configlua

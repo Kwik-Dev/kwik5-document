@@ -123,7 +123,7 @@ Solar2D
 
 - **Photoshop/book**
 
-  `portrait.psd` and `landscape.psd` in Photoshop/book are explained in [Get Started > PSD Screen Size Orientation]({{% ref "/get_started/screen_size_orientation/" %}} "PSD Screen Size Orientation")
+  `portrait.psd` and `landscape.psd` in Photoshop/book are explained in [Photoshop > PSD Screen Size Orientation]({{% ref "/Photoshop/screen_size_orientation/" %}} "PSD Screen Size Orientation")
 
 - **Photoshop/icon**
 
