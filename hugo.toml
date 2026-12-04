@@ -35,6 +35,10 @@ defaultContentLanguage = 'en'
     source = 'content'
     target = 'content'
     files = [
+      # Root-level files need their own patterns: `**/*.md` does not match
+      # `content/_index.md`, so the home page's body was never mounted and the
+      # manual's front page rendered as an empty article.
+      '*.md',
       '**/*.md', '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif',
       '**/*.svg', '**/*.psd', '**/*.json', '**/*.txt', '**/*.sh', '**/*.lua',
     ]

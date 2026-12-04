@@ -13,6 +13,23 @@ Kwik consists of two main tools: the Kwik exporter for Adobe Photoshop and the K
 > - [Solar2D](https://solar2d.com/) - 2D Game Engine
 >   - [Getting Started](https://docs.coronalabs.com/guide/programming/index.html)
 
+## Where to start, if you have not seen the site yet
+
+This manual is the reference: every page, every setting, in the order the software works. Two shorter
+places on the product site are the better first read, and they are newer than most of these pages:
+
+| page | what it is |
+| --- | --- |
+| [kwiksher.com/cloud-sandbox/](https://kwiksher.com/cloud-sandbox/) | the landing page — what Kwik is, the three ways to get page art (draw it, generate it on your own GPU, or rent one), the table that says which half is free, and what credits buy |
+| [kwiksher.com/cloud-sandbox/guides/](https://kwiksher.com/cloud-sandbox/guides/) | eleven pages written as steps rather than as reference: your machine → install → a first page → the cloud → the local backend → media specs → troubleshooting → the book's seal → new project and pages → agents → assets |
+
+Both are the **stage** build of the new site — the same content that will be served at `/cloud/` in
+production — and both sit behind the private beta's password (HTTP Basic auth, username `beta`). If you
+do not have a password yet, [the beta page](https://kwiksher.com/cloud-sandbox/beta-signup/) explains
+the one step to ask for one, and it opens without a password.
+
+Then come back here: this manual is what the guides point into when a step needs the whole story.
+
 ## **Kwik exporter** – UXP plugin for Adobe Photoshop
 
 With Kwik exporter, you select a folder containing your PSD files.
