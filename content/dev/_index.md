@@ -2,6 +2,11 @@
 title: "Dev memo"
 chapter: true
 weight: 200
+cascade:
+  build:
+    render: never
+    list: never
+    publishResources: false
 ---
 
 ## Xcode
