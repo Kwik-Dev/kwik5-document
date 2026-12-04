@@ -1,6 +1,8 @@
 ---
 title: Video Notes
-weight: 30
+weight: 100
+aliases:
+  - "/reference/video_notes/"
 ---
 
 ## Photoshop
