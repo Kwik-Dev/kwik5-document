@@ -1,7 +1,9 @@
 ---
 title: "Visual Studio Code"
 chapter: true
-weight: 5
+weight: 10
+aliases:
+  - "/introduction/vscode/"
 ---
 
 ## VS Code
