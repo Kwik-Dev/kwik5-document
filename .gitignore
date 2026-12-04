@@ -5,3 +5,7 @@ resources/_gen/
 
 # OS noise
 .DS_Store
+
+# Python bytecode (scripts/check-docs.py)
+__pycache__/
+*.pyc
