@@ -612,7 +612,7 @@ To set a layer for video replacement:
 
    {{<img src="./img/2024-11-22-18-54-57.png" width="400" class="popup-image">}}
 
-See more in [get_started/component_with_asset/]({{% ref "/get_started/component_with_asset/" %}} "component with asset")
+See more in [essentials/component_with_asset/]({{% ref "/essentials/component_with_asset/" %}} "component with asset")
 
 ---
 
