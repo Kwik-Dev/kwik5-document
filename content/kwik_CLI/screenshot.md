@@ -1,7 +1,7 @@
 ---
 title: "Screenshots"
 chapter: true
-weight: 12
+weight: 13
 ---
 
 > **Status: implemented.** `kwik screenshot` (`lua/commands/screenshot.lua`), an

@@ -1,7 +1,7 @@
 ---
 title: "Command actions"
 chapter: true
-weight: 8
+weight: 9
 ---
 
 > **Status: implemented.** `kwik command list|add|set|remove`

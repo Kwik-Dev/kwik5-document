@@ -1,7 +1,7 @@
 ---
 title: "Books and pages"
 chapter: true
-weight: 4
+weight: 5
 ---
 
 `kwik book` and `kwik page` replace the old `create_book.command` and

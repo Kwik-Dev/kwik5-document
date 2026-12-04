@@ -1,7 +1,7 @@
 ---
 title: "Utilities"
 chapter: true
-weight: 17
+weight: 18
 ---
 
 > **Status: implemented.** `kwik install`, `kwik font` and `kwik psd` (SPEC.md §27),

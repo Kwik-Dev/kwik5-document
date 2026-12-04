@@ -1,7 +1,7 @@
 ---
 title: "Asset library"
 chapter: true
-weight: 14
+weight: 15
 ---
 
 > **Status: implemented.** `kwik asset list|show|check|link|unlink|sync|html`

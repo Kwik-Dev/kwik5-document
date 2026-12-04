@@ -1,7 +1,7 @@
 ---
 title: "HTTP requests"
 chapter: true
-weight: 11
+weight: 12
 ---
 
 `kwik request` sends one HTTP request and prints the response. It is a thin,

@@ -1,7 +1,7 @@
 ---
 title: "Removing things"
 chapter: true
-weight: 9
+weight: 10
 ---
 
 ```text

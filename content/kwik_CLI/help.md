@@ -1,7 +1,7 @@
 ---
 title: "Syntax help"
 chapter: true
-weight: 15
+weight: 16
 ---
 
 > **Status: implemented.** `kwik help [topic]` (SPEC.md §24).

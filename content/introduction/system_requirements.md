@@ -21,6 +21,11 @@ Install Adobe photoshop and Solar2D
       - [Installing Solar2D — macOS](https://docs.coronalabs.com/guide/start/installMac/index.html)
       - [Installing Solar2D — Windows](https://docs.coronalabs.com/guide/start/installWin/index.html)
 
+    On Windows, install the **Windows** Simulator and drive it from a WSL
+    terminal — PowerShell and `cmd.exe` are not supported, and a Linux Simulator
+    inside WSL is not an option. See
+    [Windows (WSL)]({{% relref "kwik_CLI/windows_wsl" %}}).
+
     - [Building & Distribution](https://docs.coronalabs.com/guide/distribution/index.html) explains the following platform's dependencies
       - Apple
         - iOS

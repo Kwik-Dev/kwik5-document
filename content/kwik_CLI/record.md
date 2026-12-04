@@ -1,7 +1,7 @@
 ---
 title: "Recording"
 chapter: true
-weight: 13
+weight: 14
 ---
 
 > **Status: implemented and verified.** `kwik record` (SPEC.md §25), with the
