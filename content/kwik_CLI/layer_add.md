@@ -4,8 +4,6 @@ chapter: true
 weight: 6
 ---
 
-# Adding a layer
-
 > **Status: implemented.** `kwik layer list`, `add`, `set` and `remove` are done
 > (`lua/commands/layer.lua`, `test/specs/layer/`). Editing a layer's properties
 > afterwards is covered in [Layer properties]({{% relref "/kwik_CLI/props" %}});

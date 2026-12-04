@@ -3,7 +3,7 @@ title: (TODO)Editor Scripts
 weight: 50
 ---
 
-## startSolar2D
+## startSolar2D → `kwik run --editor`
 
 When editing in Kwik editor, you may change default scale 1 or 2 if you like to zoom it, and use Kwik Editor Landscape 2x skin in Solar2D simulator. The simulator uses 1180x1920 for kwik editing
 
@@ -44,7 +44,8 @@ skin2x
 
 ## toggle_mode
 
-The usage is toggle_mode.command debug|dev|prod, and main.lua's env.mode and config.lua's scale value are toggled
+The usage is `kwik run --mode debug|dev|prod`, and `main.lua`'s `env.mode` and
+`config.lua`'s `scale` value are toggled together:
 
 -   debug
     mode="debug"
@@ -56,6 +57,15 @@ The usage is toggle_mode.command debug|dev|prod, and main.lua's env.mode and con
 - prod
     mode="production"
     scale="letterbox"
+
+```bash
+kwik run --mode prod     # production + letterbox
+kwik run --mode dev --editor   # development + adaptive, in the editor
+```
+
+See [Running a project > `--mode`]({{% relref "/kwik_CLI/run#--mode" %}}) for the
+refusals (a `main.lua` or `config.lua` the flag cannot patch is exit 3) and why
+the pair is written together or not at all.
 
 ---
 
@@ -89,13 +99,19 @@ NOTO_FILES=(
 
 ---
 
-## create_book
+## create_book → `kwik book new`
 
-Usage: create_book.bat [dst] [book] [pages]
+Usage: `kwik book new [book] [pages…]`
 
+```bash
+kwik book new MyStory
+kwik book new MyStory page1 page2 page3
 ```
-./create_book.command Solar2D MyStory
-./create_book.command Solar2D MyStory "page1 page2 page3"
-```
 
-[introduction/kwik_editor/#windows-create_bookbat](../introduction/kwik_editor/#windows-create_bookbat)
+The old `create_book.command` (Mac) / `create_book.bat` (Win) took a `destination`
+first (`Solar2D`); `kwik` works on the project, so there is no destination argument.
+`create_book_class.command` is `kwik page add <book> <page> --layer <file> --class <name>`.
+
+[Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — the full verb list and what gets created.
+
+[introduction/kwik_editor → New Project Manually]({{% relref "/introduction/kwik_editor#new-project-manually" %}})

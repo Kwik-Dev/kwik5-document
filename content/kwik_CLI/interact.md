@@ -4,8 +4,6 @@ chapter: true
 weight: 10
 ---
 
-# Interaction dispatch
-
 > **Status: implemented.** `kwik interact` and `kwik request`
 > (`lua/commands/interact.lua`, `lua/commands/request.lua`, `lua/lib/http.lua`,
 > `host/http.go`), with `interact_test.go`, `host/http_test.go` and the

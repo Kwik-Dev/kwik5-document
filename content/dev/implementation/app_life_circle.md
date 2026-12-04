@@ -4,8 +4,6 @@ chapter: true
 weight: 10
 ---
 
-# App Life Circle
-
 controller/
 - Application.lua
 

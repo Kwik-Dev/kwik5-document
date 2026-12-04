@@ -11,14 +11,17 @@ weight: 2
 ## Kwik Tools Overview
 
 - **Kwik Exporter extension for Photoshop**
-
-  Open from: Plugin > Kwik Exporter
+  
+  1. Open the Kwik Exporter extension from: Plugin > Kwik Exporter
+  2. Project Settings: {path to a kwik project}/kwik5-project-template
+  3. Photoshop Files Open: {path to a kwik project}/Photoshop/book
 
   <img src="./img/2026-10-27-16-23-33.png" width="1600" class="popup-image">
 
 - **Solar2D Simulator with Kwik Editor**
 
-  Open from: Window > View As > Kwik Editor Landscape
+  1. Solar2D Open Project: {path to a kwik project}/Solar2D/main.lua
+  2. Skin Open from Window > View As > Kwik Editor Landscape
 
   <img src="./img/2026-10-27-16-25-36.png" width="1600" class="popup-image">
 
@@ -53,19 +56,18 @@ Kwik -.-> images
 Kwik -.-> src
 ```
 
-- [kwik5 project template](https://github.com/kwiksher/kwik5-project-template/releases)
+- [kwik5 project template](https://github.com/Kwik-Dev/kwik5-project-template/releases)
 
   You can scaffold a project template using the Kwik exporter. See [introduction/#step-2--using-the-kwik-exporter-in-photoshop](introduction/#step-2--using-the-kwik-exporter-in-photoshop)
 
   | Name | Description | Path | Note |
   |:------|:------|:------|:------|
-  | kwik exporter | Photoshop extension | UXP/com.kwiksher.kwik5.exporter-ps_PS.ccx | **Double-click .ccx** to install in Photoshop |
   | psd files | Photoshop files in a folder | Photoshop/book/landscape.psd<br>Photoshop/book/portrait.psd | Open .psd files from the **Kwik Exporter extension panel** |
   | Solar2D project | Solar2D project for Kwik framework | Solar2D | Open main.lua in Solar2D folder with **Solar2D Simulator** |
 
 - **Folder structure in the kwik5 project template:**
 
-  <img src="./img/2025-01-19-13-02-32.png" width="300" class="popup-image">
+  <img src="./img/2026-11-29-16-18-14.png" width="300" class="popup-image">
 
 -----
 
@@ -73,7 +75,7 @@ Kwik -.-> src
 
 The Photoshop plugin `com.kwiksher.kwik5.exporter_PS.ccx` is available in the release tab. Please download it:
 
-- https://github.com/kwiksher/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
+- https://github.com/Kwik-Dev/kwik5-project-template/releases/latest/download/com.kwiksher.kwik5.exporter_PS.ccx
 
 >[!TIP] For developers:
 >Use the **`kwik` CLI** to set up `lua_modules/kwiksher/kwik` etc. — `kwik install <project>`

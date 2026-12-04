@@ -77,7 +77,12 @@ Step1 and Step2 are described in [the chapter top page](../introduction/index)
 
     #### Windows
 
-      The root folder opens in File Explorer; double-click **startStar2D.bat** to run the Solar2D simulator.
+      The root folder opens in File Explorer; open a terminal there and run
+      **`kwik run`** to launch the Solar2D simulator.
+
+      ```bat
+      kwik run
+      ```
 
       > On Windows, the Kwik exporter (UXP extension) cannot open Solar2D.exe automatically.
 

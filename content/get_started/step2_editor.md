@@ -37,32 +37,13 @@ You can manually open Solar2D simulator with Solar2D/main.lua usually when not u
       },
     ```
 
- - #### startSolar2D scripts
+ - #### kwik run
 
-      https://github.com/kwiksher/kwik5-project-template/tree/develop/Scripts
-
-      you find startSolar2D.command for mac, and startSolar2D.bat for win in the develop branch of Scripts folder, it is set with the following env variables to run the simulator
-
-      ```bash
-      MAIN_DIR="Solar2D"
-      MAIN_FILE="$MAIN_DIR/main.lua"
-      SIMULATOR_BIN="/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator"
-      ...
-      ...
-      (cd "$MAIN_DIR" && "$SIMULATOR_BIN" -no-console YES -skin "$SKIN" main.lua > "../$LOG" 2>&1 &)
-      ```
-
-      {{<img src="./img/2026-03-22-10-27-17.png" width="600" class="popup-image">}}
-
-     for instance, you can run it in mac like this, this will open the simulator with 1x skin, if you omit --singleton means, if another simulator is already running, it will be killed and then starting a new simulator.
+     `startSolar2D.command` / `startSolar2D.bat` are gone; `kwik run` launches the same Simulator. `--singleton` stops any Simulator already running before starting this one; without it, a second Simulator simply opens alongside the first.
 
       ```
       kwik run --editor --scale 1x --singleton
       ```
-
-
-  > [!INFO]
-  > vscode copilot can run Solar2D simulator with the above command, and the copilot gets the output of error message if happens
 
 ### Simulator Skin
 
@@ -191,19 +172,20 @@ end
 
 ```
 
-You can use toogle_mode.command for mac, and toogle_mode.bat for win in [kwik5-project-template' s develop branch, Scripts folder](https://github.com/kwiksher/kwik5-project-template/tree/develop/Scripts)
-
+`kwik run --mode` sets both halves of the pair, as `toogle_mode.command` (mac) and
+`toogle_mode.bat` (win) did: `env.mode` in `Solar2D/main.lua` **and** the content
+`scale` in `Solar2D/config.lua`. See [Running a project]({{% relref "/kwik_CLI/run#--mode" %}}).
 
  - Set env.mode=production and scale=letterbox
 
     ```
-    kwik run
+    kwik run --mode prod
     ```
 
 - Set env.mode=development and scale=adaptive
 
     ```
-    kwik run --editor
+    kwik run --mode dev --editor
     ```
 
     {{<img src="./img/2026-03-22-10-59-33.png" width="600" class="popup-image">}}

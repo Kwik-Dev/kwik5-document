@@ -4,8 +4,6 @@ chapter: true
 weight: 18
 ---
 
-# Troubleshooting
-
 ## Exit codes
 
 | Code | Meaning |
@@ -40,7 +38,7 @@ Worth trying on purpose — a broken template script is *diagnosed* rather than
 reported as a network error:
 
 ```bash
-$K new Broken --template https://github.com/kwiksher/kwik5-project-template.git \
+$K new Broken --template https://github.com/Kwik-Dev/kwik5-project-template.git \
               --branch 20260513-1931
 ```
 
@@ -56,7 +54,7 @@ $K new Broken --template https://github.com/kwiksher/kwik5-project-template.git 
   "project": "MyBook",
   "createdAt": "2026-09-28T19:45:00Z",
   "updatedAt": "2026-09-28T19:45:00Z",
-  "template": { "repo": "kwiksher/kwik5-project-template", "ref": "develop", "commit": "49c3676e" },
+  "template": { "repo": "Kwik-Dev/kwik5-project-template", "ref": "develop", "commit": "49c3676e" },
   "plugin":   { "tag": "20260518-1743" },
   "exporter": { "file": "UXP/com.kwiksher.kwik5.exporter_PS.ccx" },
   "solar2d":  { "path": "/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator",

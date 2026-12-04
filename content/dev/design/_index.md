@@ -4,8 +4,6 @@ chapter: true
 weight: 10
 ---
 
-# Design
-
 Project model
 
 - robotlegs

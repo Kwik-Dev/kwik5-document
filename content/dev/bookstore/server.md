@@ -3,8 +3,6 @@ title: Book Server
 weight: 3
 ---
 
-# Book Server
-
 ## Preparation
 
 After published your Book's projects, you can use compress_assets/main.lua

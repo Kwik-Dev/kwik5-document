@@ -4,7 +4,5 @@ chapter: true
 weight: 100
 ---
 
-# Reference
-
 ---
 

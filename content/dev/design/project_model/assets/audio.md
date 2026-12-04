@@ -4,7 +4,7 @@ chapter: true
 weight: 14
 ---
 
-# Audio asset
+Audio asset
 
 ## long
 

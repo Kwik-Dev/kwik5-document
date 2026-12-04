@@ -4,8 +4,6 @@ chapter: true
 weight: 20
 ---
 
-# Agent skill
-
 > **Status: implemented.** The skill lives in the CLI repo at
 > `.pi/skills/kwik-cli/` — `SKILL.md` plus `install-skill.sh`.
 
@@ -120,7 +118,7 @@ kwik record clip.mp4 --seconds 5
 Separate from the skill, the binary installs with:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kwiksher/kwik5-CLI/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
 # or: KWIK_VERSION=0.1.0 KWIK_INSTALL_DIR=$HOME/.local/bin sh install.sh
 # from a checkout: go build -o kwik ./cmd/kwik
 ```

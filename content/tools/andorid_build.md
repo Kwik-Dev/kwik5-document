@@ -36,28 +36,14 @@ adb logcat | grep "Corona  :"
 
   "C:\Program Files\Corona Labs\Corona\Corona Simulator.exe" /skin="iPhone X" /no-console "C:\path\to\your\project\main.lua"
 
-  startSolar2D.bat
+  The exporter's `startSolar2D.bat` is gone; `kwik run` is what replaced it, and it does the
+  three things that batch file did by hand — kill a running Simulator (`--singleton`), pick the
+  skin (`--skin`), and keep the console output (`-no-console YES`, into the log):
 
   ```bat
-  @echo off
-  set APP_NAME=Corona Simulator.exe
-  set APP_FOLDER=C:\Program Files (x86)\Corona Labs\Corona\
-  cd %APP_FOLDER%
-  rem /f first word
-  for /f %%i in ('tasklist 2^>^&1') do (
-      if /i %%i==Corona (
-          taskkill /im "Corona Simulator.exe" /f
-          taskkill /im "Corona.Console.exe" /f
-          goto ENDLOOP;
-      )
-  )
-  :ENDLOOP
-  {{^closeCorona}}
-  {{#tmp}}
-  start  "" "{{corona}}" "{{projPath}}\temp\main.lua"
-  {{/tmp}}
-  {{^tmp}}
-  start  "" "{{corona}}" "{{projPath}}\build4\main.lua"
-  {{/tmp}}
-  {{/closeCorona}}
+  kwik run --editor --singleton --skin iPhoneX
   ```
+
+  `--singleton` is the `taskkill` loop, `--skin` is the templated skin, and the output goes to
+  `<project>/.kwik/logs/simulator.log` instead of a console window. `--singleton` belongs to the
+  editor workflow (`--editor`, or `--scale`, which implies it), so it is not a bare-run flag.

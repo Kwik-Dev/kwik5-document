@@ -4,14 +4,12 @@ chapter: true
 weight: 1
 ---
 
-# Installing kwik
-
 Three ways to get the `kwik` binary. A released binary needs no Go toolchain.
 
 ## Released binary
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kwiksher/kwik5-CLI/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
 ```
 
 `install.sh` detects the host (`uname`) and downloads
@@ -25,7 +23,7 @@ KWIK_VERSION=0.1.0 KWIK_INSTALL_DIR=$HOME/.local/bin sh install.sh
 ## `go install`
 
 ```bash
-go install github.com/kwiksher/kwik5-CLI/cmd/kwik@latest
+go install github.com/Kwik-Dev/kwik5-CLI/cmd/kwik@latest
 ```
 
 ## From a checkout

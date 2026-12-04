@@ -4,8 +4,6 @@ chapter: true
 weight: 22
 ---
 
-# Photoshop exporter
-
 > **Status: implemented.** `kwik exporter` (SPEC.md §28), with the mailbox in
 > `lua/lib/exporter.lua` and the host bindings in `host/exporter.go`.
 

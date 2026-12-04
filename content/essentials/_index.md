@@ -35,7 +35,7 @@ For production
   - [ ] Privacy Policy
   - [ ] Release note
     - [ ]  Copyright Notice
-    - [ ]  https://github.com/kwiksher/kwik5-project-template/blob/develop/Solar2D/README.md
+    - [ ]  https://github.com/Kwik-Dev/kwik5-project-template/blob/develop/Solar2D/README.md
     -  https://github.com/coronalabs/corona/blob/master/sdk/dmg/Corona3rdPartyLicenses.txt
        -  https://github.com/coronalabs/corona/blob/master/sdk/dmg/Corona3rdPartyLicensesForAndroid.txt
        -  https://github.com/coronalabs/corona/blob/master/sdk/dmg/Corona3rdPartyLicensesForiOS.txt

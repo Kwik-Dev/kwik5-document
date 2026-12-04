@@ -4,8 +4,6 @@ chapter: true
 weight: 16
 ---
 
-# Running a project
-
 ```bash
 $K doctor MyBook ; echo "exit=$?"        # all ok, exit 0
 $K update MyBook --dry-run               # show the plan, write nothing, exit 0
@@ -85,6 +83,7 @@ Before launching, `run` checks in order:
 --solar2d <path>   --console   --follow   --log-file <path>
 --editor   --scale <1x|2x>   --skin <name>   --singleton
 --refresh <on|off>   --open-log   --no-activate   --http-server
+--mode <debug|dev|prod>
 ```
 
 ## Editor mode (`--editor`)
@@ -147,6 +146,47 @@ assignment (exit 3) rather than launching with a silently unreachable endpoint.
 The template's `Solar2D/main.lua` has exactly one `scale = N`, so the "first
 match" semantics of the script are unambiguous in practice. A project whose
 `main.lua` has none fails with a clear message instead of silently doing nothing.
+
+### `--mode`
+
+The template's `Scripts/toggle_mode.command` (mac) and `toogle_mode.bat` (win)
+flipped a book between development and production by editing **two files**, and
+the pair has to move together — a production book at the adaptive content scale
+is not a production layout, and an adaptive one inside the letterbox is not a
+development one. `--mode` is that pair, as one flag:
+
+| `--mode` | `env.mode` in `Solar2D/main.lua` | `scale` in `Solar2D/config.lua` |
+| --- | --- | --- |
+| `debug` | `debug` | `adaptive` |
+| `dev` | `development` | `adaptive` |
+| `prod` | `production` | `letterbox` |
+
+```bash
+$K run MyBook --mode prod            # env.mode="production" + config.lua scale="letterbox"
+$K run MyBook --mode dev --editor    # back to development, adaptive, in the editor
+$K run MyBook --mode prod --follow   # look at the production build, streamed
+```
+
+The long names are accepted too (`--mode production`, `--mode development`),
+because those are what `env.mode` actually contains.
+
+Four things to know:
+
+- **It is two files, or neither.** Both are read and validated before either is
+  written, so a project whose `config.lua` has no `scale = "…"` keeps the
+  `main.lua` it had (exit 3) rather than landing in half a mode.
+- **It is line-anchored.** Only a line that *begins* with the field changes, so
+  the template's commented-out alternatives (`-- env.mode = "production"`, `--
+  scale = "letterbox"`) are left alone. A file with no such line, or with more
+  than one, is refused — which one is in force would otherwise be a guess.
+- **It is idempotent.** Running the same mode twice writes nothing, so a bare
+  `kwik run --mode dev` in a script does not dirty the tree every time.
+- **It edits tracked files**, so `git status` will show `Solar2D/main.lua` and
+  `Solar2D/config.lua`. That is the point: the mode is a property of the book,
+  committed with it, not a flag the Simulator carries.
+
+A misspelled mode is a usage error (exit 1) and is rejected before anything is
+written.
 
 ## Running the specs
 

@@ -8,6 +8,11 @@ Nine workflow files in five repositories. Most are one job; the plugin's and `pl
 matrix of them. Two rules shape all of them: a repository runs the build it can prove on the runner it
 can prove it on, and a workflow publishes only what its own repository built.
 
+The fork is the one repository in this chapter that is not tabulated. `guaardvark` runs upstream's
+workflows plus its own (`ci.yml`, `cla.yml`, `codeql.yml`, `inbound-guard.yml`, `release.yml`), and none
+of them publishes anything `kwik install` resolves — nothing downstream depends on them, and they are
+documented where the project keeps its documentation, not here.
+
 | workflow | repository | trigger | runner | result |
 |---|---|---|---|---|
 | `ci.yml` | `kwik5-CLI` | every push, every PR | `macos-latest` | build + vet + both suites |

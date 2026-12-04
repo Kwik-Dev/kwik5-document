@@ -3,8 +3,6 @@ title: Bookstore
 weight: 20
 ---
 
-# Bookstore
-
 TODO
 
 - [ ] library.psd, dialog.psd, textLabels.psd page_custscene.psd

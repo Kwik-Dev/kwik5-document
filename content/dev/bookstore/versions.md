@@ -3,8 +3,6 @@ title: Book Versions
 weight: 8
 ---
 
-# Book Versions
-
 It is a feature to download a different language version of a book. A user pays for a book and choose to download a book with his/her language
 
 Modified sample project is here.

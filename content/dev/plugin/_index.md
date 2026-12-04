@@ -10,11 +10,11 @@ The following plugins are built for iOS/macOs by kwiksher
 
 - plugin_movie
 
-  https://github.com/kwiksher/plugin_movie
+  https://github.com/Kwik-Dev/plugin_movie
 
 - plugin_gfxe
 
-  https://github.com/kwiksher/Solar2D-Graphics-Extensions
+  https://github.com/Kwik-Dev/Solar2D-Graphics-Extensions
 
 ----
 
