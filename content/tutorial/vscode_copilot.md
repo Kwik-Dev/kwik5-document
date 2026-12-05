@@ -1,6 +1,6 @@
 ---
 title: Github Copilot
-weight: 3
+weight: 40
 ---
 
 https://www.youtube.com/watch?v=IP_zm1EWiP8
