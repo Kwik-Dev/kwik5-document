@@ -3,9 +3,27 @@ title: Samples and Tutorials
 weight: 3
 ---
 
-- [ ] TODO Page:audio, group, ...
-- [ ] TODO copy&pate page/component/action
+## Generating assets
 
+Four worked examples, each built on the public reference book
+[`biscuit-comes-home`](https://github.com/Kwik-Dev/biscuit-comes-home) — so every prompt, path and number
+in them can be opened and checked, and none of them has to be generated to be followed. Each page states
+what is **Available** and what is only **decided, not built**; that label is part of the content, not a
+disclaimer.
+
+- [One script, every asset]({{% relref "/tutorial/generate_pipeline" %}}) — where all of it comes from:
+  one Fountain script plus one video-direction YAML, and the models, PSDs, Lua and request bodies
+  derived from them.
+- [Generate: an image]({{% relref "/tutorial/generate_image" %}}) — one page plate, from the technical
+  model to a 2776 × 1440 bleed that is a crop of one enlargement, not a stretch.
+- [Generate: a video clip]({{% relref "/tutorial/generate_video" %}}) — two render profiles that must not
+  be reconciled, a chroma take with its probe, and the Ogg Theora the runtime can actually decode.
+- [Generate: sound effects]({{% relref "/tutorial/generate_sfx" %}}) — the short honest page: SFX are a
+  file you supply; narration is the audio path that exists.
+- [Generate: a Cast LoRA]({{% relref "/tutorial/generate_lora" %}}) — a subject id, a trigger word kept out
+  of the prompt, and the dataset behind them.
+
+Still to write up: page audio, groups, copying a page or component.
 
 ## Samples
 
