@@ -1,205 +1,154 @@
 ---
-title: (TODO)Solar2D Build For Device
+title: Build for a Device
 weight: 40
 ---
 
-Solar2D Build For Device
+A Simulator run (`kwik run .`) and a device build are not the same project. The Simulator loads your
+Lua from disk; a build packs every script into one `resource.corona-archive` with the directory
+flattened into the file name, and Solar2D's packager **compiles every file whose name ends in
+`.lua`** before it copies anything.
 
-Kwik generates lua files for Solar2D. Please read this guide about building & distribution with Solar2D
+That last sentence is why a project that runs perfectly in the Simulator can stop at the first file
+of the plugin. Two of the plugin's trees are not Lua — they are Mustache templates and 5.1 bytecode,
+both named `*.lua` — and nothing in `build.settings` can keep them out of the compiler's walk.
 
-- https://docs.coronalabs.com/guide/index.html#building-and-distribution
+## What changes on a device
+
+| | Simulator (`kwik run`) | device build |
+|---|---|---|
+| Lua source | files on disk, `require` resolves through `package.path` | one packed archive, `require(name)` looks for `name.lu` with the path flattened (`lua_modules/kwiksher/kwik.lua` → `lua_modules.kwiksher.kwik.lu`) |
+| editor | Kwik editor and skins available | `env.mode = "production"`: no editor, no editor chrome |
+| `print` | the Simulator console and `.kwik/logs/simulator.log` | the device log, as `NSLog` (see below) |
+| screen capture | `display.captureScreen` / `kwik screenshot` | native views are **not** captured; use an OS-level screenshot |
+
+## Before you press Build: hide the plugin's two non-Lua trees
+
+Solar2D's packager compiles the whole project first, and the **only** name it skips is one that starts
+with a dot. `excludeFiles` does not help: it becomes `rsync --exclude` flags in the copy step, which
+runs *after* the compile — it decides what lands in the bundle, not what gets compiled.
+
+So both trees are renamed to dot-names for the duration of a build. The reference implementation is
+`Scripts/device_build.sh` in [kwik-dev-journey](https://github.com/Kwik-Dev/kwik-dev-journey):
+
+```bash
+Scripts/device_build.sh status      # HIDDEN / VISIBLE ("a build will fail here") / ABSENT
+Scripts/device_build.sh prepare     # hide, then press Build in the Simulator
+Scripts/device_build.sh restore     # put them back (before authoring or committing)
+```
+
+Without the script — a project from `kwik new` does not carry it yet — the same three moves are:
+
+```bash
+cd Solar2D/lua_modules/kwiksher
+mv resources/template resources/.template          # Mustache templates named *.lua (the fatal one)
+mv kwik.bytecode.bak .kwik.bytecode.bak            # 5.1 bytecode named *.lua, if present — dead weight
+#   … Build → iOS / Build → Android in the Simulator …
+mv resources/.template resources/template
+mv .kwik.bytecode.bak kwik.bytecode.bak            # note the dot: .kwik.bytecode.bak
+```
+
+Notes that save a build:
+
+* `kwik install` and `kwik update` put the trees back, so run `prepare` again after any plugin update.
+  `status` is the check, and `prepare`/`restore` are idempotent — running one twice says
+  `already hidden` / `already in place`.
+* A Simulator run with `env.mode = "production"` hides `resources/template` by itself (`env.lua`'s
+  `setPlugin`) — that is why the tree is often already hidden when you start.
+* `build.settings` should still list the hidden names, so a hidden tree cannot reach the bundle either:
+
+  ```lua
+  excludeFiles = {
+      all = { …,
+              "lua_modules/kwiksher/resources/template/**",
+              "lua_modules/kwiksher/resources/.template",
+              "lua_modules/kwiksher/.kwik.bytecode.bak"},
+  }
+  ```
+
+  `**` and not `*`: a single `*` does not cross a separator in the `rsync` pattern this becomes, and
+  every template is at least one directory down.
+
+## The project's own switches
+
+| where | what |
+|---|---|
+| `Solar2D/main.lua` | `env.mode = "production"` — no editor; `env.target = "stage" \| "prod"` — which API and media host the app talks to |
+| `Solar2D/config.lua` | `scale = "letterbox"` for a device build (an adaptive stage is a desktop-Simulator convenience) |
+| `Solar2D/build.settings` | `iphone.plist.CFBundleDisplayName` / `CFBundleName` are `"MyApp"` in the template; the bundle id is set in the Build dialog and must match your store listing; `android.usesPermissions` ships with `INTERNET` **commented out** — uncomment it, or every catalog fetch and download fails on Android |
+| icons | `kwik icon check` then `kwik icon install` (iOS rejects an icon with an alpha channel) |
+
+Orientations in the template are `portrait`, `landscapeLeft`, `landscapeRight`;
+`portraitUpsideDown` is deliberately absent.
+
+## Authoring while the tree is hidden
+
+The `kwik` CLI reads `lua_modules/kwiksher/resources/template` for `kwik page|layer|command|book …`.
+While the tree is hidden those commands fail with a missing template — so `restore` before authoring,
+or `restore` before committing and re-`prepare` before the next build.
+
+A CLI that reads **both** names (`.template` as well as `template`) removes that hazard; it is
+[kwik5-CLI#34](https://github.com/Kwik-Dev/kwik5-CLI/issues/34). Until you run a release carrying it,
+treat `restore` as the first step of any authoring session.
+
+## Reading the device log
+
+`print` on a device is `NSLog`, so everything the app prints is in the unified log — Console.app's
+device view shows it, and so does:
+
+```bash
+uvx --from pymobiledevice3 pymobiledevice3 syslog live --udid <UDID> | grep -F '[journey]'
+```
+
+`xcrun devicectl device process launch --console` shows only what the Lua loader writes to
+`io.stderr` — never a `print` — so an "empty" console there does not mean the app is silent. The log
+is the support tool: it is where a failed request, a rejected download or a refused bundle states its
+reason.
+
+## Checklist
+
+- [ ] `kwik install` has run since the last plugin release, and `Scripts/device_build.sh status` says
+      the trees are handled
+- [ ] trees hidden (`prepare` or the `mv` pair) — **then** press Build
+- [ ] `env.mode`, `env.target`, `config.lua scale`
+- [ ] `build.settings`: display name, bundle id (in the Build dialog), Android `INTERNET` if Android
+- [ ] `kwik icon check && kwik icon install`
+- [ ] after installing: read the device log once before handing the build to anyone
+- [ ] `restore` the trees, and commit
+
+## When it breaks
+
+| symptom | cause / fix |
+|---|---|
+| the build stops on `lua_modules/kwiksher/resources/template/pageX.lua` | the tree is visible: a Mustache file is being compiled. `prepare` (or the `mv` pair), then Build |
+| the build stops on `kwik.bytecode.bak/…lua` | the bytecode tree is visible. Hide it too — nothing reads it |
+| the app launches but dies with `module 'kwiksher.kwik' not found` | a device bundle flattens module names; `require("kwiksher.kwik")` asks the archive for `kwiksher.kwik.lu`. The project's `env.lua` installs the loader that retries `lua_modules.<name>`; a module whose name does not match its flattened path is still unreachable |
+| the app runs but the plugin does nothing | the bundle was built with the trees hidden and then the hidden copies were *shipped*: check the `excludeFiles` entries above |
+| `kwik page add` / `layer add` says a template is missing | the tree is hidden. `restore` first — or use a CLI carrying kwik5-CLI#34 |
+| Console.app shows nothing from the app | `print` is `NSLog`: filter on the app process, not on `stdout`. `devicectl … --console` will not show it |
+| icons are rejected by App Store Connect | `kwik icon check` — an iOS icon must have no alpha channel |
+
+The measured long form of every trap above — with the exact messages and the Solar2D source
+reference for the compile walk — is
+[`kwik-dev-journey/docs/KNOWN-ISSUES.md` §30, §31 and §35](https://github.com/Kwik-Dev/kwik-dev-journey/blob/main/docs/KNOWN-ISSUES.md).
+
+## Solar2D: building and distribution
+
+Kwik writes Lua for Solar2D and generates `build.settings` / `config.lua`; everything below is
+Solar2D's own guide, and it is the authority for signing, provisioning and store submission.
 
 |||
 |:--|--:|
-|[Project Build Settings](https://docs.coronalabs.com/guide/distribution/buildSettings/index.html)|Kwik outputs build.settings & config.lua, you may customize them better|
-|[Generating Live Builds](https://docs.coronalabs.com/guide/distribution/liveBuild/index.html)|Please follow the instruction to load your app into devices|
-|[Provisioning and Building-iOS](https://docs.coronalabs.com/guide/distribution/iOSBuild/index.html)|Please follow the instruction to load your app into devices|
-|[Signing and Building-Android](https://docs.coronalabs.com/guide/distribution/androidBuild/index.html)|Please follow the instruction to load your app into devices|
-|[Signing and Building-Kindle Fire](https://docs.coronalabs.com/guide/distribution/kindleBuild/index.html)|Please follow the instruction to load your app into devices|
-|[Creating macOS Desktop Apps](https://docs.coronalabs.com/guide/distribution/macOSBuild/index.html)|Kwik does not output settings, you need to edit the setting file|
-|[Creating Win32 Desktop Apps](https://docs.coronalabs.com/guide/distribution/win32Build/index.html)|Kwik does not output settings, you need to edit the setting file|
-|[Advanced Build Settings](https://docs.coronalabs.com/guide/distribution/advancedSettings/index.html)|Kwik does not include these setting, you may edit the setting file to include them|
-|[Apple TV / tvOS](https://docs.coronalabs.com/guide/distribution/tvos/index.html)|Kwik does not output settings, you need to edit the setting file|
-|[Building Launch Screens-iOS](https://docs.coronalabs.com/guide/distribution/launchFile/index.html)|Kwik does not output the setting|
-|[App Localization-iOS](https://docs.coronalabs.com/guide/distribution/localization/index.html)|Kwik does not output the setting|
-
-About iOS11 and Solar2D updates
-* https://kwiksher.com/doc/tutorials/kwik/publish/ios11_corona_updates.html
-
-
----
-Here is the overview description and the advanced tips from Hayzie's blog
-
-## Android
-
-In this tutorial, Kwik user Aaron Terry teaches how to create a release key and publish apps to Google Play Store. Thanks Aaron!
-
-https://youtu.be/MLGyak4qZl8
-
-
-## Amazon
-
-In this tutorial, Kwik user Aaron Terry teaches how to publish apps to Amazon Store. Thanks Aaron!
-
-https://youtu.be/CBhUrRyMsJs
-
-
-## Apple
-
-How to submit your app to Apple store?
-
-### Quick Hints
-
-Make sure you have the latest versions of Xcode, Solar2D and Kwik
-No spaces in your development folder names. (Including parent folders all the way down to the root of the hard drive.)
-
-### 1. Certificates
-
-provisioning profiles and building process
-
-Follow this tutorial from Solar2D: Provisioning and Building — iOS
-
-* http://docs.coronalabs.com/guide/distribution/iOSBuild/index.html#TOC
-
-There is a tutorial video on the process: Building for iOS Devices
-
-* http://youtu.be/vueupVlsBPs
-
-### 2. Setup Your app
-
-Log into developer.apple.com and go to “iTunes connect” and “Manage Your Apps” and set up your app. You should have all the necessary information by this time to set up the app correctly. You’ll need to keep the mobile provisioning identifier handy… what ever you decided to use.
-
-e.g. com.name.silly_app
-
-Once you enter all the information about your app and submit, the app will be in the “Preparing to Upload” state.
-Before you build your app from the simulator you MUST click on the “Ready to Upload” button/link. Which you’ll find by clicking into the app you just setup in iTunes Connect.
-
-### 3. Build
-
-Make sure you have your app done and have created icons and default screen (if needed) – the Project Properties window in Kwik helps you to do that. Then, in the Simulator, go to File->Build (you have learned about it above).
-
-Once the build is complete, which creates the .zip that the Application Loader needs, it should prompt the next step for uploading to iTunes Connect. Just follow the prompts and you will be done.
-
----
-### ADVANCED TIPS
-
-One of our user, known in the forums as Hayzie, was kind enough to share all the steps to get success while creating certificates and submitting an app. Here’s his guest posting:
-
-After having some trouble uploading my app to iTunes Connect I was asked by some users to do a tutorial of the steps I went through, so here it is.
-
-I am by no means an expert in this
-
-http://youtu.be/vueupVlsBPs.
-
-I’m not a coder and this is the first time I’ve uploaded an app. I just like to figure things out and understand them.
-
-That being said, I’m sure there are many other ways to do this but this is the one that worked for me. I hope it will work for me next time too :)
-
-I’ve tried to remember all the steps I went through (cutting out the ones that sent me in circles). So I hope it helps someone else save a bit of time, if not and I’ve missed something, let me know and it might have been a step I forgot to put in.
-
-This is the step by step that I followed (found it online) with changes to the bits that steered me wrong or didn’t work with our process in Kwik.
-
-### Quick Hints
-
-* Make sure you have the latest versions of Xcode, Solar2D and Kwik
-* No spaces in your development folder names. (Including parent folders all the way down to the root of the hard drive.)
-* Voodoo: You may have to be signed in to the provisioning portal (via safari) when using Application Loader.
-Before the running the Application Loader, your app must be in “Ready to Upload” status in itunes connect.
-
-### 1. Clean up your certificates
-
-provisioning profiles
-
-* Open “Keychain Access” and find your old “dist” and “dev” certificates and remove them (You’ll make new ones.) * The certs in Keychain are named “iPhone Distribution: Your Name” and iPhone Developer: Your Name”
-    * Keychain > (Side Bar: Category) > Certificates (or “my certificates”)
-* You can also click in “Keys”
-    * Key Chain > (Side Bar: Category) > Keys
-* …and remove the keys that just say Your Name.
-
-The trick I missed the first 30 times of trying to build my app was to find the extra certs that didn’t show in the above steps. So click Certificates then type ‘iPhone’ in the top right search area and it should show any you missed.
-
-### 2. Reboot
-
-It’s a voodoo thing. Rebooting is fun too!
-
-
-### 3. Create new certificates.
-
-Yes, go ahead and revoke the old ones, then follow the steps to get new ones. You’ll need one for “development” and one for “distribution”. Be sure to have your exact name and email used for your iOS account.
-
-iOS Prov Portal > (Side Bar: Certificates) Create new or revoke
-wait a few minutes then refresh and follow the instructions.
-NOTES:
-
-* Pay close attention to the name and email address you use when setting up your certificates. (Use the ones you used when setting up your developer account.)
-
-* When creating the certificate authority request files, use the same names and emails as above. You can use the same certificate you download from iTunes Connect for both development and distribution certs.
-
-### 4. Set up your App IDs
-
-Use something that looks like com.name.myappname
-(Like a regular web address, but backwards. You don’t need an actual domain name, just make one up.)
-
-NOTE: Don’t put any of this info in your  “build.settings” file as plist keys… Solar2D takes care of all that when you build by reading the mobileprovisioning profile data.
-
-###  5. Provisioning
-
-* Jump through the hoops to get the files. Make all three kinds: dev, hoc and store. Just to cover your bases.
-
-*  It’s handy using friendly reminder names for your provisioning profile titles like:
-
-    * silly_app_dev
-    * silly_app_hoc
-    * silly_app_store
-
-That way you can easily identify which files are which.
-
-### 6. Check what you’ve got
-
-Don’t install any of the provisioning profiles or certificates until your sure you’ve got everything handy.
-You should have the following files:
-
-* developer_identity.cer
-* distribution_identity.cer
-* silly_app_hoc.mobileprovision
-* silly_app_dev.mobileprovision
-* silly_app_store.mobileprovision
-
-###  7. Don’t install the files manually
-
-I found if you install them manually (double click or drag and drop) you end up with duplicates. Which is what caused problems.
-
-Once you have created them in iTunes Connect just open “Organizer”
-
-Xcode > Window > Organizer and click the refresh icon in the bottom right.
-
-Then you should see the certs n Keychain and profiles in Organizer.
-
-### 8. Setup Your app
-
-Log into developer.apple.com and go to “iTunes connect” and “Manage Your Apps” and set up your app. You should have all the necessary information by this time to set up the app correctly. You’ll need to keep the mobile provisioning identifier handy… what ever you decided to use.
-
-e.g. com.name.silly_app
-
-Once you enter all the information about your app and submit, the app will be in the “Preparing to Upload” state.
-Before you build your app with the Simulator you MUST click on the “Ready to Upload” button/link. Which you’ll find by clicking into the app you just setup in iTunes Connect.
-
-### 9. Build
-
-Follow the instructions in Solar2D docs for creating the app. You’ve been pretty much doing the build for iTunes when doing the test build of your app for on your device. Just with a couple of alterations.
-
-IMPORTANT: If you get an error message like "application failed codesign verification", check your output file doesn’t have any spaces or quotation symbols. You may use '_' underscore instead of a space.
-
-Illegal paths examples:
-
-* /User/name/Desktop/I’m dumb/silly app i’m working on/main.lua
-* /User/name/Desktop/I’m dumb/build the silly app/my silly.app
-
-All other errors referring to issues with certificates are due to complications with multiple mobile provisioning profiles, certificates and keys in Key Chain and XCODE so check them all again.
-
-### END
-
-I hope this helps some of you with the upload process. For me it seemed like it was a lot harder than actually making my App with Kwik. Good luck and I look forward to seeing your apps in the store.
-
----
-Thanks a lot Hayzie!
+|[Project Build Settings](https://docs.coronalabs.com/guide/distribution/buildSettings/index.html)|Kwik outputs `build.settings` & `config.lua`, you may customize them|
+|[Generating Live Builds](https://docs.coronalabs.com/guide/distribution/liveBuild/index.html)|load your app onto a device without a store build|
+|[Provisioning and Building — iOS](https://docs.coronalabs.com/guide/distribution/iOSBuild/index.html)||
+|[Signing and Building — Android](https://docs.coronalabs.com/guide/distribution/androidBuild/index.html)||
+|[Signing and Building — Kindle Fire](https://docs.coronalabs.com/guide/distribution/kindleBuild/index.html)||
+|[Creating macOS Desktop Apps](https://docs.coronalabs.com/guide/distribution/macOSBuild/index.html)|Kwik does not output these settings; edit the file|
+|[Creating Win32 Desktop Apps](https://docs.coronalabs.com/guide/distribution/win32Build/index.html)|Kwik does not output these settings; edit the file|
+|[Advanced Build Settings](https://docs.coronalabs.com/guide/distribution/advancedSettings/index.html)|Kwik does not include these; add them to the file|
+|[Apple TV / tvOS](https://docs.coronalabs.com/guide/distribution/tvos/index.html)|Kwik does not output these settings|
+|[Building Launch Screens — iOS](https://docs.coronalabs.com/guide/distribution/launchFile/index.html)|Kwik does not output this setting|
+|[App Localization — iOS](https://docs.coronalabs.com/guide/distribution/localization/index.html)|Kwik does not output this setting|
+
+About iOS 11 and Solar2D updates:
+<https://kwiksher.com/doc/tutorials/kwik/publish/ios11_corona_updates.html>
