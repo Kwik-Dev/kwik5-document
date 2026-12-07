@@ -131,6 +131,123 @@ The measured long form of every trap above — with the exact messages and the S
 reference for the compile walk — is
 [`kwik-dev-journey/docs/KNOWN-ISSUES.md` §30, §31 and §35](https://github.com/Kwik-Dev/kwik-dev-journey/blob/main/docs/KNOWN-ISSUES.md).
 
+## Android: the same build, four more walls
+
+Everything above applies, and Android adds rules that iOS and the Simulator never show you. Each one
+below was measured on a Galaxy A25 5G (Android 16 / API 36, Solar2D 3.0.0 build 2026) with a Kwik 5
+book; the long form is
+[kwik-dev-journey `KNOWN-ISSUES` §36](https://github.com/Kwik-Dev/kwik-dev-journey/blob/main/docs/KNOWN-ISSUES.md).
+
+### 1. There is no resource *directory*
+
+On Android the resources live inside the APK, so `system.pathForFile("", system.ResourceDirectory)`
+returns **nil** where iOS and the Simulator return a path. Any `path .. "/something"` built on it dies
+at boot:
+
+```lua
+local resourcePath = system.pathForFile("", system.ResourceDirectory)   -- nil on Android
+package.path = resourcePath .. "/lua_modules/?.lua;" .. package.path    -- attempt to concatenate a nil value
+```
+
+Guard every one of them, or ask for the directory the documented way —
+`system.pathForFile(nil, baseDir)` returns the directory path without checking for a file.
+
+`env.lua`'s `setPlugin()` needs the same treatment from the other side: its test is
+`lfs.chdir("lua_modules/kwiksher/kwik/")`, which cannot succeed inside an APK, so it took the
+"kwik is not installed" branch and returned `false` — and `main.lua` ends at
+`if env.setPlugin(env.mode) then … end`, so the app booted into nothing. A packed build must return
+`true`: the archive loaders resolve `kwiksher.kwik` from the packed name.
+
+### 2. A bundled `.mp4` or `.html` cannot be read from the bundle
+
+`native.newVideo` and `native.newWebView` are file-I/O consumers, and Android has a documented ban list
+(guide: *readWriteFiles* → "Android File Restrictions"): `.html`, `.htm`, `.3gp`, `.lua`, `.m4v`,
+`.mp4`, `.png`, `.jpg`, `.ttf`. The `video`/`web` slots of a page therefore fail with
+
+```
+ERROR: video file not found : App/<book>/assets/videos/<clip>.mp4
+```
+
+and a blank web view, even though both files are in the APK.
+
+The documented workaround is to ship the same bytes under a name the I/O layer *will* open and copy
+them out on first run:
+
+* ship `clip.mp4.txt` / `page.html.txt` beside the originals (build artefacts — gitignore them),
+* copy them once into `system.ApplicationSupportDirectory` as `clip.mp4` / `page.html`,
+* bind the two layers to that copy instead of the bundle.
+
+`kwik-dev-journey` does exactly this in `Scripts/device_build.sh twins` +
+`Solar2D/custom/journey/bundled_media.lua`: a 64 KB chunked copy, byte count verified, a short copy
+deleted rather than kept, and the authored `url` untouched (only the layer's `baseDir`/`dirPrefix`
+move). `build.settings` ships the twins for Android and the originals for iOS, so neither bundle
+carries both.
+
+### 3. A WebView needs file access switched back on (Android 30+)
+
+With the copy in place the movie plays (`MediaPlayer-JNI: getVideoWidth: 1920`) and the report still
+shows
+
+```
+Webpage not available
+file:///data/user/0/<pkg>/app_support/…/journey.html
+net::ERR_ACCESS_DENIED
+```
+
+Android 30+ ships `WebView.setAllowFileAccess = false`; it is not about the path, and it hits a
+downloaded file exactly as it hits a copied one. Solar2D exposes the toggle as a native property —
+**colon, not dot**:
+
+```lua
+webView:setNativeProperty("setAllowFileAccess", true)   -- before the first request()
+webView:request("journeys/<id>/journey.html", system.ApplicationSupportDirectory)
+```
+
+Two consequences worth knowing: desktop builds have no such key (calling it in the Simulator only
+warns), and a web view whose `create` already issued its load has to be asked again — which is why the
+fix belongs in one helper (`web_access.lua` in kwik-dev-journey) used by both the layer class and the
+full-screen viewer. Any code path that builds its own `native.newWebView` needs it too; the viewer's
+was missed the first time and its report stayed broken while the movie beside it played.
+
+### 4. Store builds need the Google billing plugin, even when purchases are faked
+
+An Android build is a store build: `iap_badger` picks its backend by `targetAppStore` and requires
+`plugin.google.iap.billing.v2` plus the `com.android.vending.BILLING` permission. Without them the
+provider fails at init —
+
+```
+[journey] entitlement: apple init failed: module 'plugin.google.iap.billing.v2' not found
+```
+
+— and a LOCKED button then answers every tap with nothing at all. Shipping the plugin is what makes
+the façade initialise; `storeDebug = true` is still what makes the purchase fake (R-40), so a beta
+device needs no Play listing, no tester account, no review.
+
+### Android checklist
+
+- [ ] `android.usesPermissions` has `INTERNET` (every catalogue fetch and download needs it)
+- [ ] `"com.android.vending.BILLING"` and `plugin.google.iap.billing.v2` when the book has a store
+- [ ] no unguarded `pathForFile("", system.ResourceDirectory)`; `setPlugin()` returns true on device
+- [ ] bundled `video`/`web` media ships as `.txt` twins and is copied out on first run
+- [ ] every `native.newWebView` gets `setAllowFileAccess` on Android
+- [ ] `AndroidResources/res/` for the launcher icon (adaptive `mipmap-anydpi-v26` + `values.xml`)
+- [ ] install and read the log **before** handing the build to anyone:
+
+  ```bash
+  adb install -r "Kwik-Dev journey.apk"
+  adb shell am start -n <package>/com.ansca.corona.CoronaActivity
+  adb logcat -s Corona:S          # print() reaches logcat under the Corona tag
+  ```
+
+| symptom on Android | cause / fix |
+| --- | --- |
+| the app dies at `main.lua:1` with `attempt to concatenate … (a nil value)` | `pathForFile("", system.ResourceDirectory)` is nil: guard it (§1) |
+| the splash shows and nothing else, with no error | `setPlugin()` returned `false` on a packed build: return `true` (§1) |
+| `ERROR: video file not found : App/<book>/assets/videos/…` | the `.mp4` ban: ship a `.txt` twin and copy it out (§2) |
+| `net::ERR_ACCESS_DENIED` for a local page | `setAllowFileAccess` off since API 30: set it before the first request (§3) |
+| LOCKED does nothing, no dialog, no log line | the Google billing plugin is missing, so `iap_badger` never initialised (§4) |
+| `adb install` fails with an empty message | the phone dropped off the bus mid-transfer — a charge-only cable or a hub port. Replug: `adb devices` must say `device`, then `adb push` to `/data/local/tmp` and `pm install` (that form prints the real `INSTALL_FAILED_*` code) |
+
 ## Solar2D: building and distribution
 
 Kwik writes Lua for Solar2D and generates `build.settings` / `config.lua`; everything below is
