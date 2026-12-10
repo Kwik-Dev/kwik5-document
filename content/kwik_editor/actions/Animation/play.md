@@ -1,12 +1,12 @@
 ---
 title: Play Animation
 weight: 10
-summary: "Play Animation starts an animation from its beginning — the counterpart of [Resume Animation](resume), which continues from wherever the animation was paused."
+summary: "Play Animation starts an animation from its beginning — the counterpart of [Resume Animation](resume.md), which continues from wherever the animation was paused."
 ---
 
 Play Animation
 
-starts an animation from its beginning — the counterpart of [Resume Animation](resume),
+starts an animation from its beginning — the counterpart of [Resume Animation](resume.md),
 which continues from wherever the animation was paused.
 
 Parameters are:

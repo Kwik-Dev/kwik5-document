@@ -14,6 +14,6 @@ Parameters are:
 
 How it runs: `obj = UI.sceneGroup["{{target}}"]` then `AC.Particle:stopParticle(obj)`;
 `particleAction.lua` `M:stopParticle(obj)` calls `obj:stop()`. The same registration gap as
-[Play Particles](play) applies: the emitter is not in the scene group under a name.
+[Play Particles](play.md) applies: the emitter is not in the scene group under a name.
 
 {{<img src="img/stop-props.png" width="600">}}

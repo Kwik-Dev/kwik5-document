@@ -15,6 +15,6 @@ Parameters are:
   declared key never reaches the call.
 
 How it runs: `M:restore()` asks the store layer to restore transactions. Like
-[Buy Product](buy_product), this command sits outside `M.menu`.
+[Buy Product](buy_product.md), this command sits outside `M.menu`.
 
 {{<img src="img/snapshot 0048.jpg" width="500">}}

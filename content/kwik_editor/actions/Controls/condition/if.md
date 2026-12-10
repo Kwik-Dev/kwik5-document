@@ -1,12 +1,12 @@
 ---
 title: If
 weight: 10
-summary: "If opens a conditional block: the commands between it and [End If](end_if) run only when the comparison holds."
+summary: "If opens a conditional block: the commands between it and [End If](end_if.md) run only when the comparison holds."
 ---
 
 If
 
-opens a conditional block: the commands between it and [End If](end_if) run only when the
+opens a conditional block: the commands between it and [End If](end_if.md) run only when the
 comparison holds.
 
 Parameters are:
@@ -18,8 +18,8 @@ Parameters are:
 How it runs: the renderer emits one line (`pageX/actionX.lua`, branch `condition.__if`),
 `if {{A1_}} {{A2_Operand}} {{A3_}} {{AB_Condition}} {{B1_}} {{B2_Operand}} {{B3_}} then`;
 unused fields simply render empty. `condition` commands are *fragments*: the action list has
-to carry [End If](end_if) too, or the generated module does not compile.
+to carry [End If](end_if.md) too, or the generated module does not compile.
 
-The expression form of this command is [If (expression)](if_expression).
+The expression form of this command is [If (expression)](if_expression.md).
 
 {{<img src="img/if-props.png" width="600">}}

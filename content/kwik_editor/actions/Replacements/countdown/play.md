@@ -14,7 +14,7 @@ Parameters are:
   class registered as `UI.timers[<name>__counter]`.
 
 How it runs: `obj = UI.timers["{{target}}__counter"]` then `AC.Countdown:play(obj)`;
-`countdownAction.lua` `M:play(obj)` starts it. Pair it with [Reset](reset) and
-[Stop](stop).
+`countdownAction.lua` `M:play(obj)` starts it. Pair it with [Reset](reset.md) and
+[Stop](stop.md).
 
 {{<img src="img/play-props.png" width="600">}}

@@ -1,12 +1,12 @@
 ---
 title: Stop Countdown
 weight: 30
-summary: "Stop Countdown stops a running countdown and leaves it where it is, unlike [Reset](reset)."
+summary: "Stop Countdown stops a running countdown and leaves it where it is, unlike [Reset](reset.md)."
 ---
 
 Stop Countdown
 
-stops a running countdown and leaves it where it is, unlike [Reset](reset).
+stops a running countdown and leaves it where it is, unlike [Reset](reset.md).
 
 Parameters are:
 

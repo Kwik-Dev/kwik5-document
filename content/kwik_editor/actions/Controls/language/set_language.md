@@ -18,7 +18,7 @@ How it runs: `AC.Language:setLanguage(UI, "{{lang}}", {{reload}})`; `languageAct
 reloads through `composer.gotoScene("page_reload")`.
 
 That bare scene name is worth knowing: it differs from the reload used by
-[Reload Page](../page/reload_page), which goes through `custom.commands.page_reload`. A book
+[Reload Page](../../Page/reload_page.md), which goes through `custom.commands.page_reload`. A book
 without a `page_reload` scene logs `module 'page_reload' not found` (kwik5-plugin#44).
 
 {{<img src="img/set_language-props.png" width="600">}}

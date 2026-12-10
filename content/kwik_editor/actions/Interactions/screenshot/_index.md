@@ -6,7 +6,7 @@ summary: "Screenshot: the action commands the editor offers in this part of the 
 
 Screenshot
 
-* [Take Screen Shot](take_screen_shot)
+* [Take Screen Shot](take_screen_shot.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **Screenshot** is the row under **Interactions**; choosing it fills `commandbox` with its 1 commands.
 

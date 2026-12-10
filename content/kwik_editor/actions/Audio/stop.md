@@ -1,13 +1,13 @@
 ---
 title: Stop Audio
 weight: 50
-summary: "Stop Audio stops an audio and rewinds it, so the next play starts from the beginning — unlike [Pause Audio](pause)."
+summary: "Stop Audio stops an audio and rewinds it, so the next play starts from the beginning — unlike [Pause Audio](pause.md)."
 ---
 
 Stop Audio
 
 stops an audio and rewinds it, so the next play starts from the beginning — unlike
-[Pause Audio](pause).
+[Pause Audio](pause.md).
 
 Parameters are:
 

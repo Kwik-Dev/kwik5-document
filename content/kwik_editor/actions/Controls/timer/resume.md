@@ -1,12 +1,12 @@
 ---
 title: Resume Timer
 weight: 30
-summary: "Resume Timer continues a timer paused with [Pause Timer](pause)."
+summary: "Resume Timer continues a timer paused with [Pause Timer](pause.md)."
 ---
 
 Resume Timer
 
-continues a timer paused with [Pause Timer](pause).
+continues a timer paused with [Pause Timer](pause.md).
 
 Parameters are:
 

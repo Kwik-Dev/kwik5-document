@@ -1,12 +1,12 @@
 ---
 title: Redo
 weight: 60
-summary: "Redo re-applies the last stroke removed with [Undo](undo)."
+summary: "Redo re-applies the last stroke removed with [Undo](undo.md)."
 ---
 
 Redo
 
-re-applies the last stroke removed with [Undo](undo).
+re-applies the last stroke removed with [Undo](undo.md).
 
 Parameters are:
 

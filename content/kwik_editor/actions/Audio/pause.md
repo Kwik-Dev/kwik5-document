@@ -1,12 +1,12 @@
 ---
 title: Pause Audio
 weight: 20
-summary: "Pause Audio pauses an audio that is playing, keeping its position for [Resume Audio](resume)."
+summary: "Pause Audio pauses an audio that is playing, keeping its position for [Resume Audio](resume.md)."
 ---
 
 Pause Audio
 
-pauses an audio that is playing, keeping its position for [Resume Audio](resume).
+pauses an audio that is playing, keeping its position for [Resume Audio](resume.md).
 
 Parameters are:
 

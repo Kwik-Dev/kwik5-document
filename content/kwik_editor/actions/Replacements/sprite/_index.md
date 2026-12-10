@@ -6,8 +6,8 @@ summary: "Sprite: the action commands the editor offers in this part of the pane
 
 Sprite
 
-* [Play Sprite](play)
-* [Pause Sprite](pause)
+* [Play Sprite](play.md)
+* [Pause Sprite](pause.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **Sprite** is the row under **Replacements** in `commandView`; choosing it fills `commandbox` with its 2 commands.
 

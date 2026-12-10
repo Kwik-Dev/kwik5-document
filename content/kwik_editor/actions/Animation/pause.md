@@ -1,12 +1,12 @@
 ---
 title: Pause Animation
 weight: 20
-summary: "Pause Animation stops an animation where it is, keeping its position so [Resume Animation](resume) can continue from there."
+summary: "Pause Animation stops an animation where it is, keeping its position so [Resume Animation](resume.md) can continue from there."
 ---
 
 Pause Animation
 
-stops an animation where it is, keeping its position so [Resume Animation](resume) can
+stops an animation where it is, keeping its position so [Resume Animation](resume.md) can
 continue from there.
 
 Parameters are:

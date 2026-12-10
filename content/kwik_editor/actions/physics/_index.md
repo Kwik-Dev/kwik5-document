@@ -6,8 +6,8 @@ summary: "Physics: the action commands the editor offers in this part of the pan
 
 Physics
 
-* [Apply Force](apply_force)
-* [Invert Gravity](invert_gravity)
+* [Apply Force](apply_force.md)
+* [Invert Gravity](invert_gravity.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **Physics** is the row in `commandView`; choosing it fills `commandbox` with its 3 commands.
 

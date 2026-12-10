@@ -6,12 +6,12 @@ summary: "Conditions: the action commands the editor offers in this part of the 
 
 Conditions
 
-* [IF](if)
-* [Else](else)
-* [End IF](end_if)
-* [If (expression)](if_expression)
-* [Else If](elseif)
-* [Else If (expression)](elseif_expression)
+* [IF](if.md)
+* [Else](else.md)
+* [End IF](end_if.md)
+* [If (expression)](if_expression.md)
+* [Else If](elseif.md)
+* [Else If (expression)](elseif_expression.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **Condition** is the row under **Controls** in `commandView`; choosing it fills `commandbox` with its 6 commands.
 

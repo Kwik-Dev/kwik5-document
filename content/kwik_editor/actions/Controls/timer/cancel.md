@@ -1,12 +1,12 @@
 ---
 title: Cancel Timer
 weight: 40
-summary: "Cancel Timer stops a timer and removes it — unlike [Pause Timer](pause), it cannot be resumed afterwards."
+summary: "Cancel Timer stops a timer and removes it — unlike [Pause Timer](pause.md), it cannot be resumed afterwards."
 ---
 
 Cancel Timer
 
-stops a timer and removes it — unlike [Pause Timer](pause), it cannot be resumed afterwards.
+stops a timer and removes it — unlike [Pause Timer](pause.md), it cannot be resumed afterwards.
 
 Parameters are:
 

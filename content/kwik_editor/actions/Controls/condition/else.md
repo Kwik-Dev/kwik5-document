@@ -1,12 +1,12 @@
 ---
 title: Else
 weight: 20
-summary: "Else runs its commands when the preceding [If](if) was false and no [Else If](elseif) matched."
+summary: "Else runs its commands when the preceding [If](if.md) was false and no [Else If](elseif.md) matched."
 ---
 
 Else
 
-runs its commands when the preceding [If](if) was false and no [Else If](elseif) matched.
+runs its commands when the preceding [If](if.md) was false and no [Else If](elseif.md) matched.
 
 Parameters are:
 
@@ -14,6 +14,6 @@ Parameters are:
   `else`.
 
 How it runs: `pageX/actionX.lua` writes the single keyword. It is a fragment: it belongs
-between an [If](if) and its [End If](end_if), and is not valid Lua on its own.
+between an [If](if.md) and its [End If](end_if.md), and is not valid Lua on its own.
 
 {{<img src="img/else-props.png" width="600">}}

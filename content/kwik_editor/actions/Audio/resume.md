@@ -1,12 +1,12 @@
 ---
 title: Resume Audio
 weight: 30
-summary: "Resume Audio continues an audio paused with [Pause Audio](pause), from where it stopped."
+summary: "Resume Audio continues an audio paused with [Pause Audio](pause.md), from where it stopped."
 ---
 
 Resume Audio
 
-continues an audio paused with [Pause Audio](pause), from where it stopped.
+continues an audio paused with [Pause Audio](pause.md), from where it stopped.
 
 Parameters are:
 

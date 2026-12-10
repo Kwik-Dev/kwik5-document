@@ -6,10 +6,10 @@ summary: "Animation: the action commands the editor offers in this part of the p
 
 Animation
 
-* [Play Animation](play)
-* [Pause Animation](pause)
-* [Resume Animation](resume)
-* [Play Sequential](play_sequential)
+* [Play Animation](play.md)
+* [Pause Animation](pause.md)
+* [Resume Animation](resume.md)
+* [Play Sequential](play_sequential.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **Animation** is the row in `commandView`; choosing it fills `commandbox` with its 5 commands.
 

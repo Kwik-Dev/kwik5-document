@@ -1,13 +1,13 @@
 ---
 title: Else If
 weight: 50
-summary: "Else If tests another comparison when the preceding [If](if) was false, before falling through to [Else](else)."
+summary: "Else If tests another comparison when the preceding [If](if.md) was false, before falling through to [Else](else.md)."
 ---
 
 Else If
 
-tests another comparison when the preceding [If](if) was false, before falling through to
-[Else](else).
+tests another comparison when the preceding [If](if.md) was false, before falling through to
+[Else](else.md).
 
 Parameters are:
 

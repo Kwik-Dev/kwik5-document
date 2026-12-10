@@ -18,6 +18,6 @@ Parameters are:
 How it runs: `pageX/actionX.lua` emits `for {{i_exp}}, {{v_exp}} in next, {{t_exp}} do`; the
 loop body runs until the table is exhausted. The catalogue used to declare a
 single `condition` for this command; it now declares the three expressions the renderer
-actually substitutes. Close the loop with [End If](../condition/end_if).
+actually substitutes. Close the loop with [End If](../condition/end_if.md).
 
 {{<img src="img/for_next-props.png" width="600">}}

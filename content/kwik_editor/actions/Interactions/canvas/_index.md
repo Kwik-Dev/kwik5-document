@@ -6,10 +6,10 @@ summary: "Canvas: the action commands the editor offers in this part of the pane
 
 canvas
 
-* [Brush Color](brush_color)
-* [Brush Size](brush_size)
-* [Erase Canvas](erase_canvas)
-* [Undo](undo)
+* [Brush Color](brush_color.md)
+* [Brush Size](brush_size.md)
+* [Erase Canvas](erase_canvas.md)
+* [Undo](undo.md)
 
 Where this class sits in the panel: `commandView` is the command list on the left, and **canvas** is the row under **Interactions**; choosing it fills `commandbox` with its 4 commands.
 
