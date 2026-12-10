@@ -1,7 +1,13 @@
 ---
 title: Read To Me
 weight: 80
+summary: "This command is **not** in the current catalogue: `M.commands.audio` has no `readToMe` (`resources/template/commands/model.lua`), and the renderer's `audio` branch has no sectio…"
 ---
+
+This command is **not** in the current catalogue: `M.commands.audio` has no `readToMe`
+(`resources/template/commands/model.lua`), and the renderer's `audio` branch has no
+section for it either. The page is kept because the old manual described it; treat it as
+retired unless the command returns (kwik5-plugin#49).
 
 Read To Me
 

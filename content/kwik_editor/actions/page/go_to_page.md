@@ -1,21 +1,22 @@
 ---
 title: Go To Page
 weight: 30
+summary: "Go To Page opens another page of the book, with an optional transition."
 ---
 
 Go To Page
 
-goes to a different page.
+opens another page of the book, with an optional transition.
 
 Parameters are:
 
-* Page Transition: list of available transitions;
+* **page name** — `""`. Target page; besides a page's name it accepts `next` and `previous`;
+* **effect** — `""`. Transition name;
+* **delay** — `0`. Seconds to wait before switching;
+* **duration** — `0`. Transition length.
 
-* Wait seconds before switch page: time to wait before moving to the other page. Sometimes it is useful to wait a few seconds to end animations or audio playing;
+How it runs: `AC.Page:gotoPage("{{pageName}}", "{{effect}}", {{delay}}, {{duration}})`;
+`pageAction.lua` `M:gotoPage(pageName, effect, delay, duration)` resolves `next`/`previous`
+against the book's page list and calls `composer.gotoScene` with those options.
 
-* Select Page – Go to: inform the target page. Besides the page name, you can set NEXT and/or PREVIOUS.
-  - NEXT
-  - PREVIOUS
-  - {{page name}}
-
-{{<img src="img/snapshot 0006.jpg" width="300">}}
+{{<img src="img/go_to_page-props.png" width="600">}}

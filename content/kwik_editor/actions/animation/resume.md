@@ -1,10 +1,19 @@
 ---
 title: Resume Animation
 weight: 30
+summary: "Resume Animation continues a paused animation from the point it stopped at."
 ---
 
 Resume Animation
 
-play the selected animation from the list – only animations set to “Wait request” show in the list.
+continues a paused animation from the point it stopped at.
 
-{{<img src="img/snapshot 0016.jpg" width="400">}}
+Parameters are:
+
+* **target** — the animation to resume (`_target`, `""`), named as the class registered it.
+
+How it runs: `obj = UI.animations["{{target}}"]` then `AC.Animation:resume(obj)`;
+`animationAction.lua` `M:resume(anim)` calls `anim:resume()` for a transition, or
+`anim.to:play()` for a tween.
+
+{{<img src="img/resume-props.png" width="600">}}

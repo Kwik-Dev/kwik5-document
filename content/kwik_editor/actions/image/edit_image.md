@@ -1,24 +1,26 @@
 ---
 title: Edit Image
 weight: 40
+summary: "Edit Image changes an image layer's geometry at run time — position, size, scale and rotation — instead of letting the animation system move it."
 ---
 
 Edit Image
 
-moves, flips, rotates or (re) scales a layer, page or group.
+changes an image layer's geometry at run time — position, size, scale and rotation — instead
+of letting the animation system move it.
 
 Parameters are:
 
-* Layer/Page/Group to be moved/scaled;
+* **target** — the image layer (`_target`, `""`), looked up in `UI.sceneGroup`;
+* **x**, **y** — position;
+* **width**, **height** — size;
+* **x scale**, **y scale** — scale factors;
+* **rotation** — degrees.
 
-* Move X/Y: position, in pixels, where the object should be moved;
+How it runs: `obj = UI.sceneGroup["{{target}}"]` then
+`AC.Image:edit(obj, {{x}}, {{y}}, {{width}}, {{height}}, {{xScale}}, {{yScale}},
+{{rotation}})`, and `imageAction.lua` `M:edit(obj, x, y, width, height, xScale, yScale,
+rotation)` applies them. The catalogue types all seven numbers as empty strings; the renderer
+substitutes them unquoted, so an unset field is a syntax error rather than a default.
 
-* Scale W/H: scale, in percentage. The lock button sets both scales to the same value;
-
-* Flip Horizontal: flip the selection horizontally;
-
-* Flip Vertical: flip the selection vertically;
-
-* Rotate: rotates the image according the angle specified here;
-
-{{<img src="img/snapshot 0003.jpg" width="500">}}
+{{<img src="img/edit_image-props.png" width="600">}}

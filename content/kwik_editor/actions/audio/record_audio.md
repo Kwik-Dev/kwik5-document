@@ -1,18 +1,29 @@
 ---
 title: Record Audio
 weight: 110
+summary: "Record Audio records from the microphone into a file and can start playing it as soon as it is written."
 ---
 
 Record Audio
 
-allows the recording of an audio file for the current page.
+records from the microphone into a file and can start playing it as soon as it is written.
 
 Parameters are:
 
-* Duration: the amount of time the audio will be recorded;
+* **filename** — `""`. File to write;
+* **duration** — `0`. Recording length in milliseconds;
+* **alpha** — `1`. Transparency of the recording indicator;
+* **auto play** — `false`. Start playback when the recording finishes;
+* **volume** — `1`. Playback volume;
+* **listener** — `""`. Listener notified when the recording ends.
 
-* Dim screen while recording: amount, in percentage, of screen-dimming to visually provide feedback that the audio is recording.
+How it runs: `obj = UI.audios["{{target}}"]` then
+`AC.Audio:record(UI, {{duration}}, "{{filename}}", {{alpha}}, {{autoPlay}}, {{volume}},
+"{{listener}}")`; `audioAction.lua` `M:record(UI, duration, filename, alpha, autoPlay)`.
 
-{{<img src="img/snapshot 0028.jpg" width="300" >}}
+Two catalogue-versus-template gaps worth knowing: the template still looks up
+`UI.audios["{{target}}"]` although the catalogue declares **no** `target` for this command,
+and the implementation takes five arguments while the template passes six — `volume` and
+`listener` never reach it.
 
-You can use external codes for better handling recording audio. Please check [Advanced Recording](/doc/kwik_tutorial/audio/recording_advanced/)
+{{<img src="img/record_audio-props.png" width="600">}}

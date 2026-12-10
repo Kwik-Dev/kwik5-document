@@ -1,6 +1,6 @@
 ---
 title: (TODO)Editor Scripts
-weight: 50
+weight: 150
 ---
 
 ## startSolar2D → `kwik run --editor`
