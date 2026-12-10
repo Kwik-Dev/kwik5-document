@@ -108,6 +108,7 @@ people commit.
 It is a local `rm`, and nothing more — worth knowing before you treat it as the end of a key.
 
 | after `kwik cloud logout` | what happens |
+| --- | --- |
 | `cloud.json` | blanked to `{}` first, then unlinked, so the key is not left in a stale file |
 | `jobs.json`, `keys/device.json` | **stay.** The device key is the seal key, not the account |
 | the key itself | **still valid** at Polar and the Worker. Logout is not revocation |
