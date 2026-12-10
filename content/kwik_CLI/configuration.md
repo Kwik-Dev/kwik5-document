@@ -103,6 +103,29 @@ protected by its own mode only.
 the machine reads it, and it deliberately does **not** live inside a project — `.kwik/` is a directory
 people commit.
 
+### What `kwik cloud logout` does not do
+
+It is a local `rm`, and nothing more — worth knowing before you treat it as the end of a key.
+
+| after `kwik cloud logout` | what happens |
+| `cloud.json` | blanked to `{}` first, then unlinked, so the key is not left in a stale file |
+| `jobs.json`, `keys/device.json` | **stay.** The device key is the seal key, not the account |
+| the key itself | **still valid** at Polar and the Worker. Logout is not revocation |
+| `kwik cloud status` | exits **3**, “not signed in” |
+
+- **A key you logged out of is a key that still spends.** Anyone holding a copy — a backup, a
+  screenshot, another machine — keeps buying credits with it. If it leaked, re-issue it at
+  [the credits page](https://kwiksher.com/cloud/credits/), `kwik cloud login` the new one, and only
+  then look at `kwik cloud credits`. Rotating first is what stops the drain.
+- **`KWIK_HOME` decides which file logout clears.** With it set, logout removes
+  `$KWIK_HOME/cloud.json` and leaves the default profile's key exactly where it was — which is also
+  why a second profile is safe to test against a local server.
+- **One profile can be signed out while the machine is not.** After a logout, `kwik cloud status`
+  failing is proof about *that* directory only; the TUI's cloud pane and any shell with a different
+  `KWIK_HOME` resolve their own `cloud.json`.
+- **`rm` is the same thing.** Delete the file by hand (see the table above for the path) and `status`
+  answers the same way.
+
 ## Environment variables `kwik` reads
 
 | variable | what it changes |
