@@ -1,16 +1,22 @@
 ---
 title: Auto Play
 weight: 10
+summary: "Turns the pages by itself: after a delay the editor's runtime moves to the next page, for a slide show or a picture book read without tapping."
 ---
 
-Auto Play
-
-enables the auto turn of pages (this is useful, for example, if you want to play a slide show or play a story without manual interaction).
+**Auto Play** turns the pages by itself: after a delay the runtime moves to the **next** page in
+the book, wrapping to the first page when the last one finishes. It is what a slide show, a
+picture book read without tapping, or a title sequence is built from.
 
 Parameters are:
 
-* Change page after: enter the amount of seconds – if the length of an audio playing in the scene is bigger than the time set here, Kwik will change the default timer for that particular page only to the length of the audio plus 1 second;
+* **effect** — the page transition to use. Leave it empty for no transition; a transition name
+  (`"fade"`, `"slideLeft"`, …) is passed to the runtime's page switch.
+* **delay** — seconds to wait before the page changes.
+* **duration** — length of the transition, and the value the runtime uses as the page-change
+  timer.
 
-* Go to NEXT page automatically: starts the first transition immediately, going to the next page.
+{{<img src="img/auto_play-props-table.png" width="600">}}
 
-{{<img src="img/snapshot 0002.jpg" width="300">}}
+The action always advances to the next page; there is no separate switch for it. With no
+`effect`, `delay` is the whole story: the runtime waits `delay` seconds and switches.

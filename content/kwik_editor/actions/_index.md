@@ -1,192 +1,119 @@
 ---
-title: (TODO) Actions
+title: Actions
 weight: 75
 pre: "<b></b>"
 chapter: true
+summary: "Actions: the command panel, the JSON an action is stored as, and the 74 commands the editor offers."
 ---
 
-<style>
+An **action** is a named list of commands belonging to one page. The panel below builds that list;
+this section documents every command the editor can put in it.
 
-/* https://www.w3schools.com/howto/howto_css_two_columns.asp */
+## What an action is
 
-.column {
-  float: left;
-  width: 50%;
-}
+An action is stored next to the page it acts on, as JSON:
 
-/* Clear floats after the columns */
-.row:after {
-  content: "";
-  display: table;
-  clear: both;
-}
-</style>
+```
+Solar2D/App/<Book>/models/<page>/commands/<action>.json
+```
 
-## new folders in kwik5
+```json
+{"actions":[{"command":"animation.play","params":{"_target":"","target":"rect_0_linear"}}],"name":"play"}
+```
 
-- layer
+`command` is `<class>.<verb>` and names exactly one row of the catalogue (below); `params` are the
+values that row runs with. An action with several commands stores several entries in `actions`, in
+the order they were added. `Solar2D/App/<Book>/models/<page>/commands/` therefore holds one file per
+action of that page.
 
-  - show_hide.md
-  - front_back.md
+## The panel
 
-- action
+The action icon in the top bar toggles the action panel for the open page. Its parts
+(`kwik/editor/action/index.lua`, `views`):
 
-  - play_action.md
-  - play_random.md
+| part | what it is |
+|---|---|
+| action table | the page's actions — one row each, with **New** and **Edit** |
+| `commandView` | the palette: one row per command class, grouped as the catalogue groups them |
+| `commandbox` | the entries of the class you picked in the palette |
+| actionCommandTable | the commands already in the open action, one row each |
+| props table | the parameters of the selected command row |
+| **Delete** / **Save** / **Cancel** | act on the open action |
 
-- page
+<img src="./img/action-panel.png" width="960" class="popup-image">
 
-  - go_to_page.md
-  - auto_play.md
-  - reload_page.md
-  - show_hide_navigation.md
+Picking a class in `commandView` fills `commandbox` with that class's entries; picking an entry
+adds it to the action and shows its parameters in the props table. A parameter marked `_target` in
+the catalogue is what the command template substitutes as `{{target}}`.
 
-- button
+Nothing is written until **Save** is pressed. Until then the panel is editing the in-memory model,
+which is why a screenshot of the panel is a screenshot of a *stored* action, not of a template.
 
-  - enable_disable_button.md
+## The command catalogue
 
-- image
+The classes and their commands are declared in `resources/template/commands/model.lua`
+(`M.menu` → `M.commands`): **74 commands in 23 classes**. The section you are reading documents
+each of them, and every command page ends with a capture of that command's props table.
 
-  - edit_image.md
+### Top-level classes
 
-## Action/Button Window
+| class | commands | |
+|---|---|---|
+| [Animation](Animation/) | 5 | pause, play, playRandom, playSequential, resume |
+| [Audio](Audio/) | 11 | fade, fadeOut, muteUnmute, pause, play, record, resume, rewind, setMasterVolume, setVolume, stop |
+| [Image](Image/) | 1 | edit |
+| [Layer](Layer/) | 2 | frontBack, showHide |
+| [Page](Page/) | 4 | autoPlay, gotoPage, reload, showHideNavigation |
 
-<div class="row">
-<div class="column">
+### Controls
 
-|Icon|Name|
-|:--|:--:|
-|<img src="./img/icons/inter_Common.png" />|Common|
-|<img src="./img/icons/inter_Animation.png" />|Animation|
-|<img src="./img/icons/inter_Audio.png" />|Audio|
-|<img src="./img/icons/inter_Canvas.png" />|Canvas|
-|<img src="./img/icons/inter_Code.png" />|Code|
-|<img src="./img/icons/inter_Condition.png" />|Condition|
-|<img src="./img/icons/inter_Countdown.png" />|Countdown|
-|<img src="./img/icons/inter_Filter.png" />|Filter|
-|<img src="./img/icons/inter_In-App_Purchase.png" />|In App Purchase|
-|<img src="./img/icons/inter_Languages.png" />|Languages|
-|<img src="./img/icons/inter_Monetization.png" />|Monetization|
-|<img src="./img/icons/inter_Multipliers.png" />|Multipliers|
-|<img src="./img/icons/inter_Particles.png" />|Particles|
-|<img src="./img/icons/inter_Physics.png" />|Physics|
-|<img src="./img/icons/inter_Sprites.png" />|Sprites|
-|<img src="./img/icons/inter_Timers.png" />|Timers|
-|<img src="./img/icons/inter_Video.png" />|Video|
-|<img src="./img/icons/inter_Web.png" />|Web|
+| class | commands | |
+|---|---|---|
+| [Action](Controls/action/) | 3 | play, playRandom, playSequential |
+| [Condition](Controls/condition/) | 6 | __if, __if_, _else, _elseif, _elseif_, _end |
+| [Loop](Controls/loop/) | 5 | _for_next, _for_pairs, _repeat, _until, _while |
+| [External Code](Controls/code/) | 1 | code |
+| [Language](Controls/language/) | 1 | set |
+| [Timer](Controls/timer/) | 4 | cancel, create, pause, resume |
+| [Variable](Controls/variable/) | 2 | editVar, restartTrackVars |
 
-</div>
-<div class="column">
+### Interactions
 
-### Common
-* Auto Play
-* Edit Image
-* Enable/Disable Button
-* Front/Back
-* Go to Page
-* Play Action
-* Play Random
-* Reload Page
-* Show/Hide
-* Show/Hide Navigation
-* Rate App
-* Screen Recording
+| class | commands | |
+|---|---|---|
+| [Button](Interactions/button/) | 1 | onOff |
+| [Canvas](Interactions/canvas/) | 4 | brush, erase, redo, undo |
+| [Screenshot](Interactions/screenshot/) | 1 | take |
 
-### Animation
-* Play Animation
-* Pause Animation
-* Resume Animation
-* Play Animation Random
+### Replacements
 
-
-### Audio
-* Play Audio
-* Pause Audio
-* Resume Audio
-* Rewind Audio
-* Stop Audio
-* Set Volume
-* Mute/Unmute
-* Read to Me
-* Play Read to Me
-* Play Sync
-* Record Audio
-
-### Canvas
-* Brush Color
-* Brush Size
-* Erase Canvas
-* Take Screenshot
-* Undo
-* Redo
-
-</div>
-</div>
-
-<div class="row">
-<div class="column">
-
-
-### Code
-* Edit Variable
-* External Code
-* Restart Track Variable
-
-### Condition
-* IF
-* Else
-* End IF
-
-### Countdown
-* Play Countdown
-
-### Filter
-* Play Filter
-* Pause Filter
-* Resume Filter
-* Cancel Filter
-
-### Languages
-* Set Language
-
-### Monetization
-* Buy Product
-* Restore Purchases
-
-### Multipliers
-* Play Multiplier
-* Stop Multiplier
-
-</div>
-<div class="column">
-
-
-### Particles
-* Play Particles
-* Stop Particles
+| class | commands | |
+|---|---|---|
+| [Countdown](Replacements/countdown/) | 3 | play, reset, stop |
+| [Filter](Replacements/filter/) | 4 | cancel, pause, play, resume |
+| [Multiplier](Replacements/multipliers/) | 2 | play, stop |
+| [Particles](Replacements/particles/) | 2 | play, stop |
+| [Sprite](Replacements/sprite/) | 2 | pause, play |
+| [Video](Replacements/video/) | 6 | muteUnmute, pause, play, resume, rewind, seek |
+| [Web](Replacements/web/) | 1 | goto |
 
 ### Physics
-* Apply Force
-* Body Type
-* Invert Gravity
 
-### Sprites
-* Play Sprite
-* Pause Sprite
+| class | commands | |
+|---|---|---|
+| [Physics](physics/) | 3 | applyForce, gravity, setBodyType |
 
-### Timers
-* Create Timer
-* Pause Timer
-* Resume Timer
-* Cancel Timer
+The `Replacements > ReadMe` row of the panel declares no commands, so it has no pages here.
 
-### Video
-* Play Video
-* Pause Video
-* Rewind Video
+## Reading a command page
 
-### Web
-* Go to URL
+Every page names the command as the catalogue declares it, lists the parameters with the
+defaults from `resources/template/commands/model.lua`, and cites the two places the command
+actually runs, so a divergence between the catalogue and the runtime is documented rather than
+smoothed over:
 
-</div>
-</div>
+- `pageX/actionX.lua` — the template, i.e. the placeholders (`{{target}}`) that are substituted
+- `kwik/commands/kwik/*Action.lua` — the method and its argument order
+
+Pages that document the sample project also quote the stored
+`Solar2D/App/<Book>/models/<page>/commands/<action>.json`.

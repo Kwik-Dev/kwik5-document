@@ -1,7 +1,7 @@
 ---
 title: "Component & Asset"
 chapter: true
-weight: 30
+weight: 1
 aliases:
   - "/get_started/component_with_asset/"
 ---
@@ -37,6 +37,32 @@ First of all, you need to put media files into each folder under App/book/assets
 
   {{<img src="./img/2024-11-22-18-30-55.png" width="400" class="popup-image">}}
 
+  They do not all work the same way once they are listed:
+
+  | type | what makes it work |
+  |---|---|
+  | **Audio** | an **action** — a sound is not drawn on a layer, so nothing plays it until an action command does (`audio.play`, `audio.fade`, …), or its own `autoPlay` is on |
+  | **Particles** | a **layer replacement** — the emitter takes over a layer |
+  | **Sprites** | a **layer replacement** — the sheet takes over a layer |
+  | **Synctext** | a **layer replacement** — the narration's words are drawn on a layer as it plays |
+  | **Video** | a **layer replacement** — the clip is drawn where the layer sits |
+
+> [!NOTE] The two words that are Kwik's own
+> **Action** — a named list of commands belonging to one page, stored in
+> `App/<Book>/models/<page>/commands/<action>.json`. It is what a button tap, a page load or a timer
+> runs, and it is what the editor's action panel edits. The commands one can hold are all
+> documented under [Actions](../kwik_editor/actions/_index.md).
+>
+> **Layer replacement** — a class on a layer that swaps that layer's image for media. The layer keeps
+> its position, size and classes; the sheet, emitter or video is drawn there instead and the layer's
+> own image is set to `alpha = 0`. Without the class the file is only a file in `assets/` — which is
+> why a sheet can sit in the asset table and still do nothing.
+
+Each asset type has its own reference under [Assets](../kwik_editor/assets/_index.md) —
+[audio](../kwik_editor/assets/audio.md), [sprites](../kwik_editor/assets/spritesheet.md),
+[particles](../kwik_editor/assets/particles.md), [sync text](../kwik_editor/assets/sync.md),
+[video](../kwik_editor/assets/video.md). This page is the walkthrough for the two that a page
+almost always needs: an audio bed, and a sprite sheet on a layer.
 
 ## Audio
 
@@ -103,30 +129,34 @@ First of all, you need to put media files into each folder under App/book/assets
       return require("components.kwik.page_audio").set(props)
       ```
 
----
-## Layer replacement
-  - particles
+  The properties are listed in full under [Assets → Audio](../kwik_editor/assets/audio.md); the
+  commands that play it are the [audio action commands](../kwik_editor/actions/Audio/_index.md).
 
-    {{<img src="./img/2024-11-22-19-22-33.png" width="400" class="popup-image">}}
+## Spritesheet
 
-  - spritesheet
+A sheet in the asset table is only a file. What makes it play is a **layer replacement**: the
+`sprite` class on a layer, which swaps that layer's image for the sheet. The two halves meet in the
+class's properties — `filename` (the `.png`) and `sheetInfo` (the `.lua`) — so the steps below are
+that meeting being set up, not just a file being chosen.
 
-    {{<img src="./img/2024-11-22-19-23-07.png" width="400" class="popup-image">}}
+- The **asset table** is the library: one row per file in `assets/sprites/`. A sheet that no layer
+  references still shows there, and still does nothing.
+- The **replacement class** is what runs. Tapping a row while a layer is selected creates it on that
+  layer — `assetTableListener.lua` dispatches `editor.selector.selectTool` with the asset and
+  `isNew = true` — which is the moment the file becomes a component.
+- At runtime `layer_spritesheet.lua` builds `display.newSprite(sheet, sequenceData)` at the layer's
+  position and sets the layer's own image to `alpha = 0`. The layer keeps its place and its size;
+  the sheet takes over how it looks. That hand-over is what "replacement" means here.
 
-  - sync audio&text
+`sprites` is one of the **replacements** the editor groups together — beside text, dynamic text,
+input text, map, mask, particles, sync, video, web, counter, multiplier and vector
+(`../kwik_editor/components/replacement/`). They all follow this shape: an asset supplies the media,
+a replacement class names it and decides what the layer becomes. The same is true of the audio in
+the section above, where the audio class is the replacement and `filename` names the sound.
 
-    {{<img src="./img/2024-11-22-19-23-45.png" width="400" class="popup-image">}}
-
-  - video
-
-    {{<img src="./img/2024-11-22-19-24-08.png" width="400" class="popup-image">}}
-
-  - www(html)
-
-  > TODO rename controls to asset?
-
-
-### Spritesheet
+The class itself — its two ways of starting a sprite, `_target` / `_filename`, and what else it
+carries — is documented at
+[Replacement → Spritesheet](../kwik_editor/components/replacement/spritesheet.md).
 
 1. Asset icon > Sprite
 
@@ -146,35 +176,12 @@ First of all, you need to put media files into each folder under App/book/assets
 
      - [Texture Packer - CodeAndWeb](https://www.codeandweb.com/texturepacker/tutorials/how-to-create-sprite-sheets-and-animations-with-solar2d)
 
-
-     A frames table in a sheetInfo lua
-     ```lua
-      {
-          frames =
-          {
-              {   -- frame 1
-                  x = 0,
-                  y = 0,
-                  width = 232,
-                  height = 276
-              },
-              {   -- frame 2
-                  x = 232,
-                  y = 0,
-                  width = 277,
-                  height = 276
-              }
-          }
-      }
-      ```
-
-
-   a spritesheet consists of an imagesheet png in assets/sprites folder, properties like sequence data are defined in layerA_sprite.lua in components/page/layers folder, and components/page/index.lua declares the sprite class for layerA
-
 3.  select **default** sprite, and you need to set a correct number of frame count. For instance, uma.png has 8 frames.
 
     {{<img src="./img/2024-11-25-19-29-18.png" width="600" class="popup-image">}}
 
+  The pair of files, the frames table and the `sequenceData` the class carries are described under
+  [Assets → Sprites](../kwik_editor/assets/spritesheet.md).
 
   #### lua code
 
@@ -259,8 +266,3 @@ First of all, you need to put media files into each folder under App/book/assets
           },
         }
         ```
-
-
-### TODO Particles
-
-{{<img src="./img/2024-11-25-18-42-11.png" width="1080" class="popup-image">}}

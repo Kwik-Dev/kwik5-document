@@ -1,6 +1,6 @@
 ---
 title: (TODO)Font Roboto
-weight: 12
+weight: 112
 ---
 
 For a **kids’ game UI + storytelling app**, you want fonts that feel friendly, readable, and expressive — but you also don’t want to bloat your app with unnecessary files. Roboto is clean and neutral, which is great for UI, but kids’ apps also benefit from a little warmth and personality.

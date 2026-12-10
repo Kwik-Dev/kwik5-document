@@ -1,10 +1,36 @@
 ---
 title: "Copy & Paste components"
 chapter: true
-weight: 31
+weight: 1
 aliases:
   - "/get_started/copy_paste_component/"
 ---
+
+## Copy in Page View
+
+selecting cover page and double-tap (right-click) to show the context menu, then copy
+
+{{<img src="/img/2026-12-10-11-59-16.png" width="800"class="popup-image">}}
+
+## Copy in Component View
+
+  ### Layer copy
+  
+  selecting title layer and double-tap (right-click) to show the context menu, then copy
+
+  {{<img src="img/2026-12-10-12-00-37.png" width="800">}}
+
+  ### Class copy
+
+  {{<img src="img/2026-12-10-12-02-16.png" width="800">}}
+
+  ### Action copy
+
+  {{<img src="img/2026-12-10-12-03-13.png" width="800">}}
+
+  ### Action Command copy
+
+  {{<img src="img/2026-12-10-12-03-47.png" width="800">}}
 
 ## how to work with copy & paste
 

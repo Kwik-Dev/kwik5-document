@@ -220,11 +220,13 @@ end
 
 ### Component view
 
-Layer names are listed in the layer table view
+Layer names are listed in the layer table view, and the tab row above it picks which component
+table of the page is shown (`Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint`)
 
-  {{<img src="./img/2024-11-17-12-58-11.png" width="1080" class="popup-image">}}
+  {{<img src="./img/component-view-layer-table.png" width="960" class="popup-image">}}
 
-Then you can select a layer name to configure animation, button etc
+Then you can select a layer name to configure animation, button etc. A selected layer is
+green in the table, and the classes it already carries are the small icons beside its name.
 
 #### Linear Animation
 

@@ -2,9 +2,14 @@
 {{ $width := .Get "width" }}
 {{ $height := .Get "height" }}
 {{ $class := .Get "class" }}
+{{/* A command page sits one segment below its class folder (`…/animation/play/`), so
+     `../img/` reaches `animation/img/`. A *section* page (`…/animation/`) has no extra
+     segment and needs the bare `img/`, which `prefix=""` asks for. Default keeps every
+     existing call site byte-identical. */}}
+{{ $prefix := .Get "prefix" | default ".." }}
 
 {{ if strings.Contains $src "icons/" }}
-    <img src="../img/icons/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}">
+    <img src="{{ $prefix }}/img/icons/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}">
 {{ else }}
-  <img src="../img/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
+  <img src="{{ $prefix }}/img/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
 {{ end }}
