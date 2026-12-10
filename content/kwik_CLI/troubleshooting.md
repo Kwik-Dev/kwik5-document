@@ -42,6 +42,50 @@ $K new Broken --template https://github.com/Kwik-Dev/kwik5-project-template.git 
               --branch 20260513-1931
 ```
 
+### `kwik cloud` uses a different table
+
+The table above is right for **every command except `kwik cloud`**, which reuses the low numbers for
+cloud meanings. Nothing is renumbered here; this is the same taxonomy applied to a different failure,
+and the general table is unchanged for `new`, `run`, `doctor`, `update` and the rest.
+
+| Code | `kwik cloud` means |
+| --- | --- |
+| 1 | usage error: unknown subcommand, a missing `--book`/`--page`, no key given |
+| 2 | the key was rejected — `401`, *"that key is not a licence key"* |
+| 3 | not signed in (`cloud status`), or a `--dry-run` refusal naming what a render still needs |
+| 4 | unreachable, **or** `503` `licence_check_unavailable` — in both cases retrying is correct |
+| 5 | refused: `402` insufficient credits, `409` conflict, `400` rejected, any other failed call |
+| 6 | no such job (`cloud job <id>` → `404`) |
+| 7 | the job failed (`<id> <state>`, with the worker's error) |
+| 8 | `cloud wait` timed out before the job settled |
+
+So a bare `exit=5` from `kwik cloud render` is a refusal about **money or the request**, not the
+plugin asset the general table names, and `exit=7` is a job that ran and failed, not a missing
+Simulator.
+
+## When the licence service is busy
+
+```
+$K cloud credits
+kwik: the licence service is busy — retry in 889s
+hint: the licence service did not answer in time; retry shortly
+```
+
+That is exit **4**, and **nothing is wrong with your key**. The Worker checks every caller against
+Polar's unauthenticated validation endpoint, which allows **3 requests per second**, and the Worker's
+own egress IP is shared with other tenants of its platform — so the budget can be gone for a quarter
+of an hour without anybody having done anything wrong. `retry_after` is Polar's own number; the
+message prints it because *"the service returned 503"* would leave you retrying blindly.
+
+- **Do not rotate the key.** A `503` is not a verdict about it. The two messages are deliberately
+different: `that key is not a licence key` (exit `2`) means `401` and a genuinely rejected key,
+while `cannot check the key right now` (exit `4`) means the check itself could not run.
+- **A key that worked recently usually rides it out.** The Worker remembers a successful validation
+  for 24 hours, so a rate-limited minute does not lock out somebody who logged in yesterday. A key
+  that has never been validated cannot be remembered, and waits like everything else.
+- **Retrying is the correct response**, and waiting is better than hammering: the limit is per IP, and
+every extra request spends the same budget you are waiting for.
+
 ## Project manifest
 
 `<project>/.kwik/project.json` is mandatory, and the gate for every command except

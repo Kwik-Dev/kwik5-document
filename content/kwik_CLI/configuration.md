@@ -103,6 +103,36 @@ protected by its own mode only.
 the machine reads it, and it deliberately does **not** live inside a project — `.kwik/` is a directory
 people commit.
 
+### Entering the key
+
+`kwik cloud login` asks for the key on the terminal with echo off, so it is not in the scrollback and
+not in a screen recording. The prompt belongs to the CLI process itself (`kwik.prompt_secret`, over
+`charmbracelet/x/term`), not to a shell helper, which is why it behaves the same in a terminal, an
+editor's terminal pane and the TUI.
+
+When stdin is **not** a terminal — a pipe, a CI job, an agent — the prompt cannot read anything, and
+says which flag does work instead of returning an empty key:
+
+```
+kwik: stdin is not a terminal — pipe the key instead: kwik cloud login --key-stdin
+```
+
+`--key-stdin` reads one line from stdin:
+
+```bash
+pbpaste | kwik cloud login --key-stdin             # macOS: from the clipboard, never argv
+printf '%s\n' "$KWIK_KEY" | kwik cloud login --key-stdin
+kwik cloud login --key-stdin < /run/secrets/kwik   # a mounted secret
+```
+
+There is deliberately **no** `kwik cloud login <key>` form: an argument lands in your shell history
+and in `ps` for every user on the machine — the two places a licence key must not be.
+
+`login` validates the key against `GET /v1/credits` **before** it writes anything, so a rejected key
+leaves the old `cloud.json`, and the old key, exactly as they were. When the *service* cannot answer
+rather than the key being refused, `login` says so — see
+[when the licence service is busy]({{% relref "/kwik_CLI/troubleshooting" %}}#when-the-licence-service-is-busy).
+
 ### What `kwik cloud logout` does not do
 
 It is a local `rm`, and nothing more — worth knowing before you treat it as the end of a key.
