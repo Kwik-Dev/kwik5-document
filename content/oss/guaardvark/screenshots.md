@@ -3,12 +3,20 @@ title: Feature Guide with Screenshots
 weight: 40
 ---
 
-*A visual walkthrough of every major surface in Guaardvark, a self-hosted, offline-first AI workstation. One feature per page, ordered as captured.*
+*A visual walkthrough of Guaardvark, a self-hosted, offline-first AI workstation: 31
+screens, ordered as captured.*
 
 > A local copy of
 > [`docs/GUAARDVARK_GUIDE_SCREENSHOTS.md`](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE_SCREENSHOTS.md)
 > from the `Kwik-Dev/guaardvark` fork. The original, and its full-resolution
 > images, always live in the repository.
+>
+> **31 screens is most of the app, not all of it.** Pages added upstream in
+> 3.4–3.9 have no capture here yet — Image Edit, Image→3D, VarkVid, Voice chat
+> (camera), Upscaling, Infographic, Video→GIF, Training, Upload, Content Library,
+> WordPress sites/pages, Social accounts/posts, and the Agents memory / MCP /
+> self-improvement sub-pages. The same list is missing from the original guide,
+> so regenerating the captures is the fix, not editing this page.
 
 ---
 
@@ -266,7 +274,8 @@ The **Settings** screen is the control panel for the entire workstation: **Model
 
 ---
 
-*End of feature guide. 31 screens, one per feature, ordered by capture time. See
+*End of feature guide. 31 screens, ordered by capture time — see the note at the
+top for the pages that are not captured yet. See
 [GUAARDVARK_GUIDE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE.md)
 for the full textual reference (kept current in the original repository) and
 [docs/ARCHITECTURE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/ARCHITECTURE.md)

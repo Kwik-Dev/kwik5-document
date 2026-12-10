@@ -93,24 +93,38 @@ sent to …"* whenever a cloud provider is serving chat.
 **What does not go to the cloud:** embeddings and RAG always stay on local
 Ollama, whatever the chat provider is.
 
-## 2. ComfyUI and the GPU (macOS / MPS)
+## 2. ComfyUI and the GPU (macOS / MPS) — contributed upstream
 
-The largest block of net-new capability — ComfyUI image/video generation on
-Apple Silicon, with a live-serve probe instead of a bundled-directory check.
+This was the largest block of net-new capability when the fork started: ComfyUI
+image/video generation on Apple Silicon, with a live-serve probe instead of a
+bundled-directory check. **Most of it is no longer fork-only.** PRs #182, #183
+and #197 were merged into `upstream/main`, which now carries MPS, the Z-Image
+ComfyUI route, the shared model home, the `/object_info` probe and the per-model
+VRAM reserve — upstream's own `docs/HARDWARE.md` credits #182/#183 for them.
+Read the list below as "what the fork contributed", not "what only the fork has":
 
-- **MPS GPU support, auto-start, and status check for ComfyUI.**
+- **MPS GPU support, auto-start, and status check for ComfyUI.** *Upstream.*
 - **Engine detection from live `/object_info`** instead of the bundled dir — the
   health probe now proves the process on `:8188` is ours; a stranger's ComfyUI on
-  the port no longer reads as "running".
+  the port no longer reads as "running". *Upstream.*
 - **Z-Image generation on Apple Silicon via ComfyUI**, with LoRA applied
   model-only in the Z-Image graph and trained LoRAs auto-linked into ComfyUI.
+  *Upstream.*
 - **`/imagemodel comfyui` chat image backend**, accepted regardless of download
-  status.
+  status. *Upstream.*
 - **VRAM reserve declared per model** in the registry (MiniMax H3 5.0 GB,
-  Wan 2.2 14B 1.0 GB); a busy ComfyUI no longer orphans renders.
+  Wan 2.2 14B 1.0 GB); a busy ComfyUI no longer orphans renders. *Upstream.*
 - **Shared ComfyUI model home** via `GUAARDVARK_COMFYUI_DIR` (`~/ComfyUI-Shared`)
   plus an `extra_model_paths` bridge, so Guaardvark and Comfy Desktop share the
-  same weights.
+  same weights. *Upstream.*
+- **ComfyUI idle model unload** — the one item here that is still fork-only.
+  Nothing returns the weights a render just held on unified memory, so an idle
+  ComfyUI keeps a 24 GB Z-Image resident and the next job is refused over
+  memory the last one left behind. The fork unloads on **idle** (not per
+  render, which would thrash a batch) once ComfyUI's own queue is empty:
+  `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` (default `120`, `0` disables), via
+  `POST /free`. It works for a Comfy Desktop on the same port too, since it
+  asks ComfyUI rather than the plugin it launched.
 
 ## 3. Film Crew production
 
@@ -167,7 +181,59 @@ Live-UI and workflow upgrades on top of the Film Crew pipeline.
   model-management section and dialogs.
 - **MUI `Collapse`/`Grow` ref fixes** and a repaired frontend build.
 
-## 8. Ops, MCP, and launch
+## 8. The CLI the fork owns
+
+Upstream ships `guaardvark` (the `cli/llx` package). The fork keeps it and adds
+its own command surface through a seam upstream's tree does not have —
+`cli/llx/commands/_fork/`, thirty modules, most of them a command group or an
+extension of one. Nothing here replaces an upstream command: a fork module either
+declares a new group (`COMMAND_NAME` + `app`) or extends one of upstream's
+(`audio`, `film-crew`, `music-video`, `settings`).
+
+**Fifteen groups upstream does not have:**
+
+```
+api  approvals  cast  connections  content  guard  improve  infographic
+llm  system-map  training  upscale  video-editor  websearch  wordpress
+```
+
+That closes the gap between the Studio and the terminal: `cast` drives the Cast
+Library and LoRA training, `upscale` the upscaler, `infographic` and
+`video-editor` their plugins, `training` the datasets, `websearch` research,
+`wordpress` publishing, `llm` the cloud provider and its consent switch, and
+`system-map` / `improve` the code-intelligence pages.
+
+**Inside upstream's groups:**
+
+- **`--dry-run` on the generators** — `images generate`,
+  `videos generate|from-image|combine`, `audio music|sfx`, `generate image|csv`
+  print the request they would send and send nothing.
+- **`reproduce <id>`** — `images`, `videos`, `music-video`, `film-crew`, `audio`
+  and `infographic` rebuild the exact request a recorded render used (the fork's
+  issue #8), from the generation records the same work added to the main
+  database. `--dry-run` shows the command it would run; `--yes` re-runs it.
+- **`api request <METHOD> <PATH>`** — a guarded escape hatch, so every backend
+  route is reachable even where no named command exists. Every attempt (allowed,
+  refused, failed, dry-run) is appended to a local audit file, and `--dry-run`
+  prints the verdict and the request without sending. `api routes` lists what is
+  actually served.
+
+**What keeps it honest** — this is the part worth copying if you maintain a fork
+of your own:
+
+- `cli/llx/commands/_fork/api_coverage.py` requires every backend API area to be
+  either driven by a named command or declared `NOT_EXPOSED` with a reason. When
+  upstream adds an area, `test_spec_parity.py` fails and names it, so the CLI
+  cannot silently fall behind the backend. (This is how the 3.9.0 merge surfaced
+  `image_to_3d`, `varkvid`, `update` and eight more.)
+- Golden `--json` snapshots under `cli/tests/golden/`, with a coverage floor on
+  `llx` in CI, so a renamed or dropped key breaks the build rather than a
+  script downstream.
+- Three test tiers — `unit`, `contract`, `e2e` — where the e2e tier boots the
+  real Flask app in-process against a scratch database, so a smoke test proves
+  the CLI and the backend agree without a port, a subprocess or a GPU.
+
+## 9. Ops, MCP, and launch
 
 - **Optional MCP server startup and cleanup** in the `start`/`stop` scripts.
 - A `.codex-ready/` project-type catalog (cli-python, frontend-react,
@@ -176,7 +242,7 @@ Live-UI and workflow upgrades on top of the Film Crew pipeline.
 - A **Fork Branch Workflow** diagram and a **generation system block diagram**.
 - **CI runs on `cloud-plus`**, the branch that carries the fork's work.
 
-## 9. Getting it running
+## 10. Getting it running
 
 ```bash
 git clone -b cloud-plus https://github.com/Kwik-Dev/guaardvark.git
@@ -185,13 +251,16 @@ cd guaardvark
 ```
 
 `./start.sh` creates `.env`, installs what it needs, applies migrations, and
-brings up the backend, Vite, Redis, Postgres, and the plugin set.
+brings up the backend, Redis, Postgres, and the plugin set. It serves the
+**React production build**, compiled on the first start after an update (about
+3 GB of memory); for live reload use `./start.sh --dev-server` or set
+`GUAARDVARK_FRONTEND_SERVE=dev` in `.env`.
 
-### The installer works, but it defaults to upstream
+### The installer works, but it installs upstream by default
 
-`install.sh` is byte-identical to upstream's and is not fork-aware — run as
-documented it clones **upstream `main`**, the branch with the cloud providers
-deleted. Point it at the fork with both overrides:
+`install.sh` is upstream's, unmodified, and it is not fork-aware. Since 3.9.0 it
+installs the **newest signed release tag** and checks that tag's signature — it
+no longer clones the tip of `main`. Point it at the fork with both overrides:
 
 ```bash
 GUAARDVARK_REPO_URL=https://github.com/Kwik-Dev/guaardvark.git \
@@ -199,13 +268,29 @@ GUAARDVARK_BRANCH=cloud-plus \
 curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/guaardvark/cloud-plus/install.sh | bash
 ```
 
-Two things to know:
+What to know:
 
-- **It never switches branch.** `$BRANCH` applies on a fresh clone only; a
-  re-run does `git pull --ff-only` on whatever checkout exists. Move it by hand:
-  `git -C ~/guaardvark fetch origin && git -C ~/guaardvark checkout cloud-plus`.
+- **`GUAARDVARK_BRANCH` means "install this branch or tag instead of a verified
+  release", and it is what makes this fork installable at all.** The fork's
+  `origin` publishes **no release tags** (`git ls-remote --tags origin` is
+  empty; upstream has 32), so without the variable the installer stops at
+  *"Could not read the list of releases"* rather than quietly installing
+  upstream. It fails loudly, which is the good outcome — but it will look like a
+  network error if you are not expecting it.
+- **With it, the branch is honoured on a fresh clone only.** A re-run of the same
+  command does `git pull --ff-only` on the existing checkout. Move a checkout by
+  hand instead: `git -C ~/guaardvark fetch origin && git -C ~/guaardvark checkout cloud-plus`.
+- **Do not re-run it without `GUAARDVARK_BRANCH` over a `cloud-plus` tree.** That
+  takes the release path (`update_release()`), which fetches the newest tag and
+  leaves the checkout on a **detached HEAD** at that tag. For a fork install that
+  is a silent move off `cloud-plus` onto upstream's code, cloud providers and
+  all. Recovery: `git -C ~/guaardvark checkout cloud-plus`.
 - **It shallow-clones** (`--depth 1`), so the `upstream/main..cloud-plus`
   commands above have no history to read. A plain `git clone` has full history.
+- **Updating:** a release install updates itself (Settings → Updates, or
+  `guaardvark update`). A branch install updates by re-running the same command
+  — the `git pull --ff-only` above — or by a plain `git pull` in the checkout.
+  Neither path moves you onto a release tag, which is what you want here.
 
 ### Fork defaults: `.env.cloud`
 
@@ -233,7 +318,7 @@ curl -s $B/api/settings/profile                 # workstation | creator
 need `audio_foundry`, upscaling needs `upscaling`, LoRA training needs
 `lora_trainer`. A route whose plugin is off answers **503** — that is not a bug.
 
-## 10. Key `.env` variables
+## 11. Key `.env` variables
 
 The variables the fork's work touches, grouped by concern. A committed sample
 lives at `.env.cloud`.
@@ -255,7 +340,8 @@ lives at `.env.cloud`.
 |----------|---------|
 | `GUAARDVARK_DEFAULT_LLM` | Default chat model. |
 | `GUAARDVARK_OPENAI_API_KEY` / `_BASE_URL` / `_MODEL` | OpenAI-compatible provider — used to point the chat brain at a hosted endpoint so no large LLM is held in local memory. `_BASE_URL` is **required** (no implicit `api.openai.com` default); the key is optional for local vLLM/Ollama. Configuring these is only the **capability** — the master switch and provider selection must also say yes. |
-| `GUAARDVARK_MISTRAL_API_KEY` / `_MODEL` / `_BASE_URL` | Optional Mistral provider (multi-provider escalation). |
+| `MISTRAL_API_KEY` | Optional Mistral provider (multi-provider escalation). No `GUAARDVARK_` prefix on the key — it is read as `MISTRAL_API_KEY` (`backend/config.py`); the model and base URL **are** prefixed. |
+| `GUAARDVARK_MISTRAL_MODEL` / `GUAARDVARK_MISTRAL_BASE_URL` / `GUAARDVARK_MISTRAL_TIMEOUT` | Mistral model, endpoint and request timeout. |
 | `GUAARDVARK_CLOUD_MODELS_ENABLED` / `GUAARDVARK_LLM_PROVIDER` | Pin the consent and provider from the environment (`true`/`false`; `ollama`/`openai`/`mistral`). Set, they win over the stored DB rows; unset, the Settings toggles decide and a fresh install stays fully local. |
 | `OLLAMA_BASE_URL` | Ollama endpoint for vision analysis, embeddings, and the local-chat fallback. |
 | `OLLAMA_API_KEY` | Bearer token for a remote/cloud Ollama endpoint. |
@@ -265,13 +351,15 @@ lives at `.env.cloud`.
 
 ### ComfyUI / image generation
 
+All of these are upstream's since 3.6–3.9 except the one marked *fork-only*.
+
 | Variable | Purpose |
 |----------|---------|
 | `GUAARDVARK_COMFYUI_DIR` | ComfyUI shared model home (e.g. `~/ComfyUI-Shared`). |
 | `GUAARDVARK_COMFYUI_URL` | ComfyUI endpoint (default `http://127.0.0.1:8188`). |
 | `GUAARDVARK_COMFYUI_VENV` | ComfyUI virtualenv path. |
 | `GUAARDVARK_COMFYUI_IDLE_TIMEOUT` | Idle timeout before ComfyUI is freed (video router only). |
-| `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` | Idle seconds before ComfyUI's resident models are unloaded via `POST /free` (default `120`). |
+| `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` | **Fork-only.** Idle seconds before ComfyUI's resident models are unloaded via `POST /free` (default `120`; `0` disables). Distinct from the idle *timeout* above, which stops the server. |
 | `GUAARDVARK_COMFYUI_ENGINE_CACHE_TTL` | Seconds to cache the live `/object_info` engine list (default `5`). |
 | `GUAARDVARK_COMFYUI_LORAS_DIR` | Path to the running ComfyUI's `models/loras`, where Cast LoRAs are symlinked. |
 | `COMFYUI_OUTPUT_DIR` | ComfyUI output directory. |
@@ -305,7 +393,7 @@ lives at `.env.cloud`.
 
 | Variable | Purpose |
 |----------|---------|
-| `GUAARDVARK_VIDEO_BACKEND` | Video backend — `ffmpeg` for the lightweight pic-to-video path. |
+| `GUAARDVARK_VIDEO_BACKEND` | Which AI video backend renders: `auto` (default), `comfyui`, or `offline` (diffusers). `ffmpeg` is **not** a value — the FFmpeg still-to-video path is its own route (`POST /api/batch-video/ffmpeg/stills`) and its own input mode on the Video Gen page, and needs no backend choice. |
 | `GUAARDVARK_GPU_IDLE_TIMEOUT` / `_EVICTION_GRACE` / `_QUALITY_TIER` | GPU eviction and quality tiering. |
 | `GUAARDVARK_SWAP_HARD_MAX_GB` | Raise the swap hard-block threshold (default `8` GB). |
 | `GUAARDVARK_CHAT_KEEP_ALIVE_CPU` / `_GPU`, `GUAARDVARK_EMBED_KEEP_ALIVE_CPU` / `_GPU` | Model keep-alive controls. |

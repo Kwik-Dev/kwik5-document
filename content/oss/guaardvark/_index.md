@@ -25,7 +25,10 @@ data. Your rules.
 >
 > **This fork:** [github.com/Kwik-Dev/guaardvark](https://github.com/Kwik-Dev/guaardvark)
 > (branch `cloud-plus`) — keeps the cloud chat providers that upstream removed,
-> and adds the features described in [Fork Features](cloud-plus/).
+> adds the features described in [Fork Features](cloud-plus/), and carries its
+> own CLI command surface. It tracks upstream release by release: the fork's
+> `cloud-plus` is **upstream 3.9.0 (2026-12-06) plus that delta**, and `main` is a
+> bare mirror of `upstream/main` so the two can be diffed.
 >
 > The upstream documentation is **not copied here** — it lives in the original
 > repository and is always current there. The links below point at it directly.
@@ -71,9 +74,15 @@ curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/guaardvark/cloud-plus/inst
 > Those two variables are not optional on this fork. `install.sh` defaults to
 > `guaardvark/guaardvark` on `main` — upstream, not this branch.
 
-Runs on Linux with one NVIDIA card (16 GB for video). Apple Silicon is
-supported with GPU features arriving through Metal; Windows through WSL2 is
-being verified.
+Runs on Linux with one NVIDIA card — 16 GB for the full video stack, from 6 GB
+for a Wan 2.2 5B clip. Apple Silicon runs image generation and LoRA training on
+Metal (MPS); Windows through WSL2 is supported, with Docker Desktop as the
+containerised alternative. See upstream's
+[docs/HARDWARE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/HARDWARE.md)
+for the tier-by-tier picture, and the fork's
+[docs/MACOS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/MACOS.md)
+for what the fork changed about macOS (Metal, the shared ComfyUI model home, the
+Discord voice path).
 
 ## What `kwik setup` does about it — nothing, yet
 
@@ -116,6 +125,8 @@ The originals live in the Guaardvark repositories, so they are never stale here:
 | **Feature Guide with Screenshots** — one screen per feature (31 captures) | [Kwik-Dev/guaardvark → docs/GUAARDVARK_GUIDE_SCREENSHOTS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE_SCREENSHOTS.md) · [browse the screenshots here](screenshots/) |
 | **Practical Guide (日本語)** | [docs/guaarvark_guide_jp.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/guaarvark_guide_jp.md) |
 | **Architecture** | [docs/ARCHITECTURE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/ARCHITECTURE.md) |
+| **Generation stack diagram** — ComfyUI, Audio Foundry, Ollama, whisper/Piper and how `start.sh` boots them | [docs/GENERATION_DIAGRAM.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GENERATION_DIAGRAM.md) |
+| **macOS notes** — Metal, shared ComfyUI models, Discord voice | [docs/MACOS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/MACOS.md) |
 | **Capabilities** — the exhaustive enumerated feature list | [CAPABILITIES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/CAPABILITIES.md) |
 | **Install guide** | [INSTALL.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/INSTALL.md) |
 | **Features / Known bugs** | [FEATURES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/FEATURES.md) · [KNOWN_BUGS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/KNOWN_BUGS.md) |
@@ -125,8 +136,8 @@ The originals live in the Guaardvark repositories, so they are never stale here:
 
 | Page | What it covers |
 |---|---|
-| [Fork Features](cloud-plus/) | What the `cloud-plus` fork adds over upstream: cloud providers, MPS/ComfyUI, Film Crew upgrades, FFmpeg, RunPod LoRA training |
-| [Feature Guide with Screenshots](screenshots/) | A local copy of the 31 screen captures from the feature guide |
+| [Fork Features](cloud-plus/) | What the `cloud-plus` fork adds over upstream: cloud providers, the fork's CLI command groups, MPS/ComfyUI work (now upstream), Film Crew upgrades, FFmpeg, RunPod LoRA training, ComfyUI idle unload |
+| [Feature Guide with Screenshots](screenshots/) | A local copy of the 31 screen captures from the feature guide — most of the app, not all of it |
 
 ## Credits
 
