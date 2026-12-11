@@ -96,6 +96,63 @@ Polling is `GET /api/batch-image/status/<batch_id>`; the pipeline stops on `comp
 `failed` or `cancelled`, and treats anything not `completed` as a failure rather than a slow success.
 From an agent, the same submit-and-poll is `generate_image` plus `get_generation_status`.
 
+## Watching it run: `kwik cloud wait`
+
+The cloud door is two commands — submit, then watch:
+
+```bash
+kwik cloud render --book biscuit --page p2 --kind plate --scene /tmp/render-scene.json
+kwik cloud wait <job_id>
+```
+
+`render` returns as soon as the job is queued, because a render outlives any sane HTTP request. What
+the second command prints is the worker's own account of the work, not a spinner over a poll:
+
+```text
+job_memwh4bbf07368e9  queued 0:06
+job_memwh4bbf07368e9  warming 0:26 · pipeline
+job_memwh4bbf07368e9  rendering 0:38 · step 1/9
+job_memwh4bbf07368e9  rendering 0:41 · step 3/9
+job_memwh4bbf07368e9  rendering 0:45 · step 6/9
+job_memwh4bbf07368e9  rendering 0:48 · step 8/9
+job_memwh4bbf07368e9  uploading 0:51
+ ok job_memwh4bbf07368e9 settled in 0:55 · 2 credits
+    output: https://kwik5-cloud-api-stage.kwiksher.workers.dev/art/job_memwh4bbf07368e9.png
+```
+
+That log is one real stage render (`docker.io/kwiksher/kwik-render:92eebba`, 2 credits), not an
+edited mock-up. Read it in four parts:
+
+| line | what the worker is doing | can it be counted? |
+| --- | --- | --- |
+| `queued` | the job is in Runpod's queue and no worker has picked it up | no — the clock is the only signal |
+| `warming · pipeline` | a cold worker is loading the model; 12.5 GB of weights is 20–35 s here | no — the shard count belongs to `transformers`, which exposes no callback |
+| `rendering · step k/N` | the sampler's own step counter, `N` = the steps the model asked for (9 for `zimage-turbo`) | yes — this is the percentage |
+| `uploading` | the PNG is being written to the bucket | no |
+| `settled · 2 credits` | the ledger charged, `output` is the artifact | — |
+
+The numbers come from the worker, not from the CLI's guesswork: as it runs, the worker writes a small
+`progress/<job_id>.json` (`stage`, `label`, `done`, `total`, a UTC timestamp) into the job's own
+artifact bucket, and `GET /v1/jobs/<id>` returns the last one it wrote while the job is open. A
+progress object that has not moved for 30 s is called out (`(no progress 96s)`), which is the one thing
+a clock cannot tell you.
+
+At a terminal the line is rewritten in place, so the elapsed time ticks without filling the scrollback.
+Piped — into a log file, `tee`, or CI — the same command prints one line per stage or step, which is
+the form above. For a machine, `--json` emits one event per poll and a final `done`:
+
+```json
+{"event":"progress","job_id":"job_memwh4bbf07368e9","stage":"rendering","label":"step","done":6,"total":9,"elapsed_s":45}
+{"event":"done","job_id":"job_memwh4bbf07368e9","state":"settled","credits_charged":2,"output_url":"…"}
+```
+
+> **Which endpoint this is.** The log above is the **stage** environment on
+> `docker.io/kwiksher/kwik-render:92eebba` — that is the host in `output`. Production's endpoint
+> carries its own tag, so its `output` host differs, and until it is moved to the same build its
+> `wait` prints the state word and the clock without a step counter. `warming` is the one number that
+> varies most between machines: `idle_timeout` is 20 s, so a book rendered page after page pays for the
+> model once, not once per page.
+
 ## The plate is a crop, not a stretch
 
 The page frame is 1920 × 1280; the plate the device sees is 2776 × 1440. There are two ways to get
