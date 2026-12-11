@@ -66,6 +66,7 @@ skins. `kwik new` and `kwik update` call it, and there is no script path: passin
 | `kwik command` / `add` / `set` / `remove` | list, add, edit and remove a page's action commands |
 | `kwik interact` / `send` / `sequence` | list a project's layer objects / dispatch one event or an ordered list |
 | `kwik request <method> <url>` | send one HTTP request and print the response |
+| `kwik rag` / `search` / `ask` / `status` | search the local Guaardvark knowledge base — [how to set it up]({{% relref "/oss/guaardvark/rag-with-kwik-cli" %}}) |
 | `kwik screenshot [path]` | save a PNG of the running Simulator's screen |
 | `kwik asset` / `show` / `check` | list a book's assets / print `model.lua` / report broken links |
 | `kwik asset link` / `unlink` / `sync` | bind a file to a layer's class, drop it, reconcile `model.lua` |
@@ -85,4 +86,4 @@ Aliases: `init` → `new`, `sim`/`open` → `run`, `book create` → `book new`,
 `[path]` defaults to the current directory and must be a `kwik` project. Most
 commands require a project created by `kwik new` (a directory containing
 `.kwik/project.json`), otherwise they exit 9; the exceptions are **`new`,
-`doctor`, `help`, `request`, `test` and `version`**.
+`doctor`, `help`, `request`, `rag`, `test` and `version`**.
