@@ -169,6 +169,54 @@ Read more: [Actions]({{% relref "/kwik_editor/actions" %}}) for every command an
 and [editor select]({{% relref "/kwik_CLI/editor_select" %}}) for addressing one actionCommand row
 (`--action <name> --index <n>`) without clicking.
 
+## The editor's windows
+
+The editor *is* the Simulator: it runs the project and puts panels over the page being edited. Three
+icons in the top bar pick the view — <img src="./img/icons/toolLayer_over.png" width="22"> layers,
+<img src="./img/icons/actions_over.png" width="22"> actions,
+<img src="./img/icons/toolAssets.png" width="22"> assets — and one page of one book is open at a
+time. Everything below is a panel of that one page, which is why the six nouns are worth knowing
+before the buttons are.
+
+| word in the editor | what it lists | read more |
+| --- | --- | --- |
+| **Page View** | the project's books in the left column, and the open book's pages beside it, in reading order. Picking a page opens it. | [Page View]({{% relref "/kwik_editor/page" %}}) |
+| **Component View** | the open page's six tables — `Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint` — and, under each layer row, that layer's **class tokens**. `ALL` above the layer table filters the rows by class. | [Component View]({{% relref "/kwik_editor/components" %}}) |
+| **Asset View** | the asset folders as tabs — audio, particles, sprites, SyncText, video — one row per file, sub-folders shown as `folder/name` | [Asset View]({{% relref "/kwik_editor/assets" %}}) |
+| **Action panel** | the page's actions at the top, the command palette `commandView` (one row per command class), the chosen class's entries in `commandbox`, the open action's rows in `actionCommandTable`, and the selected row's parameters in the **props table**. **Delete**, **Save**, **Cancel** apply to the open action. | [Actions]({{% relref "/kwik_editor/actions" %}}) |
+| **props table** | the parameters of whatever row is selected — a command's `params`, or a class's `properties` | [Layer properties]({{% relref "/kwik_CLI/props" %}}) |
+
+### Page View
+
+<img src="./img/book-and-page-tables.png" width="620" class="popup-image">
+
+Books on the left, the open book's pages beside them. A project holds as many books as you like;
+`App/bookstore.lua` decides which ones this table offers.
+
+### Component View
+
+<img src="./img/component-view.png" width="620" class="popup-image">
+
+The `Layer` table with one row per layer in draw order — the last row is drawn on top — and the class
+tokens under each row: `bg`, `rect_0`, `ellipse_0`. The six labels above it (`Layer`, `Audio`,
+`Group`, `Timer`, `Var`, `Joint`) are separate tables, not filters of one table.
+
+### Action panel
+
+<img src="./img/action-panel.png" width="620" class="popup-image">
+
+All four parts at once: `commandView` on the left (`Animation`, `Audio`, `Image`, `Layer`, `Page`,
+`Controls`, `Interactions`, `Replacements`, `Physics`), `commandbox` beside it with the chosen class's
+entries, and the props table on the right showing the selected row's `_target`. **Save** writes the
+action; until then the panel is editing the in-memory model.
+
+### Asset View
+
+<img src="./img/asset-view.png" width="620" class="popup-image">
+
+The asset tabs with the audio table open. The rows are the files themselves — `short/Crickets.wav`,
+`long/Gentle-Rain.mp3` — and a sub-folder is part of the name, exactly as it is in `assets/model.lua`.
+
 ## From PSD to runtime
 
 1. **Photoshop** — one artboard per page, one Photoshop layer per Kwik layer, and the Kwik exporter
