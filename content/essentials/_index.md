@@ -183,7 +183,7 @@ before the buttons are.
 | **Page View** | the project's books in the left column, and the open book's pages beside it, in reading order. Picking a page opens it. | [Page View]({{% relref "/kwik_editor/page" %}}) |
 | **Component View** | the open page's six tables — `Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint` — the layer rows with their **class tokens**, the `ALL` class filter, and the **left toolbar** of component families | [Component View]({{% relref "/kwik_editor/components" %}}) |
 | **Asset View** | the asset folders as tabs — audio, particles, sprites, SyncText, video — one row per file, sub-folders shown as `folder/name` | [Asset View]({{% relref "/kwik_editor/assets" %}}) |
-| **Action panel** | the page's actions at the top, the command palette `commandView` (one row per command class), the chosen class's entries in `commandbox`, the open action's rows in `actionCommandTable`, and the selected row's parameters in the **props table**. **Delete**, **Save**, **Cancel** apply to the open action. | [Actions]({{% relref "/kwik_editor/actions" %}}) |
+| **Action panel** | the page's actions at the top (`New` / `Copy` / `Paste` / `Delete` below them), the command palette `commandView` (one row per command class), the chosen class's entries in `commandbox`, the open action's rows in `actionCommandTable`, and the selected row's parameters in the **props table**. **Delete**, **Save**, **Cancel** apply to the open action. | [Actions]({{% relref "/kwik_editor/actions" %}}) |
 | **props table** | the parameters of whatever row is selected — a command's `params`, or a class's `properties` | [Layer properties]({{% relref "/kwik_CLI/props" %}}) |
 
 ### Page View
@@ -219,14 +219,48 @@ layer. The families, top to bottom:
 class tokens beside a row (the pencils here) are the classes that layer already carries. Clicking a
 token opens that class's properties; clicking the name selects the layer.
 
+A **two-finger tap** on a layer row (or a right-click, or ⌘-click — the editor treats all three as
+the same gesture) opens that row's context menu: **Rename**, **Edit**, **In vscode**, **Copy**,
+**Paste**, **Delete**, plus **Create** when the row is a generated shape. Rename is hidden for a
+multi-selection and for a class token.
+
+### Editing a component: Animations → Linear
+
+Picking a variant is what creates the class, and the properties appear beside the page:
+
+<img src="./img/component-editing-linear.png" width="760" class="popup-image">
+
+**1** the family you clicked in the left toolbar unfolds into its variants (here Animations →
+Linear); **2** the class lands on the selected layer row, which is why the row is highlighted and
+now carries the class token; **3** the props table shows that class's own properties — `target`,
+`duration`, `easing`, `loop`, `resetAtEnd`, `reverse`; **4** the A→B table is the same class read as
+two keyframes, one column per end point; **5** **Save** writes `<layer>_linear.lua`, **Cancel**
+throws the edit away.
+
+Nothing is written until **Save**: between choosing a variant and saving, the panel is editing an
+in-memory model, so **Cancel** really does leave the project untouched.
+
 ### Action panel
 
-<img src="./img/action-panel.png" width="620" class="popup-image">
+<img src="./img/action-panel-labelled.png" width="760" class="popup-image">
 
-All four parts at once: `commandView` on the left (`Animation`, `Audio`, `Image`, `Layer`, `Page`,
-`Controls`, `Interactions`, `Replacements`, `Physics`), `commandbox` beside it with the chosen class's
-entries, and the props table on the right showing the selected row's `_target`. **Save** writes the
-action; until then the panel is editing the in-memory model.
+Six parts, all of them the same open page: **1** `commandView`, the command palette, one row per
+command class; **2** `actionTable`, the actions this page owns (one here: `play`);
+**3** `commandbox`, the entries of the class you picked in the palette; **4** `actionCommandTable`,
+the rows of the open action — here one row, `animation.play rect_0_linear`; **5** the props table,
+the selected row's parameters (`_target` and its value); **6** the layer table, unchanged, so a
+command's target can be checked while the action is open.
+
+**Selecting an action.** Click its row in `actionTable` to select it, then **Edit** to open it. An
+open action is what `actionCommandTable` and the props table are showing, and **Delete**, **Save**
+and **Cancel** at the bottom apply to it — Save writes
+`models/<page>/commands/<action>.json`, Cancel leaves the file alone. A **two-finger tap** on an
+action row opens that row's own context menu, the same gesture the layer table uses.
+
+<img src="./img/action-table-new.png" width="700" class="popup-image">
+
+**New**, **Copy**, **Paste** and **Delete** under the table act on the page's actions; **New** asks
+for a name and **Continue** opens it for editing (callouts 1 and 2 above).
 
 ### Asset View
 
