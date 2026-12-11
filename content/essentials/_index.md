@@ -181,7 +181,7 @@ before the buttons are.
 | word in the editor | what it lists | read more |
 | --- | --- | --- |
 | **Page View** | the project's books in the left column, and the open book's pages beside it, in reading order. Picking a page opens it. | [Page View]({{% relref "/kwik_editor/page" %}}) |
-| **Component View** | the open page's six tables — `Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint` — and, under each layer row, that layer's **class tokens**. `ALL` above the layer table filters the rows by class. | [Component View]({{% relref "/kwik_editor/components" %}}) |
+| **Component View** | the open page's six tables — `Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint` — the layer rows with their **class tokens**, the `ALL` class filter, and the **left toolbar** of component families | [Component View]({{% relref "/kwik_editor/components" %}}) |
 | **Asset View** | the asset folders as tabs — audio, particles, sprites, SyncText, video — one row per file, sub-folders shown as `folder/name` | [Asset View]({{% relref "/kwik_editor/assets" %}}) |
 | **Action panel** | the page's actions at the top, the command palette `commandView` (one row per command class), the chosen class's entries in `commandbox`, the open action's rows in `actionCommandTable`, and the selected row's parameters in the **props table**. **Delete**, **Save**, **Cancel** apply to the open action. | [Actions]({{% relref "/kwik_editor/actions" %}}) |
 | **props table** | the parameters of whatever row is selected — a command's `params`, or a class's `properties` | [Layer properties]({{% relref "/kwik_CLI/props" %}}) |
@@ -195,11 +195,29 @@ Books on the left, the open book's pages beside them. A project holds as many bo
 
 ### Component View
 
-<img src="./img/component-view.png" width="620" class="popup-image">
+<img src="./img/component-view-labelled.png" width="760" class="popup-image">
 
-The `Layer` table with one row per layer in draw order — the last row is drawn on top — and the class
-tokens under each row: `bg`, `rect_0`, `ellipse_0`. The six labels above it (`Layer`, `Audio`,
-`Group`, `Timer`, `Var`, `Joint`) are separate tables, not filters of one table.
+**1 · the left toolbar** is where a component class is chosen. Each icon is a *family*, and clicking
+it opens a second row of the variants inside it; picking a variant applies that class to the selected
+layer. The families, top to bottom:
+
+| icon | family | the variants it opens |
+| --- | --- | --- |
+| <img src="./img/icons/toolPageColor.png" width="24"> | **Layer** | `Properties`, `Lang`, `addCode` — the layer's own files, not a component |
+| <img src="./img/icons/toolLayerColor_over.png" width="24"> | **Replacements** | Counter, DynamicText, InputText, Map, Mask, Multiplier, Particles, Sprite, Sync, Text, Vector, Video, Web |
+| <img src="./img/icons/toolAnimColor_over.png" width="24"> | **Animations** | Linear, Blink, Bounce, Pulse, Rotation, Tremble, Switch, Filter, Path |
+| <img src="./img/icons/toolInterColor_over.png" width="24"> | **Interactions** | Button, Canvas, Drag, Pinch, Parallax, Scroll, Spin, Shake, Swipe |
+| <img src="./img/icons/toolPhysicsColor_over.png" width="24"> | **Physics** | Physics, Body, Collision, Force, Joint |
+| <img src="./img/icons/toolShapeColor_over.png" width="24"> | **Shapes** | new_rectangle, new_text, new_ellipse, new_image — adds a layer, does not decorate one |
+| <img src="./img/icons/toolTrashColor_over.png" width="24"> | **Trash** | nothing to open: the icon is the command, and it deletes the selected layer |
+
+**2 · the six component tables** are the labels along the top: `Layer`, `Audio`, `Group`, `Timer`,
+`Var`, `Joint`. They are six separate tables, not filters of one — `Layer` lists the page's layers,
+`Audio` its sounds, `Timer` its timers. `ALL` beneath them is the class filter for the layer table.
+
+**3 · the layer table** has one row per layer in draw order — the last row is drawn on top — and the
+class tokens beside a row (the pencils here) are the classes that layer already carries. Clicking a
+token opens that class's properties; clicking the name selects the layer.
 
 ### Action panel
 
