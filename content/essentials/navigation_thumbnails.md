@@ -1,48 +1,96 @@
 ---
-title: (TODO)Navigation Thumbnails
+title: Navigation thumbnails
 weight: 110
+summary: "The navigation strip is one PNG per scene: Solar2D/App/<book>/assets/thumbnails/<scene>.png, produced by the exporter's Publish ▸ thumbnails."
 ---
 
+The book's navigation strip is a scroll view of page thumbnails, built by
+`custom/components/thumbnailNavigation.lua` (a common component, listed in
+`Solar2D/main.lua`). This page is about the **images** it draws; for the action that
+shows and hides it, see [Show/Hide Navigation]({{% relref
+"/kwik_editor/actions/Page/show_hide_navigation" %}}).
 
-- [ ] merge conflicts
-  - kwik5-sample-books/Solar2D/custom/components/thumbnailNavigation.lua
-  -  kwik5-plugin/kwik/components/common/thumbnailNavigation.lua
+## Which files it reads
 
-- [ ] triangle anchor positioning
-- [ ] vertical or horizontal
+```
+Solar2D/App/<book>/assets/thumbnails/<scene>.png
+```
 
-  ```
-  function M:create(UI)
-    local sceneGroup = UI.sceneGroup
-    -- print("-- create thumbnailNavigation --", UI.scene.app.name)
-    local props = navigationProps[UI.scene.app.name]
-    if props then
-      local obj = navigation.new(props, naviListener)
-      --
-      sceneGroup:insert(obj.group)
-      self.kNavi = obj
+- one file per **scene**, where the scene name is an entry of
+  `Solar2D/App/<book>/index.lua` — not a page folder, not a layer;
+- loaded as `app.props.thumbDir .. scene .. ".png"`, with
+  `thumbDir = "App/<book>/assets/thumbnails/"` (`kwik/controller/index.lua`);
+- the strip draws each entry at `thumbnailWidth / 4` × `thumbnailHeight / 4`; with the
+  defaults (`1920/10` and `1280/10` that is 192×128) the drawn size is **48×32**, and the
+  source PNG is expected full-page (1920×1280). Solar2D does the downscaling, so there is
+  no separate small size to generate;
+- a scene with no file is drawn as a **text label** of the scene name, which is the
+  symptom of a renamed page: the strip still works, it just stops looking like a book.
 
-      -- self.triangle = shapes.triangle.equi( display.contentCenterX, (display.actualContentHeight - 1280/4)/2 - 10, 20 )
-      self.triangle = shapes.triangle.equi( 10, 10, 20 )
+The same folder also holds the shop cover used by `bookCollection.lua`
+(`App/<book>/assets/thumbnails/<book.image>`), so do not delete it wholesale.
 
-        -- self.triangle.x = display.contentCenterX - 480/2 - (2048/4 - 480)/2 + 20 -- iPad 2048
-        self.triangle.x = display.contentCenterX - 480/2 - (2436/4 - 480)/2 -36 -- iPhone X
-        self.triangle.y = display.contentCenterY - 320/2 - (1536/4 - 320)/2 + 24
+## How they are produced
 
-      obj.group:translate(self.triangle.x, self.triangle.y)
+By the **Photoshop exporter**, on Publish:
 
-      self.triangle:rotate(90)
-      self.triangle:setFillColor(0,0,1)
-      self.triangle.tap = function(event)
-        self.kNavi:show()
-        return true
-      end
-      sceneGroup:insert(self.triangle)
-    end
-  end
-  ```
+```bash
+kwik exporter publish --thumbnails       # every selection the panel holds
+kwik exporter export p1 p2 --thumbnails  # just these pages
+```
 
-  {{<img src="./img/2025-08-10-12-13-34.png" width="1000" class="popup-image">}}
+`export.selections{thumbnails=true}` makes the panel open each PSD and
+`doc.saveAs.png` it as `App/<book>/assets/thumbnails/<psd name>.png`, at full document
+size (the resize call is deliberately commented out — the runtime does the scaling). The
+name is the PSD file name, so **the PSD must be named after the scene**. Nothing renames
+it afterwards, and nothing checks it against `index.lua`.
 
+This is a different thing from the previews in the panel's **Photoshop Files** list,
+which come from the PSD's embedded thumbnail or from `psd_thumbnails.py`
+(`<page>/thumbnail.jpg`). `--thumbnails` does not touch those.
 
-  {{<img src="./img/2025-08-10-12-14-09.png" width="400" class="popup-image">}}
+## Where the strip sits
+
+The strip aligns to a **stage rectangle**, not blindly to the window:
+
+- **editor mode** — the page frame the editor draws as the green guide
+  (`(contentWidth-480)/2, (contentHeight-320)/2`, 480×320: the box `app.getPosition()`
+  maps design coordinates into). `direction = "top"` puts it on the frame's top edge,
+  `"bottom"` on the frame's bottom edge, and the opener triangle is placed inside the
+  same rectangle;
+- **editor off** — there is no guide, so the rectangle is the safe area and the strip
+  hugs the screen edges.
+
+That is what keeps a strip usable in both: inside the page while you are laying pages
+out, at the screen edge in the shipped app.
+
+## Options
+
+`custom/components/thumbnailNavigation.lua` carries one style for every book, overridable
+per book by its App name:
+
+```lua
+local navigationProps = {
+  -- bookFree = { direction = "bottom", exclude = {"page1"} },
+  -- myBook   = false,                      -- no navigation strip at all
+}
+```
+
+| key | meaning |
+|---|---|
+| `direction` | `top`, `bottom`, `left` or `right` — which edge of the stage rectangle the strip sits on (default `top`) |
+| `exclude` | scene names to leave out of the strip |
+| `alpha` | background opacity of the strip (`0` = thumbnails only) |
+| `backColor` | background colour, `{r, g, b}` |
+| `thumbnailWidth` / `thumbnailHeight` | strip geometry; each thumbnail is drawn at `/4` |
+| `openButton` | the little triangle that opens the strip: `{ anchor = "topLeft"\|"topRight"\|"bottomLeft"\|"bottomRight", margin = 28, size = 22 }`, or explicit `x`/`y` in content coordinates. Default is `topLeft`, `10,10` — which sits under the editor's layer panel in editor mode, hence `bottomRight` in the sample |
+
+## Checking it
+
+`kwik5-sample-actions` boots the `Page` book on its control page and asserts the whole
+feature, including that every scene resolves its thumbnail:
+
+```bash
+cd ~/GitHub/kwik5-sample-actions
+./Scripts/verify-nav.sh          # [navcheck] lines + RESULT PASS/FAIL
+```
