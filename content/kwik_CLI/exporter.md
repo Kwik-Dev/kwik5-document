@@ -205,8 +205,16 @@ meant, because the panel's own popup does not default either.
 publishes every selection it holds.
 
 `--thumbnails` is the third export target alongside images and code: it asks the
-panel to (re)write the per-page preview images it shows in the Photoshop Files list
-(see [PSD thumbnails](#psd-thumbnails-in-the-panel)).
+panel to save each page PSD as a **full-page PNG** under
+`Solar2D/App/<book>/assets/thumbnails/<psd name>.png` — the images the runtime
+navigation strip reads. The file name is the PSD's, so the PSD must be named after the
+scene in `App/<book>/index.lua`; nothing renames it. See
+[Navigation thumbnails]({{% relref "/essentials/navigation_thumbnails" %}}).
+
+It does **not** touch the previews in the panel's own Photoshop Files list (see
+[PSD thumbnails](#psd-thumbnails-in-the-panel) below) — those come from the PSD's
+embedded thumbnail or from `psd_thumbnails.py`, and are never written to
+`assets/thumbnails/`.
 
 ### PSD thumbnails in the panel
 
