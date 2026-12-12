@@ -91,6 +91,30 @@ cd ~/GitHub/kwik5-sample-actions
 ./Scripts/verify-nav.sh          # [navcheck] lines + RESULT PASS/FAIL
 ```
 
+### The Page book, page by page
+
+All four captures are editor mode: the strip sits **inside the green page frame** (the
+stage rectangle), on its bottom edge. It normally hides itself when a page is shown — it is
+held open here so the strip is visible next to the page content.
+
+`page` is the control page. `NAV` toggles the strip, `NEXT` scrolls the book to `page02`,
+`RELOAD` reloads the current page, `AUTO` starts auto page turning; the strip lists all four
+scenes, with the current one dimmed.
+
+{{<img src="./img/navigation-page.png" width="600" class="popup-image">}}
+
+`page01`–`page03` are the navigation targets: a coloured plate per page, `BACK`
+(`gotoPage` PREVIOUS) in the top-right, and the same strip with the current page dimmed.
+
+{{<img src="./img/navigation-page01.png" width="600" class="popup-image">}}
+
+{{<img src="./img/navigation-page02.png" width="600" class="popup-image">}}
+
+{{<img src="./img/navigation-page03.png" width="600" class="popup-image">}}
+
+The blue triangle at the frame’s bottom-right is the opener; its corner is the
+`openButton` setting below.
+
 ## Horizontal or vertical, and where it sits
 
 `direction` picks an edge of a **stage rectangle**, and the strip is laid along that edge:
