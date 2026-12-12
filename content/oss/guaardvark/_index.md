@@ -138,6 +138,7 @@ The originals live in the Guaardvark repositories, so they are never stale here:
 |---|---|
 | [Fork Features](cloud-plus/) | What the `cloud-plus` fork adds over upstream: cloud providers, the fork's CLI command groups, MPS/ComfyUI work (now upstream), Film Crew upgrades, FFmpeg, RunPod LoRA training, ComfyUI idle unload |
 | [Feature Guide with Screenshots](screenshots/) | A local copy of the 31 screen captures from the feature guide — most of the app, not all of it |
+| [RAG with kwik CLI]({{% relref "/oss/guaardvark/rag-with-kwik-cli" %}}) | How the local retrieval index is built — embedding model, pgvector, reindexing — and how `kwik rag search`, `ask` and `status` read it |
 
 ## Credits
 
