@@ -264,6 +264,19 @@ action row opens that row's own context menu, the same gesture the layer table u
 **New**, **Copy**, **Paste** and **Delete** under the table act on the page's actions; **New** asks
 for a name and **Continue** opens it for editing (callouts 1 and 2 above).
 
+{{% notice tip %}}
+**Esc** cancels, and **Cancel** closes the panel and takes you back — the normal way out of the
+action panel, a props popup or an open action. If neither answers, reload the Simulator and carry
+on:
+
+| platform | reload the Simulator |
+| --- | --- |
+| macOS | <kbd>⌘</kbd> + <kbd>R</kbd> |
+| Windows | <kbd>Ctrl</kbd> + <kbd>R</kbd> |
+
+Nothing is written until **Save**, so a reload cannot lose an edit you have not saved.
+{{% /notice %}}
+
 ### Asset View
 
 <img src="./img/asset-view.png" width="620" class="popup-image">
