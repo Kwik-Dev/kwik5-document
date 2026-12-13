@@ -30,6 +30,11 @@ ICONS = [
 ]
 
 MARGIN = 330          # legend column added on the right
+# The four icons are 22 px apart, so nothing can be drawn *inside* them; the set is tied to the
+# legend instead: one red box around all four, and a red arrow from the legend to it.
+RED = (214, 45, 45)
+BOX = (1, 27, 96, 51)     # x0, y0, x1, y1: the tab bar, not the book list below it
+ARROW_Y = 49              # inside the tab bar band: under "main.lua", above the book list
 THUMB = 3             # how much the legend's icon is enlarged
 FONT_BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 FONT_REGULAR = "/System/Library/Fonts/Arial Unicode.ttf"
@@ -65,7 +70,14 @@ def main(path):
     text_x = x + (25 - 3) * THUMB + 12
     width = canvas.width - text_x - 16
 
-    draw.text((x, 40), "View selectors", font=head_font, fill=(20, 20, 20))
+    # what the legend refers to: one box around the four icons, on the screenshot itself
+    draw.rounded_rectangle(BOX, radius=6, outline=RED, width=2)
+    # and a leader from the legend back to that box, along the tab bar's empty line
+    draw.line([(x - 8, ARROW_Y), (BOX[2] + 2, ARROW_Y)], fill=RED, width=2)
+    draw.polygon([(BOX[2] + 2, ARROW_Y), (BOX[2] + 11, ARROW_Y - 5), (BOX[2] + 11, ARROW_Y + 5)],
+                 fill=RED)
+
+    draw.text((x, 40), "View selectors", font=head_font, fill=RED)
     draw.text((x, 66), "The four icons left of the tab bar:", font=body_font, fill=(90, 90, 90))
 
     y = 96
