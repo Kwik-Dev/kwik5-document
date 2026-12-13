@@ -11,61 +11,58 @@ Simulator & Device Build
 * If you want to refresh the state beginning, delete the files from the Sandbox folders. TemporaryFiles must be cleared because the files from Internet are cached there.
 
 ## Build for device
-After everything all right with simulator, turn off debug mode IAP.lua and set the valid product IDs of apple, google or amazon in the following lua files of BookShelfTOC project. You may edit the files in App/TOC.
+After everything works in the Simulator, set the real product IDs and switch debug off. The store
+is project code, so those are project files — `Solar2D/components/store/` in the project, not
+`App/<book>/components/store/` as kwik4 had it:
 
-* App/TOC/components/store/IAP.lua
-* App/TOC/components/store/model.lua
+* `Solar2D/components/store/model.lua`
+* `Solar2D/components/store/IAP.lua`
 
-components/store/IAP.lua
-* iapOptions.salt change it as your own text
-* iapOptions.debugMode false for device build
-```lua
-function M:init(catalogue, restoreAlert, purchaseAlert)
-    print("iap init")
-    self.catalogue       = catalogue
-    self.restoreAlert  = restoreAlert
-    self.purchaseAlert = purchaseAlert
-
-    local iapOptions = {
-        catalogue         = catalogue,
-        filename          = "episodes_inventory.txt",
-        --Salt for the hashing algorithm
-        salt              = "something tr1cky to gue55!",
-        failedListener    = failedListener,
-        cancelledListener = failedListener,
-        --Once the product has been purchased, it will remain in the inventory.  Uncomment the following line
-        --to test the purchase functions again in future.  It's also useful for testing restore purchases.
-        --doNotLoadInventory=true,
-        debugMode        = true,
-    }
-    iap.init(iapOptions)
-    print("iap init end")
-end
-```
-
-components/store/model.lua
-* productNames.apple, productNames.google, productNames.amazon to be set for device build. If not used, make it empty string as ""
+`components/store/model.lua`
+* `products.<key>.apple` / `.google` / `.amazon` — the identifiers registered for this build.
+  Leave a store's ID out (or `nil`) if you do not sell there.
+* `salt` — change it for every shipping build. iap_badger hashes the inventory file with it, which
+  is what stops an inventory copied from another device from granting content.
+* `debug` — `false` for a device build. `true` runs iap_badger in debug mode on a device as well,
+  and it warns you with an alert at boot.
 
 ```lua
-M.catalogue = {
-    products = {
-            Episode02 = {
-            productNames = { apple="Episode02_apple", google="Episode02_googgle", amazon="Episode02_amazon"},
-            productType  = "non-consumable",
-            onPurchase   = function() IAP.setInventoryValue("unlock_Episode02") end,
-            onRefund     = function() IAP.removeFromInventory("unlock_Episode02") end,
-        },
-            Episode03 = {
-            productNames = { apple="Episode03_apple", google="Episode03_googgle", amazon="Episode03_amazon"},
-            productType  = "non-consumable",
-            onPurchase   = function() IAP.setInventoryValue("unlock_Episode03") end,
-            onRefund     = function() IAP.removeFromInventory("unlock_Episode03") end,
-        },
-    },
-    inventoryItems = {
-            unlock_Episode02 = { productType="non-consumable" },
-            unlock_Episode03 = { productType="non-consumable" },
-    }
+-- Solar2D/components/store/model.lua
+M.salt = "change-me-per-shipping-build"
+M.debug = false
+
+M.products = {
+  page03 = {
+    type = "non-consumable",
+    apple  = "com.example.book.page03",
+    google = "com.example.book.page03",
+    amazon = "com.example.book.page03",
+  },
 }
 ```
 
+`components/store/IAP.lua`
+* reads `catalogue`, `filename`, `salt` and `debugMode` straight out of `model.lua` — there is
+  nothing to edit here for a device build. `IAP:init()` takes optional overrides if a project
+  needs them.
+
+```lua
+-- Solar2D/components/store/IAP.lua (excerpt)
+local opts = {
+  catalogue      = catalogue(),          -- built from model.products
+  filename       = model.filename,
+  salt           = model.salt,
+  failedListener = failedListener,
+  cancelledListener = failedListener,
+  debugMode      = model.debug,
+}
+badger.init(opts)
+```
+
+iap_badger does not write the inventory itself: every completed purchase or restore is handed back
+to `IAP.lua`, which writes it under both `<product>` and kwik4's `unlock_<product>` spelling.
+
+Selling a *page* — the product catalogue, the page lock (`unlock` in a page module) and the Buy /
+Restore buttons — is the worked example in
+[In-App Purchase](../../../tutorial/in_app_purchase.md), built on `kwik5-sample-actions`' `Page-IAP`
+book and its `Scripts/verify-iap.sh`.
