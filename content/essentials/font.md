@@ -132,8 +132,8 @@ font, then three installed files.
 - `native.systemFont` — nothing bundled;
 - `fonts/Roboto-Regular` — Apache-2.0;
 - `fonts/Roboto-Bold` — Apache-2.0;
-- `fonts/NotoSansJP-Regular` — SIL OFL. The Japanese line is set one size down so its 14
-  glyphs stay inside the box.
+- `fonts/NotoSansJP-Regular` — SIL OFL. The line reads **ビスケットがいえにきた** (“Biscuit came
+  home”), set one size down so its 11 glyphs stay inside the box.
 
 {{<img src="./img/font-page.png" width="600" class="popup-image">}}
 
