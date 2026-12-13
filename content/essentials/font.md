@@ -120,5 +120,26 @@ local title = display.newText( "Hello World!", 100, 100, "fonts/Roboto-Bold", 24
 local body  = display.newText( "Story text…",   100, 140, "fonts/Roboto-Regular.ttf", 18 )
 ```
 
-When the file sits directly in `Solar2D/fonts/` — where `kwik font fetch` writes it by
-default — the bare name (`"Roboto-Regular"`) is enough.
+The path is relative to the project root (`Solar2D/`). A file in `Solar2D/fonts/` is
+`"fonts/Roboto-Regular"`; one fetched into the book's own folder — the CLI's default target
+when a book resolves — is `"App/<book>/assets/fonts/Roboto-Regular"`.
+
+## Example: the `font` page in biscuit-comes-home
+
+`biscuit_design/font` in the reference project sets the same sentence four times: the device
+font, then three installed files.
+
+- `native.systemFont` — nothing bundled;
+- `fonts/Roboto-Regular` — Apache-2.0;
+- `fonts/Roboto-Bold` — Apache-2.0;
+- `fonts/NotoSansJP-Regular` — SIL OFL. The Japanese line is set one size down so its 14
+  glyphs stay inside the box.
+
+{{<img src="./img/font-page.png" width="600" class="popup-image">}}
+
+The page is generated, not hand-edited: `Scripts/design_build.sh` has a `font` step that runs
+`kwik font fetch --target Solar2D/fonts --font Roboto-Regular --font Roboto-Bold --font
+NotoSansJP-Regular`, then writes each row with `kwik layer add … --class text` and `kwik layer
+set … font=fonts/Roboto-Regular`. Nothing is checked in — `Solar2D/fonts/` is gitignored — so a
+fresh clone gets the page by fetching. The book's page sweep records it like every other page:
+framing PASS, 0 errors.
