@@ -188,10 +188,12 @@ before the buttons are.
 
 ### Page View
 
-<img src="./img/book-and-page-tables.png" width="620" class="popup-image">
+<img src="./img/book-and-page-tables-labelled.png" width="760" class="popup-image">
 
-Books on the left, the open book's pages beside them. A project holds as many books as you like;
-`App/bookstore.lua` decides which ones this table offers.
+Books on the left, the open book's pages beside them. The three icons left of the tab bar pick the
+view, left to right: **Page View** (the folder, circled), **Component View** and **Asset View** — a
+project holds as many books as you like, and `App/bookstore.lua` decides which ones this table
+offers.
 
 ### Component View
 
