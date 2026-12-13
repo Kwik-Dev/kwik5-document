@@ -95,6 +95,7 @@ The editor renders this block from the page model (`models/<page>/index.json` ca
 The two actions are the **Purchase** class, under *Interactions* in the action panel:
 
 | Command | Parameters | Renders as |
+| --- | --- | --- |
 | Buy Product | `product` — a key from the catalogue | `AC.Purchase:buy("{{product}}")` |
 | Restore Products | none | `AC.Purchase:restore()` |
 

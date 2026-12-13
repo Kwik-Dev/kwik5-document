@@ -64,5 +64,5 @@ to `IAP.lua`, which writes it under both `<product>` and kwik4's `unlock_<produc
 
 Selling a *page* — the product catalogue, the page lock (`unlock` in a page module) and the Buy /
 Restore buttons — is the worked example in
-[In-App Purchase](../../../tutorial/in_app_purchase.md), built on `kwik5-sample-actions`' `Page-IAP`
+[In-App Purchase](../../tutorial/in_app_purchase.md), built on `kwik5-sample-actions`' `Page-IAP`
 book and its `Scripts/verify-iap.sh`.
