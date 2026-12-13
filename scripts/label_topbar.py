@@ -19,15 +19,17 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-# Measured on book-and-page-tables.png (752x522): the three selector icons in the top bar, in
-# order — Page View (the folder, already circled green by hand), Component View, Asset View.
+# Measured on book-and-page-tables.png (960x622): the four selector icons in the top bar, in the
+# order the editor draws them — openProject (x=11), toolLayer (33), actions (54), toolAssets (76),
+# see kwik/editor/parts/selectors.lua and kwik/editor/action/index.lua (M.x = 54).
 ICONS = [
-    ("Page View", (10, 52, 42, 79), "the project's books, then the open book's pages"),
-    ("Component View", (44, 52, 62, 79), "Layer, Audio, Group, Timer, Var, Joint, with the left toolbar"),
-    ("Asset View", (64, 52, 82, 79), "audio, particles, sprite, SyncText, video"),
+    ("Page View", (3, 31, 25, 52), "the project's books, then the open book's pages"),
+    ("Component View", (26, 31, 48, 52), "Layer, Audio, Group, Timer, Var, Joint, with the left toolbar"),
+    ("Action panel", (46, 31, 68, 52), "the page's actions and their commands; this icon opens it"),
+    ("Asset View", (68, 31, 89, 52), "audio, particles, sprite, SyncText, video"),
 ]
 
-MARGIN = 300          # legend column added on the right
+MARGIN = 330          # legend column added on the right
 THUMB = 3             # how much the legend's icon is enlarged
 FONT_BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 FONT_REGULAR = "/System/Library/Fonts/Arial Unicode.ttf"
@@ -60,11 +62,11 @@ def main(path):
     body_font = ImageFont.truetype(FONT_REGULAR, 14)
 
     x = image.width + 20
-    text_x = x + (41 - 9) * THUMB + 10
+    text_x = x + (25 - 3) * THUMB + 12
     width = canvas.width - text_x - 16
 
     draw.text((x, 40), "View selectors", font=head_font, fill=(20, 20, 20))
-    draw.text((x, 66), "The three icons left of the tab bar:", font=body_font, fill=(90, 90, 90))
+    draw.text((x, 66), "The four icons left of the tab bar:", font=body_font, fill=(90, 90, 90))
 
     y = 96
     for label, box, lists in ICONS:
