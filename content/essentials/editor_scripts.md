@@ -69,36 +69,6 @@ the pair is written together or not at all.
 
 ---
 
-## fetch_goog;e_fonts
-
-The following Google fonts are saved to Solar2D/fonts directory
-
-``` bash
-TARGET_DIR="Solar2D/fonts"
-mkdir -p "$TARGET_DIR"
-
-# Roboto source
-ROBOTO_BASE="https://github.com/google/fonts/raw/main/apache/roboto"
-
-# Noto Sans JP source
-NOTO_BASE="https://github.com/google/fonts/raw/main/ofl/notosansjp"
-
-ROBOTO_FILES=(
-  "Roboto-Regular.ttf"
-  "Roboto-Bold.ttf"
-  "Roboto-Italic.ttf"
-  "Roboto-Medium.ttf"
-)
-
-NOTO_FILES=(
-  "NotoSansJP-Regular.ttf"
-  "NotoSansJP-Bold.ttf"
-  "NotoSansJP-Medium.ttf"
-)
-```
-
----
-
 ## create_book → `kwik book new`
 
 Usage: `kwik book new [book] [pages…]`
@@ -115,3 +85,11 @@ first (`Solar2D`); `kwik` works on the project, so there is no destination argum
 [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — the full verb list and what gets created.
 
 [introduction/kwik_editor → New Project Manually]({{% relref "/introduction/kwik_editor#new-project-manually" %}})
+
+---
+
+## Fonts
+
+The Google-fonts script this page used to list is retired — its URLs 404. Fonts are
+installed with the CLI now: [Fonts > Fetching fonts with `kwik font`]({{% relref
+"/essentials/font" %}}#fetching-fonts-with-kwik-font).

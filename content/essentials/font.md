@@ -1,6 +1,7 @@
 ---
-title: (TODO)Fonts
+title: Fonts
 weight: 111
+summary: "Custom fonts in a Kwik book: Roboto and Noto Sans JP, fetching the pinned files with kwik font, and the Japanese-font options."
 ---
 
 
@@ -26,6 +27,35 @@ You can download the **Roboto** font files directly from **Google Fonts**. This 
 > Apple's license agreement for the San Francisco font is very strict. It states that the font is to be used solely for creating user interfaces for software products that run on Apple's operating systems (iOS, macOS, etc.).
 
 ----
+
+## Fetching fonts with `kwik font`
+
+The CLI replaces the old `Scripts/fetch_google_fonts.sh`. That script's two
+`google/fonts` base URLs now return 404, so the CLI pins sources that still serve the
+same files under the script's exact names and verifies each one:
+
+```bash
+kwik font                        # the pinned catalog: name, sha256, source (offline)
+kwik font fetch                  # all seven files
+kwik font fetch --font Roboto-Regular --font NotoSansJP-Regular
+kwik font fetch --dry-run        # say what would be written, and where
+```
+
+The catalog is the same seven files the script fetched:
+
+| Family | Files |
+|---|---|
+| Roboto (Apache-2.0) | `Roboto-Regular.ttf`, `Roboto-Bold.ttf`, `Roboto-Italic.ttf`, `Roboto-Medium.ttf` |
+| Noto Sans JP (SIL OFL) | `NotoSansJP-Regular.ttf`, `NotoSansJP-Bold.ttf`, `NotoSansJP-Medium.ttf` |
+
+- every download is checked against its `sha256`; a file that already matches is
+  reported `skipped`, so a second run changes nothing (`--force` re-downloads);
+- the default target is `Solar2D/App/<book>/assets/fonts` when a book resolves, and
+  `Solar2D/fonts` otherwise — the old script's location. `--target <dir>` overrides
+  it;
+- `list` (the default) needs no project and no network.
+
+Full flags and exit codes: [`kwik font`]({{% relref "/kwik_CLI/utilities" %}}#kwik-font).
 
 ## Japanese fonts
 
