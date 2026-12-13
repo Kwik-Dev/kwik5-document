@@ -83,61 +83,42 @@ When you download a Japanese font, be aware that the file size will be significa
 
 ## Roboto
 
-A solid **minimal Roboto set** for most Solar2D apps usually comes down to just **three files**. This keeps your APK/IPA small while still giving you the styles you’ll actually use in UI and text.
+Roboto is the default recommendation for a Solar2D app: Apache-2.0, clean, and neutral,
+and it carries both a UI voice and a storybook voice. A **minimal set** keeps the APK/IPA
+small; add a weight only when the design asks for it.
 
----
+### ⭐ Recommended minimal set
 
-## ⭐ Recommended minimal Roboto set
-These three cover 95% of typical app needs:
+1. **Roboto-Regular.ttf** — the body font: story paragraphs, dialog, menu labels, general UI.
+2. **Roboto-Bold.ttf** — headings, buttons, character names, emphasis.
 
-1. **Roboto-Regular.ttf**
-   The default body font for all normal text.
+That is enough for most apps. Add **one** third file only if you need it:
 
-2. **Roboto-Bold.ttf**
-   For headings, buttons, emphasis.
+- **Roboto-Italic.ttf** — quotes, hints, placeholders, styled narration;
+- **Roboto-Medium.ttf** — the friendlier choice for a kids' app or a storybook UI:
+  heavier than Regular, softer than Bold, so labels feel solid without shouting. Italic is
+  rarely useful for young readers and can cost readability on small screens.
 
-3. **Roboto-Italic.ttf**
-   For subtle emphasis or styled text.
+Thin, Light, Black and Condensed are branding decisions, not a default. `kwik font fetch`
+installs all four Roboto files (`Regular`, `Bold`, `Italic`, `Medium`), so trying a third
+one costs a directory entry, not another download.
 
-That’s it — clean, lightweight, and practical.
-
----
-
-## 🧩 Why these three?
-- **Regular** → your main readable text
-- **Bold** → UI elements, titles, emphasis
-- **Italic** → optional but useful for quotes, hints, placeholders
-
-Most apps don’t need Thin, Light, Medium, Black, Condensed, etc. unless you’re doing heavy typography or branding.
-
----
-
-## 📁 Suggested folder structure
+### 📁 Folder structure
 
 ```
 project/
   fonts/
     Roboto-Regular.ttf
     Roboto-Bold.ttf
-    Roboto-Italic.ttf
+    Roboto-Medium.ttf     # or Roboto-Italic.ttf
 ```
 
-Then reference them like:
+Reference a font by name, relative to the project root — the extension is optional:
 
 ```lua
-font = "fonts/Roboto-Regular"
+local title = display.newText( "Hello World!", 100, 100, "fonts/Roboto-Bold", 24 )
+local body  = display.newText( "Story text…",   100, 140, "fonts/Roboto-Regular.ttf", 18 )
 ```
 
----
-
-## 🧪 If you want even smaller:
-Use **only two**:
-
-- Roboto-Regular.ttf
-- Roboto-Bold.ttf
-
-Italic is optional.
-
----
-
-If you tell me your app style (e.g., game UI, business app, chat app), I can suggest an even more optimized set tailored to your design.
+When the file sits directly in `Solar2D/fonts/` — where `kwik font fetch` writes it by
+default — the bare name (`"Roboto-Regular"`) is enough.
