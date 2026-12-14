@@ -13,6 +13,11 @@ The Bookstore module in Kwik handles multiple books in the App folder. Each book
 The library page of `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` — the store this
 section builds. (The 2024 screenshot that used to sit here was a mock-up with no PSD behind it.)
 
+The same page in the running app, element by element (the numbers are the callouts in the legend
+beside each figure):
+
+<img src="./img/kwik5-library-elements.png" width="900" class="popup-image">
+
 What the library page does today, against what a store needs:
 
 - [x] **Book status** — in the store logic (`smc/bookstoreFSM.lua:87-127`): `isPurchased`
@@ -87,7 +92,10 @@ What the library page does today, against what a store needs:
   opens as a 960x590 *landscape* window (Solar2D rotates it, because `build.settings` asks for
   `landscapeRight`), while `kwikEditorLandscape960x590` declares 960x590 and opens as a 590x960
   *portrait* window that clips the page. The layout itself is the `table.psd` mock in
-  [Components]({{< relref "components.md" >}}#tablepsd--designed-not-in-the-project).
+  [Components]({{< relref "components.md" >}}#tablepsd--designed-not-in-the-project), and in the
+  running app each element with its legend:
+
+  <img src="./img/kwik5-table-elements.png" width="900" class="popup-image">
 - [x] **Scroll view** — `App/bookstoreScroll.lua` scrolls a *list of existing objects*: nothing is
   reparented and no names change, so the store still finds its own layers (`sceneGroup.bookFreeIcon`)
   and every tap listener stays on the object it was put on. The finger drags the page's `bg` layer,
@@ -110,7 +118,10 @@ What the library page does today, against what a store needs:
   `status.statusOf` — the same call the status line uses: `update` counts as downloaded, and `buy`
   is the only "not purchased" state (`get` is bought, just not on the device). The mode lives in the
   module, so it survives leaving the library and coming back. See
-  `docs/img/library-filter-{all,downloaded,notpurchased}.png` in the sample.
+  `docs/img/library-filter-{all,downloaded,notpurchased}.png` in the sample, and the three states
+  side by side:
+
+  <img src="./img/kwik5-filter-states.png" width="700" class="popup-image">
 
 The PSDs behind these layers are the library and dialog files listed in
 [Components]({{< relref "components.md" >}}#photoshop-files).
@@ -508,8 +519,15 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
   * `Photoshop/bookTOC/textLabels.psd` — the words as plates: `labelRestore`,
     `labelDownloadAll`, `labelBack`, `labelBuy`, `labelDownload`, `labelSaved`, `labelLibrary`,
     `labelTable`, `nameBookFree`, `nameBookOne`, `loadingTxt`. Its layers are cut into
-    `App/bookTOC/assets/images/textLabels/` and drawn where they belong: `labelRestore` over the
-    library's `restoreBtn`, and the book-name plate on the cut scene.
+    `App/bookTOC/assets/images/textLabels/`, but only **two** of them are read at runtime:
+    `nameBookFree` and `nameBookOne`, the cut scene's name plate (and the same two plates, copied
+    into `assets/images/table/`, are the table's Name column). The `label*` plates are not drawn
+    anywhere — each page rasterises its own words (`library.psd`'s `restoreBtn`, `table/restore.png`,
+    `table/downloadAll.png`, `table/back.png`, `page_custscene/loadingTxt.png`) — so they are library
+    art, not wiring:
+
+    <img src="./img/kwik5-textlabels-plates.png" width="620" class="popup-image">
+
   * `Photoshop/bookTOC/page_custscene.psd` — `scrim` (dark full-page plate), `spinner`, `loadingTxt`.
     That is the new `cutscene` page (`App/bookTOC/cutscene.lua` + its component): it shows the scrim,
     the spinner and "Loading…", puts up the pending book's name from `textLabels.psd`, holds 900 ms,
@@ -519,9 +537,19 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     a view named after the book and fails). Verified: table → name tap → `cutscene` → `page1.lua
     onInit` of `bookOne`.
 
+    <img src="./img/kwik5-cutscene-elements.png" width="900" class="popup-image">
+
+    Two things to know about that page as it stands. The `scrim` layer is drawn as a **solid-colour
+    rect**, not as its PNG, and the `spinner` is a flat plate (colour `#2a3038`) that nothing rotates
+    — the mock has no spinner art, so the page holds a square up. And `nameBookFree` /
+    `nameBookOne` are dark on white, so on the near-black scrim they are drawn on a light chip; without
+    it the book's name is invisible, which is how this page first shipped.
+
 - [x] **restore.psd / showOverlay** — `restore` is a layer of `library.psd` (`restoreBtn`), not its own
   file, and the overlay path is in use: `restoreBtn` → `IAP.restorePurchases()`, and `app:showOverlay`
-  → `components.dialog.index` for the purchase dialog.
+  → `components.dialog.index` for the purchase dialog:
+
+  <img src="./img/kwik5-dialog-elements.png" width="900" class="popup-image">
 
 - [x] **library filter**
 

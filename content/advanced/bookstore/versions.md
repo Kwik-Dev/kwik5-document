@@ -144,14 +144,25 @@ curl -s http://localhost:8080/bookshop/book01en/assets.json
   - bookshop/book01jp/, bookshop/book02en/, bookshop/book02jp/ — the same shape
 
 ---
-## Known issue
+## The library page's blank sheet — solved
 
-The i18n sample's library page currently draws almost blank in the Simulator — the scene is reached
-(`libraryEn onInit`, `bookstore init`, `MainMap.ThumbnailDisplayed`) and no Lua error is raised, but
-the grid and the per-language thumbnails do not appear, although every layer file, image and page
-model is present and `kwik asset check` is clean. It is recorded with what was ruled out in the
-project's `ISSUES.md` (`i18n-1`); `kwik5-sample-bookstore`, the single-language sample, renders
-correctly and is the reference until this is fixed.
+The i18n sample's library page used to draw as a white sheet with one stray cyan block: the scene was
+reached (`libraryEn onInit`, `bookstore init`, `MainMap.ThumbnailDisplayed`) and no Lua error was
+raised, but nothing else appeared.
+
+It was the **editor scale**, not the page. `Solar2D/main.lua` set `scale = 1` in its development
+`env.props`, where the single-language sample sets `scale = 2`; the pages compose into 1920x1280 PSD
+pixels, i.e. 480x320 content, so with `scale = 1` the page is drawn at half size in the middle of the
+editor window — and in the 590x960 portrait window the earlier session was using, at half size *and*
+clipped. With `scale = 2` it renders as `libraryEn.psd` designs it:
+
+<img src="./img/kwik5-i18n-library-en-running.png" width="900" class="popup-image">
+
+A probe on both projects confirmed the geometry was never at fault: for the same 457x227 plate at PSD
+(431.5, 226.5) each creates `114.25 x 56.75 @ (347.875, 216.625)` — PSD / 4, plus the half-window
+offset that centres the page. What still differs from the PSD is the preview's rendering of the pale
+`New` banners and the store positioning the Saving…/Saved/Purchase/Download plates itself instead of
+leaving them inside the `dummy` block. The i18n project's `ISSUES.md` (`i18n-1`) carries the details.
 
 ---
 ## Verified
