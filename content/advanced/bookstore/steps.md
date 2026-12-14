@@ -3,7 +3,70 @@ title: Steps
 weight: 2
 ---
 
-Project folders
+Ten steps from `kwik new` to a store that renders, downloads and switches books. Each one names the
+page below or beside it that shows the file in full.
+
+1. **Make the project.** `kwik new kwik5-sample-bookstore`, then `kwik install` so
+   `Solar2D/lua_modules/kwiksher/` matches the CLI's plugin (`Solar2D/lua_modules` is gitignored — the
+   plugin is installed, never vendored).
+2. **Draw the TOC pages.** `Photoshop/bookTOC/library.psd` (the grid and the per-book plates) and
+   `dialog.psd`. Name every plate the store has to find after its book: `bookFreeIcon`,
+   `bookOneIcon` — the `{{bookName}}Icon` placeholder, expanded once per book.
+3. **Draw the books.** One folder per book app — `Photoshop/bookFree/page1.psd` … `bookOne/page2.psd`,
+   each with a `bg` and whatever the page needs; `Photoshop/bookTOC/textLabels.psd` holds the words as
+   plates, `page_custscene.psd` the cut scene's scrim / spinner / loading text, and `libraryFilter.psd`
+   the filter bar.
+4. **Author the plate-only PSDs from a list, and cut them.** The three PSDs in step 3 that no draft
+   had are built from a YAML layer list instead of by hand:
+
+   ```bash
+   kwik script run create_layered_psd Photoshop/bookTOC/libraryFilter/page.layers.yaml \
+                                   Photoshop/bookTOC/libraryFilter.psd
+   python3 Scripts/cut_plates.py Photoshop/bookTOC/png \
+                                 Solar2D/App/bookTOC/assets/images/textLabels
+   python3 Scripts/library_filter_layers.py      # the filter bar: images + its 5 layer files
+   ```
+
+   Text layers must pass `padding_x`/`padding_y: 0` and `line_height: 1.0`, or the rasteriser shrinks
+   the words to about 13 px inside a 56 px plate.
+5. **Fill the model.** `Solar2D/App/bookstore.lua` requires `components.bookstore.index` **first** (it
+   writes its own example config onto the shared model) and then sets `TOC`, `LIBRARY_PAGES`,
+   `DIALOG_PAGES`, `URL` and one `model.books` entry per book. The lookup key is `""` here, because
+   this project is single-language and `env.lang` is empty.
+6. **Point the app at it.** `Solar2D/main.lua`: `env.book = "bookTOC"`, `env.page = "library"`,
+   `env.lang = ""`; under `env.mode == "development"` set `env.props.scale = 2` and
+   `httpServer = true`. Pages compose into 1920×1280 PSD pixels, so `scale = 1` draws the whole page
+   at half size in the middle of the window and reads as a blank page.
+7. **Write the glue** — the part the plugin does not ship (`components/bookstore/**` is bytecode):
+
+   | file | what it does |
+   | --- | --- |
+   | `App/bookstoreStatus.lua` | `statusOf` / `statusLine` / `booleans` / `pending` / `downloadAll`, and `reconcile` so a fetched book reads as `saved` |
+   | `App/bookstoreFilter.lua` | the library's All / Downloaded / Not purchased filter, applied to the page's own book layers |
+   | `App/bookstoreScroll.lua` | a scroll view over a list of existing objects (the table's rows, the library grid) |
+   | `App/bookstoreNav.lua` | `open(book)`: cut scene, then the store's own switch event with `appName` **and** `gotoPage` |
+   | `components/{table,cutscene}/page/*.lua` | the table view and the open-a-book screen, every cell a pre-rendered image |
+
+8. **Pack and serve the bookshop.**
+   `python3 BookServer/pack_assets.py bookFree bookOne` then
+   `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in `/bookshop/`, and
+   every zip must be rooted at its page (`page1/bg.png`), or the runtime cannot move the assets into
+   `Application Support/<book>/`.
+9. **Run it.** `kwik run` → `MainMap.ThumbnailDisplayed`, both covers, the status line; tap a cover for
+   the purchase dialog, tap the status line for the table, tap a row's name for the cut scene. If the
+   window is the wrong shape or crops the page, install the 960×640 skin:
+   `kwik script run --script Scripts/editor_skin.py editor_skin`.
+10. **Verify before shipping.** `kwik book list`, `kwik asset check` for `bookTOC` and every book,
+    `kwik run` with no Lua error, and one download end to end: `downloadAll` →
+    `bookFree/copyright.txt` → the status line flips to `saved`. Clear the sandbox first (see
+    *Solar2D simulator* below) or the book looks already current.
+
+The versioned store — one library and dialog per language, one book app per book *and* language — is
+the same ten steps with the `en` / `jp` lookup instead of `""`:
+[Book Versions]({{< relref "versions.md" >}}).
+
+---
+## Project folders
 
 * Photoshop — the PSD sources; one folder per book, one PSD per page (`bookTOC`, `bookFree`, `bookOne`)
 
