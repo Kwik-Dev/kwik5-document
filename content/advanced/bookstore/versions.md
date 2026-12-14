@@ -104,9 +104,26 @@ A book app of its own — `book01en`, `page1` (the placeholder page of this samp
 
 {{<img src="./img/kwik5-i18n-book01en-page1.png" width="900" class="popup-image">}}
 
-What this sample does **not** have yet is the single-language sample's glue: no status line, no
-table view, no cut scene, no library filter and no scroll view. See
-[Bookstore](../) for those; they port across with the `en` / `jp` lookup instead of `""`.
+---
+## Not in this sample yet
+
+It runs, and it is deliberately **not** feature-complete against
+[single-language sample](../). What is missing, all of it glue that the other project carries:
+
+| feature | what is absent here |
+| --- | --- |
+| **Library status line** | `libraryEn.psd` / `libraryJP.psd` have no `statusTxt` layer, so `bookstoreStatus.statusLine()` — present in `App/bookstoreStatus.lua` — has nothing to fill. |
+| **`booleans()`, `downloadAll()`, `reconcile()`** | absent from `bookstoreStatus.lua`. Downloads go through the purchase dialog only: there is no "fetch everything paid for", and no repair of the asset record a download leaves behind (which reads as `update` for ever and is skipped by `pending()`). |
+| **Table view** | no `table.lua` page model, no `components/table/*` adapter, no `assets/images/table/*` plates. |
+| **Cut scene** | no `cutscene.lua`, no `components/cutscene/*`, no `page_custscene.psd` — and no `App/bookstoreNav.lua`, so a book is only opened by the store's own `changeThisMug` path, without the `gotoPage` the switch needs. |
+| **Library filter** | All / Downloaded / Not purchased is not implemented: neither library PSD has a filter bar and there is no `App/bookstoreFilter.lua`. The store's own `filter` argument is carried but never read. |
+| **Scroll view** | no `App/bookstoreScroll.lua`; with four covers the grid fits, so nothing scrolls. |
+| **Editor window** | no `Scripts/editor_skin.py`, so it opens in whichever Kwik skin is selected — and both installed Kwik skins are mislabelled (see [Simulator]({{< relref "simulator.md" >}})). |
+| **Plate tooling** | no `Scripts/cut_plates.py` (a PSD build cut into `assets/images/<page>/` at @1x/@2x/@4x) and no `Scripts/library_filter_layers.py`. |
+| **Architecture notes** | no `docs/BOOKSTORE.md` — the page that says which half of the store is project source and which is plugin bytecode. `ISSUES.md` in the project covers the defects instead. |
+
+The same list is at the top of the project's `README.md`, so it is visible to anyone who opens the
+repository rather than the manual.
 
 ---
 ## Photoshop
