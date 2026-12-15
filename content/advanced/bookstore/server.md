@@ -103,6 +103,57 @@ http-server
     shows one failed request per book (`error in fetchAssets`) and the embedded books still open.
 
 ----
+## A private bookshop: per-book origin and credentials
+
+`model.URL` is one base for every book, and with it alone the store sends no request headers at
+all — so every bookshop has to be world-readable. That makes `productNames` and the IAP flow
+cosmetic for a paid book: whoever reads the URL out of `assets.json` can fetch the zip.
+
+A book may therefore point at its own server and bring its own credentials (issue #61):
+
+```lua
+-- App/bookstore.lua
+model.books.bookOne = {
+  name = "bookOne",
+  -- … titles, isFree, isOnlineImg, productNames …
+
+  -- this book's bookshop; falls back to model.URL
+  url     = "https://media.example.com/bookshop/",
+
+  -- static headers, for a token that cannot expire (a shipped one is not a secret)
+  headers = { Authorization = "Bearer …" },
+
+  -- or a provider, called for every fetch, so the token can be short-lived
+  auth    = function(book)
+    return { Authorization = "Bearer " .. mint(book) }
+  end,
+}
+```
+
+* `url` moves that book's `assets.json`, **every** `<assetDir>/<page>.zip` and the online thumbnail
+  `<url><book><version>/bg.png`. All three or none: a book cannot half-move.
+* `headers` and `auth` are sent with each of those requests. `auth` wins key by key, because it is
+  the one that can be fresh; returning `nil` means a plain GET. It runs once per request, so the
+  token is exactly as long-lived as you mint it.
+* A `403` is retried **once** after `auth()` is called again — an expired token is the common case,
+  not an error. A `401` is not retried. Either way that book fails with a message the dialog shows,
+  and it stays *unreachable* rather than becoming "not purchased"; the other books in the same
+  pass are unaffected, so a mixed library (one public book, one gated) downloads both.
+* With neither field set the store fetches `<model.URL><book>/…` with no headers, exactly as the
+  samples do — nothing to change in an existing project.
+
+The server is yours; the store only sends what the hook returns. The Journey Store's
+`POST /v1/entitlement/…` route is one shape (it keeps its R2 bucket unaddressable and mints a
+short-lived token per request), and a Worker in front of a private R2 bucket is enough to try it:
+answer `401` when no `Authorization` arrives, `403` when the token is rejected or expired, `404`
+when the object really is missing, and stream the object otherwise.
+
+> A token cannot travel in the query string. The store already appends its own cache-buster
+> (`?a=<os.time()>` for the manifest and the zips, `?time=<os.time()>` for the thumbnail), so a
+> `?t=<token>` in `url` would be mangled into a second `?`. The credential has to be a header —
+> which is what `headers`/`auth` are for.
+
+----
 ## Update an asset
 
 compress_assets/main.lua has command.updateAsset function

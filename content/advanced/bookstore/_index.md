@@ -199,6 +199,11 @@ documents the `kwik5-sample-bookstore-i18n` project.
 up `<book>Icon` and `<book>_<lang>` in the page's scene group. `info` (the dialog's text) comes from
 `titles/descriptions` above, which the model copies into `model.info` per language in `initPages()`.
 
+A book can also carry `url`, `headers` and `auth` — its own origin and the credentials to read it,
+so a paid book need not be world-readable. See
+[A private bookshop]({{< relref "server.md" >}}#a-private-bookshop-per-book-origin-and-credentials);
+neither field is set here, so this sample is fetched from `model.URL` exactly as before.
+
 
 ---
  Bookstore app contains the multiple kwik projects(books) inside. The lua files of each book are embedded in the app binary but the assets such as images, audio files of each book are not embedded in the app binary. They are downloadable from a web server. Due to Apple's regulation, Solar2D does not allow to load the lua files (programming code) via Internet. The lua files must be embedded in the app binary but the other assets can be transferred from http server to the app.
