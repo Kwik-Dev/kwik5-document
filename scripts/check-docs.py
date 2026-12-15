@@ -17,6 +17,12 @@ because they are only visible to a reader of the published page:
 External `http(s)` links are not fetched: a CI job that needs the internet to answer
 is a CI job that fails for reasons that are not the change.
 
+**Image references are checked on request.** `--images` resolves every `<img>`, `<source>`
+and `{{<img …>}}` src to a file and fails if it is missing or empty — Hugo passes a missing
+image straight through and the reader gets a broken-image icon. It is opt-in because the
+manual still carries ~40 such references in older sections (none in `advanced/bookstore/`),
+and a check nobody can make green is a check people switch off.
+
 **Known-broken links are baselined, not ignored.** This manual was imported with 100+
 dead internal links, so a hard gate would be red on the day it landed and stay red
 until someone fixed all of them — which means it would be disabled instead. The
@@ -42,6 +48,9 @@ import sys
 
 DELIM = re.compile(r"^\|(\s*:?-{2,}:?\s*\|)+\s*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+# <img src=…>, <source src=…>, and the {{<img src="…">}} shortcode the pages use. Attributes
+# are matched with or without quotes: `hugo --minify` emits them unquoted.
+IMG = re.compile(r"(?:<img|<source|\{\{<\s*img)\b[^>]*?\bsrc\s*=\s*[\"\']?([^\"\'\s>]+)", re.I)
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "#", "tel:")
 
 
@@ -159,14 +168,46 @@ def check_links(path: pathlib.Path, lines: list[str], content: pathlib.Path,
     return problems
 
 
+def check_images(path: pathlib.Path, lines: list[str], content: pathlib.Path,
+                 label: str | None = None) -> list[str]:
+    """Every <img>/<source>/{{<img>}} src must be a file that exists (and is not empty).
+
+    Hugo does not fail on a missing image: it copies the tag through to the page and the
+    reader gets a broken-image icon. That is invisible to `hugo` and to the link check
+    above, which only looks at markdown `[..](..)` links.
+    """
+    problems: list[str] = []
+    where = label or str(path)
+    in_fence = False
+    for number, line in enumerate(lines, 1):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for src in IMG.findall(line):
+            if any(src.startswith(s) for s in SKIP_SCHEMES) or src.startswith("/"):
+                continue
+            candidate = pathlib.Path(str(path.parent / src.split("?", 1)[0].split("#", 1)[0]))
+            if not candidate.is_file():
+                problems.append(f"{where}:{number}: image goes nowhere: {src}")
+            elif candidate.stat().st_size == 0:
+                problems.append(f"{where}:{number}: image is empty: {src}")
+    return problems
+
+
 def main(argv: list[str]) -> int:
     root = pathlib.Path(__file__).resolve().parent.parent
-    ap = argparse.ArgumentParser(description="check the manual: tables and internal links")
+    ap = argparse.ArgumentParser(description="check the manual: tables, internal links and image references")
     ap.add_argument("--content", default=str(root / "content"))
     ap.add_argument("--baseline", default=str(root / "scripts" / "link-baseline.txt"))
     ap.add_argument("--write-baseline", action="store_true",
                     help="record the current problems as accepted")
     ap.add_argument("--strict", action="store_true", help="ignore the baseline")
+    ap.add_argument("--images", action="store_true",
+                    help="also check that every <img>/<source>/{{<img>}} src is a file that "
+                         "exists; the manual has ~40 pre-existing ones elsewhere, so this is "
+                         "opt-in until they are fixed")
     ap.add_argument("paths", nargs="*")
     args = ap.parse_args(argv)
 
@@ -193,6 +234,8 @@ def main(argv: list[str]) -> int:
         lines = path.read_text(encoding="utf-8").split("\n")
         problems += check_tables(path, lines, label(path))
         problems += check_links(path, lines, content, label(path))
+        if args.images:
+            problems += check_images(path, lines, content, label(path))
 
     def key(problem: str) -> str:
         """`file:link` — the identity of a problem, without its line number, so an
