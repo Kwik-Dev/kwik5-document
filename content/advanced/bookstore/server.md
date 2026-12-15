@@ -227,6 +227,18 @@ That string **is** `AUTH_SECRET` — the filename is only where this checkout ke
 bare value, not `AUTH_SECRET=…`. A secret you already have goes in the same way:
 `printf '%s' '<your value>' > .deploy-secret`.
 
+`wrangler secret put` takes the **name**, and asks for the value separately — wrangler's own help
+calls `key` *"the variable name to be accessible in the Worker"*. So the `AUTH_SECRET` in the command
+is the key, not the secret: the Worker reads it as `env.AUTH_SECRET`. The value is pasted at the hidden
+prompt, or piped; both set the same thing:
+
+```bash
+npx wrangler secret put AUTH_SECRET                                        # paste at "Enter a secret value:"
+printf '%s' "$(cat .deploy-secret)" | npx wrangler secret put AUTH_SECRET   # or feed the file in
+```
+
+Nothing has to exist beforehand for the name to work: no shell variable, no `AUTH_SECRET=` line.
+
 The local `wrangler dev` secret (`.dev.vars`, git-ignored) is a **different** value on purpose: a
 token minted from one does not verify against the other. `.dev.vars` is the file that names the key
 (`AUTH_SECRET=<value>`); `.deploy-secret` is the value alone. Neither is read by the Worker at
