@@ -83,7 +83,7 @@ page below or beside it that shows the file in full.
    ```lua
    -- 4. App/bookstore.lua — `url` is the PREFIX; the store appends <book><version>/
    model.books.bookOne = {
-     url  = "https://kwik-bookshop-test.kwiksher.workers.dev/bookshop/",
+     url  = "https://kwik-bookshop.<account>.workers.dev/bookshop/",
      auth = function(book) return { Authorization = "Bearer " .. mint(book) } end,
    }
    ```
