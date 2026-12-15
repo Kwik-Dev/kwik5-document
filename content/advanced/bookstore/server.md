@@ -153,6 +153,32 @@ when the object really is missing, and stream the object otherwise.
 > `?t=<token>` in `url` would be mangled into a second `?`. The credential has to be a header —
 > which is what `headers`/`auth` are for.
 
+### Where the bookshop lives
+
+The samples serve `BookServer/bookshop/` with `python3 -m http.server`; a deployment serves the same
+tree from a private bucket. In Kwik Cloud's account that is R2, and it is deliberately **not** the
+render buckets:
+
+| bucket | for |
+| --- | --- |
+| `bookshop` | production |
+| `bookshop-sandbox` | the test bed, and anything not shipped yet |
+
+The object key is the request path minus its leading slash, so the URLs above and the bucket layout
+are the same thing:
+
+```
+GET /bookshop/bookOne/assets.json       -> bookshop/bookOne/assets.json
+GET /bookshop/bookOne/images/page1.zip  -> bookshop/bookOne/images/page1.zip
+GET /bookshop/bookOne/bg.png            -> bookshop/bookOne/bg.png
+```
+
+Books are **inventory, not artifacts**: nothing from a book belongs in `kwik` / `kwik-sandbox`,
+whose `art/` objects expire after 30 days by design. Neither bookshop bucket has a lifecycle rule,
+and both are private — a Worker in front of them is the only way in, and it is what checks the
+`Authorization` header this store sends. `kwik5-cloud/bookshop-testbed` is a working one (Worker,
+`mint.mjs`, `upload.sh`, `check-contract.sh`, and a README with the 401/403/404/200 table).
+
 ----
 ## Update an asset
 
