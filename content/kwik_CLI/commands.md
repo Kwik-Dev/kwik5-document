@@ -111,6 +111,10 @@ request <method> <url>   --json-body <json>   --body <text>   --file <path>
                          --header <name:value>   --timeout <s>   --fail   --json
 screenshot [path]   --book <book>   --page <page>   --out <file>   --url <base>
                     --timeout <s>   --json
+script list   --json
+script which <name>   --script <path>   --json
+script run [--project <dir>]   --script <path>   --dry-run   --json   <name> [args…]
+script diff <name>   --script <path>   --json
 asset     [<book>] [<folder>]   --page <p>   --linked   --orphans   --json   --project <path>
 asset show [<book>] [<folder>]   --json   --project <path>
 asset check [<book>]   --json   --project <path>
