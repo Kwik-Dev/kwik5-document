@@ -67,7 +67,7 @@ in full.
 7. **Give each language a page adapter.** The page model names the module: `page = { "bookstore" }`
    means `components/libraryEn/page/bookstore.lua`. Two languages, two adapters — they are identical
    apart from the `lang` they pass on.
-8. **Pack the bookshop.** `kwik script run pack_assets book01en book01jp book02en book02jp` (no
+8. **Pack the bookshop.** `kwik bookserver pack book01en book01jp book02en book02jp` (no
    names packs every app with an `assets/` folder), then serve it:
    `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in
    `/bookshop/`, and every archive inside the zips must be rooted at its page
@@ -243,7 +243,7 @@ project's `main.lua` (the shipped draft had the loop commented out).
 The CLI writes that tree, without the Simulator:
 
 ```bash
-kwik script run pack_assets book01en book01jp book02en book02jp
+kwik bookserver pack book01en book01jp book02en book02jp
 python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/book01en/assets.json
 ```

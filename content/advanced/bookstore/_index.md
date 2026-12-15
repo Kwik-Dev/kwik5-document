@@ -281,7 +281,7 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
     └── main.lua                           env.book = "bookTOC", env.page = "library"
 
   BookServer
-    ├── bookshop/                          the packed assets.json + per-page zips (kwik script run pack_assets)
+    ├── bookshop/                          the packed assets.json + per-page zips (kwik bookserver pack)
     └── copyright.txt
 ```
 
@@ -290,10 +290,10 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
 `copyDisplayObject()`, which is why they are separate layers at their own rects.
 
 BookServer
-  - `kwik script run pack_assets` walks `Solar2D/App/<book>/assets/` and zips each
+  - `kwik bookserver pack` walks `Solar2D/App/<book>/assets/` and zips each
     page folder into `BookServer/bookshop/<book>/`, writing `assets.json` (the zip's date and size)
     and `bg.png` (the online thumbnail) beside it, so the store can be exercised without the
-    Simulator. The packer is the CLI's: `kwik script run pack_assets bookFree bookOne`.
+    Simulator. The packer is the CLI's: `kwik bookserver pack bookFree bookOne`.
 
 - Using node.js, install http-server and run
 
@@ -479,7 +479,7 @@ page1.psd — `bg`, `title`, `gotoBtn`
 ## BookServer
 Please use the script to zip the image, audio files as zip files
 
-* `kwik script run pack_assets` (was `compress_assets/main.lua`, a Solar2D app)
+* `kwik bookserver pack` (was `compress_assets/main.lua`, a Solar2D app)
 
     ```lua
 

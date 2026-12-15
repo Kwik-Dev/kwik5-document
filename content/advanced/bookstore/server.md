@@ -8,7 +8,7 @@ weight: 3
 After you publish the book projects, the bookshop folder is packed by the CLI:
 
 ```bash
-kwik script run pack_assets bookFree bookOne
+kwik bookserver pack bookFree bookOne
 ```
 
 `pack_assets` walks `Solar2D/App/<book>/assets/` and writes, per book:
@@ -40,11 +40,11 @@ BookServer/bookshop/bookOne
   assets.json  bg.png  images/page1.zip  page2.zip  audios/…
 ```
 
-`kwik script run pack_assets bookFree bookOne` writes exactly that tree, and it is how this
+`kwik bookserver pack bookFree bookOne` writes exactly that tree, and it is how this
 sample's `bookshop/` was produced. Serve it with anything:
 
 ```bash
-kwik script run pack_assets bookFree bookOne
+kwik bookserver pack bookFree bookOne
 python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/bookFree/assets.json
 ```
@@ -180,7 +180,7 @@ Repack the book — the manifest's `date` / `size` are what tell an installed co
 version is on the server:
 
 ```bash
-kwik script run pack_assets bookOne
+kwik bookserver pack bookOne
 ```
 
 The store then shows the book as `update` (`statusOf` → `update`), and a download replaces the

@@ -15,14 +15,14 @@ Three commands that replace three scripts which used to ship in the
 | `update_kwik.sh` / `.bat` | **`kwik install`** — retired |
 | `fetch_google_fonts.sh` | `kwik font` |
 | `create_layered_psd.py` | `kwik psd` |
-| `BookServer/compress_assets/main.lua` (a Solar2D app) | **`kwik script run pack_assets`** |
+| `BookServer/compress_assets/main.lua` (a Solar2D app) | **`kwik bookserver pack`** |
 
-`pack_assets` is a **script in the bundled set**, not a command of its own: it is one step of the book
-pipeline, not a tool with an interface — it takes book names and a destination and nothing else.
+The work is the bundled script `pack_assets.py`; `kwik bookserver pack` is the front door to it, so
+the step reads as part of the store pipeline rather than as "run a script":
 
 ```bash
-kwik script run pack_assets bookFree bookOne     # no names: every app with an assets/ folder
-kwik script run pack_assets --server /tmp/shop bookOne
+kwik bookserver pack bookFree bookOne            # no names: every app with an assets/ folder
+kwik bookserver pack bookOne --server /tmp/shop --json
 ```
 
 It walks `Solar2D/App/<book>/assets/` and writes `bookshop/<book>/assets.json`,

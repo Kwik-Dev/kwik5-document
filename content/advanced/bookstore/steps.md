@@ -48,7 +48,7 @@ page below or beside it that shows the file in full.
    | `components/{table,cutscene}/page/*.lua` | the table view and the open-a-book screen, every cell a pre-rendered image |
 
 8. **Pack and serve the bookshop.**
-   `kwik script run pack_assets bookFree bookOne` then
+   `kwik bookserver pack bookFree bookOne` then
    `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in `/bookshop/`, and
    every zip must be rooted at its page (`page1/bg.png`), or the runtime cannot move the assets into
    `Application Support/<book>/`.
@@ -174,7 +174,7 @@ the same ten steps with the `en` / `jp` lookup instead of `""`:
     ```
 
 * BookServer
-  * (the packer — `BookServer/compress_assets/` in the template, now `kwik script run pack_assets`)
+  * (the packer — `BookServer/compress_assets/` in the template, now `kwik bookserver pack`)
 
      compress and copy each assets of books to the BookServer/bookshop folder with assets.json
 
@@ -205,11 +205,11 @@ the same ten steps with the `en` / `jp` lookup instead of `""`:
       assets.json  bg.png  images/page1.zip  page2.zip  audios/…
     ```
 
-    `kwik script run pack_assets` writes that tree — the Solar2D app the template shipped
+    `kwik bookserver pack` writes that tree — the Solar2D app the template shipped
     did the same job with the Simulator — so a plain static server is enough:
 
     ```bash
-    kwik script run pack_assets bookFree bookOne
+    kwik bookserver pack bookFree bookOne
     python3 -m http.server 8080 --directory BookServer
     curl http://localhost:8080/bookshop/bookFree/assets.json
     ```

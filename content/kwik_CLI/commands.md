@@ -111,6 +111,7 @@ request <method> <url>   --json-body <json>   --body <text>   --file <path>
                          --header <name:value>   --timeout <s>   --fail   --json
 screenshot [path]   --book <book>   --page <page>   --out <file>   --url <base>
                     --timeout <s>   --json
+bookserver pack [<book>…]   --server <dir>   --json   --project <path>
 script list   --json
 script which <name>   --script <path>   --json
 script run [--project <dir>]   --script <path>   --dry-run   --json   <name> [args…]
