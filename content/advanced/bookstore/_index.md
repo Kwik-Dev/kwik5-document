@@ -7,6 +7,11 @@ Bookstore
 
 The Bookstore module in Kwik handles multiple books in the App folder. Each book's assets can be downloaded from your server.
 
+A bookshop that sells paid books needs its own origin and credentials, and in practice that means a
+private bucket with a Worker in front of it — covered end to end in
+[Book Server]({{< relref "server.md" >}}) → *A private bookshop*: Cloudflare R2 buckets, the
+401/403/404/200 contract the store expects, and the `url` / `headers` / `auth` fields.
+
 
 <img src="./img/kwik5-library-psd.png" width="800" class="popup-image">
 
