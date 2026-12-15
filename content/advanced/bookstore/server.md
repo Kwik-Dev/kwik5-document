@@ -223,7 +223,7 @@ Then point the paid book at it. `url` is the **prefix** — the store appends `<
 
 ```lua
 model.books.bookOne = {
-  url  = "https://kwik-bookshop-test.kwiksher.workers.dev/bookshop/",
+  url  = "https://kwik-bookshop.<account>.workers.dev/bookshop/",
   auth = function(book) return { Authorization = "Bearer " .. mint(book) } end,
 }
 ```
