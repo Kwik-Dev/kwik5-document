@@ -19,6 +19,114 @@ one app per book, this one has a page per language (`libraryEn.psd` / `libraryJP
   * book02en, book02jp — “Book 02”, paid
 
 ---
+## Step by step
+
+Ten steps from an empty folder to a versioned store. Each names the section below that shows the file
+in full.
+
+1. **Make the project.** `kwik new kwik5-sample-bookstore-i18n` (the template), then `kwik install` so
+   `Solar2D/lua_modules/kwiksher/` matches the CLI's plugin. This is its own project, not a mode of
+   the single-language sample: two library pages, two dialogs, four book apps.
+2. **Decide the books and the languages.** Here: `book01` (free) and `book02` (paid), each in
+   English and Japanese — so four book apps, `book01en`, `book01jp`, `book02en`, `book02jp`, and two
+   languages for the TOC pages. The language is part of the *book app name*, not a setting on one
+   app: `book01en` and `book01jp` are separate books that happen to share a cover.
+3. **Draw the pages.** In `Photoshop/bookTOC/` one PSD per language — `libraryEn.psd`,
+   `libraryJP.psd`, `dialogEn.psd`, `dialogJP.psd` — and in `Photoshop/book01en/page1.psd` … one
+   folder per book app. Every layer the store has to find is named after the book **and** its
+   language: `book01_en`, `book01_jp`, `book02_en`, `book02_jp`, plus a `book01_en_Banner` for the
+   "New" badge the marker draws over.
+4. **Export and check.** Run the UXP exporter on each PSD (or `kwik script run create_layered_psd`
+   for a page authored as a layer list). Confirm with
+   `kwik layer list --book bookTOC` — `libraryEn` must list `book01_en`, `book01_jp`, … and
+   `kwik book list` must show the five books, the TOC with four pages.
+5. **Fill the model.** `Solar2D/App/bookstore.lua` requires `components.bookstore.index` **first**
+   (it writes its own example config onto the shared model), then sets `model.TOC = "bookTOC"`, the
+   per-language lookup tables, and one `model.books` entry per book app:
+
+   ```lua
+   model.LIBRARY_PAGES = { en = "components.libraryEn", jp = "components.libraryJP" }
+   model.DIALOG_PAGES  = { en = "components.dialogEn",  jp = "components.dialogJP"  }
+   model.books = {
+     book01en = { name = "book01en", versions = {}, isFree = true, isDownloadable = true,
+                  isOnlineImg = true, image = "App/book01en/assets/images/page1/bg.png",
+                  titles = { en = "Book 01", jp = "Book 01" },
+                  descriptions = { en = "…", jp = "…" },
+                  productNames = { apple = "…book01en", google = "…book01en", amazon = "…book01en" } },
+     -- book01jp, book02en, book02jp the same shape
+   }
+   ```
+
+   The key is the language code (`en`, `jp`), not `""` — the single-language sample's `""` key is
+   only there because `env.lang` is empty in that project.
+6. **Point the app at one of them.** `Solar2D/main.lua`: `env.book = "bookTOC"`,
+   `env.page = "libraryEn"`, `env.lang = "en"`. Under `env.mode == "development"` set
+   `env.props.scale = 2` and `httpServer = true`; the pages compose into 1920×1280 PSD pixels, so a
+   scale of 1 draws the whole page at half size in the middle of the editor window — which reads as a
+   blank page, and is the single most confusing thing in this project.
+7. **Give each language a page adapter.** The page model names the module: `page = { "bookstore" }`
+   means `components/libraryEn/page/bookstore.lua`. Two languages, two adapters — they are identical
+   apart from the `lang` they pass on.
+8. **Pack the bookshop.** `kwik bookserver pack book01en book01jp book02en book02jp` (no
+   names packs every app with an `assets/` folder), then serve it:
+   `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in
+   `/bookshop/`, and every archive inside the zips must be rooted at its page
+   (`page1/bg.png`, not `bg.png`) or the runtime cannot move the assets into
+   `Application Support/<book>/`.
+9. **Run it.** `kwik run` → `libraryEn` shows one thumbnail per book and language; tapping one opens
+   the purchase dialog where the version is chosen; `env.lang = "jp"` flips the TOC to `libraryJP`
+   (`復元` / `購入` / `ダウンロード`).
+10. **Verify before shipping.** `kwik book list`, `kwik asset check bookTOC` (and each book),
+    `kwik run` with no Lua error, one download through the dialog, and `curl -s
+    http://localhost:8080/bookshop/book01en/assets.json`.
+
+---
+## In the Simulator
+
+The pages above are PSD composites. These are the same screens, running (`kwik run`, development
+mode, 960×640 editor window):
+
+English library — `env.lang = "en"`, one thumbnail per book **and** language:
+
+{{<img src="./img/kwik5-i18n-library-en-running.png" width="900" class="popup-image">}}
+
+Japanese library — `env.lang = "jp"`; the plates come from `libraryJP.psd` (`復元`, `購入`,
+`ダウンロード`, `取得中…`, `保存済`):
+
+{{<img src="./img/kwik5-i18n-library-jp-running.png" width="900" class="popup-image">}}
+
+The purchase dialog, English and Japanese — `Purchase` plus the version list (`English` /
+`Japanese`); the same page module draws both, the plate set decides the language:
+
+{{<img src="./img/kwik5-i18n-dialog-en-running.png" width="450" class="popup-image">}}
+{{<img src="./img/kwik5-i18n-dialog-jp-running.png" width="450" class="popup-image">}}
+
+A book app of its own — `book01en`, `page1` (the placeholder page of this sample):
+
+{{<img src="./img/kwik5-i18n-book01en-page1.png" width="900" class="popup-image">}}
+
+---
+## Not in this sample yet
+
+It runs, and it is deliberately **not** feature-complete against
+[single-language sample](../). What is missing, all of it glue that the other project carries:
+
+| feature | what is absent here |
+| --- | --- |
+| **Library status line** | `libraryEn.psd` / `libraryJP.psd` have no `statusTxt` layer, so `bookstoreStatus.statusLine()` — present in `App/bookstoreStatus.lua` — has nothing to fill. |
+| **`booleans()`, `downloadAll()`, `reconcile()`** | absent from `bookstoreStatus.lua`. Downloads go through the purchase dialog only: there is no "fetch everything paid for", and no repair of the asset record a download leaves behind (which reads as `update` for ever and is skipped by `pending()`). |
+| **Table view** | no `table.lua` page model, no `components/table/*` adapter, no `assets/images/table/*` plates. |
+| **Cut scene** | no `cutscene.lua`, no `components/cutscene/*`, no `page_custscene.psd` — and no `App/bookstoreNav.lua`, so a book is only opened by the store's own `changeThisMug` path, without the `gotoPage` the switch needs. |
+| **Library filter** | All / Downloaded / Not purchased is not implemented: neither library PSD has a filter bar and there is no `App/bookstoreFilter.lua`. The store's own `filter` argument is carried but never read. |
+| **Scroll view** | no `App/bookstoreScroll.lua`; with four covers the grid fits, so nothing scrolls. |
+| **Editor window** | no `Scripts/editor_skin.py`, so it opens in whichever Kwik skin is selected — and both installed Kwik skins are mislabelled (see [Simulator]({{< relref "simulator.md" >}})). |
+| **Plate tooling** | no `Scripts/cut_plates.py` (a PSD build cut into `assets/images/<page>/` at @1x/@2x/@4x) and no `Scripts/library_filter_layers.py`. |
+| **Architecture notes** | no `docs/BOOKSTORE.md` — the page that says which half of the store is project source and which is plugin bytecode. `ISSUES.md` in the project covers the defects instead. |
+
+The same list is at the top of the project's `README.md`, so it is visible to anyone who opens the
+repository rather than the manual.
+
+---
 ## Photoshop
 
 ```
@@ -108,7 +216,7 @@ books declare their versions.
 ## BookServer
 
 One folder per book **and** language, because the language is part of the URL the store fetches.
-`BookServer/compress_assets/main.lua` in this sample:
+The CLI packs it, and the zips it writes are what the store fetches:
 
 ```lua
 command.setServerFolder("bookshop", "BookServer")
@@ -132,37 +240,16 @@ local onLineImages = {
 `bookshop/<serverFolder>/bg.png` — the thumbnail the storefront requests. It is enabled in this
 project's `main.lua` (the shipped draft had the loop commented out).
 
-The same tree can be written without the Simulator:
+The CLI writes that tree, without the Simulator:
 
 ```bash
-python3 BookServer/pack_assets.py book01en book01jp book02en book02jp
+kwik bookserver pack book01en book01jp book02en book02jp
 python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/book01en/assets.json
 ```
 
   - bookshop/book01en/assets.json, `images/page1.zip`, `page2.zip`, `audios/*.zip`, `bg.png`
   - bookshop/book01jp/, bookshop/book02en/, bookshop/book02jp/ — the same shape
-
----
-## The library page's blank sheet — solved
-
-The i18n sample's library page used to draw as a white sheet with one stray cyan block: the scene was
-reached (`libraryEn onInit`, `bookstore init`, `MainMap.ThumbnailDisplayed`) and no Lua error was
-raised, but nothing else appeared.
-
-It was the **editor scale**, not the page. `Solar2D/main.lua` set `scale = 1` in its development
-`env.props`, where the single-language sample sets `scale = 2`; the pages compose into 1920x1280 PSD
-pixels, i.e. 480x320 content, so with `scale = 1` the page is drawn at half size in the middle of the
-editor window — and in the 590x960 portrait window the earlier session was using, at half size *and*
-clipped. With `scale = 2` it renders as `libraryEn.psd` designs it:
-
-<img src="./img/kwik5-i18n-library-en-running.png" width="900" class="popup-image">
-
-A probe on both projects confirmed the geometry was never at fault: for the same 457x227 plate at PSD
-(431.5, 226.5) each creates `114.25 x 56.75 @ (347.875, 216.625)` — PSD / 4, plus the half-window
-offset that centres the page. What still differs from the PSD is the preview's rendering of the pale
-`New` banners and the store positioning the Saving…/Saved/Purchase/Download plates itself instead of
-leaving them inside the `dummy` block. The i18n project's `ISSUES.md` (`i18n-1`) carries the details.
 
 ---
 ## Verified

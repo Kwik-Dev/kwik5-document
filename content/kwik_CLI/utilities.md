@@ -15,6 +15,23 @@ Three commands that replace three scripts which used to ship in the
 | `update_kwik.sh` / `.bat` | **`kwik install`** — retired |
 | `fetch_google_fonts.sh` | `kwik font` |
 | `create_layered_psd.py` | `kwik psd` |
+| `BookServer/compress_assets/main.lua` (a Solar2D app) | **`kwik bookserver pack`** |
+
+The work is the bundled script `pack_assets.py`; `kwik bookserver pack` is the front door to it, so
+the step reads as part of the store pipeline rather than as "run a script":
+
+```bash
+kwik bookserver pack bookFree bookOne            # no names: every app with an assets/ folder
+kwik bookserver pack bookOne --server /tmp/shop --json
+```
+
+It walks `Solar2D/App/<book>/assets/` and writes `bookshop/<book>/assets.json`,
+`bookshop/<book>/<assetDir>/<page>.zip` (each archive rooted at `<page>/`, which is where the runtime
+expects it) and `bookshop/<book>/bg.png`, the online thumbnail — the tree the store fetches, with the
+`date` and `size` per archive that tell an installed copy an update is available. The template's
+Solar2D app did the same job by shelling out to a generated `.command`, so it needed the Simulator;
+this needs `python3` and nothing else. There is no packer in a project any more — not in the samples,
+and not in the template.
 
 > **The `update_kwik` scripts are gone.** Module installation is now **native to the
 > CLI**: `kwik install` resolves the release, verifies the asset's sha256, extracts

@@ -7,6 +7,11 @@ Bookstore
 
 The Bookstore module in Kwik handles multiple books in the App folder. Each book's assets can be downloaded from your server.
 
+A bookshop that sells paid books needs its own origin and credentials, and in practice that means a
+private bucket with a Worker in front of it — covered end to end in
+[Book Server]({{< relref "server.md" >}}) → *A private bookshop*: Cloudflare R2 buckets, the
+401/403/404/200 contract the store expects, and the `url` / `headers` / `auth` fields.
+
 
 <img src="./img/kwik5-library-psd.png" width="800" class="popup-image">
 
@@ -281,7 +286,7 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
     └── main.lua                           env.book = "bookTOC", env.page = "library"
 
   BookServer
-    ├── compress_assets/main.lua           archives bookFree and bookOne into bookshop/
+    ├── bookshop/                          the packed assets.json + per-page zips (kwik bookserver pack)
     └── copyright.txt
 ```
 
@@ -290,11 +295,10 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
 `copyDisplayObject()`, which is why they are separate layers at their own rects.
 
 BookServer
-  - `compress_assets/main.lua` (a Solar2D app) walks `Solar2D/App/<book>/assets/` and zips each
+  - `kwik bookserver pack` walks `Solar2D/App/<book>/assets/` and zips each
     page folder into `BookServer/bookshop/<book>/`, writing `assets.json` (the zip's date and size)
-    and `bg.png` (the online thumbnail) beside it. `BookServer/pack_assets.py` writes the same tree
-    from the command line, so the store can be exercised without the Simulator:
-    `python3 BookServer/pack_assets.py bookFree bookOne`.
+    and `bg.png` (the online thumbnail) beside it, so the store can be exercised without the
+    Simulator. The packer is the CLI's: `kwik bookserver pack bookFree bookOne`.
 
 - Using node.js, install http-server and run
 
@@ -462,7 +466,7 @@ The free book. `Photoshop/bookFree/` holds `page1.psd`, `page2.psd`, `page4.psd`
 ## bookOne
 
 The paid book — the one the store unlocks. Its art is served from `BookServer/bookshop/bookOne/`,
-so its `assets/images/page<N>/` entries are what `compress_assets` packs.
+so its `assets/images/page<N>/` entries are what the packer zips.
 
 page1.psd — `bg`, `title`, `gotoBtn`
 
@@ -480,7 +484,7 @@ page1.psd — `bg`, `title`, `gotoBtn`
 ## BookServer
 Please use the script to zip the image, audio files as zip files
 
-* compress_assets/main.lua for Corona Simulator
+* `kwik bookserver pack` (was `compress_assets/main.lua`, a Solar2D app)
 
     ```lua
 
