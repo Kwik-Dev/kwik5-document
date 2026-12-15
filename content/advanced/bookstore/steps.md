@@ -48,18 +48,65 @@ page below or beside it that shows the file in full.
    | `components/{table,cutscene}/page/*.lua` | the table view and the open-a-book screen, every cell a pre-rendered image |
 
 8. **Pack and serve the bookshop.**
-   `kwik bookserver pack bookFree bookOne` then
-   `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in `/bookshop/`, and
-   every zip must be rooted at its page (`page1/bg.png`), or the runtime cannot move the assets into
-   `Application Support/<book>/`.
+   `kwik bookserver pack bookFree bookOne` writes `BookServer/bookshop/<book>/…`; every zip must be
+   rooted at its page (`page1/bg.png`), or the runtime cannot move the assets into
+   `Application Support/<book>/`. Where it is served from depends on whether the shop sells anything.
+
+   **A free, world-readable shop** — `model.URL` must end in `/bookshop/`:
+
+   ```bash
+   python3 -m http.server 8080 --directory BookServer
+   ```
+
+   **A shop that sells paid books** needs a second origin and credentials, because with `model.URL`
+   alone the store sends no headers at all and `productNames` is cosmetic: whoever reads the URL out
+   of `assets.json` fetches the zip. The recommended host is **Cloudflare R2 with a Worker in front**
+   — the bucket stays private, and the Worker is what checks the token the book's `auth` hook sends.
+
+   ```bash
+   # 1. the buckets, once per account (needs Workers R2 Storage: Edit, or R2 → Create bucket)
+   npx wrangler r2 bucket create bookshop-sandbox      # `bookshop` for production
+
+   # 2. upload the packed tree — the object key is the request path minus its leading slash
+   cd BookServer
+   for f in $(find bookshop -type f); do
+     npx wrangler r2 object put "bookshop-sandbox/$f" --file "$f" --remote
+   done
+   cd ..
+
+   # 3. the Worker: [[r2_buckets]] binding BOOKS -> bookshop-sandbox, plus the key it verifies
+   npx wrangler secret put AUTH_SECRET
+   npx wrangler deploy                                 # -> https://<worker>.<account>.workers.dev
+   ```
+
+   ```lua
+   -- 4. App/bookstore.lua — `url` is the PREFIX; the store appends <book><version>/
+   model.books.bookOne = {
+     url  = "https://kwik-bookshop-test.kwiksher.workers.dev/bookshop/",
+     auth = function(book) return { Authorization = "Bearer " .. mint(book) } end,
+   }
+   ```
+
+   The Worker answers **401** with no `Authorization` header (no retry — that book reads as
+   *unreachable*, never as "not purchased"), **403** for a rejected or expired token (the store calls
+   `auth()` again and retries **exactly once**), **404** for an object that is really missing, and
+   **200** otherwise. Put no lifecycle rule on the bucket: a book that expires is one a customer can
+   no longer download. Solar2D has no HMAC-SHA256, so `auth()` has to fetch its token from your own
+   endpoint — or `headers` carries a static one.
+
+   The full contract, the bucket layout and a working Worker (`kwik5-cloud/bookshop-testbed`, with
+   `mint.mjs`, `upload.sh` and `check-contract.sh`) are in [Book Server]({{< relref "server.md" >}})
+   → *A private bookshop*.
 9. **Run it.** `kwik run` → `MainMap.ThumbnailDisplayed`, both covers, the status line; tap a cover for
    the purchase dialog, tap the status line for the table, tap a row's name for the cut scene. If the
    window is the wrong shape or crops the page, install the 960×640 skin:
    `kwik script run --script Scripts/editor_skin.py editor_skin`.
 10. **Verify before shipping.** `kwik book list`, `kwik asset check` for `bookTOC` and every book,
     `kwik run` with no Lua error, and one download end to end: `downloadAll` →
-    `bookFree/copyright.txt` → the status line flips to `saved`. Clear the sandbox first (see
-    *Solar2D simulator* below) or the book looks already current.
+    `bookFree/copyright.txt` → the status line flips to `saved`. A gated book adds two checks of its
+    own: an `expired` token answers `403` once and then downloads, and removing the `Authorization`
+    header answers `401` with **no** retry. Clear the sandbox first (see *Solar2D simulator* below) or
+    the book looks already current.
 
 The versioned store — one library and dialog per language, one book app per book *and* language — is
 the same ten steps with the `en` / `jp` lookup instead of `""`:
