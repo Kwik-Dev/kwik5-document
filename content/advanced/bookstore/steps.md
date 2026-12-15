@@ -95,9 +95,10 @@ page below or beside it that shows the file in full.
    no longer download. Solar2D has no HMAC-SHA256, so `auth()` has to fetch its token from your own
    endpoint — or `headers` carries a static one.
 
-   The full contract, the bucket layout and a working Worker (`kwik5-cloud/bookshop-testbed`, with
-   `mint.mjs`, `upload.sh` and `check-contract.sh`) are in [Book Server]({{< relref "server.md" >}})
-   → *A private bookshop*.
+   The full contract, the bucket layout and a working Worker live in the sample:
+   `kwik5-sample-bookstore/cloudflare/` — the Worker, `mint.mjs`, `upload.sh`, `wipe-bucket.sh` and
+   `check-contract.sh`, with its own README. The reference is
+   [Book Server]({{< relref "server.md" >}}) → *A private bookshop*.
 9. **Run it.** `kwik run` → `MainMap.ThumbnailDisplayed`, both covers, the status line; tap a cover for
    the purchase dialog, tap the status line for the table, tap a row's name for the cut scene. If the
    window is the wrong shape or crops the page, install the 960×640 skin:

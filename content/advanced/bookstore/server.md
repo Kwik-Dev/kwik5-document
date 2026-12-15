@@ -233,7 +233,8 @@ model.books.bookOne = {
 
 A complete implementation of everything above — Worker, HS256 check, `mint.mjs`, `upload.sh`,
 `wipe-bucket.sh`, `check-contract.sh` and the 401/403/404/200 assertions — is
-`kwik5-cloud/bookshop-testbed`. Its README carries the same table plus the create/verify commands
+[`kwik5-sample-bookstore/cloudflare/`](https://github.com/Kwik-Dev/kwik5-sample-bookstore/tree/main/cloudflare).
+Its README carries the same table plus the create/verify commands
 (`wrangler r2 bucket list`, `wrangler r2 bucket lifecycle list <bucket>`).
 
 ----
