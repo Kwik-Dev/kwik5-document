@@ -5,34 +5,28 @@ weight: 3
 
 ## Preparation
 
-After published your Book's projects, you can use compress_assets/main.lua
+After you publish the book projects, the bookshop folder is packed by the CLI:
 
-* **BookServer/compress_assets/main.lua**
-
-    the script makes json and zip files into `BookServer/bookshop/`
-
-`BookServer/compress_assets/main.lua` in this sample:
-
-```lua
-local command = require("compress_assets")
-
-command.setServerFolder("bookshop", "BookServer")
-
--- the name of the Kwik project and the folder it is served from
---
-local books = {
-    {project = "bookFree", serverFolder = "bookFree"},
-    {project = "bookOne",  serverFolder = "bookOne"},
-}
-
--- Use Online Images needs an image file; it is copied to
--- bookshop/<serverFolder>/bg.png, which is the path the store requests
---
-local onLineImages = {
-    {project = "bookFree", serverFolder = "bookFree", image = "assets/images/page1/bg@4x.png"},
-    {project = "bookOne",  serverFolder = "bookOne",  image = "assets/images/page1/bg@4x.png"},
-}
+```bash
+kwik script run pack_assets bookFree bookOne
 ```
+
+`pack_assets` walks `Solar2D/App/<book>/assets/` and writes, per book:
+
+* `bookshop/<book>/assets.json` — `{ "<assetDir>": [ { "<page>": {date, size} }, … ] }`, the shape
+  `downloadManager.saveDownloadablesAsJson()` decodes; `date` and `size` are the archive's mtime and
+  byte size, which is what `isUpdateAvailable()` compares against what the device has installed;
+* `bookshop/<book>/<assetDir>/<page>.zip` — one archive per page folder, **rooted at `<page>/`**,
+  because the runtime extracts it into `Application Support/<book>/<assetDir>/` and then moves
+  `<page>` up one level;
+* `bookshop/<book>/bg.png` — the online thumbnail (`images/page1/bg@4x.png`).
+
+It takes the books from the command line, or none to pack every app with an `assets/` folder, and
+`--server <dir>` writes somewhere other than `<project>/BookServer/bookshop`.
+
+This replaces the Solar2D app the template shipped (`BookServer/compress_assets/main.lua`), which
+shelled out to a generated `.command` and so needed the Simulator and a shell. The packer is part of
+the CLI now — one copy, never two — and the samples no longer carry it.
 
 The result is one folder per book:
 
@@ -46,11 +40,11 @@ BookServer/bookshop/bookOne
   assets.json  bg.png  images/page1.zip  page2.zip  audios/…
 ```
 
-`BookServer/pack_assets.py` writes exactly that tree without the Simulator, which is how this
-sample's `bookshop/` was produced:
+`kwik script run pack_assets bookFree bookOne` writes exactly that tree, and it is how this
+sample's `bookshop/` was produced. Serve it with anything:
 
 ```bash
-python3 BookServer/pack_assets.py bookFree bookOne
+kwik script run pack_assets bookFree bookOne
 python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/bookFree/assets.json
 ```
@@ -182,31 +176,17 @@ and both are private — a Worker in front of them is the only way in, and it is
 ----
 ## Update an asset
 
-compress_assets/main.lua has command.updateAsset function
+Repack the book — the manifest's `date` / `size` are what tell an installed copy that a newer
+version is on the server:
 
-```lua
---
--- update page1, videos
---
-local project      = "bookOne"
-local serverFolder = "bookOne"
-local page         = 1
-local type         = "images"
-
---   command.updateAsset(project, serverFolder, page, type)
-
---[[
-    "audios"
-    "read2me"
-    "PNGs"
-    "sprites"
-    "particles"
-    "WWW"
-    "thumbnails"
-    "images"
-    "shared"
-]]
+```bash
+kwik script run pack_assets bookOne
 ```
+
+The store then shows the book as `update` (`statusOf` → `update`), and a download replaces the
+installed `Application Support/bookOne/` tree. There is no per-asset update entry point any more:
+the old `compress_assets` app had `command.updateAsset`, and the CLI's packer rewrites the whole
+book, which is idempotent and cheaper than tracking which page moved.
 
 ---
 ## Assets folder

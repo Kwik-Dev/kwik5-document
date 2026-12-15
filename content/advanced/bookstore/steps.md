@@ -174,7 +174,7 @@ the same ten steps with the `en` / `jp` lookup instead of `""`:
     ```
 
 * BookServer
-  * compress_assets/main.lua
+  * (the packer — `BookServer/compress_assets/` in the template, now `kwik script run pack_assets`)
 
      compress and copy each assets of books to the BookServer/bookshop folder with assets.json
 
@@ -206,7 +206,7 @@ the same ten steps with the `en` / `jp` lookup instead of `""`:
     ```
 
     `BookServer/pack_assets.py` writes that tree from the command line (the Solar2D
-    `compress_assets` app writes the same one), so a plain static server is enough:
+    the CLI writes the same one), so a plain static server is enough:
 
     ```bash
     python3 BookServer/pack_assets.py bookFree bookOne

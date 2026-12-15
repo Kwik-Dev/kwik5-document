@@ -215,7 +215,7 @@ books declare their versions.
 ## BookServer
 
 One folder per book **and** language, because the language is part of the URL the store fetches.
-`BookServer/compress_assets/main.lua` in this sample:
+The CLI packs it, and the zips it writes are what the store fetches:
 
 ```lua
 command.setServerFolder("bookshop", "BookServer")

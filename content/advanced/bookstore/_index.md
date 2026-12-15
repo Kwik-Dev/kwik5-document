@@ -281,7 +281,7 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
     └── main.lua                           env.book = "bookTOC", env.page = "library"
 
   BookServer
-    ├── compress_assets/main.lua           archives bookFree and bookOne into bookshop/
+    ├── bookshop/                          the packed assets.json + per-page zips (kwik script run pack_assets)
     └── copyright.txt
 ```
 
@@ -290,7 +290,7 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
 `copyDisplayObject()`, which is why they are separate layers at their own rects.
 
 BookServer
-  - `compress_assets/main.lua` (a Solar2D app) walks `Solar2D/App/<book>/assets/` and zips each
+  - `kwik script run pack_assets` walks `Solar2D/App/<book>/assets/` and zips each
     page folder into `BookServer/bookshop/<book>/`, writing `assets.json` (the zip's date and size)
     and `bg.png` (the online thumbnail) beside it. `BookServer/pack_assets.py` writes the same tree
     from the command line, so the store can be exercised without the Simulator:
@@ -462,7 +462,7 @@ The free book. `Photoshop/bookFree/` holds `page1.psd`, `page2.psd`, `page4.psd`
 ## bookOne
 
 The paid book — the one the store unlocks. Its art is served from `BookServer/bookshop/bookOne/`,
-so its `assets/images/page<N>/` entries are what `compress_assets` packs.
+so its `assets/images/page<N>/` entries are what the packer zips.
 
 page1.psd — `bg`, `title`, `gotoBtn`
 
@@ -480,7 +480,7 @@ page1.psd — `bg`, `title`, `gotoBtn`
 ## BookServer
 Please use the script to zip the image, audio files as zip files
 
-* compress_assets/main.lua for Corona Simulator
+* `kwik script run pack_assets` (was `compress_assets/main.lua`, a Solar2D app)
 
     ```lua
 
