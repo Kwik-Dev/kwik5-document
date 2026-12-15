@@ -211,9 +211,13 @@ bucket_name = "bookshop-sandbox"    # bookshop in production
 | valid token | **200** | streams the object, `content-type` from the extension |
 
 ```bash
-npx wrangler secret put AUTH_SECRET      # the key the Worker verifies against
+openssl rand -hex 32 > .deploy-secret    # the secret the Worker verifies tokens against
+npx wrangler secret put AUTH_SECRET      # paste that value; it is never in wrangler.toml or the app
 npx wrangler deploy                      # -> https://<worker>.<account>.workers.dev
 ```
+
+The local `wrangler dev` secret (`.dev.vars`, git-ignored) is a **different** value on purpose: a
+token minted from one does not verify against the other.
 
 Then point the paid book at it. `url` is the **prefix** — the store appends `<book><version>/`:
 

@@ -75,7 +75,8 @@ page below or beside it that shows the file in full.
    cd ..
 
    # 3. the Worker: [[r2_buckets]] binding BOOKS -> bookshop-sandbox, plus the key it verifies
-   npx wrangler secret put AUTH_SECRET
+   openssl rand -hex 32 > .deploy-secret               # the secret itself; never commit or echo it
+   npx wrangler secret put AUTH_SECRET                 # paste that value at the prompt
    npx wrangler deploy                                 # -> https://<worker>.<account>.workers.dev
    ```
 
