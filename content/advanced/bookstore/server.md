@@ -216,8 +216,21 @@ npx wrangler secret put AUTH_SECRET      # paste that value; it is never in wran
 npx wrangler deploy                      # -> https://<worker>.<account>.workers.dev
 ```
 
+`openssl rand -hex 32` writes 64 hex characters and nothing else into that file:
+
+```console
+$ cat .deploy-secret
+4f3a9c1e77b2d0a5c8e61f04d9b73a2c5e08f1d6b4a97c3e2f5d81b0a6c4e93f
+```
+
+That string **is** `AUTH_SECRET` — the filename is only where this checkout keeps it, and it holds the
+bare value, not `AUTH_SECRET=…`. A secret you already have goes in the same way:
+`printf '%s' '<your value>' > .deploy-secret`.
+
 The local `wrangler dev` secret (`.dev.vars`, git-ignored) is a **different** value on purpose: a
-token minted from one does not verify against the other.
+token minted from one does not verify against the other. `.dev.vars` is the file that names the key
+(`AUTH_SECRET=<value>`); `.deploy-secret` is the value alone. Neither is read by the Worker at
+runtime — Cloudflare holds its own copy and injects `env.AUTH_SECRET`.
 
 Then point the paid book at it. `url` is the **prefix** — the store appends `<book><version>/`:
 
