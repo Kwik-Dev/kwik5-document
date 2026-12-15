@@ -1,6 +1,7 @@
 ---
-title: (TODO)Fonts
+title: Fonts
 weight: 111
+summary: "Custom fonts in a Kwik book: Roboto and Noto Sans JP, fetching the pinned files with kwik font, and the Japanese-font options."
 ---
 
 
@@ -26,6 +27,35 @@ You can download the **Roboto** font files directly from **Google Fonts**. This 
 > Apple's license agreement for the San Francisco font is very strict. It states that the font is to be used solely for creating user interfaces for software products that run on Apple's operating systems (iOS, macOS, etc.).
 
 ----
+
+## Fetching fonts with `kwik font`
+
+The CLI replaces the old `Scripts/fetch_google_fonts.sh`. That script's two
+`google/fonts` base URLs now return 404, so the CLI pins sources that still serve the
+same files under the script's exact names and verifies each one:
+
+```bash
+kwik font                        # the pinned catalog: name, sha256, source (offline)
+kwik font fetch                  # all seven files
+kwik font fetch --font Roboto-Regular --font NotoSansJP-Regular
+kwik font fetch --dry-run        # say what would be written, and where
+```
+
+The catalog is the same seven files the script fetched:
+
+| Family | Files |
+|---|---|
+| Roboto (Apache-2.0) | `Roboto-Regular.ttf`, `Roboto-Bold.ttf`, `Roboto-Italic.ttf`, `Roboto-Medium.ttf` |
+| Noto Sans JP (SIL OFL) | `NotoSansJP-Regular.ttf`, `NotoSansJP-Bold.ttf`, `NotoSansJP-Medium.ttf` |
+
+- every download is checked against its `sha256`; a file that already matches is
+  reported `skipped`, so a second run changes nothing (`--force` re-downloads);
+- the default target is `Solar2D/App/<book>/assets/fonts` when a book resolves, and
+  `Solar2D/fonts` otherwise — the old script's location. `--target <dir>` overrides
+  it;
+- `list` (the default) needs no project and no network.
+
+Full flags and exit codes: [`kwik font`]({{% relref "/kwik_CLI/utilities" %}}#kwik-font).
 
 ## Japanese fonts
 
@@ -53,61 +83,63 @@ When you download a Japanese font, be aware that the file size will be significa
 
 ## Roboto
 
-A solid **minimal Roboto set** for most Solar2D apps usually comes down to just **three files**. This keeps your APK/IPA small while still giving you the styles you’ll actually use in UI and text.
+Roboto is the default recommendation for a Solar2D app: Apache-2.0, clean, and neutral,
+and it carries both a UI voice and a storybook voice. A **minimal set** keeps the APK/IPA
+small; add a weight only when the design asks for it.
 
----
+### ⭐ Recommended minimal set
 
-## ⭐ Recommended minimal Roboto set
-These three cover 95% of typical app needs:
+1. **Roboto-Regular.ttf** — the body font: story paragraphs, dialog, menu labels, general UI.
+2. **Roboto-Bold.ttf** — headings, buttons, character names, emphasis.
 
-1. **Roboto-Regular.ttf**
-   The default body font for all normal text.
+That is enough for most apps. Add **one** third file only if you need it:
 
-2. **Roboto-Bold.ttf**
-   For headings, buttons, emphasis.
+- **Roboto-Italic.ttf** — quotes, hints, placeholders, styled narration;
+- **Roboto-Medium.ttf** — the friendlier choice for a kids' app or a storybook UI:
+  heavier than Regular, softer than Bold, so labels feel solid without shouting. Italic is
+  rarely useful for young readers and can cost readability on small screens.
 
-3. **Roboto-Italic.ttf**
-   For subtle emphasis or styled text.
+Thin, Light, Black and Condensed are branding decisions, not a default. `kwik font fetch`
+installs all four Roboto files (`Regular`, `Bold`, `Italic`, `Medium`), so trying a third
+one costs a directory entry, not another download.
 
-That’s it — clean, lightweight, and practical.
-
----
-
-## 🧩 Why these three?
-- **Regular** → your main readable text
-- **Bold** → UI elements, titles, emphasis
-- **Italic** → optional but useful for quotes, hints, placeholders
-
-Most apps don’t need Thin, Light, Medium, Black, Condensed, etc. unless you’re doing heavy typography or branding.
-
----
-
-## 📁 Suggested folder structure
+### 📁 Folder structure
 
 ```
 project/
   fonts/
     Roboto-Regular.ttf
     Roboto-Bold.ttf
-    Roboto-Italic.ttf
+    Roboto-Medium.ttf     # or Roboto-Italic.ttf
 ```
 
-Then reference them like:
+Reference a font by name, relative to the project root — the extension is optional:
 
 ```lua
-font = "fonts/Roboto-Regular"
+local title = display.newText( "Hello World!", 100, 100, "fonts/Roboto-Bold", 24 )
+local body  = display.newText( "Story text…",   100, 140, "fonts/Roboto-Regular.ttf", 18 )
 ```
 
----
+The path is relative to the project root (`Solar2D/`). A file in `Solar2D/fonts/` is
+`"fonts/Roboto-Regular"`; one fetched into the book's own folder — the CLI's default target
+when a book resolves — is `"App/<book>/assets/fonts/Roboto-Regular"`.
 
-## 🧪 If you want even smaller:
-Use **only two**:
+## Example: the `font` page in biscuit-comes-home
 
-- Roboto-Regular.ttf
-- Roboto-Bold.ttf
+`biscuit_design/font` in the reference project sets the same sentence four times: the device
+font, then three installed files.
 
-Italic is optional.
+- `native.systemFont` — nothing bundled;
+- `fonts/Roboto-Regular` — Apache-2.0;
+- `fonts/Roboto-Bold` — Apache-2.0;
+- `fonts/NotoSansJP-Regular` — SIL OFL. The line reads **ビスケットがいえにきた** (“Biscuit came
+  home”), set one size down so its 11 glyphs stay inside the box.
 
----
+{{<img src="./img/font-page.png" width="600" class="popup-image">}}
 
-If you tell me your app style (e.g., game UI, business app, chat app), I can suggest an even more optimized set tailored to your design.
+The page is generated, not hand-edited: `Scripts/design_build.sh` has a `font` step that runs
+`kwik font fetch --target Solar2D/fonts --font Roboto-Regular --font Roboto-Bold --font
+NotoSansJP-Regular`, then writes each row with `kwik layer add … --class text` and `kwik layer
+set … font=fonts/Roboto-Regular`. Nothing is checked in — `Solar2D/fonts/` is gitignored — so a
+fresh clone gets the page by fetching. The book's page sweep records it like every other page:
+framing PASS, 0 errors.

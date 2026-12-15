@@ -75,7 +75,7 @@ and colour names inside code were left alone.
   `Photshop\snowMan`, `Photoshop/Keyboar`, `libary/pages/**`,
   `com.kiwksher.kwik5.dev-ps`, `kwik-expoter`, `kwik-expporter`,
   `kwik5-projec-template`, `kwik5-plugin/esources/tempplate`,
-  `## fetch_goog;e_fonts`, `startStar2D.bat`, `startSoar2D.bat`,
+  `startStar2D.bat`, `startSoar2D.bat`,
   `page1.pst`, `assets/wwww`, `gp_hat_snowmn`.
 - Product/feature names whose spelling could be intentional: `Audo.ai`,
   `kwkwitch`, `kwip` ("this is a kwip page"), `acton` ("gh acton"), `et` in the
