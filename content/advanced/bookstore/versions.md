@@ -67,8 +67,9 @@ in full.
 7. **Give each language a page adapter.** The page model names the module: `page = { "bookstore" }`
    means `components/libraryEn/page/bookstore.lua`. Two languages, two adapters — they are identical
    apart from the `lang` they pass on.
-8. **Pack the bookshop.** `python3 BookServer/pack_assets.py book01en book01jp book02en book02jp` and
-   serve it: `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in
+8. **Pack the bookshop.** `kwik script run pack_assets book01en book01jp book02en book02jp` (no
+   names packs every app with an `assets/` folder), then serve it:
+   `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in
    `/bookshop/`, and every archive inside the zips must be rooted at its page
    (`page1/bg.png`, not `bg.png`) or the runtime cannot move the assets into
    `Application Support/<book>/`.
@@ -239,10 +240,10 @@ local onLineImages = {
 `bookshop/<serverFolder>/bg.png` — the thumbnail the storefront requests. It is enabled in this
 project's `main.lua` (the shipped draft had the loop commented out).
 
-The same tree can be written without the Simulator:
+The CLI writes that tree, without the Simulator:
 
 ```bash
-python3 BookServer/pack_assets.py book01en book01jp book02en book02jp
+kwik script run pack_assets book01en book01jp book02en book02jp
 python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/book01en/assets.json
 ```

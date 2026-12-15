@@ -292,9 +292,8 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
 BookServer
   - `kwik script run pack_assets` walks `Solar2D/App/<book>/assets/` and zips each
     page folder into `BookServer/bookshop/<book>/`, writing `assets.json` (the zip's date and size)
-    and `bg.png` (the online thumbnail) beside it. `BookServer/pack_assets.py` writes the same tree
-    from the command line, so the store can be exercised without the Simulator:
-    `python3 BookServer/pack_assets.py bookFree bookOne`.
+    and `bg.png` (the online thumbnail) beside it, so the store can be exercised without the
+    Simulator. The packer is the CLI's: `kwik script run pack_assets bookFree bookOne`.
 
 - Using node.js, install http-server and run
 
