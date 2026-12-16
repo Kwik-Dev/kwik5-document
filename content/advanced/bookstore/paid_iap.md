@@ -143,7 +143,7 @@ exists to avoid.
 
 ## The endpoints this design needs
 
-```http
+```
 POST /entitlement
 { "user": "u_8f21", "platform": "apple", "productId": "bookOne",
   "receipt": "<base64>", "identifier": "<transaction id>" }
@@ -153,7 +153,7 @@ POST /entitlement
 409 { "error": "already_entitled" }          // optional, for a friendly UI
 ```
 
-```http
+```
 POST /notifications/apple     // ASSN V2 signedPayload
 POST /notifications/google    // RTDN Pub/Sub push
 204
@@ -163,7 +163,7 @@ One endpoint the diagrams imply but the list above needs: the app has to be able
 refund, a reinstall or a token that expired mid-download all end with the app holding no usable token,
 and re-sending a receipt it no longer has is not an option:
 
-```http
+```
 GET /entitlement?user=u_8f21[&book=bookOne]
 200 { "token": "…", "expiresAt": 1797318000 }   // scoped to what that user owns
 403 { "error": "not_entitled" }
