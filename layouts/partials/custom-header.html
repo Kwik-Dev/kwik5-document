@@ -5,4 +5,27 @@
 :root {
     --MAIN-WIDTH-MAX: 120rem;
 }
+
+/* The shortcuts menu at the bottom of the sidebar — the block headed "More" / 更に, whose entries
+   come from hugo.toml as `pre = '<h3>Kwik</h3>'` plus `<label>Documentation source</label>`.
+
+   A bare <h3> takes the theme's body-heading colour (`--INTERNAL-MAIN-TITLES-H3-TEXT-color`), which
+   is near-black in the light variant — but the sidebar behind it has been dark in *every* variant
+   since Relearn 6 (`--MENU-SECTIONS-BG-color: rgba(40,40,40,1)`), so the headings and labels were
+   black on charcoal and effectively invisible. The sidebar's own link colour is the right one, and
+   it flips correctly in dark mode because the theme already swaps it. */
+#R-sidebar .R-shortcutmenu-shortcuts h3,
+#R-sidebar .R-shortcutmenu-shortcuts label,
+#R-sidebar .R-shortcutmenu-shortcuts a {
+    color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
+}
+
+/* An h3 in the body is 1.8rem; in a 0.95rem sidebar that reads as a section title competing with
+   the manual's own sections. It is a small heading over three links. */
+#R-sidebar .R-shortcutmenu-shortcuts a h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: inherit;
+    margin: 0;
+}
 </style>
