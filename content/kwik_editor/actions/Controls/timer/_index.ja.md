@@ -10,10 +10,10 @@ translated_at: "2026-12-16"
 
 タイマー
 
-* [Create ](create.md)
-* [Pause ](pause.md)
-* [Resume ](resume.md)
-* [Cancel ](cancel.md)
+* [作成](create.md)
+* [一時停止 ](pause.md)
+* [再開](resume.md)
+* [キャンセル ](cancel.md)
 
 パネル内でのこのクラスの位置：`commandView`は左側のコマンドリスト、`commandView`の**Controls**の下にある行が**Timer**です。これを選択すると、`commandbox`に4つのコマンドが表示されます。
 

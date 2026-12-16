@@ -13,7 +13,7 @@ translated_at: "2026-12-16"
 * [ブラシの色](brush_color.md)
 * [ブラシサイズ](brush_size.md)
 * [キャンバスを消去](erase_canvas.md)
-* [Undo](undo.md)
+* [元に戻す](undo.md)
 
 このクラスのパネル内での位置：左側の`commandView`はコマンドリストで、**Interactions**の下にある行が**canvas**です。これを選択すると、`commandbox`に4つのコマンドが表示されます。
 

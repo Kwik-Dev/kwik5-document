@@ -1,5 +1,5 @@
 ---
-title: "Joints"
+title: "ジョイント"
 chapter: true
 weight: 4
 translation: machine
@@ -9,12 +9,12 @@ translated_at: "2026-12-16"
 ---
 
 
-## joints
+## ジョイント
 
 https://docs.coronalabs.com/guide/physics/physicsJoints/index.html
 
 
-### pivot
+### ピボット
 
 bodyA
   - bounce = 1 - density = 1 - friction = 1 - gravityScale = 1 - **isSensor = true** - radius = 0 --0を指定すると、circleが選択されている場合にオブジェクトの幅の半分を使用します - shape ="rectangle", -- "circle", -- rectangle, path - **type = "static"** -- kinematic, static, dynamic
@@ -26,7 +26,7 @@ bodyB
 
     {{<img src="./img/2025-01-01-10-00-31.png" width="400" class="popup-image">}}
 
-joint A B
+AとBの結合
 
     - bodyA = "rect_0"
     - bodyB = "rect_1"
@@ -77,41 +77,41 @@ obj.y + obj.height * kwikGlobal.scale * 0.5
 
 ## ジョイントアンカーレポート（`App/physics/components/*/joints` 内のすべてのジョイントファイル）
 
-| 結合ファイル | Type | `physics.newJoint`に渡されたアンカーポイント | Uses `kwikGlobal.scale` |
+| 結合ファイル | タイプ | `physics.newJoint`に渡されたアンカーポイント | 使用状況: `kwikGlobal.scale` |
 |---|---|---|---|
-| `components/distance/joints/rect_0_rect_1_distance.lua` | distance | `anchorA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)`, `anchorB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/friction/joints/rect_0_rect_1_friction.lua` | friction | `anchor=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/piston/joints/rect_0_rect_1_piston.lua` | piston | `anchor=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/pivot/joints/rect_0_rect_1_pivot.lua` | pivot | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/pulley/joints/rect_0_rect_1_pulley.lua` | pulley | `groundA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5 - 100)`, `groundB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5 - 100)`, `bodyA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)`, `bodyB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/rope/joints/rect_0_rect_1_rope.lua` | rope | `offsetA=(25*kwikGlobal.scale, 25*kwikGlobal.scale)`, `offsetB=(25*kwikGlobal.scale, 25*kwikGlobal.scale)` | Yes |
-| `components/touch/joints/rect_0_touch.lua` | タッチ | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/weld/joints/rect_0_rect_1_weld.lua` | weld | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | Yes |
-| `components/wheel/joints/rect_0_ellipse_0_wheel.lua` | wheel | `anchor=(ellipse_0.x, ellipse_0.y)` | いいえ |
-| `components/wheel/joints/rect_0_ellipse_1_wheel.lua` | wheel | `anchor=(ellipse_1.x, ellipse_1.y)` | いいえ |
-| `components/gear/joints/rect_0_gearL_pivot.lua` | pivot | `anchor=(gearL.x, gearL.y)` | いいえ |
-| `components/gear/joints/rect_0_gearR_pivot.lua` | pivot | `anchor=(gearR.x, gearR.y)` | いいえ |
-| `components/gear/joints/rect_0_rect_1_piston.lua` | piston | `anchor=(rect_1.x + rect_1.width/2, rect_1.y + rect_1.height/2)` | No |
-| `components/gear/joints/gearL_gearR_gear.lua` | gear | アンカー座標なし（既存のジョイント `rect_0_gearL_pivot` と `rect_0_gearR_pivot` をリンクします） | No |
-| `components/gear/joints/gearR_rect_1_gear.lua` | gear | アンカー座標なし（既存のジョイント `rect_0_gearR_pivot` と `rect_0_rect_1_piston` をリンクします） | No |
+| `components/distance/joints/rect_0_rect_1_distance.lua` | 距離 | `anchorA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)`, `anchorB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | はい |
+| `components/friction/joints/rect_0_rect_1_friction.lua` | 摩擦 | `anchor=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | はい |
+| `components/piston/joints/rect_0_rect_1_piston.lua` | ピストン | `anchor=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | はい |
+| `components/pivot/joints/rect_0_rect_1_pivot.lua` | ピボット | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | はい |
+| `components/pulley/joints/rect_0_rect_1_pulley.lua` | プーリー | `groundA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5 - 100)`, `groundB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5 - 100)`, `bodyA=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)`, `bodyB=(rect_1.x + rect_1.width*kwikGlobal.scale*0.5, rect_1.y + rect_1.height*kwikGlobal.scale*0.5)` | はい |
+| `components/rope/joints/rect_0_rect_1_rope.lua` | ロープ | `offsetA=(25*kwikGlobal.scale, 25*kwikGlobal.scale)`, `offsetB=(25*kwikGlobal.scale, 25*kwikGlobal.scale)` | はい |
+| `components/touch/joints/rect_0_touch.lua` | タッチ | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | はい |
+| `components/weld/joints/rect_0_rect_1_weld.lua` | 溶接 | `anchor=(rect_0.x + rect_0.width*kwikGlobal.scale*0.5, rect_0.y + rect_0.height*kwikGlobal.scale*0.5)` | はい |
+| `components/wheel/joints/rect_0_ellipse_0_wheel.lua` | ホイール | `anchor=(ellipse_0.x, ellipse_0.y)` | いいえ |
+| `components/wheel/joints/rect_0_ellipse_1_wheel.lua` | ホイール | `anchor=(ellipse_1.x, ellipse_1.y)` | いいえ |
+| `components/gear/joints/rect_0_gearL_pivot.lua` | ピボット | `anchor=(gearL.x, gearL.y)` | いいえ |
+| `components/gear/joints/rect_0_gearR_pivot.lua` | ピボット | `anchor=(gearR.x, gearR.y)` | いいえ |
+| `components/gear/joints/rect_0_rect_1_piston.lua` | ピストン | `anchor=(rect_1.x + rect_1.width/2, rect_1.y + rect_1.height/2)` | いいえ |
+| `components/gear/joints/gearL_gearR_gear.lua` | ギア | アンカー座標なし（既存のジョイント `rect_0_gearL_pivot` と `rect_0_gearR_pivot` をリンクします） | いいえ |
+| `components/gear/joints/gearR_rect_1_gear.lua` | ギア | アンカー座標なし（既存のジョイント `rect_0_gearR_pivot` と `rect_0_rect_1_piston` をリンクします） | いいえ |
 
 ---
 
 ## 参照オブジェクトのアンカー設定 (Wheel + Gear)
 
-| オブジェクトファイル | Shape | anchorX, anchorY |
+| オブジェクトファイル | シェイプ | anchorX, anchorY |
 |---|---|---|
-| `components/wheel/layers/rect_0.lua` | rectangle | `0, 0` |
+| `components/wheel/layers/rect_0.lua` | 長方形 | `0, 0` |
 | `components/wheel/layers/ellipse_0.lua` | 楕円/円 | `0.5, 0.5` |
 | `components/wheel/layers/ellipse_1.lua` | 楕円/円 | `0.5, 0.5` |
-| `components/gear/layers/rect_0.lua` | rectangle | `0, 0` |
-| `components/gear/layers/rect_1.lua` | rectangle | `0, 0` |
+| `components/gear/layers/rect_0.lua` | 長方形 | `0, 0` |
+| `components/gear/layers/rect_1.lua` | 長方形 | `0, 0` |
 | `components/gear/layers/gearL.lua` | 楕円/円 | `0.5, 0.5` |
 | `components/gear/layers/gearR.lua` | 楕円/円 | `0.5, 0.5` |
 
 ---
 
-## Recommendation
+## おすすめ
 
 - 楕円や円は `anchorX, anchorY = 0.5, 0.5` に配置することを推奨します。
 - 中心を基準としたホイール/ピボットアンカーを使用する場合、円形オブジェクトにおける `anchor=0,0` を回避してください。

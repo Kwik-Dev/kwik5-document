@@ -4,16 +4,16 @@ chapter: true
 weight: 5
 ---
 
-<img src="./img/toolShapeColor_over.png" width="48" class="popup-image">
+<img src="{{< ref-img "./img/toolShapeColor_over.png" >}}" width="48" class="popup-image">
 
 Classes
 
 | Name | Icon | Description |
 |---|---|---|
-| Rectangle | <img src="./img/shapeRectColor_over.png" width="48" class="popup-image"> | Creates a rectangular shape. |
-| Ellipse | <img src="./img/shapeEcllipseColor_over.png" width="48" class="popup-image"> | Creates an elliptical shape. |
-| Text | <img src="./img/shapeTextColor_over.png" width="48" class="popup-image"> | Creates a text element. |
-| Image | <img src="./img/shapeImageColor_over.png" width="48" class="popup-image"> | Creates an image element. |
+| Rectangle | <img src="{{< ref-img "./img/shapeRectColor_over.png" >}}" width="48" class="popup-image"> | Creates a rectangular shape. |
+| Ellipse | <img src="{{< ref-img "./img/shapeEcllipseColor_over.png" >}}" width="48" class="popup-image"> | Creates an elliptical shape. |
+| Text | <img src="{{< ref-img "./img/shapeTextColor_over.png" >}}" width="48" class="popup-image"> | Creates a text element. |
+| Image | <img src="{{< ref-img "./img/shapeImageColor_over.png" >}}" width="48" class="popup-image"> | Creates an image element. |
 
 ### Context Menu
 - Edit
@@ -21,7 +21,7 @@ Classes
   - scale
   - rotate
 
-    <img src="./img/2025-01-10-11-06-04.png" width="1600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-01-10-11-06-04.png" >}}" width="1600" class="popup-image">
 
 ### Image picker for rectangle
 
@@ -32,4 +32,4 @@ for instance, you can set an image (.png) to image > imageFile property with the
 
 For convenience, you can click imageFile property, and Thumbnail appears for you to select one. The images in the thumbnail panel are retrieved from App/{{book}}/assets/{{page}}/images folder. You can manually copy&paste your images to the assets/{{page}}/images folder
 
-  <img src="./img/2025-01-10-11-08-44.png" width="1600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-01-10-11-08-44.png" >}}" width="1600" class="popup-image">

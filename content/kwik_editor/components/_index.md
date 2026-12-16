@@ -9,21 +9,21 @@ Component View shows the list of layers - Layer table, the list of actions, and 
 
 - the layer icon
 
-  <img src="./img/icons/toolLayer_over.png" width="48" class="popup-image">
+  <img src="{{< ref-img "./img/icons/toolLayer_over.png" >}}" width="48" class="popup-image">
 
 At the top bar, you will see these icon, the left one is the layer icon, the middle is [action icon](../actions) to show the action table, and the right one is [asset icon](../assets)
  to show the assets
 
 <div style="display: flex;justify-content: space-evenly;width:200px">
-<img src="./img/icons/toolLayer_over.png" width="48" class="popup-image">
-<img src="./img/icons/actionsColor.png" width="48" class="popup-image">
-<img src="./img/icons/toolAssets.png" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolLayer_over.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/actionsColor.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolAssets.png" >}}" width="48" class="popup-image">
 </div>
 <br>
 
   Layer table
 
-  <img src="./img/component-view.png" width="960" class="popup-image">
+  <img src="{{< ref-img "./img/component-view.png" >}}" width="960" class="popup-image">
 
 Those three icons pick the **view**. Inside Component View a second row of labels picks the
 **component table** of the open page — `Layer`, `Audio`, `Group`, `Timer`, `Var`, `Joint`

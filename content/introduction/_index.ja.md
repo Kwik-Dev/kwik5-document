@@ -4,7 +4,7 @@ chapter: true
 weight: 2
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 48eddb573c290a2a
+source_hash: fb41b1b23a225ad5
 translated_at: "2026-12-16"
 ---
 
@@ -29,15 +29,15 @@ Photoshop用Kwik Exporterプラグインは、このリポジトリのreleases�
     - `.ccx` ファイルをダウンロードし、ダブルクリックしてインストールしてください。
     - Creative Cloudアプリが起動し、インストールを促すメッセージが表示されます。「インストール」ボタンをクリックしてください。
 
-      <img src="./img/2025-03-23-15-47-42.png" width="800" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-47-42.png" >}}" width="800" class="popup-image">
 
       Click "Yes" if prompted.
 
-      <img src="./img/2025-03-23-15-48-24.png" width="800" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-48-24.png" >}}" width="800" class="popup-image">
 
       Open Photoshop.
 
-      <img src="./img/2025-03-23-15-49-01.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-49-01.png" >}}" width="600" class="popup-image">
 
 
 ## ステップ 2 – Photoshop で Kwik Exporter を使用する
@@ -46,29 +46,29 @@ Photoshopの`Plugins > Kwik Exporter`からエクスポート機能を開きま�
 
   1. 1. プロジェクトのルートディレクトリ（例：`~/Documents/GitHub/kwik5-project-template/`） 2. `.psd`ファイルを格納している`Photoshop/{book}`フォルダ 3. 画像とLuaファイルが書き出される`Solar2D/App/{book}`フォルダ
 
-  <img src="./img/2025-03-23-15-59-19.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-03-23-15-59-19.png" >}}" width="600" class="popup-image">
 
 1. 設定タブに移動します
 
     In "New Project," set your project name and book name.
 
-    <img src="./img/2025-07-14-12-46-19.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-07-14-12-46-19.png" >}}" width="600" class="popup-image">
 
     - 「Create」から「New Kwik Project」をクリックします
 
-      <img src="./img/2025-07-14-12-44-43.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-14-12-44-43.png" >}}" width="600" class="popup-image">
 
       Use the "Browse" button to select your destination folder, then click "Export" to create the new project.
 
    - Finder (Mac) または File Explorer (Windows) でプロジェクトフォルダを開きます
 
-      <img src="./img/2025-07-17-11-19-50.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-17-11-19-50.png" >}}" width="600" class="popup-image">
 
       The first time, click "Show Folder" to reveal the folder.
 
-      <img src="./img/2025-07-17-11-28-47.png" width="400" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-17-11-28-47.png" >}}" width="400" class="popup-image">
 
-      <img src="./img/2025-07-14-12-52-36.png" width="1200" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-14-12-52-36.png" >}}" width="1200" class="popup-image">
 
       ### (Optional) Install the Kwik modules with the `kwik` CLI
 
@@ -91,7 +91,7 @@ Photoshopの`Plugins > Kwik Exporter`からエクスポート機能を開きま�
         [Installing kwik]({{% relref "/kwik_CLI/install" %}}) and
         [Utilities]({{% relref "/kwik_CLI/utilities" %}}).
 
-        <img src="./img/2025-07-18-10-27-19.png" width="600" class="popup-image">
+        <img src="{{< ref-img "./img/2025-07-18-10-27-19.png" >}}" width="600" class="popup-image">
 
         [Solar2D URL scheme](https://github.com/Kwik-Dev/kwik5-project-template/blob/main/README.md)
 
@@ -109,11 +109,11 @@ Photoshopの`Plugins > Kwik Exporter`からエクスポート機能を開きま�
 
     - 「Open」ボタンをクリックして、`.psd` ファイルが含まれているフォルダを選択してください。
 
-      <img src="./img/2026-10-27-16-36-10.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2026-10-27-16-36-10.png" >}}" width="600" class="popup-image">
 
     - PSD ファイル名をクリックして開きます。
 
-      <img src="./img/2026-10-27-16-36-50.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2026-10-27-16-36-50.png" >}}" width="600" class="popup-image">
 
 
 詳細は [Kwik Exporter > Menu](kwik_exporter#Menu) をご覧ください。また、Kwik Exporterのページには [Publish Section](kwik_exporter#Publishing) も用意されています。
@@ -127,7 +127,7 @@ PhotoshopでKwik Exporterを使用してSolar2Dプロジェクトの画像と関
 Kwik ExporterにはSolar2D simulatorを起動するボタンがあります。ボタンを使用するか、手動でSolar2D simulatorアプリを開いてから `main.lua` ファイルを選択してください。
 
 
-<img src="./img/2024-11-22-19-36-23.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/2024-11-22-19-36-23.png" >}}" width="400" class="popup-image">
 
 
 ### Main.lua
@@ -253,7 +253,7 @@ kwik update <project>        # add --dry-run to preview, --exporter to also refr
 
 `kwik install`については[Utilities]({{% relref "/kwik_CLI/utilities" %}})を、`kwik update`については[Running a project]({{% relref "/kwik_CLI/run" %}})をご参照ください。
 
-<img src="./img/2026-04-10-11-41-37.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2026-04-10-11-41-37.png" >}}" width="600" class="popup-image">
 
 Kwik Editorでどのようなツールが利用できるかの詳細は、[Kwik Editor](kwik_editor) セクションをご覧ください。
 
@@ -292,4 +292,4 @@ if env.mode == "development" or env.mode == "debug" then
   }
 ```
 
-<img src="./img/2025-08-24-11-18-00.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-24-11-18-00.png" >}}" width="600" class="popup-image">

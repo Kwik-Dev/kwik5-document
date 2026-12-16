@@ -7,7 +7,7 @@ summary: "SyncText assets: a narrated mp3 paired with a txt transcription, and t
 A SyncText asset is a narration and its transcription, both in `App/<Book>/assets/audios/sync/`.
 The Asset View lists the pair together:
 
-<img src="./img/sync-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/sync-list.png" >}}" width="400" class="popup-image">
 
 One folder per language, one folder per line for the word timings:
 

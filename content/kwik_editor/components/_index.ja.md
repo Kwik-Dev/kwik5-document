@@ -5,7 +5,7 @@ weight: 2
 summary: "コンポーネントビュー：開いているページのレイヤー、アクション、アセットの各テーブル、およびレイヤーが保持するクラスを表示します。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 1684423001b2de4f
+source_hash: f06e3ae20cff13ee
 translated_at: "2026-12-16"
 ---
 
@@ -13,20 +13,20 @@ Component Viewには、選択したページのレイヤー一覧（レイヤー
 
 - レイヤーアイコン
 
-  <img src="./img/icons/toolLayer_over.png" width="48" class="popup-image">
+  <img src="{{< ref-img "./img/icons/toolLayer_over.png" >}}" width="48" class="popup-image">
 
 上部のバーには以下のアイコンが表示されます。左側はレイヤーアイコン、中央はアクションテーブルを表示する[action icon](../actions)、右側はアセットを表示する[asset icon](../assets)です。
 
 <div style="display: flex;justify-content: space-evenly;width:200px">
-<img src="./img/icons/toolLayer_over.png" width="48" class="popup-image">
-<img src="./img/icons/actionsColor.png" width="48" class="popup-image">
-<img src="./img/icons/toolAssets.png" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolLayer_over.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/actionsColor.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolAssets.png" >}}" width="48" class="popup-image">
 </div>
 <br>
 
 レイヤーテーブル
 
-  <img src="./img/component-view.png" width="960" class="popup-image">
+  <img src="{{< ref-img "./img/component-view.png" >}}" width="960" class="popup-image">
 
 これら3つのアイコンで**ビュー**を選択します。Component View内にある2行目のラベルでは、開いているページの**コンポーネントテーブル**（`Layer`、`Audio`、`Group`、`Timer`、`Var`、`Joint`、`kwik/editor/parts/selectors.lua:152-157`）を選択できます。これらは単一のテーブルのフィルターではなく、それぞれ独立したテーブルです。例えば、`Layer`タブはレイヤーを、`Audio`タブはページのオーディオを、`Timer`タブはタイマーをリストアップします。
 

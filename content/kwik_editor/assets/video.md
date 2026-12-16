@@ -7,11 +7,11 @@ summary: "Video assets: the videos folder, its sub-folders, and which commands p
 Video files go under `App/<Book>/assets/videos/`. Sub-folders are allowed and become part of the
 asset name — a set of clips for one scene can keep to itself:
 
-<img src="./img/video-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/video-list.png" >}}" width="400" class="popup-image">
 
 The row `videos/myvideo/kwikplanet.mp4` is `assets/videos/myvideo/kwikplanet.mp4` on disk:
 
-<img src="./img/video-subfolder.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/video-subfolder.png" >}}" width="400" class="popup-image">
 
 Applying the video class to a layer and linking a clip is what makes a video layer. The class's
 properties (`resources/template/components/pageX/replacement/defaults/video.lua`):

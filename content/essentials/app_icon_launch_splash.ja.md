@@ -21,7 +21,7 @@ translated_at: "2026-12-16"
 
 {{<img src="./img/2024-11-14-12-08-10.png" width="400" class="popup-image">}}
 
-> **ステータス：実装済み** `kwik icon` (SPEC.md §29, `docs/ICONS.md` in `kwik5-CLI`) は、このページのすべての要素を1枚のソース画像から生成します。以下の表は書き出し内容を示しており、画像をすべて手動で切り出す場合の参照用としてもご利用いただけます。
+> **ステータス：実装済み** `kwik icon` (SPEC.md §29, `docs/ICONS.md` in `kwik5-CLI`) は、このページのすべての要素を1枚のソース画像から生成します。以下の表は書き出される内容を示しています。画像をすべて手動で切り出したい場合は、この表をリファレンスとして活用してください。
 
 ## 1枚のソース画像から、すべてのアイコンを生成 (`kwik icon`)
 
@@ -36,7 +36,7 @@ kwik icon check Photoshop/icon            # sizes + the iOS no-alpha rule (exit 
 
 すべてのサブコマンド、フラグ、および終了コードは、コマンドリファレンスに記載されています：[`kwik icon`]({{% relref "/kwik_CLI/utilities#kwik-icon" %}})。
 
-* **PSDがマスターデータとなります。** `icon.psd` (1024 × 1024) は、`background`、`icon`、およびオプションで `foreground` (Android ≥ 26) と `splash` という予約済みの名前を持つレイヤーで構成されています。`_` で始まるレイヤーは無視されるため、66/108 のセーフゾーンガイドはこのファイル内に保持されます。Photoshop で編集した後、`kwik icon render` を実行すれば、すべての画像がその PSD に基づいて再カットされます。
+* **PSDがマスターデータとなります。** `icon.psd` (1024 × 1024) は、`background`、`icon`、およびオプションで `foreground` (Android ≥ 26) と `splash` という予約済みの名前を持つレイヤー構造になっています。`_` で始まるレイヤーは無視されるため、66/108 のセーフゾーンガイドはこのファイル内に保持されます。Photoshop で編集した後、`kwik icon render` を実行すれば、すべての画像がその PSD に基づいて再カットされます。
 * Androidのアイコンセットは1つではなく、2つ用意されています。`< 26`には`ic_launcher.png`（48–192 px）が、`≥ 26`には、アートワークが66/108のセーフゾーンに合わせて事前にリサイズされた`ic_launcher_foreground.png`（108–432 px）に加え、`mipmap-anydpi-v26/ic_launcher.xml`と`values/values.xml`の背景色が適用されます。
 * **iOSのアイコンは不透明で作成する必要があります。** App Storeでは`Icon-1024.png`内のアルファチャンネルが拒否されるためです。これは、申請が静かに失敗してしまう唯一のルールです。
 * **`Icon-osx.icns`には`iconutil`が必要です**（macOSのみ）。そのため、CLIはMac上でビルドを行い、それ以外の環境で作業する必要がある方のために`desktop/icon.iconset/`を残しておきます。

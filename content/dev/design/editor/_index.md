@@ -38,7 +38,7 @@ Kwik functions
                 return scenes
                 ```
 
-            <img src="./img/2023-12-24-13-01-07.png" width="600" class="popup-image">
+            <img src="{{< ref-img "./img/2023-12-24-13-01-07.png" >}}" width="600" class="popup-image">
 
     * (TBI) New layer as Shape
 
@@ -71,7 +71,7 @@ Kwik functions
         end
         ```
 
-        <img src="./img/2023-12-24-13-07-44.png" width="600" class="popup-image">
+        <img src="{{< ref-img "./img/2023-12-24-13-07-44.png" >}}" width="600" class="popup-image">
 
         In vscode menu, however you can open App/bookX/components/pageX/index.lua. You should not manually edit the order of layers in the index.lua. Instead change the weight of each .lua, and then you can use index generator tool to update the index.lua
 

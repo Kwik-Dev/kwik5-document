@@ -19,4 +19,4 @@ Alternatively it is available from github
 
   you can load Solar2D/main.lua in Solar2D simulator
 
-  <img src="./img/2025-07-19-12-56-28.png" width="1000" class="popup-image">
+  <img src="{{< ref-img "./img/2025-07-19-12-56-28.png" >}}" width="1000" class="popup-image">

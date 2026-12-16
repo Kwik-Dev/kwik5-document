@@ -9,7 +9,7 @@ weight: 15
 
 
 
-<img src="./img/2023-03-05-16-05-48.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/2023-03-05-16-05-48.png" >}}" width="400" class="popup-image">
 
 ### editor.action.model
 

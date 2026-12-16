@@ -1,5 +1,5 @@
 ---
-title: Else
+title: その他
 weight: 20
 summary: "Elseは、直前の[If](if.md)がfalseであり、かつどの[Else If](elseif.md)にも一致しなかった場合に、そのコマンドを実行します。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 45856044a5841be3
 translated_at: "2026-12-16"
 ---
 
-Else
+その他
 
 直前の [If](if.md) が false で、かつどの [Else If](elseif.md) にも一致しなかった場合に、そのコマンドを実行します。
 

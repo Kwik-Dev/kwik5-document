@@ -65,7 +65,7 @@ TODO  create models: animation, transition2, button ..., and pegasus-receiver in
   Kwik Exporter traverses folders of Solar2D project to integrate your additions. Or you can manually add the file names to components/pageX/index.lua
 
 
-  <img src="./img/2022-12-01-19-18-25.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2022-12-01-19-18-25.png" >}}" width="300" class="popup-image">
 
 
 for instance, myrect.lua calls myEvents.testHandler when user taps the rect.

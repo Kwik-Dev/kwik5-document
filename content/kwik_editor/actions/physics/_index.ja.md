@@ -1,5 +1,5 @@
 ---
-title: Physics
+title: 物理演算
 weight: 130
 summary: "物理演算：パネルのこのセクションでエディタが提供するアクションコマンドです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: c8d5ba2877438b61
 translated_at: "2026-12-16"
 ---
 
-Physics
+物理演算
 
 * [Forceを適用](apply_force.md)
 * [重力を反転](invert_gravity.md)

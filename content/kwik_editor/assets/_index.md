@@ -26,17 +26,17 @@ The editor scans `App/<Book>/assets/` folder by folder (`kwik/editor/asset/asset
 `scanAssetFolders`), and a folder it does not know is not a table. Sub-folders *are* allowed, and
 show as `folder/name` in the list.
 
-<img src="./img/asset-folders.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/asset-folders.png" >}}" width="400" class="popup-image">
 
 ## The five tables
 
 Click the asset icon in the top bar
 
-<img src="./img/icons/toolAssets.png" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolAssets.png" >}}" width="48" class="popup-image">
 
 and the panel offers one tab per asset kind (`kwik/editor/asset/model.lua`):
 
-<img src="./img/asset-tabs.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/asset-tabs.png" >}}" width="400" class="popup-image">
 
 | tab | folder | what a row is |
 |---|---|---|

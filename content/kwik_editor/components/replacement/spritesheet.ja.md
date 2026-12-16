@@ -117,8 +117,8 @@ imagesheetのPNGファイルとLuaファイル（フレームデータ）のペ�
 
 3. **numFrames**ラベルをクリックすると、numFramesから計算された_widthと_heightがスプライトシートの画像サイズに基づいて更新されます。
 
-    - height: 50
-    - width: 50
+    - 高さ: 50
+    - 幅: 50
 
 {{<img src="./img/2025-02-25-14-42-51.png" width="600" class="popup-image">}}
 

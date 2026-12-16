@@ -7,7 +7,7 @@ summary: "Audio assets: the audios folder, the props file the editor generates p
 Sound files go under `App/<Book>/assets/audios/`. Sub-folders are ordinary — a project usually
 keeps short effects and long beds apart, and the Asset View shows the folder as part of the name:
 
-<img src="./img/audio-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/audio-list.png" >}}" width="400" class="popup-image">
 
 `short/Crickets.wav` is `audios/short/Crickets.wav` on disk.
 

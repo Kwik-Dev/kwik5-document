@@ -1,5 +1,5 @@
 ---
-title: Animation
+title: アニメーション
 weight: 20
 summary: "アニメーション：パネルのこのセクションでは、エディターが提供するアクションコマンドを使用できます。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: db2dad5b62946e8d
 translated_at: "2026-12-16"
 ---
 
-Animation
+アニメーション
 
 * [アニメーションを再生](play.md)
 * [アニメーションを一時停止](pause.md)

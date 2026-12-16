@@ -5,7 +5,7 @@ weight: 80
 summary: "アセットビュー：App/<book>/assets 内のメディアライブラリ、5つのテーブル、およびアセットとレイヤーを紐付ける model.lua を表示します。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: d9002f657291db0f
+source_hash: 9c9d845368d1f5a3
 translated_at: "2026-12-16"
 ---
 
@@ -13,37 +13,37 @@ translated_at: "2026-12-16"
 
 フォルダ名は固定されています。コントローラーは、種類ごとに1つのディレクトリをランタイムに渡します（`kwik/controller/index.lua`）：
 
-| kind | directory |
+| 種類 | ディレクトリ |
 |---|---|
 | オーディオ | `App/<Book>/assets/audios/` |
-| images | `App/<Book>/assets/images/` |
-| sprites | `App/<Book>/assets/sprites/` |
-| thumbnails | `App/<Book>/assets/thumbnails/` |
-| videos | `App/<Book>/assets/videos/` |
-| particles | `App/<Book>/assets/particles/` |
+| 画像 | `App/<Book>/assets/images/` |
+| スプライト | `App/<Book>/assets/sprites/` |
+| サムネイル | `App/<Book>/assets/thumbnails/` |
+| ビデオ | `App/<Book>/assets/videos/` |
+| パーティクル | `App/<Book>/assets/particles/` |
 | www | `App/<Book>/assets/www/` |
 
 エディタは `App/<Book>/assets/` をフォルダごとに（`kwik/editor/asset/assetHelper.lua`、`scanAssetFolders`）スキャンします。エディタが認識できないフォルダは、テーブルとはみなされません。サブフォルダの作成は可能です。その場合、リストには `folder/name` として表示されます。
 
-<img src="./img/asset-folders.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/asset-folders.png" >}}" width="400" class="popup-image">
 
 ## 5つのテーブル
 
 上部のバーにあるアセットアイコンをクリックしてください
 
-<img src="./img/icons/toolAssets.png" width="48" class="popup-image">
+<img src="{{< ref-img "./img/icons/toolAssets.png" >}}" width="48" class="popup-image">
 
 また、パネルにはアセットの種類ごとにタブが用意されています（`kwik/editor/asset/model.lua`）：
 
-<img src="./img/asset-tabs.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/asset-tabs.png" >}}" width="400" class="popup-image">
 
-| tab | folder | 行とは何か |
+| タブ | フォルダ | 行とは何か |
 |---|---|---|
-| [Audio](audio.md) | `audios/` | 音声ファイル — `.mp3`, `.wav`, … |
-| [Particles](particles.md) | `particles/` | パーティクルテクスチャ (`.png`) |
-| [Sprites](spritesheet.md) | `sprites/` | 画像シート `.png` **および**、そのフレームを説明する同名の `.lua` |
+| [オーディオ](audio.md) | `audios/` | 音声ファイル — `.mp3`, `.wav`, … |
+| [パーティクル](particles.md) | `particles/` | パーティクルテクスチャ (`.png`) |
+| [スプライト](spritesheet.md) | `sprites/` | 画像シート `.png` **および**、そのフレームを説明する同名の `.lua` |
 | [SyncText](sync.md) | `audios/sync/` | `.mp3`とその`.txt`の書き起こし |
-| [Video](video.md) | `videos/` | 動画ファイル |
+| [動画](video.md) | `videos/` | 動画ファイル |
 
 これら2つのうち、レイヤーには描画されません。その違いによって、アセットが機能するために事前に何が存在する必要があるかが決まります。
 
@@ -54,10 +54,10 @@ translated_at: "2026-12-16"
 
 ライブラリには独自のデータファイル `Solar2D/App/<Book>/assets/model.lua` が存在します。これはアセットとそれを使用するコンポーネントを紐付けるもので、2種類のセクション（`kwik5-CLI`、`lua/lib/asset.lua`）で構成されています。
 
-| kind | sections | 意味 |
+| 種類 | セクション | 意味 |
 |---|---|---|
-| linkable | `audios`, `syncs`, `videos`, `particles`, `sprites`, `www` | クラスが参照しているアセット。各エントリには `links = {}` が含まれます。 |
-| registry | `images`, `fonts`, `thumbnails` | エディタのスキャンによって作成される、プレーンテキスト形式のファイルリストです。 |
+| リンク可能 | `audios`, `syncs`, `videos`, `particles`, `sprites`, `www` | クラスが参照しているアセット。各エントリには `links = {}` が含まれます。 |
+| レジストリ | `images`, `fonts`, `thumbnails` | エディタのスキャンによって作成される、プレーンテキスト形式のファイルリストです。 |
 
 ```lua
 local M = {

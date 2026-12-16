@@ -15,6 +15,6 @@ weight: 6
 
   From Mac's preference, add English input for keyboard, and Use it
 
-  <img src="./img/2023-12-15-14-46-07.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2023-12-15-14-46-07.png" >}}" width="600" class="popup-image">
 
 

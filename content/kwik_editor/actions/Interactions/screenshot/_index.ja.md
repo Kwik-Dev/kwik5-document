@@ -1,5 +1,5 @@
 ---
-title: Screenshot
+title: スクリーンショット
 weight: 60
 summary: "スクリーンショット：パネルのこのセクションでエディタが提供するアクションコマンドを表示しています。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: edf3a8991603327f
 translated_at: "2026-12-16"
 ---
 
-Screenshot
+スクリーンショット
 
 * [スクリーンショットを撮る](take_screen_shot.md)
 

@@ -1,5 +1,5 @@
 ---
-title: Undo
+title: 元に戻す
 weight: 50
 summary: "元に戻す（Undo）を実行すると、キャンバスから最後に行ったストロークが削除されます。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 379b468d1e1cc259
 translated_at: "2026-12-16"
 ---
 
-Undo
+元に戻す
 
 キャンバス上の最後のストロークを取り消します。
 

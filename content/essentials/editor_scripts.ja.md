@@ -50,14 +50,14 @@ skin2x
 
 使用量は`kwik run --mode debug|dev|prod`で、`main.lua`の`env.mode`と`config.lua`の`scale`の値が同時に切り替わります：
 
--   debug
+-   デバッグ
     mode="debug"
     scale="adaptive"
-- dev
+- 開発者
     mode="development"
     scale="adaptive"
 
-- prod
+- 製品
     mode="production"
     scale="letterbox"
 

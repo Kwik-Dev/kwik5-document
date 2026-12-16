@@ -258,8 +258,8 @@ let's move each layer by (1920/2 - 1080/2, 1080/2- 1920/2)
     },
 ```
 
-<img src="./img/2023-04-28-18-52-30.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/2023-04-28-18-52-30.png" >}}" width="400" class="popup-image">
 
 > TODO save & cancel buttons goes out at the bottom in landscape
 
-<img src="./img/2023-04-28-18-52-55.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2023-04-28-18-52-55.png" >}}" width="600" class="popup-image">

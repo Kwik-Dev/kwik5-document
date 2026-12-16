@@ -8,11 +8,11 @@ Classes
 
 | Name               | Icon                                                      | Description                                                                                    |
 |--------------------|-----------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| Physics Body       | <img src="./img/icons/phyBodyColor_over.png" width="48" class="popup-image">  | Defines the physical properties of an object, enabling it to interact with the physics engine. |
-| Physics Collision  | <img src="./img/icons/phyCollColor_over.png" width="48" class="popup-image">  | Sets up collision properties between objects.                                                  |
-| Physics Force      | <img src="./img/icons/phyForceColor_over.png" width="48" class="popup-image"> | Applies forces to objects, influencing their movement and behavior.                            |
-| Physics Joint      | <img src="./img/icons/phyJointColor_over.png" width="48" class="popup-image"> | Connects two physics bodies together, creating constraints and relationships between them.     |
-| Physics Properties | <img src="./img/icons/phyPropColor_over.png" width="48" class="popup-image">  | Modifies global physics properties.                                                            |
+| Physics Body       | <img src="{{< ref-img "./img/icons/phyBodyColor_over.png" >}}" width="48" class="popup-image">  | Defines the physical properties of an object, enabling it to interact with the physics engine. |
+| Physics Collision  | <img src="{{< ref-img "./img/icons/phyCollColor_over.png" >}}" width="48" class="popup-image">  | Sets up collision properties between objects.                                                  |
+| Physics Force      | <img src="{{< ref-img "./img/icons/phyForceColor_over.png" >}}" width="48" class="popup-image"> | Applies forces to objects, influencing their movement and behavior.                            |
+| Physics Joint      | <img src="{{< ref-img "./img/icons/phyJointColor_over.png" >}}" width="48" class="popup-image"> | Connects two physics bodies together, creating constraints and relationships between them.     |
+| Physics Properties | <img src="{{< ref-img "./img/icons/phyPropColor_over.png" >}}" width="48" class="popup-image">  | Modifies global physics properties.                                                            |
 
 ## joints
 

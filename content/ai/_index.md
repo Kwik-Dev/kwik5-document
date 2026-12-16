@@ -221,4 +221,4 @@ Image Tile View - a vscode extension
 
 - https://marketplace.visualstudio.com/items?itemName=ayatough.image-tile-viewer
 
-  <img src="./img/2024-10-29-14-10-03.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2024-10-29-14-10-03.png" >}}" width="600" class="popup-image">

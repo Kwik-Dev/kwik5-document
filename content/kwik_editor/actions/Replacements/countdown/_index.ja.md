@@ -1,5 +1,5 @@
 ---
-title: Countdown
+title: カウントダウン
 weight: 70
 summary: "カウントダウン：このパネルのセクションでエディターが提供するアクションコマンドです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 5a892c36f3df13bc
 translated_at: "2026-12-16"
 ---
 
-Countdown
+カウントダウン
 
 * [カウントダウンを開始](play.md)
 * [カウントダウンをリセット](reset.md)

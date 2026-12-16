@@ -41,7 +41,7 @@ Sync機能を追加したいレイヤーを選択し、Sync audio and text repla
 {{<img src="./img/2025-02-26-15-30-10.png" width="1600" class="popup-image">}}
 
 
-- Properties
+- プロパティ
 
   ```lua
   target = NIL,

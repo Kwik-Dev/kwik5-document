@@ -25,14 +25,14 @@ PhotoshopでKwik Exporterを使用していない場合は、通常 Solar2D/main
 
 > VS Codeの拡張機能「Run Terminal」を使用して、以下のようにシミュレーターを起動しています。
 
-  - mac
+  - macOS
 
     ```json
     {"command":"\"/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator\" ./ -no-console YES",
     "name":"Solar2D"},
     ```
 
-  - win
+  - Windows
 
     ```
       {
@@ -241,7 +241,7 @@ end
 
 2. キャンセルするか、保存して終了します
 
-#### Button
+#### ボタン
 
 1. readMe レイヤーから1つ選択してください
 
@@ -264,7 +264,7 @@ end
 
 {{<img src="./img/2024-11-26-20-44-31.png" width="400" class="popup-image">}}
 
-#### Action
+#### アクション
 
 {{<img src="./img/icons/actionsColor.png" width="64" class="popup-image">}}
 
@@ -276,7 +276,7 @@ end
 
 {{<img src="./img/2024-11-17-13-26-02.png" width="1080" class="popup-image">}}
 
-### Assets
+### アセット
 
 {{<img src="./img/icons/toolAssets.png" width="48" class="popup-image">}}
 
@@ -291,7 +291,7 @@ Solar2D プロジェクトディレクトリ内の assets フォルダは、オ�
 
 > [!IMPORTANT] オーディオ、スプライトシート、ビデオ、パーティクルなどのためにKwikエディタを使用する前に、メディアファイルをアセットフォルダへ手動でコピーしてください。詳細については、[Component & Assetの次のセクション]({{% relref "/essentials/component_with_asset" %}})をご参照ください。
 
-#### Audio
+#### オーディオ
 
 asset icon > Audio から、そのページで使用するオーディオを選択できます。
 

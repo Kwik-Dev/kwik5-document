@@ -1,5 +1,5 @@
 ---
-title: Controls
+title: 操作方法
 weight: 60
 bookCollapseSection: false
 summary: "コントロール：パネルのこのセクションで利用可能な、エディターのアクションコマンドです。"

@@ -44,19 +44,19 @@ Sample projects
 Image Exporter plugin for Adobe Photoshop
 
 
-<img src="./img/2022-05-18-13-25-58.png" width="360" class="popup-image">
+<img src="{{< ref-img "./img/2022-05-18-13-25-58.png" >}}" width="360" class="popup-image">
 
 ---
 Project Model
 
 > sample-projects/Pegasus
 
-<img src="./img/2022-05-31-11-13-26.png" width="360" class="popup-image">
+<img src="{{< ref-img "./img/2022-05-31-11-13-26.png" >}}" width="360" class="popup-image">
 
 > test/base-proj/Solar2D/App/bookFree
 
 
-<img src="./img/2022-12-01-19-34-42.png" width="360" class="popup-image">
+<img src="{{< ref-img "./img/2022-12-01-19-34-42.png" >}}" width="360" class="popup-image">
 
 ---
 Visual Editor(React)
@@ -70,23 +70,23 @@ Visual Editor(React)
 ---
 Visual Live Editor(Solar2D)
 
-<img src="./img/2022-10-22-10-29-56.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2022-10-22-10-29-56.png" >}}" width="600" class="popup-image">
 
 > Solar2D/tools/kwik-editor/App/kwikEditor to be copied into a project? Or make them as components like a AtoB?
 
 - books/pages(scenes)/layers
 
-  <img src="./img/2022-10-22-10-31-11.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-10-31-11.png" >}}" width="600" class="popup-image">
 
 - menu
 
-  <img src="./img/2022-10-22-10-32-39.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-10-32-39.png" >}}" width="300" class="popup-image">
 
-  <img src="./img/2022-10-22-10-34-31.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-10-34-31.png" >}}" width="600" class="popup-image">
 
 - tools/actions with icons
 
-  <img src="./img/2022-10-22-10-35-39.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-10-35-39.png" >}}" width="600" class="popup-image">
 
   selectPage
     - [ ] selectLayer with filter
@@ -240,8 +240,8 @@ Tools
 
   REST API requests from httpYac are sent to pegasus
 
-<img src="./img/2022-05-18-13-37-14.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2022-05-18-13-37-14.png" >}}" width="600" class="popup-image">
 
 generate_scene_index
 
-<img src="./img/2022-05-18-13-39-54.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2022-05-18-13-39-54.png" >}}" width="600" class="popup-image">

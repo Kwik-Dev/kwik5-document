@@ -59,5 +59,5 @@ https://wonderunit.com/storyboarder/
 - Edit in photoshop
 - Meta data anel
 
-<img src="./img/2024-05-13-10-21-57.png" width="1080" class="popup-image">
+<img src="{{< ref-img "./img/2024-05-13-10-21-57.png" >}}" width="1080" class="popup-image">
 

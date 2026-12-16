@@ -57,7 +57,7 @@ M.to   = { x = nil, y = nil, alpha = nil, rotation = nil, xScale = nil, yScale =
 
 The editor turns that into four panels plus the layer list:
 
-<img src="./img/blink-editor.png" width="1130" class="popup-image">
+<img src="{{< ref-img "./img/blink-editor.png" >}}" width="1130" class="popup-image">
 
 Green strips open a picker/list, blue strips flip a boolean in place, orange opens the action menu, grey is a plain text field with no handler.
 
@@ -92,19 +92,19 @@ Two more rows live in the same right-hand column:
 
 Easing — one click on `easing`, the grid replaces the middle of the screen; tapping a curve writes its name into the field and closes the picker.
 
-<img src="./img/blink-easing-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-easing-picker.png" >}}" width="960" class="popup-image">
 
 Reference point — the same panel, rendered as a list by the `baseSelector` picker.
 
-<img src="./img/blink-reference-point-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-reference-point-picker.png" >}}" width="960" class="popup-image">
 
 `_target` — the `layer` handler shows the layer table (and opens the component view) so the value can be picked from the page's layers instead of typed.
 
-<img src="./img/blink-layer-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-layer-picker.png" >}}" width="960" class="popup-image">
 
 `onComplete` — the `action` handler opens the context menu first; `New` creates an action, `Select` lists existing ones.
 
-<img src="./img/blink-action-menu.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-action-menu.png" >}}" width="960" class="popup-image">
 
 ## The full handler table
 

@@ -1,0 +1,2 @@
+{{- /* Emits just the URL: <img src="{{< ref-img "img/x.png" >}}" width="600"> */ -}}
+{{- partial "ref-img.html" (dict "page" .Page "src" (.Get 0 | default (.Get "src"))) -}}

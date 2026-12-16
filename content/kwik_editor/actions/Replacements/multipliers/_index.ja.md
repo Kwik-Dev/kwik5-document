@@ -10,8 +10,8 @@ translated_at: "2026-12-16"
 
 倍率
 
-* Play
-* Stop
+* 再生
+* 停止
 
 このクラスのパネル内での位置：`commandView`は左側のコマンドリスト、`commandView`の**Replacements**の下にある行が**Multiplier**です。これを選択すると、`commandbox`にその2つのコマンドが入力されます。
 

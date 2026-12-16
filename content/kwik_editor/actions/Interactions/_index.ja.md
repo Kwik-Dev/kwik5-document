@@ -1,5 +1,5 @@
 ---
-title: Interactions
+title: インタラクション
 weight: 70
 bookCollapseSection: false
 summary: "インタラクション：このパネルのセクションでエディタが提供するアクションコマンドです。"

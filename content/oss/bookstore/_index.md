@@ -15,7 +15,7 @@ private bucket with a Worker in front of it — covered end to end in
 401/403/404/200 contract the store expects, and the `url` / `headers` / `auth` fields.
 
 
-<img src="./img/kwik5-library-psd.png" width="800" class="popup-image">
+<img src="{{< ref-img "./img/kwik5-library-psd.png" >}}" width="800" class="popup-image">
 
 The library page of `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` — the store this
 section builds. (The 2024 screenshot that used to sit here was a mock-up with no PSD behind it.)
@@ -23,7 +23,7 @@ section builds. (The 2024 screenshot that used to sit here was a mock-up with no
 The same page in the running app, element by element (the numbers are the callouts in the legend
 beside each figure):
 
-<img src="./img/kwik5-library-elements.png" width="900" class="popup-image">
+<img src="{{< ref-img "./img/kwik5-library-elements.png" >}}" width="900" class="popup-image">
 
 What the library page does today, against what a store needs:
 
@@ -37,7 +37,7 @@ What the library page does today, against what a store needs:
   `statusOf(book, version)` → `saved | update | get | buy`, `statusLine()` → the text,
   `pending()` → the books paid for but not on the device:
 
-  <img src="./img/kwik5-library-status.png" width="700" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-library-status.png" >}}" width="700" class="popup-image">
 
   The line is a *page layer*, not a runtime `display.newText()`: layers are drawn by the page's own
   machinery, and a text object created from the page adapter never appeared in the editor preview
@@ -102,7 +102,7 @@ What the library page does today, against what a store needs:
   [Components]({{% relref "components.md" %}}#tablepsd--designed-not-in-the-project), and in the
   running app each element with its legend:
 
-  <img src="./img/kwik5-table-elements.png" width="900" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-table-elements.png" >}}" width="900" class="popup-image">
 - [x] **Scroll view** — `App/bookstoreScroll.lua` scrolls a *list of existing objects*: nothing is
   reparented and no names change, so the store still finds its own layers (`sceneGroup.bookFreeIcon`)
   and every tap listener stays on the object it was put on. The finger drags the page's `bg` layer,
@@ -128,7 +128,7 @@ What the library page does today, against what a store needs:
   `docs/img/library-filter-{all,downloaded,notpurchased}.png` in the sample, and the three states
   side by side:
 
-  <img src="./img/kwik5-filter-states.png" width="700" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-filter-states.png" >}}" width="700" class="popup-image">
 
 The PSDs behind these layers are the library and dialog files listed in
 [Components]({{% relref "components.md" %}}#photoshop-files).
@@ -400,7 +400,7 @@ Solar2D project has main.lua in the root directory.
 
 **library.psd** shows the thumbnail of books and the buttons for purchase and download
 
-<img src="./img/kwik5-library-psd.png" width="900" class="popup-image">
+<img src="{{< ref-img "./img/kwik5-library-psd.png" >}}" width="900" class="popup-image">
 
 The composite above is `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` (1920x1280). Its layers
 are the page: `bg`, `rect3`…`rect12` (the library grid and the button plates), `bookFreeIcon`,
@@ -429,7 +429,7 @@ are the page: `bg`, `rect3`…`rect12` (the library grid and the button plates),
 
 **dilaog.psd** shows a book image and the IAP buttons and information text
 
-  <img src="./img/kwik5-dialog-psd.png" width="450" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-dialog-psd.png" >}}" width="450" class="popup-image">
 
   In the Simulator, tapping `bookOneIcon` on the library page opens this page as an overlay
   (`MainMap.DisplayingDialog` → `DialogMap.INIT` → `DialogMap.BookNotPurchased`); the store's own
@@ -453,12 +453,12 @@ The free book. `Photoshop/bookFree/` holds `page1.psd`, `page2.psd`, `page4.psd`
 
 - page1.psd — `bg`, `title`, `gotoBtn`
 
-  <img src="./img/kwik5-bookfree-page1-psd.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-bookfree-page1-psd.png" >}}" width="600" class="popup-image">
 
 - page2.psd — `bg` and the goto buttons (`gotoTOC`, `gotoTitle`, `gotoPreviousBook`,
   `gotoNextBook`)
 
-  <img src="./img/kwik5-bookfree-page2-psd.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-bookfree-page2-psd.png" >}}" width="600" class="popup-image">
 
 - Goto TOC
 - Goto page1
@@ -472,11 +472,11 @@ so its `assets/images/page<N>/` entries are what the packer zips.
 
 page1.psd — `bg`, `title`, `gotoBtn`
 
-<img src="./img/kwik5-bookone-page1-psd.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/kwik5-bookone-page1-psd.png" >}}" width="600" class="popup-image">
 
 - page2.psd — `gotoTOC`, `gotoTitle`, `gotoNextBook`, `gotoPreviousBook`
 
-  <img src="./img/kwik5-bookone-page2-psd.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-bookone-page2-psd.png" >}}" width="600" class="popup-image">
 
 - Goto TOC
 - Goto Title
@@ -532,7 +532,7 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     `table/downloadAll.png`, `table/back.png`, `page_custscene/loadingTxt.png`) — so they are library
     art, not wiring:
 
-    <img src="./img/kwik5-textlabels-plates.png" width="620" class="popup-image">
+    <img src="{{< ref-img "./img/kwik5-textlabels-plates.png" >}}" width="620" class="popup-image">
 
   * `Photoshop/bookTOC/page_custscene.psd` — `scrim` (dark full-page plate), `spinner`, `loadingTxt`.
     That is the new `cutscene` page (`App/bookTOC/cutscene.lua` + its component): it shows the scrim,
@@ -543,7 +543,7 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     a view named after the book and fails). Verified: table → name tap → `cutscene` → `page1.lua
     onInit` of `bookOne`.
 
-    <img src="./img/kwik5-cutscene-elements.png" width="900" class="popup-image">
+    <img src="{{< ref-img "./img/kwik5-cutscene-elements.png" >}}" width="900" class="popup-image">
 
     Two things to know about that page as it stands. The `scrim` layer is drawn as a **solid-colour
     rect**, not as its PNG, and the `spinner` is a flat plate (colour `#2a3038`) that nothing rotates
@@ -555,7 +555,7 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
   file, and the overlay path is in use: `restoreBtn` → `IAP.restorePurchases()`, and `app:showOverlay`
   → `components.dialog.index` for the purchase dialog:
 
-  <img src="./img/kwik5-dialog-elements.png" width="900" class="popup-image">
+  <img src="{{< ref-img "./img/kwik5-dialog-elements.png" >}}" width="900" class="popup-image">
 
 - [x] **library filter**
 

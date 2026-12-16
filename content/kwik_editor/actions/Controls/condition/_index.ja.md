@@ -1,5 +1,5 @@
 ---
-title: Conditions
+title: 条件
 weight: 60
 summary: "条件：このパネルのこのセクションでエディタが提供するアクションコマンドです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: bc9c8dbd91bb7f2d
 translated_at: "2026-12-16"
 ---
 
-Conditions
+条件
 
 * [IF](if.md)
 * [Else](else.md)

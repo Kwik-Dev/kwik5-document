@@ -12,7 +12,7 @@ A sprite sheet is a **pair** of files in `App/<Book>/assets/sprites/`:
 Both names must match; the Asset View lists the `.png`, and the editor finds the `.lua` by that
 name when the class needs it.
 
-<img src="./img/sprites-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/sprites-list.png" >}}" width="400" class="popup-image">
 
 ## Attaching a sheet to a layer
 
@@ -20,15 +20,15 @@ name when the class needs it.
 2. Click the **sheetInfo** property, then click the sheet's `.png` **again** in the asset table.
    Kwik then looks for the `.lua` of the same name and reads the frames from it.
 
-   <img src="./img/sprite-sheetinfo.png" width="400" class="popup-image">
+   <img src="{{< ref-img "./img/sprite-sheetinfo.png" >}}" width="400" class="popup-image">
 
 3. Select the **default** sequence and set the frame count — `uma.png` has 8 frames.
 
-   <img src="./img/sprite-sequence.png" width="600" class="popup-image">
+   <img src="{{< ref-img "./img/sprite-sequence.png" >}}" width="600" class="popup-image">
 
 The properties of the sprite class, as the panel shows them:
 
-<img src="./img/sprite-props.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/sprite-props.png" >}}" width="600" class="popup-image">
 
 ## The sheet info lua
 

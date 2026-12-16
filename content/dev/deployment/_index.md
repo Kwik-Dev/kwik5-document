@@ -107,7 +107,7 @@ There are the two files
 
     > this has the symbolic link to kwik5-plugin, so just build the tgz of the latest lua files
 
-      <img src="./img/2025-03-20-20-48-22.png" width="300" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-20-20-48-22.png" >}}" width="300" class="popup-image">
 
 
 <div style="width: 1200px; overflow: auto;">
@@ -186,31 +186,31 @@ plugin --o samples
 
    from kwik-visual-code/UXP/kwik-expoter
 
-    <img src="./img/2025-03-07-10-11-24.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-10-11-24.png" >}}" width="600" class="popup-image">
 
     to kwik5-project-template
 
-    <img src="./img/2025-03-07-10-11-50.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-10-11-50.png" >}}" width="600" class="popup-image">
 
 2. kwik5-plugin template to kwik5-project-template/UXP/kwik-exporter/
 
     from kwik5-plugin
 
-    <img src="./img/2025-03-07-10-59-11.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-10-59-11.png" >}}" width="600" class="popup-image">
 
     to kwik5-project-template
 
-    <img src="./img/2025-03-07-10-59-54.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-10-59-54.png" >}}" width="600" class="popup-image">
 
 1. kwik5-sample-books's psds and App/book to kwik5-project-template
 
     from kwik5-sample-books
 
-    <img src="./img/2025-03-07-11-45-03.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-11-45-03.png" >}}" width="600" class="popup-image">
 
     to kwik5-project-template
 
-    <img src="./img/2025-03-07-11-47-16.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-03-07-11-47-16.png" >}}" width="600" class="popup-image">
 
 ## steps
 
@@ -295,7 +295,7 @@ https://github.com/Kwik-Dev/kwik5-project-template/releases
 
 - com.kwiksher.kwik5.exporter-ps_PS.ccx
 
-  <img src="./img/2025-03-20-20-28-01.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-03-20-20-28-01.png" >}}" width="600" class="popup-image">
 
 the ccx is created by .github/workflows/release.yaml, and the plugin.data.tgz is manually built locally and uploaded by build.sh in kwik5-plugin_build to append it to the latest release
 

@@ -4,13 +4,13 @@ weight: 10
 summary: "オーディオアセット：audiosフォルダ、エディタがサウンドごとに生成するpropsファイル、およびページが使用するサウンドを指定する方法について。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 651be169c6adb022
+source_hash: 5c9e009d78fc9fa0
 translated_at: "2026-12-16"
 ---
 
 音声ファイルは `App/<Book>/assets/audios/` に格納されます。サブフォルダは通常のフォルダと同様です。通常、プロジェクト内では短い効果音と長い環境音（ベッド）を分けて管理します。Asset View では、フォルダ名の一部として表示されます。
 
-<img src="./img/audio-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/audio-list.png" >}}" width="400" class="popup-image">
 
 `short/Crickets.wav` はディスク上に `audios/short/Crickets.wav` として存在します。
 
@@ -73,6 +73,6 @@ return require("components.kwik.page_audio").set(props)
 
 実行時に、モジュールは音声を `UI.audios` に登録します。これは [audio action commands](../actions/Audio/_index.md) の `target` パラメータで指定する対象となります。
 
-## Linking
+## リンク設定
 
 `kwik asset link <asset> <layer> --class audio --book <book>`は、ターミナルから同じpropsファイルと`model.lua`エントリを書き込みます。`kwik asset check --book <book>`は、ページで宣言されているものの、ディスク上に存在しないサウンドを報告します。

@@ -3,7 +3,7 @@ title: サンプルとチュートリアル
 weight: 3
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: abda19522027961c
+source_hash: 8c6f0dfc51b59d13
 translated_at: "2026-12-16"
 ---
 
@@ -28,67 +28,67 @@ https://github.com/Kwik-Dev/kwik5-sample-books
 
 ### アニメーション (9)
 
-  <img src="./img/Animation.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Animation.png" >}}" width="600" class="popup-image" >
 
 点滅、バウンス、フィルター、リニア、パス、パルス、回転、スイッチ、震え
 
 ### ブック (3)
 
-  <img src="./img/Book.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Book.png" >}}" width="600" class="popup-image" >
 
 *横向き、縦向き、形状*
 
 ### インタラクション (10)
 
-  <img src="./img/Interaction.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Interaction.png" >}}" width="600" class="popup-image" >
 
 *ボタン, キャンバス, ドラッグ, パララックス, ピンチ, テキストスクロール, 画像スクロール, シェイク, スピン, スワイプ*
 
 ### キーボード (1)
 
-  <img src="./img/Keyboard.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Keyboard.png" >}}" width="600" class="popup-image" >
 
 *page1*
 
 ### KwikTheCat (7)
 
-  <img src="./img/KwikTheCat.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/KwikTheCat.png" >}}" width="600" class="popup-image" >
 
 *page1, page2, page3, page4, page5, page6, page12*
 
 ### LingualSample (4)
 
-  <img src="./img/LingualSample.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/LingualSample.png" >}}" width="600" class="popup-image" >
 
 *ページ1, ページ2, ページ3, ページ4*
 
 ### ページ (7)
 
-  <img src="./img/Page.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Page.png" >}}" width="600" class="popup-image" >
 
 addCode, オーディオ, グループ, 言語, プロパティ, タイマー, 変数
 
 ### パーティクル (23)
 
-  <img src="./img/Particles.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Particles.png" >}}" width="600" class="popup-image" >
 
 *air_stars, aurora_3b, big_orange_flame, blood, blue_galaxy, blue_vortex_field, bp_firefly_final, comet, crazy_blue, electrons, fireplace_flame, giving, heart04, hongshizi, im_seeing_stars, lava_flow, my_galaxy, real_popcorn, smoke, trippy, water_fountain, waterfall, wdemitter*
 
 ### 物理演算 (11)
 
-  <img src="./img/Physics.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Physics.png" >}}" width="600" class="popup-image" >
 
 *basic, distance, friction, gear, piston, pivot, pulley, rope, touch, weld, wheel*
 
 ### 置換 (14)
 
-  <img src="./img/Replacement.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Replacement.png" >}}" width="600" class="popup-image" >
 
 カウンター, dynamicText, inputText, マップ, マスク, 乗数, snowman, パーティクル, スプライト, 同期, テキスト, ベクター, ビデオ, ウェブ
 
 ### シェイプ (4)
 
-  <img src="./img/Shape.png" width="600" class="popup-image" >
+  <img src="{{< ref-img "./img/Shape.png" >}}" width="600" class="popup-image" >
 
 *rect, text, ellipse, image*
 

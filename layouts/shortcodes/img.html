@@ -2,14 +2,30 @@
 {{ $width := .Get "width" }}
 {{ $height := .Get "height" }}
 {{ $class := .Get "class" }}
-{{/* A command page sits one segment below its class folder (`…/animation/play/`), so
-     `../img/` reaches `animation/img/`. A *section* page (`…/animation/`) has no extra
-     segment and needs the bare `img/`, which `prefix=""` asks for. Default keeps every
-     existing call site byte-identical. */}}
+{{/* An image lives in `img/` beside the page's own source file, so the path comes from the file,
+     not from the page's URL.
+
+     It used to come from the URL: `../img/<basename>` (default) or `./img/…` with `prefix="."` for
+     a section page. That works in one language and breaks in the other, because the Japanese page
+     is one URL segment deeper — `/ja/essentials/snowman/` resolves `../img/` to
+     `/ja/essentials/img/`, where nothing is published. Every image on every translated page was a
+     broken-image icon and `hugo` exited 0.
+
+     `File.Dir` is the page's directory inside `content/`, where the `img/` directory actually is,
+     and the published copy of those files sits at the same path from the site root. `relURL` then
+     makes it absolute, so the language prefix cannot move it — the image is shared, exactly like
+     the `img/` directory it comes from.
+
+     `prefix` is kept only for call sites that are not backed by a file; no page in `content/` is. */}}
 {{ $prefix := .Get "prefix" | default ".." }}
+{{ $file := path.Base $src }}
+{{ $dir := "" }}
+{{ with .Page.File }}{{ $dir = .Dir }}{{ end }}{{ $dir = strings.TrimPrefix "/" $dir }}
 
 {{ if strings.Contains $src "icons/" }}
-    <img src="{{ $prefix }}/img/icons/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}">
+  {{ $path := printf "%simg/icons/%s" $dir $file }}
+    <img src="{{ $path | relURL }}" width="{{ $width }}" height="{{ $height }}">
 {{ else }}
-  <img src="{{ $prefix }}/img/{{ path.Base $src }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
+  {{ $path := printf "%simg/%s" $dir $file }}
+    <img src="{{ $path | relURL }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
 {{ end }}

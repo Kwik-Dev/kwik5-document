@@ -1,5 +1,5 @@
 ---
-title: Redo
+title: やり直し
 weight: 60
 summary: "Redoを実行すると、[Undo](undo.md)で取り消した直前のストロークが再度適用されます。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: bf3fbd47348d6c19
 translated_at: "2026-12-16"
 ---
 
-Redo
+やり直し
 
 [Undo](undo.md) で取り消した直前のストロークを再度適用します。
 

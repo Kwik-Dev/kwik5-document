@@ -1,0 +1,25 @@
+{{/* The published URL for an image that sits in the `img/` directory beside a page's source file.
+
+     Called by the `ref-img` shortcode and by the markdown image render hook, with `page` and `src`.
+
+     Why it exists: a relative image path in markdown is resolved by the *browser*, against the
+     page's URL. English pages live at `/reference/<dir>/<page>/` and Japanese ones one segment
+     deeper at `/reference/ja/<dir>/<page>/`, so `../img/x.png` lands somewhere different in each
+     tree — and in the Japanese tree it landed nowhere: every image on a translated page was a broken
+     icon while `hugo` exited 0. `File.Dir` is the source directory, which is where the file is and
+     where Hugo publishes it; `relURL` makes the result absolute, so the language prefix cannot move
+     it. An absolute or remote destination is returned untouched.
+*/}}
+{{ $src := .src }}
+{{ $page := .page }}
+{{ if or (hasPrefix $src "http") (hasPrefix $src "/") (hasPrefix $src "data:") }}
+  {{ return $src }}
+{{ end }}
+{{ $dir := "" }}{{ with $page.File }}{{ $dir = .Dir }}{{ end }}
+{{ $dir = strings.TrimPrefix "/" $dir }}
+{{ $file := path.Base $src }}
+{{ $url := printf "%simg/%s" $dir $file }}
+{{ if strings.Contains $src "icons/" }}
+  {{ $url = printf "%simg/icons/%s" $dir $file }}
+{{ end }}
+{{ return ($url | relURL) }}

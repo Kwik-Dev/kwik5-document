@@ -1,5 +1,5 @@
 ---
-title: While
+title: 〜の間
 weight: 10
 summary: "条件が真である限り、ループを実行し続けます。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 76ca2c34d6942d29
 translated_at: "2026-12-16"
 ---
 
-While
+〜の間
 
 条件が真である限り、ループを実行し続けます。
 

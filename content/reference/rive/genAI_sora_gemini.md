@@ -195,7 +195,7 @@ vibe drawing は codingよりも流行りますねー soraとgemini 2.0 imageを
 
 - original
 
-  <img src="./img/Firefly 20250508172607.png" width="600">
+  <img src="{{< ref-img "./img/Firefly 20250508172607.png" >}}" width="600">
 
 
 
@@ -203,15 +203,15 @@ Yawning Cat Stretch Remix waking up on feet, yawning, stretching self
 
 - sola
 
-  <img src="./img/Sora_20250508_1842_Yawning Cat Stretch_remix_01jtqmc62efbcaqffybz4hb2z1.png" width="600">
+  <img src="{{< ref-img "./img/Sora_20250508_1842_Yawning Cat Stretch_remix_01jtqmc62efbcaqffybz4hb2z1.png" >}}" width="600">
 
 - gemini
 
 
-  <img src="./img/2025-05-10-11-21-53.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-05-10-11-21-53.png" >}}" width="600" class="popup-image">
 
   fixed prompt
   ```
    a simple illustrative cartoon of a white cat, sleepy, just woken up, and yawning, with slant eyes, feet, and tail
   ```
-  <img src="./img/Gemini_Generated_Image_rayjcrrayjcrrayj.jpeg" width="600">
+  <img src="{{< ref-img "./img/Gemini_Generated_Image_rayjcrrayjcrrayj.jpeg" >}}" width="600">

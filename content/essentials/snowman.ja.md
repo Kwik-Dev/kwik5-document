@@ -7,7 +7,7 @@ source_hash: 16a3ebba5fb9674d
 translated_at: "2026-12-16"
 ---
 
-- [x] 2ページ目 - [x] ツリーのレイヤー用共有アセット - [ ] JPEG形式の背景 - [x] グループアニメーション
+- [x] 2ページ目 - [x] ツリーレイヤーの共有アセット - [ ] JPEG形式の背景 - [x] グループアニメーション
     - [x] パスアニメーション
 
 Snowmanのサンプルでは、Kwikでよく使われる以下のテクニックを学ぶことができます。
@@ -21,7 +21,7 @@ Snowmanのサンプルでは、Kwikでよく使われる以下のテクニック
 GitHub リポジトリ [kwik-sample-books](https://github.com/Kwik-Dev/kwik5-sample-books) より
 
 
-この PSD は Kwik4 の 768 x 1024 サイズであるため、1920x1280 に拡大する必要があります。拡大には Kwik ATN を使用できます。詳細は [Photoshop/screen_size_orientation]({{% relref "/Photoshop/screen_size_orientation" %}}) を参照してください。
+この PSD は Kwik4 の 768 x 1024 サイズであるため、1920x1280 に拡大する必要があります。Kwik ATN を使用して拡大してください。詳細は [Photoshop/screen_size_orientation]({{% relref "/Photoshop/screen_size_orientation" %}}) を参照してください。
 
 {{<img src="./img/2025-02-27-09-58-57.png" width="1600" class="popup-image">}}
 
@@ -54,7 +54,7 @@ Kwik Exporterで画像を公開する前に、PNGのエクスポートが正常�
 
 ### PSDファイルを選択してください
 
-チェックマークの付いた PSD ファイルを選択してください
+チェックマークを付けてPSDファイルを選択してください
 
 {{<img src="./img/2025-08-05-10-45-23.png" width="400" class="popup-image">}}
 
@@ -157,7 +157,7 @@ Tremble(Shake)で以下の設定を試してください。レイヤーテーブ
 
 * Trembleウィジェット
     * autoplay : false
-    * delay : 0
+    * ディレイ：0
     * 再生時間: 100 (ms)
     * 3回繰り返します
 
@@ -402,7 +402,7 @@ Path1は左から右へと作成されます。帽子はこのパスに沿って
 * 1回ループ
 * 開始時：ページが読み込まれたとき
 * パンくずリスト
-    * Enable
+    * 有効にする
     * 送信元: Center
     * 形状：円形
     * 幅/半径: 3 px、高さ: 10px

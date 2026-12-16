@@ -1,5 +1,5 @@
 ---
-title: Until
+title: 〜まで
 weight: 50
 summary: "Untilが[Repeat](repeat.md)ループを終了させ、停止のタイミングを決定します。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: c93a65a240cb74a7
 translated_at: "2026-12-16"
 ---
 
-Until
+〜まで
 
 [Repeat](repeat.md) ループを閉じ、終了のタイミングを決定します。
 

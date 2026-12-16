@@ -144,19 +144,19 @@ cp plugin_gfxe.dylib ~/Library/Application Support/Corona/Simulator/Plugins
 ### iOS App
 
 Output:  ~/Library/Developer/Xcode/DerivedData/App-dzzooqwanjxnzvcwhdqllxdmfqxz/Build/Products
-  <img src="./img/2025-04-10-13-23-30.png" width="600" class="popup-image">
-  <img src="./img/2025-04-10-13-24-53.png" width="400" class="popup-image">
+  <img src="{{< ref-img "./img/2025-04-10-13-23-30.png" >}}" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-04-10-13-24-53.png" >}}" width="400" class="popup-image">
 
 
 #### XCode Linking libraries
 
 - App/libplugin_gfxe.a
 
-    <img src="./img/2025-04-10-16-46-58.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-04-10-16-46-58.png" >}}" width="600" class="popup-image">
 
 - Plugin/
 
-   <img src="./img/2025-04-10-16-48-07.png" width="600" class="popup-image">
+   <img src="{{< ref-img "./img/2025-04-10-16-48-07.png" >}}" width="600" class="popup-image">
 
       - ibresvg_universal.a
       - ibwebp.a

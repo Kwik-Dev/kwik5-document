@@ -1,12 +1,12 @@
 ---
-title: Actions
+title: アクション
 weight: 75
 pre: "<b></b>"
 chapter: true
 summary: "アクション：コマンドパネル、アクションが保存されるJSON形式、およびエディタで利用可能な74種類のコマンド。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: ecd2dc48d7beb85c
+source_hash: bf04d64c55173338
 translated_at: "2026-12-16"
 ---
 
@@ -30,7 +30,7 @@ Solar2D/App/<Book>/models/<page>/commands/<action>.json
 
 上部バーのアクションアイコンをクリックすると、開いているページの操作パネルの表示/非表示を切り替えられます。構成要素（`kwik/editor/action/index.lua`, `views`）は以下の通りです：
 
-| part | 概要 |
+| パーツ | 概要 |
 |---|---|
 | アクションテーブル | ページの操作 — **新規作成**と**編集**を各1行で表示 |
 | `commandView` | パレット：コマンドクラスごとに1行で表示され、カタログのグループに従って分類されます。 |
@@ -39,7 +39,7 @@ Solar2D/App/<Book>/models/<page>/commands/<action>.json
 | プロパティ一覧 | 選択されたコマンド行のパラメータ |
 | **削除** / **保存** / **キャンセル** | オープンアクションを実行します |
 
-<img src="./img/action-panel.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/action-panel.png" >}}" width="960" class="popup-image">
 
 `commandView`でクラスを選択すると、`commandbox`にそのクラスのエントリが表示されます。エントリを選択すると、それがアクションに追加され、プロパティテーブルにパラメータが表示されます。カタログ内で`_target`とマークされているパラメータは、コマンドテンプレート内で`{{target}}`として置換されます。
 
@@ -53,49 +53,49 @@ Solar2D/App/<Book>/models/<page>/commands/<action>.json
 
 | クラス | コマンド |  |
 |---|---|---|
-| [Animation](Animation/) | 5 | 一時停止、再生、ランダム再生、順次再生、再開 |
-| [Audio](Audio/) | 11 | フェード、フェードアウト、ミュート/解除、一時停止、再生、録音、再開、巻き戻し、マスター音量を設定、音量を設定、停止 |
-| [Image](Image/) | 1 | edit |
-| [Layer](Layer/) | 2 | frontBack, showHide |
-| [Page](Page/) | 4 | autoPlay, gotoPage, reload, showHideNavigation |
+| [アニメーション](Animation/) | 5 | 一時停止、再生、ランダム再生、順次再生、再開 |
+| [オーディオ](Audio/) | 11 | フェード、フェードアウト、ミュート/解除、一時停止、再生、録音、再開、巻き戻し、マスター音量を設定、音量を設定、停止 |
+| [画像](Image/) | 1 | 編集 |
+| [レイヤー](Layer/) | 2 | frontBack, showHide |
+| [ページ](Page/) | 4 | autoPlay, gotoPage, reload, showHideNavigation |
 
-### Controls
+### 操作方法
 
 | クラス | コマンド |  |
 |---|---|---|
-| [Action](Controls/action/) | 3 | 再生、ランダム再生、順次再生 |
-| [Condition](Controls/condition/) | 6 | __if, __if_, _else, _elseif, _elseif_, _end |
-| [Loop](Controls/loop/) | 5 | _for_next, _for_pairs, _repeat, _until, _while |
-| [外部コード](Controls/code/) | 1 | code |
-| [Language](Controls/language/) | 1 | set |
-| [Timer](Controls/timer/) | 4 | キャンセル、作成、一時停止、再開 |
+| [アクション](Controls/action/) | 3 | 再生、ランダム再生、順次再生 |
+| [条件](Controls/condition/) | 6 | __if, __if_, _else, _elseif, _elseif_, _end |
+| [ループ](Controls/loop/) | 5 | _for_next, _for_pairs, _repeat, _until, _while |
+| [外部コード](Controls/code/) | 1 | コード |
+| [言語](Controls/language/) | 1 | 設定 |
+| [タイマー](Controls/timer/) | 4 | キャンセル、作成、一時停止、再開 |
 | [Variable](Controls/variable/) | 2 | editVar, restartTrackVars |
 
-### Interactions
+### インタラクション
 
 | クラス | コマンド |  |
 |---|---|---|
-| [Button](Interactions/button/) | 1 | onOff |
+| [Button](Interactions/button/) | 1 | オン/オフ |
 | [Canvas](Interactions/canvas/) | 4 | ブラシ、消しゴム、やり直し、元に戻す |
-| [Screenshot](Interactions/screenshot/) | 1 | take |
+| [スクリーンショット](Interactions/screenshot/) | 1 | （※文脈が不明なため、一般的なソフトウェア製品の文脈で想定される訳をいくつか挙げます。もし特定のボタンや機能の名称である場合は、詳細をご提示ください。） * **（動作として）取得する / 取り込む** * **（スクリーンショットなどを）撮る** * **（時間などが）かかる** |
 
-### Replacements
-
-| クラス | コマンド |  |
-|---|---|---|
-| [Countdown](Replacements/countdown/) | 3 | 再生、リセット、停止 |
-| [Filter](Replacements/filter/) | 4 | キャンセル、一時停止、再生、再開 |
-| [Multiplier](Replacements/multipliers/) | 2 | 再生、停止 |
-| [Particles](Replacements/particles/) | 2 | 再生、停止 |
-| [Sprite](Replacements/sprite/) | 2 | 一時停止、再生 |
-| [Video](Replacements/video/) | 6 | ミュート/ミュート解除、一時停止、再生、再開、巻き戻し、シーク |
-| [Web](Replacements/web/) | 1 | goto |
-
-### Physics
+### 置換
 
 | クラス | コマンド |  |
 |---|---|---|
-| [Physics](physics/) | 3 | applyForce, gravity, setBodyType |
+| [カウントダウン](Replacements/countdown/) | 3 | 再生、リセット、停止 |
+| [フィルター](Replacements/filter/) | 4 | キャンセル、一時停止、再生、再開 |
+| [マルチプライヤー](Replacements/multipliers/) | 2 | 再生、停止 |
+| [パーティクル](Replacements/particles/) | 2 | 再生、停止 |
+| [スプライト](Replacements/sprite/) | 2 | 一時停止、再生 |
+| [動画](Replacements/video/) | 6 | ミュート/ミュート解除、一時停止、再生、再開、巻き戻し、シーク |
+| [Web](Replacements/web/) | 1 | 移動 |
+
+### 物理演算
+
+| クラス | コマンド |  |
+|---|---|---|
+| [物理演算](physics/) | 3 | applyForce, gravity, setBodyType |
 
 パネルの `Replacements > ReadMe` 行にはコマンドが定義されていないため、ここにはページが存在しません。
 

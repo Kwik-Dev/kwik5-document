@@ -35,8 +35,8 @@ kwik editor > Asset Icon をクリックすると、一覧から選択できま�
 
     - オーディオ
     - パーティクル
-    - Sprites
-    - Synctext
+    - スプライト
+    - テキスト同期
     - ビデオ
 
 {{<img src="./img/2024-11-22-18-30-55.png" width="400" class="popup-image">}}

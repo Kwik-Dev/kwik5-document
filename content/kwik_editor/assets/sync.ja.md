@@ -4,13 +4,13 @@ weight: 40
 summary: "SyncTextアセット：ナレーション付きのmp3ファイル、テキストの書き起こしファイル、そして音声に合わせてページ上の単語をハイライトできる単語レベルのフォルダで構成されています。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: dc61388de241a737
+source_hash: c77e0a1c5282f1b7
 translated_at: "2026-12-16"
 ---
 
 SyncTextアセットは、`App/<Book>/assets/audios/sync/`形式のナレーションとその書き起こしテキストで構成されます。アセットビューには、これらがペアとして表示されます。
 
-<img src="./img/sync-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/sync-list.png" >}}" width="400" class="popup-image">
 
 言語ごとに1つのフォルダを作成し、単語のタイミングについては1行につき1つのフォルダを作成してください。
 

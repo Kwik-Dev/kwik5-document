@@ -1,5 +1,5 @@
 ---
-title: Language
+title: 言語
 weight: 90
 summary: "言語：このパネルのこのセクションでエディタが提供するアクションコマンドです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: d8c1fbfc2f310d15
 translated_at: "2026-12-16"
 ---
 
-Language
+言語
 
 * [言語を設定](set_language.md)
 

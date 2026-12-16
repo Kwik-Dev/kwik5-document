@@ -10,10 +10,10 @@ translated_at: "2026-12-16"
 
 ビデオ
 
-* [Play ](play.md)
-* [Pause ](pause.md)
-* [Rewind ](rewind.md)
-* [Resume](resume.md)
+* [再生](play.md)
+* [一時停止 ](pause.md)
+* [巻き戻し ](rewind.md)
+* [履歴書](resume.md)
 * [ミュート / ミュート解除](mute_unmute.md)
 * [Seek](seek.md)
 

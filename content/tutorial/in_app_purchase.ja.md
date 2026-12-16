@@ -9,13 +9,13 @@ translated_at: "2026-12-16"
 
 ## アプリ内課金：ページを販売する
 
-kwik4のチュートリアル [Page Lock & Unlock with In App Purchase](https://kwiksher.com/doc/kwik_tutorial/page_controls/in_app_purchase/) では、以下の4つの要素について説明しています。**Simple Unlock**製品の収益化（Monetization）タブ、ページごとの**In-App Unlock**プロパティ、`Buy Product` / `Restore Product`ボタン、そしてデバイスビルド時に編集するプロジェクトごとの2つのファイル（`components/store/model.lua`および`components/store/IAP.lua`）です。
+kwik4のチュートリアル [Page Lock & Unlock with In App Purchase](https://kwiksher.com/doc/kwik_tutorial/page_controls/in_app_purchase/) では、以下の4つの要素について説明しています。**Simple Unlock**製品のマネタイズタブ、ページごとの**In-App Unlock**プロパティ、`Buy Product` / `Restore Product`ボタン、そしてデバイスビルド時に編集が必要なプロジェクトごとの2つのファイル（`components/store/model.lua`および`components/store/IAP.lua`）です。
 
 Kwik 5には4つの機能すべてが備わっていますが、カタログとロックはパネルではなくテーブルとして記述されています。このページはウォークスルー用です。各アクションのリファレンスについては、[Buy Product]({{% relref "/kwik_editor/actions/Interactions/monetization/buy_product" %}}) および [Restore Products]({{% relref "/kwik_editor/actions/Interactions/monetization/restore_product" %}}) を参照してください。
 
-**現在利用可能な機能：** 製品カタログ、ページのロック、両方の操作、購入ボタンの非表示、および以下のサンプル。**実装予定（未実装）：** エディタ内の収益化*パネル* — カタログは編集可能なファイルです（詳細は[こちら](#why-a-file-and-not-a-panel)を参照）。
+**現在利用可能な機能：** 製品カタログ、ページのロック、両方の操作、購入ボタンの非表示、および以下のサンプル。**実装予定（未実装）：** エディタ内の収益化パネル — カタログは編集可能なファイルです（詳細は[こちら](#why-a-file-and-not-a-panel)を参照）。
 
-ストアには、すべてのプロジェクトの `Solar2D/lua_modules` に同梱されている標準の Solar2D ライブラリ [iap_badger](https://happymongoose.co.uk) が用意されています。
+このストアは、すべてのプロジェクトの `Solar2D/lua_modules` に同梱されている Solar2D 標準ライブラリの [iap_badger](https://happymongoose.co.uk) です。
 
 ## 実践的な例題
 
@@ -25,7 +25,7 @@ Kwik 5には4つの機能すべてが備わっていますが、カタログと�
 | --- | --- | --- |
 | `page01` | 無料ページ、`SHOP >` | `toShop` (gotoPage) |
 | `page02` | ショップ： `OPEN PAGE 3`, `BUY PAGE 3`, `RESTORE` | `toLocked`, `buyPage03` (purchase.buy), `restorePurchases` (purchase.restore) |
-| `page03` | 販売ページ | `backToPage`; そのモデルは`unlock`を搭載しています |
+| `page03` | 販売ページ | `backToPage`; そのモデルは `unlock` を備えています |
 
 購入手続きを開始する前のショップ画面：
 
@@ -46,7 +46,7 @@ M.products = {
 }
 ```
 
-同一のファイルには、インベントリのファイル名、ハッシュ `salt`、`debug`、および購入/復元のアラートテキストが格納されています。**出荷用ビルドごとに `salt` を変更してください**。他のデバイスからコピーされたインベントリファイルによるコンテンツの付与を防ぐには、この変更が唯一の手段となります。
+同一のファイルには、インベントリのファイル名、ハッシュ `salt`、`debug`、および購入/復元のアラートテキストが格納されています。**出荷用ビルドごとに `salt` を変更してください**。他のデバイスからコピーされたインベントリファイルによるコンテンツの取得を防ぐには、この値を変更する必要があります。
 
 ### 2. ページをロックする — ページモジュール内の `unlock`
 
@@ -63,7 +63,7 @@ local scene = require('controller.scene').new(sceneName, {
 })
 ```
 
-ページが画面に表示されると、`components/kwik/page_unlock.lua`はストアに対して`product`を所有しているかどうかを確認します。所有していない場合、`delay`秒後に読者は`redirect`へとリダイレクトされます。このとき、ページは一瞬だけ表示されます（これは従来のkwik4の挙動と同じです）。また、`redirect`（または`hideGroup = true`）がない場合は、ページグループが非表示になり、何も表示されません。
+ページが画面に表示されると、`components/kwik/page_unlock.lua` はストアに対して `product` を所有しているかどうかを確認します。所有していない場合、`delay` 秒後に `redirect` へリダイレクトされます。このとき、ページは kwik4 と同様に一瞬だけ表示されます。また、`redirect`（または `hideGroup = true`）がない場合は、ページグループが非表示になり、何も表示されません。
 
 `page03` 自体には `BACK` ボタンしか含まれていません。このロックは南京錠の画像ではなく、巻き戻しを意味しています。
 
@@ -90,7 +90,7 @@ local scene = require('controller.scene').new(sceneName, {
 
 {{<img src="./img/iap-ed-02-action-props.png" width="720" class="popup-image">}}
 
-購入ボタンには独自のプロパティが2つあります。これらはコマンドではなく、ボタンの*interaction*（レイヤーをクリックし、interactionパネルを開きます）に対して設定されます。
+購入ボタンには独自の2つのプロパティがあります。これらはコマンドではなく、ボタンの*interaction*（レイヤーをクリックし、interactionパネルを開きます）で設定します。
 
 * `product` — 販売されているカタログキー
 * `buyProductHide` — `true` は、その製品がインベントリにある場合、ボタンを非表示にします。
@@ -107,7 +107,7 @@ local scene = require('controller.scene').new(sceneName, {
 | --- | --- |
 | `model.lua` | カタログ — プロダクトキーとストアID |
 | `IAP.lua` | `init`、`buy`、`restore`、`isUnlocked`。塩と`debug`は`model.lua`に由来します。 |
-| `view.lua` | ローディングスピナーとアラート |
+| `view.lua` | ローディング中のスピナーとアラート |
 
 このプラグインが通信するのは `IAP.lua` (`components.store.IAP`) のみであるため、これらはプロジェクトファイルとなります。つまり、IDとソルトはプロジェクトおよびビルドごとに個別に生成されます。
 

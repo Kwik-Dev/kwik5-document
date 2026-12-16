@@ -172,9 +172,9 @@ and [editor select]({{% relref "/kwik_CLI/editor_select" %}}) for addressing one
 ## The editor's windows
 
 The editor *is* the Simulator: it runs the project and puts panels over the page being edited. Three
-icons in the top bar pick the view — <img src="./img/icons/toolLayer_over.png" width="22"> layers,
-<img src="./img/icons/actions_over.png" width="22"> actions,
-<img src="./img/icons/toolAssets.png" width="22"> assets — and one page of one book is open at a
+icons in the top bar pick the view — <img src="{{< ref-img "./img/icons/toolLayer_over.png" >}}" width="22"> layers,
+<img src="{{< ref-img "./img/icons/actions_over.png" >}}" width="22"> actions,
+<img src="{{< ref-img "./img/icons/toolAssets.png" >}}" width="22"> assets — and one page of one book is open at a
 time. Everything below is a panel of that one page, which is why the six nouns are worth knowing
 before the buttons are.
 
@@ -188,7 +188,7 @@ before the buttons are.
 
 ### Page View
 
-<img src="./img/book-and-page-tables-labelled.png" width="860" class="popup-image">
+<img src="{{< ref-img "./img/book-and-page-tables-labelled.png" >}}" width="860" class="popup-image">
 
 Books on the left, the open book's pages beside them. The four icons in the red box — left of the
 tab bar — pick what is on screen, in order: **Page View** (the folder — this table),
@@ -197,7 +197,7 @@ like, and `App/bookstore.lua` decides which ones this table offers.
 
 ### Component View
 
-<img src="./img/component-view-labelled.png" width="760" class="popup-image">
+<img src="{{< ref-img "./img/component-view-labelled.png" >}}" width="760" class="popup-image">
 
 **1 · the left toolbar** is where a component class is chosen. Each icon is a *family*, and clicking
 it opens a second row of the variants inside it; picking a variant applies that class to the selected
@@ -205,13 +205,13 @@ layer. The families, top to bottom:
 
 | icon | family | the variants it opens |
 | --- | --- | --- |
-| <img src="./img/icons/toolPageColor.png" width="24"> | **Layer** | `Properties`, `Lang`, `addCode` — the layer's own files, not a component |
-| <img src="./img/icons/toolLayerColor_over.png" width="24"> | **Replacements** | Counter, DynamicText, InputText, Map, Mask, Multiplier, Particles, Sprite, Sync, Text, Vector, Video, Web |
-| <img src="./img/icons/toolAnimColor_over.png" width="24"> | **Animations** | Linear, Blink, Bounce, Pulse, Rotation, Tremble, Switch, Filter, Path |
-| <img src="./img/icons/toolInterColor_over.png" width="24"> | **Interactions** | Button, Canvas, Drag, Pinch, Parallax, Scroll, Spin, Shake, Swipe |
-| <img src="./img/icons/toolPhysicsColor_over.png" width="24"> | **Physics** | Physics, Body, Collision, Force, Joint |
-| <img src="./img/icons/toolShapeColor_over.png" width="24"> | **Shapes** | new_rectangle, new_text, new_ellipse, new_image — adds a layer, does not decorate one |
-| <img src="./img/icons/toolTrashColor_over.png" width="24"> | **Trash** | nothing to open: the icon is the command, and it deletes the selected layer |
+| <img src="{{< ref-img "./img/icons/toolPageColor.png" >}}" width="24"> | **Layer** | `Properties`, `Lang`, `addCode` — the layer's own files, not a component |
+| <img src="{{< ref-img "./img/icons/toolLayerColor_over.png" >}}" width="24"> | **Replacements** | Counter, DynamicText, InputText, Map, Mask, Multiplier, Particles, Sprite, Sync, Text, Vector, Video, Web |
+| <img src="{{< ref-img "./img/icons/toolAnimColor_over.png" >}}" width="24"> | **Animations** | Linear, Blink, Bounce, Pulse, Rotation, Tremble, Switch, Filter, Path |
+| <img src="{{< ref-img "./img/icons/toolInterColor_over.png" >}}" width="24"> | **Interactions** | Button, Canvas, Drag, Pinch, Parallax, Scroll, Spin, Shake, Swipe |
+| <img src="{{< ref-img "./img/icons/toolPhysicsColor_over.png" >}}" width="24"> | **Physics** | Physics, Body, Collision, Force, Joint |
+| <img src="{{< ref-img "./img/icons/toolShapeColor_over.png" >}}" width="24"> | **Shapes** | new_rectangle, new_text, new_ellipse, new_image — adds a layer, does not decorate one |
+| <img src="{{< ref-img "./img/icons/toolTrashColor_over.png" >}}" width="24"> | **Trash** | nothing to open: the icon is the command, and it deletes the selected layer |
 
 **2 · the six component tables** are the labels along the top: `Layer`, `Audio`, `Group`, `Timer`,
 `Var`, `Joint`. They are six separate tables, not filters of one — `Layer` lists the page's layers,
@@ -230,7 +230,7 @@ multi-selection and for a class token.
 
 Picking a variant is what creates the class, and the properties appear beside the page:
 
-<img src="./img/component-editing-linear.png" width="760" class="popup-image">
+<img src="{{< ref-img "./img/component-editing-linear.png" >}}" width="760" class="popup-image">
 
 **1** the family you clicked in the left toolbar unfolds into its variants (here Animations →
 Linear); **2** the class lands on the selected layer row, which is why the row is highlighted and
@@ -244,7 +244,7 @@ in-memory model, so **Cancel** really does leave the project untouched.
 
 ### Action panel
 
-<img src="./img/action-panel-labelled.png" width="760" class="popup-image">
+<img src="{{< ref-img "./img/action-panel-labelled.png" >}}" width="760" class="popup-image">
 
 Six parts, all of them the same open page: **1** `commandView`, the command palette, one row per
 command class; **2** `actionTable`, the actions this page owns (one here: `play`);
@@ -259,7 +259,7 @@ and **Cancel** at the bottom apply to it — Save writes
 `models/<page>/commands/<action>.json`, Cancel leaves the file alone. A **two-finger tap** on an
 action row opens that row's own context menu, the same gesture the layer table uses.
 
-<img src="./img/action-table-new.png" width="700" class="popup-image">
+<img src="{{< ref-img "./img/action-table-new.png" >}}" width="700" class="popup-image">
 
 **New**, **Copy**, **Paste** and **Delete** under the table act on the page's actions; **New** asks
 for a name and **Continue** opens it for editing (callouts 1 and 2 above).
@@ -279,7 +279,7 @@ Nothing is written until **Save**, so a reload cannot lose an edit you have not 
 
 ### Asset View
 
-<img src="./img/asset-view.png" width="620" class="popup-image">
+<img src="{{< ref-img "./img/asset-view.png" >}}" width="620" class="popup-image">
 
 The asset tabs with the audio table open. The rows are the files themselves — `short/Crickets.wav`,
 `long/Gentle-Rain.mp3` — and a sub-folder is part of the name, exactly as it is in `assets/model.lua`.

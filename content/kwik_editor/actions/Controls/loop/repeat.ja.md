@@ -1,5 +1,5 @@
 ---
-title: Repeat
+title: リピート
 weight: 40
 summary: "Repeatは、条件の判定を行う前に少なくとも一度はボディを実行する`repeat … until`ループを開始します。これは[While](while.md)との違いです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 49f3377f4a8dfcc9
 translated_at: "2026-12-16"
 ---
 
-Repeat
+リピート
 
 条件を判定する前に少なくとも一度はボディを実行する `repeat … until` ループを開きます。これは [While](while.md) とは異なります。
 

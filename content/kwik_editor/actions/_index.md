@@ -40,7 +40,7 @@ The action icon in the top bar toggles the action panel for the open page. Its p
 | props table | the parameters of the selected command row |
 | **Delete** / **Save** / **Cancel** | act on the open action |
 
-<img src="./img/action-panel.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/action-panel.png" >}}" width="960" class="popup-image">
 
 Picking a class in `commandView` fills `commandbox` with that class's entries; picking an entry
 adds it to the action and shows its parameters in the props table. A parameter marked `_target` in

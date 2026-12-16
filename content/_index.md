@@ -52,7 +52,7 @@ It exports PNG images in multiple sizes (1x, 2x, 4x) and Lua files describing la
         components/page1/layers/*.lua
   ```
 
-<img src="./img/2025-07-18-12-18-24.png" width="1600" class="popup-image">
+<img src="{{< ref-img "./img/2025-07-18-12-18-24.png" >}}" width="1600" class="popup-image">
 
 
 ## **Kwik editor** for Solar2D
@@ -63,7 +63,7 @@ Kwik editor in Solar2D simulator is a no-code/low-code tool to create animations
 
   You can select a book, and navigate to a page for editing
 
-  <img src="./img/2024-11-15-14-45-58.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-15-14-45-58.png" >}}" width="1080" class="popup-image">
 
 - component editing
 
@@ -71,7 +71,7 @@ Kwik editor in Solar2D simulator is a no-code/low-code tool to create animations
 
   the image below is Candice layer is selected for creating Linear animation.
 
-  <img src="./img/2024-11-15-14-51-09.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-15-14-51-09.png" >}}" width="1080" class="popup-image">
 
   > circled A, B images are helper objects of Kwik editor to specify a Layer Animation position from pos A to pos B. You can drag A to starting position, B to ending position of a target layer.
 
@@ -103,11 +103,11 @@ Solar2D
 
 Kwik exporter > Settings
 
-<img src="./img/2025-07-18-12-13-32.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2025-07-18-12-13-32.png" >}}" width="600" class="popup-image">
 
 - New Book
 
-  <img src="./img/2025-07-18-12-15-03.png" width="200" class="popup-image">
+  <img src="{{< ref-img "./img/2025-07-18-12-15-03.png" >}}" width="200" class="popup-image">
 
 - New Project
   - {project name}
@@ -116,9 +116,9 @@ Kwik exporter > Settings
   You can work each book folder one by one with Kwik exporter to publish images of psd files of each book. So please select one of book folder when you use Kwik exporter
 
 
-  <img src="./img/2024-11-22-12-48-30.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-22-12-48-30.png" >}}" width="600" class="popup-image">
 
-  <img src="./img/2022-10-22-22-16-08.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-22-16-08.png" >}}" width="300" class="popup-image">
 
   >[!primary] Kwik4 vs Kwik5
   > Kwik5 you can publish each book under App folder directly. Kwik4 needed to collect each book project to App folder from build4 folder by a batch file for making a bookshelf app.

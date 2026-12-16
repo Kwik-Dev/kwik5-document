@@ -10,10 +10,10 @@ translated_at: "2026-12-16"
 
 フィルター
 
-* Play
-* Pause
-* Resume
-* Cancel
+* 再生
+* 一時停止
+* 履歴書
+* キャンセル
 
 このクラスのパネル内での位置：`commandView`は左側のコマンドリスト、`commandView`の**Replacements**の下にある行が**filter**です。これを選択すると、`commandbox`に4つのコマンドが表示されます。
 

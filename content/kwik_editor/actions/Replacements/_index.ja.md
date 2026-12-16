@@ -1,5 +1,5 @@
 ---
-title: Replacements
+title: 置換
 weight: 80
 bookCollapseSection: false
 summary: "このパネルのこのセクションでは、エディタが提供するアクションコマンドを使用できます。"

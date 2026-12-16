@@ -4,7 +4,7 @@ chapter: true
 weight: 1
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: ef9acea8903783d0
+source_hash: a0e15a5e8f55a5f8
 translated_at: "2026-12-16"
 ---
 
@@ -48,7 +48,7 @@ Kwik Exporterを使用すると、PSDファイルが含まれているフォル�
         components/page1/layers/*.lua
   ```
 
-<img src="./img/2025-07-18-12-18-24.png" width="1600" class="popup-image">
+<img src="{{< ref-img "./img/2025-07-18-12-18-24.png" >}}" width="1600" class="popup-image">
 
 
 ## Solar2D用 **Kwik editor**
@@ -59,7 +59,7 @@ Solar2D シミュレーター内の Kwik editor は、アニメーションや�
 
 ブックを選択して、編集したいページに移動できます。
 
-  <img src="./img/2024-11-15-14-45-58.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-15-14-45-58.png" >}}" width="1080" class="popup-image">
 
 - コンポーネントの編集
 
@@ -67,7 +67,7 @@ Solar2D シミュレーター内の Kwik editor は、アニメーションや�
 
 以下の画像は、Linearアニメーションを作成するためにCandiceのレイヤーが選択されている状態です。
 
-  <img src="./img/2024-11-15-14-51-09.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-15-14-51-09.png" >}}" width="1080" class="popup-image">
 
 > 丸で囲まれたAとBの画像は、Kwik editorのヘルパーオブジェクトです。これを使用すると、レイヤーのアニメーション位置をAからBへと指定できます。Aをターゲットレイヤーの開始位置に、Bを終了位置までドラッグして配置してください。
 
@@ -98,19 +98,19 @@ Solar2D
 
 Kwik Exporter > 設定
 
-<img src="./img/2025-07-18-12-13-32.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2025-07-18-12-13-32.png" >}}" width="600" class="popup-image">
 
 - 新しいブック
 
-  <img src="./img/2025-07-18-12-15-03.png" width="200" class="popup-image">
+  <img src="{{< ref-img "./img/2025-07-18-12-15-03.png" >}}" width="200" class="popup-image">
 
 - 新規プロジェクト - {project name} - {book name}
 
 Kwik Exporterを使用すると、各ブックのフォルダを一つずつ処理して、各ブックのPSDファイルの画像を書き出すことができます。そのため、Kwik Exporterを使用する際は、いずれか一つのブックフォルダを選択してください。
 
 
-  <img src="./img/2024-11-22-12-48-30.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2024-11-22-12-48-30.png" >}}" width="600" class="popup-image">
 
-  <img src="./img/2022-10-22-22-16-08.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2022-10-22-22-16-08.png" >}}" width="300" class="popup-image">
 
 > [!primary] Kwik4 と Kwik5 の違い：Kwik5 では、各ブックを App フォルダに直接公開できます。一方、Kwik4 で本棚アプリを作成するには、バッチファイルを使用して build4 フォルダから各ブックのプロジェクトを App フォルダに集約する必要がありました。

@@ -9,14 +9,14 @@ translated_at: "2026-12-16"
 
 正直なところ、**Kwikにはローカル・クラウドを問わず、効果音生成機能は備わっていません。** そのため、このセットの中でこのページが最も短いものとなっています。ブックにおけるSFX（効果音）は、ユーザーが用意したファイルから再生されます。以下に記載されている内容は、すべて現時点ではコード化されていない決定事項、あるいは今すぐ利用可能な回避策です。
 
-| door | state | notes |
+| ドア | 状態 | ノート |
 | --- | --- | --- |
-| `kwik sfx`, `kwik music`, `kwik cloud tts` | **構築ではなく、決断を** | 動詞が存在しません。`kwik help`には記載されていません。 |
+| `kwik sfx`, `kwik music`, `kwik cloud tts` | **構築ではなく、決定** | 動詞が存在しません。`kwik help`には記載されていません。 |
 | 厳選されたCC0のSFXライブラリを、`kwik setup`からお届けします | **構築ではなく、決定** | D15ではデフォルトはライブラリであると記載されていますが、`kwik setup`では現在、4つのツールチェーンバイナリについてのみ確認が求められており、メディアに関する確認は一切ありません。 |
-| クラウドSFX | **Open** | v1 (D15) ではクラウドで SFX が生成されません。また、`sfx` ツールもカタログに登録されていません。 |
+| クラウドSFX | **開く** | v1 (D15) ではクラウドで SFX が生成されません。また、`sfx` ツールもカタログに登録されていません。 |
 | GuaardvarkのAudio Foundryを通じた、ローカルのStable Audio Open | **利用可能**（オプトイン形式） | 47秒の容量、44.1 kHz; `AUDIO_FOUNDRY_SAO_MPS=1`の背後でCUDAまたはMPSを使用 |
-| ナレーション (Kokoro TTS, `/generate/voice`) | **Available** | ローカル、無料：`kwik script run render_audio --generate` |
-| ご自身で追加したWAVファイル | **Available** | すべてのブックに、今日の答えを。 |
+| ナレーション (Kokoro TTS, `/generate/voice`) | **利用可能** | ローカル、無料：`kwik script run render_audio --generate` |
+| ご自身で追加したWAVファイル | **利用可能** | すべてのブックに、今日の答えを。 |
 
 ## リファレンスブックの実際の内容
 

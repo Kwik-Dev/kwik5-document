@@ -36,7 +36,7 @@ https://gitlab.com/freedesktop-sdk/freedesktop-sdk/-/releases
     return params
     ```
 
-  <img src="./img/2024-03-18-11-34-11.png" width="400" class="popup-image">
+  <img src="{{< ref-img "./img/2024-03-18-11-34-11.png" >}}" width="400" class="popup-image">
 
 ## platform/linux/buildx
 
@@ -714,4 +714,4 @@ kwiksher-solar2d.loca
     EOF
     ```
 
-  <img src="./img/2024-03-20-20-41-40.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2024-03-20-20-41-40.png" >}}" width="600" class="popup-image">

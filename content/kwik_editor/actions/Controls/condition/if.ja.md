@@ -1,5 +1,5 @@
 ---
-title: If
+title: もし
 weight: 10
 summary: "条件ブロックを開始した場合、そのブロックと [End If](end_if.md) の間にあるコマンドは、比較条件が成立したときのみ実行されます。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 59cba4a1a53ef6d9
 translated_at: "2026-12-16"
 ---
 
-If
+もし
 
 条件分岐ブロックを開始します。このブロックと [End If](end_if.md) の間にあるコマンドは、比較条件が成立したときのみ実行されます。
 

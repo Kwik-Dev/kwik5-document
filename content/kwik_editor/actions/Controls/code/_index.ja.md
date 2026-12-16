@@ -1,5 +1,5 @@
 ---
-title: Code
+title: コード
 weight: 50
 summary: "コード：このパネルのこのセクションでエディタが提供するアクションコマンドです。"
 translation: machine
@@ -8,7 +8,7 @@ source_hash: 89bf9c89dd23006b
 translated_at: "2026-12-16"
 ---
 
-Code
+コード
 
 * [外部コード](external_code.md)
 

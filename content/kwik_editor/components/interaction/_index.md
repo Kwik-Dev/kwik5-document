@@ -8,15 +8,15 @@ Classes
 
 | Name | Icon | Description |
 |------|------|-------------|
-| Button | <img src="./img/icons/intButtonColor_over.png" width="48" class="popup-image"> | Interactive element that triggers actions when tapped or clicked |
-| Canvas | <img src="./img/icons/intCanvasColor_over.png" width="48" class="popup-image"> | Drawing area that allows free-form content creation and manipulation |
-| Drag | <img src="./img/icons/intDragColor_over.png" width="48" class="popup-image"> | Enables objects to be moved around the screen with touch/mouse input |
-| Parallax | <img src="./img/icons/intParallaxColor_over.png" width="48" class="popup-image"> | Creates depth illusion by moving layers at different speeds during scrolling |
-| Pinch | <img src="./img/icons/intPinchColor_over.png" width="48" class="popup-image"> | Allows scaling objects larger or smaller using two-finger pinch gestures |
-| Scroll | <img src="./img/icons/intScrollColor_over.png" width="48" class="popup-image"> | Creates scrollable content areas that extend beyond the visible screen |
-| Shake | <img src="./img/icons/intShakeColor_over.png" width="48" class="popup-image"> | Detects device shaking motion to trigger interactions |
-| Spin | <img src="./img/icons/intSpinColor_over.png" width="48" class="popup-image"> | Enables rotation of objects through circular finger/mouse movements |
-| Swipe | <img src="./img/icons/intSwipeColor_over.png" width="48" class="popup-image"> | Detects directional swipe gestures to navigate or trigger actions |
+| Button | <img src="{{< ref-img "./img/icons/intButtonColor_over.png" >}}" width="48" class="popup-image"> | Interactive element that triggers actions when tapped or clicked |
+| Canvas | <img src="{{< ref-img "./img/icons/intCanvasColor_over.png" >}}" width="48" class="popup-image"> | Drawing area that allows free-form content creation and manipulation |
+| Drag | <img src="{{< ref-img "./img/icons/intDragColor_over.png" >}}" width="48" class="popup-image"> | Enables objects to be moved around the screen with touch/mouse input |
+| Parallax | <img src="{{< ref-img "./img/icons/intParallaxColor_over.png" >}}" width="48" class="popup-image"> | Creates depth illusion by moving layers at different speeds during scrolling |
+| Pinch | <img src="{{< ref-img "./img/icons/intPinchColor_over.png" >}}" width="48" class="popup-image"> | Allows scaling objects larger or smaller using two-finger pinch gestures |
+| Scroll | <img src="{{< ref-img "./img/icons/intScrollColor_over.png" >}}" width="48" class="popup-image"> | Creates scrollable content areas that extend beyond the visible screen |
+| Shake | <img src="{{< ref-img "./img/icons/intShakeColor_over.png" >}}" width="48" class="popup-image"> | Detects device shaking motion to trigger interactions |
+| Spin | <img src="{{< ref-img "./img/icons/intSpinColor_over.png" >}}" width="48" class="popup-image"> | Enables rotation of objects through circular finger/mouse movements |
+| Swipe | <img src="{{< ref-img "./img/icons/intSwipeColor_over.png" >}}" width="48" class="popup-image"> | Detects directional swipe gestures to navigate or trigger actions |
 
 ## Additional Settings
 
@@ -46,7 +46,7 @@ interactins/book.psd will be published with each button of ReadMe layer group in
   - ja
   - en
 
-<img src="./img/2025-01-28-15-49-09.png" width="1600" class="popup-image">
+<img src="{{< ref-img "./img/2025-01-28-15-49-09.png" >}}" width="1600" class="popup-image">
 
 In Kwik exporter panel > Layer Groups
  - Unmerge
@@ -64,4 +64,4 @@ In Kwik exporter panel > Layer Groups
 
 kwikmask layer is used to specify a button area of kwkwitch where user is able to touch it
 
-<img src="./img/2025-01-28-15-54-37.png" width="300" class="popup-image">
+<img src="{{< ref-img "./img/2025-01-28-15-54-37.png" >}}" width="300" class="popup-image">

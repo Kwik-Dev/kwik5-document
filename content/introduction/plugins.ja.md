@@ -7,9 +7,9 @@ source_hash: 421b3dc8a440a6c7
 translated_at: "2026-12-16"
 ---
 
-`Solar2D/build.settings`はプロジェクトのSolar2D設定ファイルです。`kwik new`は`kwik5-project-template`からこのファイルをコピーします。これは通常の追跡対象ファイルですので、テンプレート内ではなく、自身のプロジェクト内で編集してください。
+`Solar2D/build.settings`は、プロジェクトのSolar2D設定ファイルです。`kwik new`は`kwik5-project-template`からこのファイルをコピーします。これは通常の追跡対象ファイルですので、テンプレート内ではなく、自身のプロジェクト内で編集してください。
 
-日々の作業において重要な2つのブロックがあります。`settings.plugins`（ロードするネイティブプラグイン）と`settings.excludeFiles`（パッケージに含めてはいけないもの）です。このページでは、テンプレートに同梱されているプラグインとその用途、および手動でインストールする必要がある1つのプラグインについて説明します。
+日々の作業において重要な2つのブロックがあります。それは `settings.plugins`（ロードするネイティブプラグイン）と `settings.excludeFiles`（パッケージに含めてはいけないもの）です。このページでは、テンプレートに同梱されているプラグインとその用途、および手動でインストールする必要がある1つのプラグインについて説明します。
 
 ## プラグインの宣言
 
@@ -23,7 +23,7 @@ settings = {
 }
 ```
 
-キーは `require` したモジュール名であり、`publisherId` はその公開者です。**Simulator** の場合、Solar2D は宣言されたプラグインを独自のカタログ (`~/Library/Application Support/Corona/Simulator/Plugins/`) から探し、存在しない場合は一度だけダウンロードします。**device build** (Android, iOS, macOS) では、ビルダーがマーケットプレイスにアクセスできないため、サードパーティ製プラグインにはプラットフォームごとに URL を指定する必要があります。
+キーは `require` したモジュール名であり、`publisherId` はその公開者です。**Simulator** の場合、Solar2D は宣言されたプラグインを独自のカタログ (`~/Library/Application Support/Corona/Simulator/Plugins/`) を通じて解決し、存在しない場合は一度だけダウンロードします。**device build** (Android, iOS, macOS) では、ビルダーがマーケットプレイスにアクセスできないため、サードパーティ製プラグインにはプラットフォームごとに URL を指定する必要があります。
 
 ```lua
 ["plugin.movie"] = {

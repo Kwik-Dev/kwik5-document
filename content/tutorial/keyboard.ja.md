@@ -52,7 +52,7 @@ Varアイコンをクリックしてください
     * isAfter: false
     * isLocal: true
     * isSave: true
-    * Value: ""
+    * 値: ""
 
 > Kwik4ではFormulaやBooleanが使用されていましたが、Kwik5ではstringのみを使用します。
 
@@ -62,7 +62,7 @@ Varアイコンをクリックしてください
     * isAfter: false
     * isLocal: true
     * isSave: true
-    * Value: ""
+    * 値: ""
 
     {{<img src="./img/2024-10-31-19-19-08.png" width="600" class="popup-image">}}
 
@@ -304,7 +304,7 @@ LCD変数を空の文字列にクリアします。
 * onTap: onClear
 * 変数の編集
     * LCD
-    * Value: ""
+    * 値: ""
     * 型: string
 
 {{<img src="./img/2024-11-05-15-22-23.png" width="1080" class="popup-image">}}

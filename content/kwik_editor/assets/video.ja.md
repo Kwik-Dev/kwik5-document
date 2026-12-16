@@ -4,17 +4,17 @@ weight: 50
 summary: "ビデオアセット：videosフォルダ、そのサブフォルダ、およびビデオレイヤーを再生するコマンドについて"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 83d6188de858ab2e
+source_hash: 47774461317708a5
 translated_at: "2026-12-16"
 ---
 
 動画ファイルは `App/<Book>/assets/videos/` に格納されます。サブフォルダの使用も可能です。サブフォルダはアセット名の一部として扱われるため、1つのシーンに必要なクリップをまとめて管理することができます。
 
-<img src="./img/video-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/video-list.png" >}}" width="400" class="popup-image">
 
 行 `videos/myvideo/kwikplanet.mp4` はディスク上では `assets/videos/myvideo/kwikplanet.mp4` です。
 
-<img src="./img/video-subfolder.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/video-subfolder.png" >}}" width="400" class="popup-image">
 
 レイヤーにビデオクラスを適用し、クリップをリンクさせることでビデオレイヤーが作成されます。このクラスのプロパティ (`resources/template/components/pageX/replacement/defaults/video.lua`):
 

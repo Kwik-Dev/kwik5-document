@@ -4,7 +4,7 @@ chapter: true
 weight: 8
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 96f77a3562debba0
+source_hash: a180aaeae16b5955
 translated_at: "2026-12-16"
 ---
 
@@ -57,7 +57,7 @@ M.to   = { x = nil, y = nil, alpha = nil, rotation = nil, xScale = nil, yScale =
 
 エディターによって、それは4つのパネルとレイヤーリストに変換されます。
 
-<img src="./img/blink-editor.png" width="1130" class="popup-image">
+<img src="{{< ref-img "./img/blink-editor.png" >}}" width="1130" class="popup-image">
 
 緑色のストリップはピッカーまたはリストを開き、青色のストリップはその場でブール値を反転させ、オレンジ色のストリップはアクションメニューを開きます。グレーのストリップはハンドラーのないプレーンテキストフィールドです。
 
@@ -92,19 +92,19 @@ M.to   = { x = nil, y = nil, alpha = nil, rotation = nil, xScale = nil, yScale =
 
 イージング — `easing`をワンクリックすると、グリッドが画面中央に表示されます。カーブをタップすると、その名前がフィールドに入力され、ピッカーが閉じます。
 
-<img src="./img/blink-easing-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-easing-picker.png" >}}" width="960" class="popup-image">
 
 リファレンスポイント — `baseSelector` ピッカーによってリスト形式でレンダリングされた、同じパネル。
 
-<img src="./img/blink-reference-point-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-reference-point-picker.png" >}}" width="960" class="popup-image">
 
 `_target` — `layer` ハンドラーはレイヤーテーブルを表示（コンポーネントビューを開く）するため、値を直接入力する代わりに、ページのレイヤーから選択することができます。
 
-<img src="./img/blink-layer-picker.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-layer-picker.png" >}}" width="960" class="popup-image">
 
 `onComplete` — `action` ハンドラーが最初にコンテキストメニューを開き、`New` がアクションを作成して、`Select` が既存のアクションを一覧表示します。
 
-<img src="./img/blink-action-menu.png" width="960" class="popup-image">
+<img src="{{< ref-img "./img/blink-action-menu.png" >}}" width="960" class="popup-image">
 
 ## ハンドラーテーブルの全一覧
 

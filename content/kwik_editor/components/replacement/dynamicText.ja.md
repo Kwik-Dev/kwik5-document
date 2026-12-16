@@ -24,7 +24,7 @@ Dynamic Text機能を追加したいレイヤーを選択し、Dynamic text repl
 
 {{<img src="./img/2025-02-17-13-42-55.png" width="600" class="popup-image">}}
 
-- Properties
+- プロパティ
 
 {{<img src="./img/2025-02-17-13-34-49.png" width="600" class="popup-image">}}
 

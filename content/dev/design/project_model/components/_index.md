@@ -86,7 +86,7 @@ weight: 20
 
 - example bookFree/timer
 
-  <img src="./img/2023-02-22-20-14-56.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2023-02-22-20-14-56.png" >}}" width="600" class="popup-image">
 
   the editor files
   - components.pageX.timers.timer

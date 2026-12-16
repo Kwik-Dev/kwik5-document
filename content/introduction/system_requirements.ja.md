@@ -34,9 +34,9 @@ Adobe Photoshop と Solar2D をインストールしてください
       - Apple
         - iOS
         - macOS
-        - AppleTV
+        - Apple TV
       - Android
-        - KindleFire
+        - Kindle Fire
       - Win32 - Visual Studio Code
 
     https://code.visualstudio.com/download

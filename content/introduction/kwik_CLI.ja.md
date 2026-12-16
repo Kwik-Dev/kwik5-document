@@ -65,7 +65,7 @@ $K doctor MyBook --solar2d /nonexistent ; echo "exit=$?"   # 2
 | スキンをインストールしました | Simulator skins ディレクトリ内にスキンファイルが見つかりません → `warn` |
 | シミュレーターをご利用いただけます | パスが見つからないか、実行権限がありません → `fail` |
 | GitHub APIへのアクセスが可能であり、最新のリリースには利用可能なプラグインアセットが含まれています。 | アクセス不能 → `warn`; アセットが見つかりません → `fail` |
-| `UXP/`に`.ccx`が含まれています | missing → `warn` |
+| `UXP/`に`.ccx`が含まれています | `warn` が見つかりません |
 
 終了コードが0の場合は正常、2の場合は少なくとも1つのチェックが失敗したことを意味します。
 
@@ -82,7 +82,7 @@ $K new MyBook --no-exporter ; echo "exit=$?"
 
 `--no-exporter`を使用すると、約25 MBの`.ccx`のダウンロードをスキップできるため、プロジェクトの準備が4分ではなく約1分で完了します。期待される出力結果や、生成された内容の確認方法については、[Creating a project]({{% relref "kwik_CLI/new" %}})を参照してください。
 
-## Next
+## 次へ
 
 - [コマンド]({{% relref "kwik_CLI/commands" %}}) — すべてのコマンド機能
 - [プロジェクトの作成]({{% relref "kwik_CLI/new" %}}) — `kwik new` の詳細

@@ -16,14 +16,14 @@ weight: 2
   2. Project Settings: {path to a kwik project}/kwik5-project-template
   3. Photoshop Files Open: {path to a kwik project}/Photoshop/book
 
-  <img src="./img/2026-10-27-16-23-33.png" width="1600" class="popup-image">
+  <img src="{{< ref-img "./img/2026-10-27-16-23-33.png" >}}" width="1600" class="popup-image">
 
 - **Solar2D Simulator with Kwik Editor**
 
   1. Solar2D Open Project: {path to a kwik project}/Solar2D/main.lua
   2. Skin Open from Window > View As > Kwik Editor Landscape
 
-  <img src="./img/2026-10-27-16-25-36.png" width="1600" class="popup-image">
+  <img src="{{< ref-img "./img/2026-10-27-16-25-36.png" >}}" width="1600" class="popup-image">
 
 ```mermaid
 graph TB
@@ -67,7 +67,7 @@ Kwik -.-> src
 
 - **Folder structure in the kwik5 project template:**
 
-  <img src="./img/2026-11-29-16-18-14.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2026-11-29-16-18-14.png" >}}" width="300" class="popup-image">
 
 -----
 
@@ -187,7 +187,7 @@ You can rename "book" in the Photoshop and Solar2D/App folders to something more
 
   > The following book folders exist in the kwik5tmplt repository:
 
-  <img src="./img/2025-01-18-16-45-08.png" width="400" class="popup-image">
+  <img src="{{< ref-img "./img/2025-01-18-16-45-08.png" >}}" width="400" class="popup-image">
 
   ```lua
   local M = {

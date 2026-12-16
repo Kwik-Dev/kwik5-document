@@ -4,7 +4,7 @@ chapter: true
 weight: 2
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 27b9e940bd87ac32
+source_hash: 8cbf7c5b842dad21
 translated_at: "2026-12-16"
 ---
 
@@ -18,13 +18,13 @@ translated_at: "2026-12-16"
   
   1. Kwik Exporter extension を次から開きます：Plugin > Kwik Exporter 2. プロジェクト設定：{path to a kwik project}/kwik5-project-template 3. Photoshop ファイルを開く：{path to a kwik project}/Photoshop/book
 
-  <img src="./img/2026-10-27-16-23-33.png" width="1600" class="popup-image">
+  <img src="{{< ref-img "./img/2026-10-27-16-23-33.png" >}}" width="1600" class="popup-image">
 
 - **Kwik Editor搭載のSolar2Dシミュレーター**
 
   1. Solar2D オープンプロジェクト: {path to a kwik project}/Solar2D/main.lua 2. スキンを開く Window > View As > Kwik Editor Landscape から
 
-  <img src="./img/2026-10-27-16-25-36.png" width="1600" class="popup-image">
+  <img src="{{< ref-img "./img/2026-10-27-16-25-36.png" >}}" width="1600" class="popup-image">
 
 ```mermaid
 graph TB
@@ -68,7 +68,7 @@ Kwik Exporterを使用すると、プロジェクトのテンプレートをス�
 
 - **kwik5 プロジェクトテンプレートのフォルダ構造:**
 
-  <img src="./img/2026-11-29-16-18-14.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2026-11-29-16-18-14.png" >}}" width="300" class="popup-image">
 
 -----
 
@@ -184,7 +184,7 @@ PhotoshopやSolar2D/Appフォルダ内にある「book」という名前を、�
 
 > kwik5tmplt リポジトリには、以下のブックフォルダが存在します：
 
-  <img src="./img/2025-01-18-16-45-08.png" width="400" class="popup-image">
+  <img src="{{< ref-img "./img/2025-01-18-16-45-08.png" >}}" width="400" class="popup-image">
 
   ```lua
   local M = {

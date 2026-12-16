@@ -1,0 +1,7 @@
+{{- /* A markdown image, resolved like the `img` shortcode rather than by the browser.
+
+       `![Dashboard](../img/dashboard.png)` is emitted verbatim by Hugo, so the browser resolves it
+       against the page URL — correct in English, one directory short in Japanese, where the page sits
+       under `/ja/`. `ref-img.html` resolves against the page's *source* directory instead. */ -}}
+{{- $url := partial "ref-img.html" (dict "page" .Page "src" .Destination) -}}
+<img src="{{ $url }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

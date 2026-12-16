@@ -10,11 +10,11 @@ translated_at: "2026-12-16"
 
 オーディオ
 
-* [Play ](play.md)
-* [Pause ](pause.md)
-* [Resume ](resume.md)
-* [Rewind ](rewind.md)
-* [Stop ](stop.md)
+* [再生](play.md)
+* [一時停止 ](pause.md)
+* [再開](resume.md)
+* [巻き戻し ](rewind.md)
+* [停止](stop.md)
 * [音量を設定](set_volume.md)
 * [ミュート/ミュート解除](mute_unmute.md)
 * [読み上げ](read_to_me.md)

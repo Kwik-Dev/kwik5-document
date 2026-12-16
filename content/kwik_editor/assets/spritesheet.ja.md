@@ -1,10 +1,10 @@
 ---
-title: "Sprites"
+title: "スプライト"
 weight: 20
 summary: "スプライトアセット：PNG形式のイメージシート、およびそれに対応するsheetInfo.lua、framesテーブル、そしてスプライトクラスが保持するシーケンスデータで構成されます。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: 5724b1d367717dfe
+source_hash: 9f4de27d62e1fea4
 translated_at: "2026-12-16"
 ---
 
@@ -15,22 +15,22 @@ translated_at: "2026-12-16"
 
 両方の名前が一致している必要があります。Asset Viewには`.png`がリストされ、クラスが必要になった際、エディタはその名前で`.lua`を見つけ出します。
 
-<img src="./img/sprites-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/sprites-list.png" >}}" width="400" class="popup-image">
 
 ## レイヤーにシートをアタッチする
 
 1. レイヤーに `sprite` クラス（Asset View → **Sprites**）を適用してから、シートを選択します。
 2. **sheetInfo** プロパティをクリックした後、アセットテーブルにあるシートの `.png` を**もう一度**クリックします。すると、Kwik は同じ名前の `.lua` を探し、そこからフレームを読み込みます。
 
-   <img src="./img/sprite-sheetinfo.png" width="400" class="popup-image">
+   <img src="{{< ref-img "./img/sprite-sheetinfo.png" >}}" width="400" class="popup-image">
 
 3. **デフォルト**のシーケンスを選択し、フレーム数を設定します。`uma.png`は8フレームです。
 
-   <img src="./img/sprite-sequence.png" width="600" class="popup-image">
+   <img src="{{< ref-img "./img/sprite-sequence.png" >}}" width="600" class="popup-image">
 
 パネルに表示されているスプライトクラスのプロパティ：
 
-<img src="./img/sprite-props.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/sprite-props.png" >}}" width="600" class="popup-image">
 
 ## シート情報のLua
 

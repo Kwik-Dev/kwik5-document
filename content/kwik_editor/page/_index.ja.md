@@ -4,7 +4,7 @@ chapter: true
 weight: 1
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: c9742c1524c55320
+source_hash: f1f73d979c9c73d1
 translated_at: "2026-12-16"
 ---
 
@@ -12,11 +12,11 @@ translated_at: "2026-12-16"
 
 editingをtrueにしてSolar2D/main.luaをロードすると、bookとpageのテーブルが表示されます。
 
-<img src="./img/2025-08-06-12-31-42.png" width="800" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-06-12-31-42.png" >}}" width="800" class="popup-image">
 
 ブックは Solar2D > App フォルダ内にリストされています
 
-  <img src="./img/2024-12-04-20-36-36.png" width="400" class="popup-image">
+  <img src="{{< ref-img "./img/2024-12-04-20-36-36.png" >}}" width="400" class="popup-image">
 
 
 リストから特定のブックを除外したい場合は、**App/bookstore.lua**を編集してください。
@@ -33,39 +33,39 @@ local M = {
 
 テキストラベルをクリックすると、Visual Studio Code(vscode)でmain.luaが開きます。
 
- <img src="./img/2025-08-06-12-49-59.png" width="300" class="popup-image">
-  <img src="./img/2025-08-06-12-48-47.png" width="600" class="popup-image">
+ <img src="{{< ref-img "./img/2025-08-06-12-49-59.png" >}}" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2025-08-06-12-48-47.png" >}}" width="600" class="popup-image">
 
 ### アイコン
 
 <div style="display: flex;justify-content: space-evenly;width:200px">
-<img src="img/lockPageColor_over.png" width="48" class="popup-image">
-<img src="img/newPageColor_over.png" width="48" class="popup-image">
-<img src="img/trash_over.png" width="48" class="popup-image">
+<img src="{{< ref-img "img/lockPageColor_over.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "img/newPageColor_over.png" >}}" width="48" class="popup-image">
+<img src="{{< ref-img "img/trash_over.png" >}}" width="48" class="popup-image">
 </div>
 
-<img src="./img/2025-08-06-12-32-41.png" width="800" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-06-12-32-41.png" >}}" width="800" class="popup-image">
 
 ### ページのロック
 
-<img src="img/lockPageColor_over.png" width="48" class="popup-image">
+<img src="{{< ref-img "img/lockPageColor_over.png" >}}" width="48" class="popup-image">
 
 ページテーブル上部のロックアイコンをクリックできます。シミュレーターをリロードした際、ロックされたページが編集対象として自動的に開かれます。
 
 - ロックされていません
 
-  <img src="./img/2024-12-04-20-03-56.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-12-04-20-03-56.png" >}}" width="1080" class="popup-image">
 
 - ロックされています
 
-  <img src="./img/2024-12-04-20-04-14.png" width="1080" class="popup-image">
+  <img src="{{< ref-img "./img/2024-12-04-20-04-14.png" >}}" width="1080" class="popup-image">
 
 ## ページを追加
-<img src="img/newPageColor_over.png" width="48" class="popup-image">
+<img src="{{< ref-img "img/newPageColor_over.png" >}}" width="48" class="popup-image">
 
 - ページ名を入力
 
-  <img src="./img/2024-12-04-20-13-28.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2024-12-04-20-13-28.png" >}}" width="600" class="popup-image">
 
 App/book/index.lua にページテーブルのリストが含まれています
 
@@ -82,7 +82,7 @@ App/book/index.lua にページテーブルのリストが含まれています
 
 ## ゴミ箱
 
-<img src="img/trash_over.png" width="48" class="popup-image">
+<img src="{{< ref-img "img/trash_over.png" >}}" width="48" class="popup-image">
 
 現在のページは削除されます。
 
@@ -94,13 +94,13 @@ App/book/index.lua にページテーブルのリストが含まれています
 - 削除
 - VS Codeで
 
-<img src="./img/2025-08-06-12-45-37.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-06-12-45-37.png" >}}" width="600" class="popup-image">
 
 ### ページ名
 
 ページテーブル内のページを右クリックすると、コンテキストメニューが表示されます。
 
-<img src="./img/2025-08-06-12-47-04.png" width="300" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-06-12-47-04.png" >}}" width="300" class="popup-image">
 
 - 新着
 

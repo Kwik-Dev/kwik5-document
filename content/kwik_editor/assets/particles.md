@@ -13,7 +13,7 @@ A particle class needs two files:
 
 The Asset View lists the **texture** under Particles:
 
-<img src="./img/particles-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/particles-list.png" >}}" width="400" class="popup-image">
 
 ## The class
 
@@ -45,7 +45,7 @@ The rest of the keys in the parameter file are **Solar2D emitter parameters**, n
 see [Solar2D's particle docs](https://docs.coronalabs.com/api/library/display/newEmitter.html) for
 that list. The panel shows them for editing:
 
-<img src="./img/particles-props.png" width="1080" class="popup-image">
+<img src="{{< ref-img "./img/particles-props.png" >}}" width="1080" class="popup-image">
 
 ## Playing it
 

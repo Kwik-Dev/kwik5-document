@@ -38,7 +38,7 @@ translated_at: "2026-12-16"
 
 
 
-## Screenshot
+## スクリーンショット
 
 <div style="column-count:2; column-gap:20px;">
 
@@ -52,7 +52,7 @@ translated_at: "2026-12-16"
 1. big_orange_flame
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.33.22.png" width="400" class="popup-image">}}
-1. blood
+1. 血液
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.33.37.png" width="400" class="popup-image">}}
 1. blue_galaxy
@@ -70,7 +70,7 @@ translated_at: "2026-12-16"
 1. crazy_blue
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.34.50.png" width="400" class="popup-image">}}
-1. electrons
+1. エレクトロン
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.35.02.png" width="400" class="popup-image">}}
 1. 暖炉の炎
@@ -79,13 +79,13 @@ translated_at: "2026-12-16"
 
 <div style="-webkit-column-break-after: always; break-after: column;"></div>
 
-12. giving
+12. 提供中
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.35.27.png" width="400" class="popup-image">}}
 1. heart04
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.35.38.png" width="400" class="popup-image">}}
-1. hongshizi
+1. 申し訳ありませんが、翻訳対象となるテキストが入力されていないようです。翻訳が必要な英文をご提示ください。
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.35.49.png" width="400" class="popup-image">}}
 1. 目がくらむような感覚
@@ -102,11 +102,11 @@ translated_at: "2026-12-16"
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.36.43.png" width="400" class="popup-image">}}
 
-1. smoke
+1. スモーク
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.36.53.png" width="400" class="popup-image">}}
 
-1. trippy
+1. トリッピーな
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.37.04.png" width="400" class="popup-image">}}
 
@@ -114,7 +114,7 @@ translated_at: "2026-12-16"
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.37.17.png" width="400" class="popup-image">}}
 
-1. waterfall
+1. ウォーターフォール
 
     {{<img src="./img/Screenshot 2025-02-23 at 21.37.30.png" width="400" class="popup-image">}}
 

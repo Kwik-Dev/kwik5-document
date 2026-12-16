@@ -27,15 +27,15 @@ You can download the Kwik exporter plugin for Photoshop from the releases page o
     - Download the `.ccx` file and double-click it to install.
     - The Creative Cloud app will open and prompt you to install—click the install button.
 
-      <img src="./img/2025-03-23-15-47-42.png" width="800" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-47-42.png" >}}" width="800" class="popup-image">
 
       Click "Yes" if prompted.
 
-      <img src="./img/2025-03-23-15-48-24.png" width="800" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-48-24.png" >}}" width="800" class="popup-image">
 
       Open Photoshop.
 
-      <img src="./img/2025-03-23-15-49-01.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-03-23-15-49-01.png" >}}" width="600" class="popup-image">
 
 
 ## Step 2 – Using the Kwik Exporter in Photoshop
@@ -46,29 +46,29 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
   2. The `Photoshop/{book}` folder containing your `.psd` files
   3. The `Solar2D/App/{book}` folder where images and Lua files will be published
 
-  <img src="./img/2025-03-23-15-59-19.png" width="600" class="popup-image">
+  <img src="{{< ref-img "./img/2025-03-23-15-59-19.png" >}}" width="600" class="popup-image">
 
 1. Go to the Settings tab
 
     In "New Project," set your project name and book name.
 
-    <img src="./img/2025-07-14-12-46-19.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2025-07-14-12-46-19.png" >}}" width="600" class="popup-image">
 
     - Click "Create" > "New Kwik Project"
 
-      <img src="./img/2025-07-14-12-44-43.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-14-12-44-43.png" >}}" width="600" class="popup-image">
 
       Use the "Browse" button to select your destination folder, then click "Export" to create the new project.
 
    - Open your project folder in Finder (Mac) or File Explorer (Windows)
 
-      <img src="./img/2025-07-17-11-19-50.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-17-11-19-50.png" >}}" width="600" class="popup-image">
 
       The first time, click "Show Folder" to reveal the folder.
 
-      <img src="./img/2025-07-17-11-28-47.png" width="400" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-17-11-28-47.png" >}}" width="400" class="popup-image">
 
-      <img src="./img/2025-07-14-12-52-36.png" width="1200" class="popup-image">
+      <img src="{{< ref-img "./img/2025-07-14-12-52-36.png" >}}" width="1200" class="popup-image">
 
       ### (Optional) Install the Kwik modules with the `kwik` CLI
 
@@ -91,7 +91,7 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
         [Installing kwik]({{% relref "/kwik_CLI/install" %}}) and
         [Utilities]({{% relref "/kwik_CLI/utilities" %}}).
 
-        <img src="./img/2025-07-18-10-27-19.png" width="600" class="popup-image">
+        <img src="{{< ref-img "./img/2025-07-18-10-27-19.png" >}}" width="600" class="popup-image">
 
         [Solar2D URL scheme](https://github.com/Kwik-Dev/kwik5-project-template/blob/main/README.md)
 
@@ -109,11 +109,11 @@ Open the exporter from `Plugins > Kwik Exporter` in Photoshop. The exporter need
 
     - Use the "Open" button to select the folder containing your `.psd` files.
 
-      <img src="./img/2026-10-27-16-36-10.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2026-10-27-16-36-10.png" >}}" width="600" class="popup-image">
 
     - Click a PSD file name to open it.
 
-      <img src="./img/2026-10-27-16-36-50.png" width="600" class="popup-image">
+      <img src="{{< ref-img "./img/2026-10-27-16-36-50.png" >}}" width="600" class="popup-image">
 
 
   More details in [Kwik Exporter > Menu](kwik_exporter#Menu), you also find [Publish Section](kwik_exporter#Publishing) in Kwik Exporter page
@@ -127,7 +127,7 @@ After publishing images and associated lua files for a Solar2D project with Kwik
 Kwik Exporter has a button to open Solar2D simulator, you can use it or manually open Solar2D simulator app then select the `main.lua` file
 
 
-<img src="./img/2024-11-22-19-36-23.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/2024-11-22-19-36-23.png" >}}" width="400" class="popup-image">
 
 
 ### Main.lua
@@ -254,7 +254,7 @@ kwik update <project>        # add --dry-run to preview, --exporter to also refr
 See [Utilities]({{% relref "/kwik_CLI/utilities" %}}) for `kwik install` and
 [Running a project]({{% relref "/kwik_CLI/run" %}}) for `kwik update`.
 
-<img src="./img/2026-04-10-11-41-37.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2026-04-10-11-41-37.png" >}}" width="600" class="popup-image">
 
 Go to [Kwik Editor](kwik_editor) section for more information what tools are available in Kwik Editor
 
@@ -293,4 +293,4 @@ if env.mode == "development" or env.mode == "debug" then
   }
 ```
 
-<img src="./img/2025-08-24-11-18-00.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2025-08-24-11-18-00.png" >}}" width="600" class="popup-image">

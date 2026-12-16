@@ -210,10 +210,10 @@ action1B -. copy & paste to page2, rename it to action2B .-> page2
 - アクション
 
 - プロパティ - レイヤー - レイヤーのクラス
-    - animations
-    - interactions
-    - replacements
-    - physics
+    - アニメーション
+    - インタラクション
+    - 置換
+    - 物理演算
 
   - ページ
 

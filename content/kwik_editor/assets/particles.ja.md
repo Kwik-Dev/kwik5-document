@@ -4,7 +4,7 @@ weight: 30
 summary: "パーティクルアセット：assets/particles 内のテクスチャ、クラスが読み込むエミッターのパラメータファイル、およびそれを制御する2つのコマンドで構成されます。"
 translation: machine
 translated_model: gemma4:26b-mlx
-source_hash: c73baf74bb9dd3d8
+source_hash: 3e8bbdabd655ca9e
 translated_at: "2026-12-16"
 ---
 
@@ -17,7 +17,7 @@ translated_at: "2026-12-16"
 
 Asset ViewのParticles内には、**texture**がリストされています：
 
-<img src="./img/particles-list.png" width="400" class="popup-image">
+<img src="{{< ref-img "./img/particles-list.png" >}}" width="400" class="popup-image">
 
 ## クラス
 
@@ -44,7 +44,7 @@ local M = {
 
 パラメーターファイル内の残りのキーは、Kwikのプロパティではなく**Solar2Dのエミッターパラメーター**です。詳細なリストについては、[Solar2Dのパーティクルに関するドキュメント](https://docs.coronalabs.com/api/library/display/newEmitter.html)をご参照ください。パネル上に編集用の項目が表示されます：
 
-<img src="./img/particles-props.png" width="1080" class="popup-image">
+<img src="{{< ref-img "./img/particles-props.png" >}}" width="1080" class="popup-image">
 
 ## プレイ中
 

@@ -84,7 +84,7 @@ TBI
 
   normal map of image sheet is not supported yet in Corona SDK. you can only use a single image of normal map
 
-    <img src="./img/normal_map.png" width="300" class="popup-image">
+    <img src="{{< ref-img "./img/normal_map.png" >}}" width="300" class="popup-image">
 
   https://kwiksher.com/blog/2020/06/19/relighting-a-photo-image/
 
@@ -102,7 +102,7 @@ TBI
 
     https://lostmarble.com/papagayo/
 
-    <img src="./img/2023-07-08-20-52-52.png" width="300" class="popup-image">
+    <img src="{{< ref-img "./img/2023-07-08-20-52-52.png" >}}" width="300" class="popup-image">
 
 - PNGs
 
@@ -121,7 +121,7 @@ TBI
 
   - https://github.com/kwiksher/Tiled_Sample/blob/main/kwik_tiled_sample.md
 
-    <img src="./img/2023-07-08-21-19-21.png" width="300" class="popup-image">
+    <img src="{{< ref-img "./img/2023-07-08-21-19-21.png" >}}" width="300" class="popup-image">
 
     > https://doc.mapeditor.org/en/stable/manual/worlds/
 
@@ -137,7 +137,7 @@ TBI
 
   https://kwiksher.com/blog/2020/11/13/finger-tracing-crossword/
 
-  <img src="./img/2023-07-08-21-19-52.png" width="300" class="popup-image">
+  <img src="{{< ref-img "./img/2023-07-08-21-19-52.png" >}}" width="300" class="popup-image">
 
 - Inkey
 
@@ -205,7 +205,7 @@ TBI
 - select a media and create a new layer with a replacement component
   -  or layer selectbox to choose one for the replacement
 
-<img src="./img/2023-07-04-22-09-43.png" width="600" class="popup-image">
+<img src="{{< ref-img "./img/2023-07-04-22-09-43.png" >}}" width="600" class="popup-image">
 
 Create a new layer with a selected media
 
@@ -216,7 +216,7 @@ Create a new layer with a selected media
 1. select the icon on the top of asset table
     switch component view.
 
-    <img src="./img/2023-07-05-14-17-23.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2023-07-05-14-17-23.png" >}}" width="600" class="popup-image">
 
     Please select a layer for replacement or hold + key to add a new layer
 
@@ -232,13 +232,13 @@ Create a new layer with a selected media
 
     > TODO update video props
 
-    <img src="./img/2023-07-05-14-21-00.png" width="600" class="popup-image">
+    <img src="{{< ref-img "./img/2023-07-05-14-21-00.png" >}}" width="600" class="popup-image">
 
 1. save button
 
     > TODO
 
-    <img src="./img/2023-07-05-14-36-50.png" width="400" class="popup-image">
+    <img src="{{< ref-img "./img/2023-07-05-14-36-50.png" >}}" width="400" class="popup-image">
 
 ---
 ### REST API

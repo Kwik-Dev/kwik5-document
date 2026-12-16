@@ -15,7 +15,7 @@ translated_at: "2026-12-16"
 パラメーターは以下の通りです：
 
 * **target** — `UI.sceneGroup`で参照される画像レイヤー (`_target`, `""`)
-* **x**, **y** — position;
+* **x**, **y** — 位置;
 * **width**、**height** — サイズ
 * **x scale**、**y scale** — 倍率
 * **回転** — 度
