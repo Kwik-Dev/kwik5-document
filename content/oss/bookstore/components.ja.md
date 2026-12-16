@@ -1,22 +1,22 @@
 ---
-title: "Components"
+title: "コンポーネント"
 weight: 1
 aliases:
   - "/advanced/bookstore/components/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 8283dd693de58514
+translated_at: "2026-12-16"
 ---
 
-bookstore consists of the following files and modules
+bookstoreは以下のファイルとモジュールで構成されています
 
 
 
 
-## Photoshop files
+## Photoshopファイル
 
-Both figures below are the composites of the PSDs in `kwik5-sample-bookstore/Photoshop/bookTOC/`,
-1920x1280. (There is no `table.psd`: the draft's `components/table` page was an unfinished
-materialui experiment with no scene and no art, and is not part of the sample.)
+以下の図は、どちらも`kwik5-sample-bookstore/Photoshop/bookTOC/`のPSDを1920x1280で合成したものです。（`table.psd`は存在しません。ドラフトの`components/table`ページは、シーンもアートも含まれていない未完成のmaterialuiの実験用素材であり、サンプルには含まれていません。）
 
 ### library.psd
 
@@ -24,34 +24,22 @@ materialui experiment with no scene and no art, and is not part of the sample.)
 
 ### dialog.psd
 
-  {{<img src="./img/kwik5-dialog-psd.png" width="400" class="popup-image">}}
+{{<img src="./img/kwik5-dialog-psd.png" width="400" class="popup-image">}}
 
-### table.psd — designed, not in the project
+### table.psd — デザイン済み（プロジェクト内には含まれていません）
 
-The library as a **table**: one row per book, the four states as columns, with `Restore` and
-`Download All` in the corner. It is the design behind the status columns and the bulk download, and
-it is the one PSD of the set that does not exist as a file:
+ライブラリは**テーブル**形式になっており、1つのブックにつき1行、4つのステータスが列として配置され、隅には `Restore` と `Download All` があります。これはステータス列と一括ダウンロードの設計思想に基づいており、このセットの中でファイルとして存在しない唯一の PSD です。
 
 {{<img src="./img/kwik5-bookstore-table.png" width="800" class="popup-image">}}
 
-* the capture is the draft's mock, kept from this page's previous revision — there is no
-  `Photoshop/bookTOC/table.psd` in `base-proj` (only `library.psd` and `dialog.psd`) and none in
-  `kwik5-sample-bookstore`, so no composite can be rendered from a PSD the way the two above are
-* the draft's page for it (`App/bookTOC/components/table/`, fed by `mediators/tableMediator.lua`)
-  was never listed in `index.lua` and built on materialui (`Solar2D/extlib/materialui`,
-  `components/mui`) — neither is in a Kwik 5 project, so the page was not carried over. The
-  mediator is still in the sample's `mediators/`, which is why the tree above lists it
-* the page now exists in the sample — `App/bookTOC/table.lua`,
-  `components/table/page/statusTable.lua` — with the cells drawn as pre-rendered **images**
-  (`App/bookTOC/assets/images/table/<key>.png|@2x|@4x`), not as text objects: a `dynamictext` cell
-  is created with the right string and position yet does not draw in the editor preview, which is
-  the issue recorded as `i18n-2` in the i18n sample. The values come from
-  `status.booleans(book)`; a book whose store inventory is not up shows `?`
+* このキャプチャは、このページの前のリビジョンから残されたドラフトのモックアップです。`base-proj`には`Photoshop/bookTOC/table.psd`が存在せず（`library.psd`と`dialog.psd`のみ）、`kwik5-sample-bookstore`にも存在しないため、上記の2つの例のようにPSDからコンポジットをレンダリングすることはできません。
+* そのドラフトのページ（`App/bookTOC/components/table/`、`mediators/tableMediator.lua`によって生成）は `index.lua` に記載されておらず、materialui（`Solar2D/extlib/materialui`、`components/mui`）で構築されていました。これらは Kwik 5 プロジェクトではないため、ページは引き継がれませんでした。Mediator は依然としてサンプルの `mediators/` に存在しているため、上記のツリーにはリストされています。
+* 現在、サンプル内のページ（`App/bookTOC/table.lua`、`components/table/page/statusTable.lua`）では、セルがテキストオブジェクトではなく、あらかじめレンダリングされた**画像**（`App/bookTOC/assets/images/table/<key>.png|@2x|@4x`）として描画されています。正しい文字列と位置で`dynamictext`のセルを作成しても、エディタのプレビューには描画されません。これはi18nサンプルにおいて`i18n-2`として記録されている問題です。値は`status.booleans(book)`から取得されます。店舗の在庫が更新されていないブックには`?`が表示されます。
 
 ---
-## Solar2D components
+## Solar2D コンポーネント
 
-- App/bookTOC
+- アプリ/ブックの目次
 
   ```
   ├── App
@@ -108,33 +96,25 @@ it is the one PSD of the set that does not exist as a file:
   └── App/uiHandler.lua
   ```
 
-  Both `page/bookstore.lua` and the Kwik 5-era spelling `pages/bookstore.lua` work: the
-  class name in the page model picks the folder (`page = { "bookstore" }` →
-  `components/<page>/page/bookstore.lua`, `pages = { "bookstore" }` →
-  `components/<page>/pages/bookstore.lua`). The sample carries the draft's `page/`.
+`page/bookstore.lua`とKwik 5時代の綴りである`pages/bookstore.lua`のどちらも機能します。ページモデル内のクラス名がフォルダを選択します（`page = { "bookstore" }` → `components/<page>/page/bookstore.lua`、`pages = { "bookstore" }` → `components/<page>/pages/bookstore.lua`）。サンプルにはドラフトの`page/`が含まれています。
 
-  `App/bookstore.lua` is where the model lives now; the plugin's own
-  `lua_modules/kwiksher/kwik/components/bookstore/` carries the controller, view, smc and the base
-  model, and `App/bookstore.lua` fills it in. Requiring `components.bookstore.index` writes that
-  file's example config onto the shared model, so load it **first** and set your values after it.
+現在、モデルは `App/bookstore.lua` に格納されています。プラグイン独自の `lua_modules/kwiksher/kwik/components/bookstore/` には、コントローラー、ビュー、smc、およびベースモデルが含まれており、`App/bookstore.lua` がそれらを補完します。`components.bookstore.index` を使用する場合、そのファイルのサンプル設定が共有モデルに書き込まれるため、**最初に**ロードしてから値を設定してください。
 
 ---
-### Where the code lives
+### コードの保管場所
 
-Four paths, two owners. Confusing them is the usual reason a bookstore project "does nothing":
+4つのパス、2人のオーナー。これらが混同されることが、ブックストアのプロジェクトが「何も動作しない」際によくある原因です。
 
-| path | owner | what it is |
+| パス | オーナー | 概要 |
 | --- | --- | --- |
-| `Solar2D/lua_modules/kwiksher/kwik/components/bookstore/` | **plugin** — installed by `kwik new` / `kwik install`, replaced wholesale by `kwik update`, shipped as Lua 5.1 bytecode | the engine: `index.lua` (its example config plus `new()`), `controller/` (`pageCommand`, `command`, `IAP`, `downloadManager`), `model/base.lua` (the defaults: `backgroundImg = "bg.png"`, `bookShelfType`, the alert messages), `smc/` (the state machine) and `view/` (library thumbnails, dialog). It is what `require("components.bookstore.index")` reaches, because the plugin puts its own `components/` tree on `package.path`. |
-| `Solar2D/App/bookstore.lua` | **project** | the data, not the code: `model.books`, `TOC`, `LIBRARY_PAGES`, `DIALOG_PAGES`, `URL`. It requires the plugin's `index` **first** — that file writes its own example config onto the shared model — and then sets the project's values, so it is the last writer. |
-| `Solar2D/App/<TOC book>/components/<page>/page/bookstore.lua` | **project** | the page adapter. `page = { "bookstore" }` in the page model makes the runtime require this file; it forwards `init` / `create` / `didShow` / `destroy` to `components.bookstore.index`. |
-| `Solar2D/components/store/` | **project** — ships with the template, unrelated to the store | **not** the bookstore. It is the *simple unlock* IAP glue: `model.lua` (product catalogue), `IAP.lua` (the `iap_badger` wrapper, with the `salt`/`debug` you edit for a device build) and `view.lua` (alert + blocking spinner). Page locks (the guard at the top of the plugin's `controller/scene.lua`, whose `components/kwik/page_unlock.lua` module is part of the plugin source tree) and the Buy Product / Restore commands reach it as `components.store.IAP`. A bookstore has its own purchase path in the plugin's `controller/IAP.lua`, so this folder sits unused — leave it, it costs nothing and a page-lock project needs it. |
+| `Solar2D/lua_modules/kwiksher/kwik/components/bookstore/` | **plugin** — `kwik new` / `kwik install` によってインストールされ、`kwik update` によって全面的に置き換えられました。Lua 5.1 バイナリ形式で提供されます。 | エンジン：`index.lua`（設定例および`new()`）、`controller/`（`pageCommand`、`command`、`IAP`、`downloadManager`）、`model/base.lua`（デフォルト設定：`backgroundImg = "bg.png"`、`bookShelfType`、およびアラートメッセージ）、`smc/`（ステートマシン）、`view/`（ライブラリのサムネイル、ダイアログ）。プラグインが`package.path`に独自の`components/`ツリーを配置するため、`require("components.bookstore.index")`はこれらにアクセスします。 |
+| `Solar2D/App/bookstore.lua` | プロジェクト | コードではなくデータです：`model.books`, `TOC`, `LIBRARY_PAGES`, `DIALOG_PAGES`, `URL`。これには**まず最初に**プラグインの`index`が必要になります。そのファイルが共有モデルに独自のサンプル設定を書き込み、その後にプロジェクトの値を設定するため、このファイルが最後に書き込みを行います。 |
+| `Solar2D/App/<TOC book>/components/<page>/page/bookstore.lua` | プロジェクト | ページアダプターです。ページモデル内の `page = { "bookstore" }` により、ランタイムはこのファイルを必須とします。また、`init` / `create` / `didShow` / `destroy` を `components.bookstore.index` へ転送します。 |
+| `Solar2D/components/store/` | **project** — テンプレートに同梱されており、ストアには関係ありません | これはブックストアではありません。これは、シンプルなアンロック機能を実現するためのIAPグルーです。`model.lua`（プロダクトカタログ）、`IAP.lua`（`iap_badger`ラッパー。デバイスビルド用に`salt`/`debug`を編集します）、そして`view.lua`（アラートとブロッキングスピナー）で構成されています。ページロック（プラグインの`controller/scene.lua`の最上部にあるガード。その`components/kwik/page_unlock.lua`モジュールはプラグインのソースツリーの一部です）および、Buy Product / Restoreコマンドは、`components.store.IAP`としてここに到達します。ブックストアはプラグインの`controller/IAP.lua`内に独自の購入パスを持っているため、このフォルダは使用されないままとなりますが、そのままにしておいてください。コストはかかりませんし、ページロックを使用するプロジェクトにはこれが必要だからです。 |
 
-There is **no** `Solar2D/components/bookstore/` in this project. The draft had one, in the kwik4
-layout where the project carried its own copy; in Kwik 5 the engine belongs to the plugin and the
-project keeps only the model and the adapter above.
+このプロジェクトには `Solar2D/components/bookstore/` は**含まれていません**。ドラフト版の kwik4 レイアウトでは、プロジェクト自体にコピーが保持されていました。しかし Kwik 5 では、エンジンはプラグインに属しており、プロジェクトは上記のモデルとアダプターのみを保持する仕組みになっています。
 
-bookstore component is defined in the page's components table. This calls bookstore.lua
+bookstore コンポーネントは、ページの components テーブルで定義されています。これにより bookstore.lua が呼び出されます。
 
 - App/bookTOC/library.lua
 
@@ -202,16 +182,13 @@ bookstore component is defined in the page's components table. This calls bookst
   --
   return _M
   ```
-  The adapter calls **components.bookstore.index** (the plugin's engine); the model values it reads come from **App/bookstore.lua**.
+アダプターは **components.bookstore.index**（プラグインのエンジン）を呼び出し、読み取るモデルの値は **App/bookstore.lua** から取得されます。
 ---
-### model
+### モデル
 
-- [x] in `App/bookstore.lua` (it used to be `components/bookstore/model.lua`)
+- [x] in `App/bookstore.lua` （以前は `components/bookstore/model.lua` でした）
 
-The plugin's `lua_modules/kwiksher/kwik/components/bookstore/model/base.lua` is the base the store
-reads; `App/bookstore.lua` fills it in. The whole file is on the [Bookstore](../) page under
-*App/bookstore.lua* — the two lines that matter here are the page names, because they are what turns
-a page into the store:
+このプラグインの `lua_modules/kwiksher/kwik/components/bookstore/model/base.lua` はストアが読み取るベースであり、`App/bookstore.lua` がその内容を補完します。ファイル全体は [Bookstore](../) ページの *App/bookstore.lua* にあります。ここで重要なのは、ページをストアへと変換する役割を持つ、以下の2行のページ名です。
 
 ```lua
 require("components.bookstore.index") -- the plugin's example config, loaded first
@@ -222,12 +199,9 @@ model.LIBRARY_PAGES = { en = "components.library", [""] = "components.library" }
 model.DIALOG_PAGES = { en = "components.dialog", [""] = "components.dialog" }
 ```
 
-`components.library` / `components.dialog` are module paths, not file paths: the store asks the TOC
-app for `components.<page>.index`, which is `App/bookTOC/components/<page>/index.lua` — or, in this
-project, the `<page>.lua` page model at the book root. The `""` key is the single-language lookup,
-because `env.lang` is empty here.
+`components.library` / `components.dialog` はファイルパスではなくモジュールパスです。ストアはTOCアプリに対して `components.<page>.index`（このプロジェクトでは、ブックのルートにある `<page>.lua` ページモデルである `App/bookTOC/components/<page>/index.lua`）を要求します。ここでは `env.lang` が空であるため、`""` キーを使用して単一言語の検索を行います。
 
-  - debug
+  - デバッグ
 
     if true, IAPBadger is in debug mode.
 
@@ -235,34 +209,34 @@ because `env.lang` is empty here.
 
     if book assets are downloadable, please set the server url
 
-  - LIBRARY_PAGES
+  - ライブラリのページ
 
     bookstore shows one of library page with lang value
 
-  - DIALOG_PAGES
+  - ダイアログページ
 
     bookstore shows one of dialog with lang value
 
-  - name
+  - 名前
 
     the name for IAP catalog. You may create another model.lua with a different name
 
-  - books
+  - ブック
 
-    - name
+    - 名前
 
-    - versions
+    - バージョン
 
       you can put language codes for multilingual books.
 
-      > you may invent a new lang code for versions.
+> バージョン用に新しい言語コードを独自に作成しても構いません。
       For example, instead of language code, use blue, red, green of colors as version
 
-    - titles
+    - タイトル
 
-    - descriptions
+    - 説明
 
-    - isFree
+    - 無料版
 
       true or false
 
@@ -276,30 +250,22 @@ because `env.lang` is empty here.
       if **false**, the thumbnail stays the embedded layer image already in the App folder, and
       `image` is only the path recorded for it.
 
-    - image
+    - 画像
 
       thumbnail image path
 
-    - productNames
+    - 製品名
 
       if debug is false, productNames should be replaced with values of Apple store, Google play, Amazon store
 
 ---
-### view
+### 表示
 
-The store's look is the page's own: the library's thumbnails and buttons are the PSD layers, and
-`components/bookstore/view/*` only copies, positions and toggles them.
+ストアのデザインはページそのものです。ライブラリのサムネイルやボタンはPSDのレイヤーとして扱われ、`components/bookstore/view/*`はそれらをコピー、配置、切り替えするだけです。
 
-The library also shows a status **line**, from a page layer rather than from plugin code: the page
-carries `statusTxt` (`dynamictext`), and `App/bookstoreStatus.lua` fills it —
-`statusLine()` → `"bookFree: saved   bookOne: buy"`. A layer renders because the page's own layer
-machinery draws it; a `display.newText()` created from the page adapter did not appear in the editor
-preview, which is why the line lives in the page.
+このライブラリは、プラグインのコードからではなく、ページのレイヤーからステータス**ライン**を表示します。ページが `statusTxt` (`dynamictext`) を保持しており、`App/bookstoreStatus.lua` がそれを埋めます — `statusLine()` → `"bookFree: saved bookOne: buy"` です。レイヤーはページ自身のレイヤー機構によって描画されるため表示されますが、ページアダプターから作成された `display.newText()` はエディタのプレビューに表示されません。そのため、このラインはページ内に存在しています。
 
-`components/bookstore/view/thumbnailUtil.lua` — `refreshButton()` is what a reader sees as "status":
-the saved, purchase and download plates are shown or hidden per book (`savedBtn` alpha 1 when the
-book is on the device, `purchaseBtn` alpha 0 when it is not for sale). The sample does not add a
-status label of its own; it ships `Solar2D/App/bookstoreStatus.lua` for a project that wants one:
+`components/bookstore/view/thumbnailUtil.lua` — `refreshButton()` is what a reader sees as "status": the saved, purchase and download plates are shown or hidden per book (`savedBtn` alpha 1 when the book is on the device, `purchaseBtn` alpha 0 when it is not for sale). The sample does not add a status label of its own; it ships `Solar2D/App/bookstoreStatus.lua` for a project that wants one:
 
 ```lua
 local status = require("App.bookstoreStatus")
@@ -309,19 +275,11 @@ print(#status.pending())                 -- books paid for but not downloaded ye
 status.downloadAll(function() … end)     -- long tap on restoreBtn: fetch them one at a time
 ```
 
-`downloadAll()` walks the books through the store's own transitions (`smc:clickImage(book)` →
-`smc:startDownload(book, version)` → `smc:backThumbnail()`), because a bare
-`downloadManager.startDownload()` leaves the machine in `ThumbnailDisplayed`, where its `onSuccess`
-handler raises `Undefined Transition`.
+`downloadManager.startDownload()` だけではマシンが `ThumbnailDisplayed` の状態になり、`onSuccess` ハンドラーが `Undefined Transition` を発生させてしまうため、`downloadAll()` はストア独自のトランザクション（`smc:clickImage(book)` → `smc:startDownload(book, version)` → `smc:backThumbnail()`）に従ってブックを処理します。
 
-`components/bookstore/view/marker.lua` — the red "update available" dot drawn at a thumbnail's
-corner while `isUpdateAvailable(book)`. It is the only badge the plugin draws; there is no online /
-downloaded icon, and this sample's PSDs contain no marker layer (it is drawn at runtime).
+`isUpdateAvailable(book)`の実行中にサムネイルの隅に表示される赤い「update available」のドット（`components/bookstore/view/marker.lua`）です。これはプラグインが描画する唯一のバッジであり、オンライン/ダウンロード済みを示すアイコンはありません。また、このサンプルに含まれるPSDにはマーカーレイヤーは含まれていません（実行時に描画されます）。
 
-`components/bookstore/view/spinner.lua` — `obj:updateText()`, the progress line inside the purchase
-dialog while an asset zip downloads. The draft's two 2020 captures of the marker and that text were
-removed from this page: they showed a kwik4 app whose layers (a red dot, a `left min:sec` label)
-this sample does not have.
+アセットのzipファイルをダウンロードしている間の購入ダイアログ内のプログレスライン（`components/bookstore/view/spinner.lua` — `obj:updateText()`）について。ドラフトに含まれていた、マーカーとテキストの2枚の2020年のスクリーンショットは、このページから削除されました。それらの画像は、このサンプルには含まれていないレイヤー（赤いドットと `left min:sec` ラベル）を持つ kwik4 アプリを表示していたためです。
 
 - components/bookstore/view/marker.lua
 
@@ -381,10 +339,10 @@ function M.new (host)
     end
 ```
 
-* updateText
-    * startTime: the start time of a book download
-    * size: the size in progress
-    * bookSize:the total size of assets of a book
+* テキストを更新
+    * startTime: ブックのダウンロード開始時刻
+    * サイズ：進行中のサイズ
+    * bookSize:ブックの全アセットの合計サイズ
 
     ```lua
     function obj:updateText()
@@ -400,16 +358,10 @@ function M.new (host)
 
 ---
 
-### controller
+### コントローラー
 
-These functions are available for page&book navigation. You can set it for an event action.
+これらの関数は、ページやブックのナビゲーションに使用できます。イベントアクションとして設定することが可能です。
 
-- components/bookstore/controller/pageCommand.lua
-  - gotoTOC()
-  - showView(page, options)
-  - gotoSceneBook(book, page, version)
-  - gotoSceneNextBook(version)
-  - gotoScenePreviousBook(version)
-  - gotoScene(event, version)
+- components/bookstore/controller/pageCommand.lua - gotoTOC() - showView(page, options) - gotoSceneBook(book, page, version) - gotoSceneNextBook(version) - gotoScenePreviousBook(version) - gotoScene(event, version)
     - event = {target = {selectedPurchase= "bookOne"}}
 

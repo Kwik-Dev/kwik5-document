@@ -1,35 +1,37 @@
 ---
 title: Eagle API
 weight: 101
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 712695505323115a
+translated_at: "2026-12-16"
 ---
 
 > Eagle API
 
 {{<img src="./img/2024-10-30-13-19-02.png" width="1080" class="popup-image">}}
 
-To export a file from the Eagle library to your folder using the Eagle API, you can follow these steps:
+Eagle APIを使用して、Eagleライブラリからフォルダへファイルをエクスポートするには、以下の手順に従ってください。
 
-1. First, you need to retrieve the file you want to export from the Eagle library.
-2. Then, use the API to get the file's path and other necessary information.
-3. Finally, use Node.js file system operations to copy the file to your desired folder.
+1. まず、Eagleライブラリからエクスポートしたいファイルを取得する必要があります。
+2. 次に、APIを使用してファイルのパスやその他の必要な情報を取得します。
+3. 最後に、Node.jsのファイルシステム操作を使用して、ファイルを任意のフォルダにコピーします。
 
-Here's a more detailed explanation of how to accomplish this:
+具体的な手順の詳細は以下の通りです：
 
-## Retrieving the File
+## ファイルを読み込み中
 
-Use the `eagle.item.getSelected()` method to get the currently selected item in the Eagle library[1]. This method returns an array of selected items.
+`eagle.item.getSelected()` メソッドを使用して、Eagleライブラリ内で現在選択されているアイテムを取得します[1]。このメソッドは、選択されたアイテムの配列を返します。
 
-## Getting File Information
+## ファイル情報の取得
 
-Once you have the selected item, you can access its properties, including the file path. The `src` property of the item object contains the file path[1].
+アイテムを選択すると、ファイルパスを含むプロパティにアクセスできます。アイテムオブジェクトの `src` プロパティにファイルパスが格納されています[1]。
 
-## Exporting the File
+## ファイルの書き出し
 
-To export the file, you'll need to use Node.js `fs` (file system) module to copy the file from its original location to your desired folder.
+ファイルをエクスポートするには、Node.jsの `fs` (file system) モジュールを使用して、元の場所から目的のフォルダへファイルをコピーする必要があります。
 
-Here's a code snippet that demonstrates this process:
+このプロセスを示すコードスニペットは以下の通りです：
 
 ```javascript
 const fs = require('fs');
@@ -59,16 +61,15 @@ eagle.item.getSelected().then(items => {
 });
 ```
 
-In this code:
+このコードでは：
 
-1. We use `eagle.item.getSelected()` to get the selected item.
-2. We extract the source path (`item.src`) and the file name.
-3. We construct the destination path where we want to export the file.
-4. We use `fs.copyFile()` to copy the file from the source to the destination.
+1. 選択されたアイテムを取得するには `eagle.item.getSelected()` を使用します。
+2. ソースパス (`item.src`) とファイル名を抽出します。
+3. ファイルの書き出し先となるパスを構築します。
+4. `fs.copyFile()`を使用して、ファイルをソースからデスティネーションへコピーします。
 
-Remember to replace '/path/to/your/folder/' with the actual path where you want to export the file.
+'/path/to/your/folder/' を、ファイルをエクスポートしたい実際のパスに置き換えてください。
 
-This approach allows you to export a file from the Eagle library to any folder on your system using the Eagle Plugin API and Node.js file system operations[1].
+この手法では、Eagle Plugin APIとNode.jsのファイルシステム操作を使用することで、Eagleライブラリからシステム上の任意のフォルダへファイルをエクスポートできます[1]。
 
-Citations:
-[1] https://developer.eagle.cool/plugin-api
+引用: [1] https://developer.eagle.cool/plugin-api

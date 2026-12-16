@@ -1,9 +1,11 @@
 ---
-title: "Android Solar2D Simulator Build"
+title: "Android Solar2D Simulator ビルド"
 chapter: true
 weight: 3
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: fa830fe6f8655b5b
+translated_at: "2026-12-16"
 ---
 
 Android
@@ -14,13 +16,13 @@ keytool -genkey -v -keyalg RSA -keystore ‾yyyyy/xxxx.keystore -alias [app name
 
 adb devices
 
-> if unauthorized, enable usb debug and then try it again
+> 権限がない場合は、USBデバッグを有効にしてから再度お試しください。
 
 adb install -r .apk
 
-adb logcat | grep "Corona  :"
+adb logcat | grep "Corona :"
 
-- mac
+- macOS
 
   ```
   open "corona://open?url=file:///$(pwd)/&skin=kwikEditorLandscape&no-console=YES&no-welcome=YES"
@@ -28,7 +30,7 @@ adb logcat | grep "Corona  :"
   open "corona://open?url=file:///$(pwd)/&skin=iPhoneX&no-console=YES&no-welcome=YES"
   ```
 
-- power shell
+- PowerShell
 
   ```
   Start-Process "file:///$((Get-Item -Path .\).FullName)"
@@ -36,16 +38,12 @@ adb logcat | grep "Corona  :"
 
 
 
-  "C:\Program Files\Corona Labs\Corona\Corona Simulator.exe" /skin="iPhone X" /no-console "C:\path\to\your\project\main.lua"
+"C:\Program Files\Corona Labs\Corona\Corona Simulator.exe" /skin="iPhone X" /no-console "C:\path\to\your\project\main.lua"
 
-  The exporter's `startSolar2D.bat` is gone; `kwik run` is what replaced it, and it does the
-  three things that batch file did by hand — kill a running Simulator (`--singleton`), pick the
-  skin (`--skin`), and keep the console output (`-no-console YES`, into the log):
+エクスポート機能の `startSolar2D.bat` は廃止され、新たに `kwik run` が導入されました。これにより、バッチファイルで手動で行っていた以下の3つの操作が自動化されます — 実行中の Simulator を終了する (`--singleton`)、スキンを選択する (`--skin`)、そしてコンソールの出力をログに保持する (`-no-console YES`) ことです。
 
   ```bat
   kwik run --editor --singleton --skin iPhoneX
   ```
 
-  `--singleton` is the `taskkill` loop, `--skin` is the templated skin, and the output goes to
-  `<project>/.kwik/logs/simulator.log` instead of a console window. `--singleton` belongs to the
-  editor workflow (`--editor`, or `--scale`, which implies it), so it is not a bare-run flag.
+`--singleton`は`taskkill`ループ、`--skin`はテンプレート化されたスキンを指し、出力はコンソールウィンドウではなく`<project>/.kwik/logs/simulator.log`に送られます。`--singleton`はエディターのワークフロー（`--editor`、またはそれを意味する`--scale`）に属しているため、単独で実行するフラグではありません。

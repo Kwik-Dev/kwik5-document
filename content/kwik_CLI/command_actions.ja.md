@@ -1,37 +1,26 @@
 ---
-title: "Command actions"
+title: "コマンドアクション"
 chapter: true
 weight: 9
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: f5a3a0cc6bb9a4e7
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik command list|add|set|remove`
-> (`lua/commands/command.lua`, `lua/lib/action.lua`), with `test/specs/interaction/`
-> reproducing the reference `interaction` book.
+> **ステータス：実装済み。** `kwik command list|add|set|remove` (`lua/commands/command.lua`, `lua/lib/action.lua`) は、リファレンスとなる `interaction` ブックを `test/specs/interaction/` で再現しています。
 
-A **command** is a named, ordered list of actions attached to a page. It is the
-runtime's *ActionCommand*: each action is `{ command = "<class>.<verb>", params = { … } }`,
-drawn from the catalog the plugin ships.
+**コマンド**とは、ページに紐付けられた、名前付きの順序付けられたアクションのリストです。これはランタイムにおける*ActionCommand*として機能します。各アクションは、プラグインに同梱されているカタログから引き出された`{ command = "<class>.<verb>", params = { … } }`です。
 
 ```json
 {"name":"eventPlay","actions":[{"command":"animation.play","params":{"target":"rect_0_linear4center"}}]}
 ```
 
-The vocabulary is `commandClass.verb` — `animation.play`, `audio.play`,
-`layer.showHide`, `page.gotoPage`, `timer.create`, … Each verb's parameters are
-the fields **`M.commands` in the plugin's `resources/template/commands/model.lua`**
-lists for it (`animation.play` takes `_target`; `audio.play` takes `channel`,
-`delay`, `loops`, …). A `_target` becomes `params.target`.
+語彙は `commandClass.verb` — `animation.play`, `audio.play`, `layer.showHide`, `page.gotoPage`, `timer.create`, … です。各動詞のパラメータは、その動詞に対応するプラグインの `resources/template/commands/model.lua` 内の **`M.commands`** フィールドです（`animation.play` は `_target` を受け取り、`audio.play` は `channel`, `delay`, `loops`, … を受け取ります）。`_target` は `params.target` になります。
 
-**That catalog is the source of truth** — not the editor's
-`editor/action/_model.lua` (a different catalog, for its action-table UI), nor the
-rendering template `actionX.lua` (a Mustache renderer with no defaults).
-Validation follows it, so `--actions` accepts exactly what the renderer can
-render. See [Syntax help]({{% relref "/kwik_CLI/help" %}}) for how the CLI reads
-and prints it.
+**そのカタログが唯一の正解（source of truth）です** — エディターの `editor/action/_model.lua`（アクションテーブルUI用の別のカタログ）でも、レンダリングテンプレートの `actionX.lua`（デフォルト値を持たないMustacheレンダラー）でもありません。バリデーションはこのカタログに従うため、`--actions` はレンダラーが実際に描画可能なデータのみを受け入れます。CLIによる読み込みと出力の方法については、[Syntax help]({{% relref "/kwik_CLI/help" %}}) を参照してください。
 
-## Commands
+## コマンド
 
 ```text
 kwik command [list] [<book>]          list a page's commands
@@ -41,29 +30,19 @@ kwik command remove <name> [flags]    remove it again
 kwik command diff <name> [flags]      diff its module and model against another project
 ```
 
-All four take `--book`, `--pages`, `--dry-run` and `--json` like the other nouns.
+他の名詞と同様に、これら4つすべてが `--book`、`--pages`、`--dry-run`、`--json` を受け取ります。
 
-`list` reports, per command, whether the module and the model exist.
+`list` は、コマンドごとにモジュールとモデルが存在するかどうかを報告します。
 
-## Adding a command
+## コマンドの追加
 
-`add` writes the module and the model, and names the command in the page's scene
-`commands = { … }` list — all-or-nothing across the selected pages. It refuses
-(exit 3) unless `--force` when the command is already there. The list is a **set**:
-the reference `shake` page names `shakeAction` twice, and the CLI adds it once.
+`add` はモジュールとモデルを書き込み、ページのシーン内にある `commands = { … }` リストにコマンド名を登録します。これは選択されたすべてのページに対して「全か無か（all-or-nothing）」の形式で実行されます。コマンドが既に存在する場合、`--force` でない限り、処理は拒否（exit 3）されます。このリストは**セット（集合）**です。参照先の `shake` ページで `shakeAction` が2回記述されていても、CLI は1回のみ追加します。
 
-Exactly one source is needed:
+ソースは必ず1つだけ必要です：
 
-- **`--from <file.lua>`** — the **opt-in import** (the same shape
-  [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) uses for `--layer`): copy
-  the module verbatim and lift its `ActionCommand.model` into the model file.
-  Nothing is validated; the file brings its own code.
-- **`--actions <json>`** / **`--actions-file <path>`** — render the module from the
-  plugin's own `actionX.lua` template, with every action validated as
-  `<class>.<verb>`. An unknown class or verb is exit 3, listing what the plugin
-  provides. The JSON is either the bare list or the editor's `{ name, actions }`
-  object.
-- **`--empty`** — a command with no actions, for a hand-written `:execute`.
+- **`--from <file.lua>`** — **オプトイン・インポート**（[レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}})で`--layer`に使用されるものと同じ形式）: モジュールをそのままコピーし、その`ActionCommand.model`をモデルファイルに取り込みます。バリデーションは行われません。ファイル自体が独自のコードを持ち込みます。
+- **`--actions <json>`** / **`--actions-file <path>`** — プラグイン独自の`actionX.lua`テンプレートからモジュールをレンダリングします。すべての操作は`<class>.<verb>`として検証されます。不明なクラスまたは動詞が指定された場合は、プラグインが提供する機能の一覧を表示して exit 3 で終了します。JSONは、そのままのリスト、またはエディタの`{ name, actions }`オブジェクトのいずれかです。
+- **`--empty`** — アクションのないコマンド。手書きの`:execute`用です。
 
 ```bash
 $K command add shakeAction --book interaction --pages shake \
@@ -75,15 +54,11 @@ $K command add eventPlay --book interaction --pages shake \
 $K command add stubs --book interaction --pages shake --empty
 ```
 
-## Editing a command
+## コマンドの編集
 
-`set` **edits** a command: it re-renders `commands/<page>/<name>.lua` from the new
-action list and rewrites the paired model JSON, leaving the scene entry (already
-present) untouched — the editor's own edit path. An imported command's
-hand-written `:execute` is replaced.
+`set` はコマンドを**編集**します。新しいアクションリストから `commands/<page>/<name>.lua` を再レンダリングして、ペアとなるモデルの JSON を書き換えます。その際、既存のシーンエントリ（エディタ独自の編集パス）には変更を加えません。インポートされたコマンドの手書きの `:execute` は、この操作によって置き換えられます。
 
-It takes the same `--actions` / `--actions-file` / `--from` / `--empty` sources as
-`add`, and refuses (exit 3) when the name is not in the scene or has no module.
+`add` と同様に `--actions` / `--actions-file` / `--from` / `--empty` のソースを使用します。名前がシーン内に存在しない場合、またはモジュールがない場合は、エラー（exit 3）として終了します。
 
 ```bash
 $K command set shakeAction --book interaction --pages shake \
@@ -92,68 +67,49 @@ $K command set shakeAction --book interaction --pages shake \
 $K command set shakeAction --book interaction --pages shake --actions-file props.json
 ```
 
-## Diffing a command
+## コマンドの差分比較
 
-`kwik command diff <name> --against <project>` prints a unified line diff for the
-command's **module** (`commands/<page>/<name>.lua`) and its **model**
-(`models/<page>/commands/<name>.json`) between two projects, mirroring
-[`layer diff`]({{% relref "/kwik_CLI/layer_add" %}}).
+`kwik command diff <name> --against <project>`は、2つのプロジェクト間におけるコマンドの**module** (`commands/<page>/<name>.lua`) と**model** (`models/<page>/commands/<name>.json`) の統合された行単位の差分を表示します。これは [`layer diff`]({{% relref "/kwik_CLI/layer_add" %}}) の動作を反映したものです。
 
-Statuses are `identical` / `different` / `only here` / `only against` / `missing`;
-the exit code is **0 either way**, and a summary line says how many files differ.
-It reads both projects' files directly, so a command only one side has is still
-reported. `--pages` defaults to every page in the book, and `--against` is
-required (exit 1 without it).
+ステータスは `identical` / `different` / `only here` / `only against` / `missing` のいずれかです。終了コードは**どちらの場合でも 0** となり、サマリー行にファイルの差異の数が表示されます。両方のプロジェクトのファイルを直接読み取るため、片方のプロジェクトにしか存在しないコマンドについても報告されます。`--pages` はデフォルトでブック内のすべてのページが対象となります。また、`--against` が必須です（指定がない場合は exit 1 で終了します）。
 
 ```bash
 $K command diff actWitch --against ~/kwik5-sample-books --json
 ```
 
-## Removing a command
+## コマンドの削除
 
-`remove` deletes the module, the model JSON and the scene entry — all-or-nothing,
-like the other removals.
+`remove`を実行すると、モジュール、モデルのJSON、およびシーンのエントリがすべて削除されます。他の削除操作と同様に、すべてが一度に削除される「オール・オア・ナッシング」の仕組みです。
 
-## What the files look like
+## ファイルの見え方
 
-The editor's action system writes two files per command, and inserts the name
-into the page's scene:
+エディターのアクションシステムは、コマンドごとに2つのファイルを書き込み、その名前をページのシーンに挿入します。
 
 ```text
 App/<book>/commands/<page>/<name>.lua          the module
 App/<book>/models/<page>/commands/<name>.json  the same model, for the editor
 ```
 
-The rendered module is an `ActionCommand` whose `:execute(params)` inlines one
-`AC.<Class>:<verb>(…)` call per action, and whose declarative half is:
+レンダリングされたモジュールは `ActionCommand` であり、その `:execute(params)` はアクションごとに 1 つの `AC.<Class>:<verb>(…)` コールをインライン化します。また、宣言的な部分は以下の通りです：
 
 ```lua
 ActionCommand.model = [[ {"name":"<name>","actions":[…]} ]]
 ```
 
-At runtime the application context reads the scene's `commands = { … }` and maps
-each name to its module, so **the name in the scene, the module path and the
-module's own `name` must agree**.
+実行時、アプリケーションコンテキストはシーンの `commands = { … }` を読み取り、各名前をそのモジュールにマッピングします。そのため、**シーン内の名前、モジュールのパス、およびモジュール自身の `name` が一致している必要があります**。
 
-## Creation time: `--command`
+## 作成日時: `--command`
 
-`--command <name>[,<name>…]` — repeatable, on both `kwik book new` and
-`kwik page add` — records the **names only** in the scene's `commands = { … }`.
-Duplicates are dropped and order preserved. The page skeleton creates
-`commands/<page>/` and `models/<page>/` for you.
+`--command <name>[,<name>…]` — `kwik book new`と`kwik page add`の両方で繰り返し使用可能 — シーンの`commands = { … }`に**名前のみ**を記録します。重複は削除され、順序は保持されます。ページスケルトンによって、`commands/<page>/`と`models/<page>/`が自動的に作成されます。
 
-> A page with a command name but no module is accepted by `--command` and fails at
-> run time, when Solar2D `require`s `commands/<page>/<name>.lua` as the page is
-> shown. Use `kwik command list` to see which names have code behind them.
+> コマンド名は指定されているものの、モジュールが存在しないページは `--command` によって受け入れられ、Solar2D がページを表示する際に `require` を `commands/<page>/<name>.lua` する過程で実行時にエラーとなります。どの名前にコードが記述されているかを確認するには `kwik command list` を使用してください。
 
-## The boundary
+## 境界線
 
-This is the same boundary as layers: the CLI owns the *names* (cheap, textual,
-part of the scene) and can generate or import the *code*, but **it never invents
-an action list or a verb the plugin does not provide.**
+これはレイヤーと同じ境界線です。kwik-CLIは*名前*（軽量なテキストデータであり、シーンの一部）を管理し、*コード*を生成またはインポートすることはできますが、**プラグインが提供していないアクションリストや動詞を勝手に作り出すことは決してありません。**
 
-## Next
+## 次へ
 
-- [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) — the same generate-or-import shape
-- [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — `--command` at creation time
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}}) — 生成またはインポートしたシェイプをそのまま使用
+- [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — 作成時の `--command`
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

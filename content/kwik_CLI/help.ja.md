@@ -1,17 +1,16 @@
 ---
-title: "Syntax help"
+title: "構文ヘルプ"
 chapter: true
 weight: 16
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 2f5d713aeec28695
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik help [topic]` (SPEC.md §24).
+> **ステータス：実装済み** `kwik help [topic]` (SPEC.md §24)
 
-The purpose is that an AI coding agent, or a user, can learn the **exact** syntax
-of a class's Lua table or of a command action — without reading the plugin's
-source. The plugin already ships both, so the CLI surfaces them rather than
-inventing a second copy.
+その目的は、AIコーディングエージェントやユーザーが、プラグインのソースコードを読み込むことなく、Luaテーブルやコマンドアクションの**正確な**構文を学習できるようにすることです。プラグインには両方が既に含まれているため、CLIは新しいコピーを作成するのではなく、既存の情報を公開します。
 
 ```text
 kwik help                                  the static usage page
@@ -21,7 +20,7 @@ kwik help classes [--json]                 every class the plugin ships, with it
 kwik help class <name> [--json]            one class: the Lua table it generates
 ```
 
-Aliases: `help actions` → `commands`, `help action` → `command`.
+エイリアス: `help actions` → `commands`, `help action` → `command`.
 
 ```bash
 $K help                        # the usage page (works today)
@@ -31,59 +30,40 @@ $K help classes                # every class the plugin ships, with its group
 $K help class linear           # the Lua table a `layer add --class linear` writes
 ```
 
-## Where the syntax comes from
+## 構文の由来
 
-All under the project's `Solar2D/lua_modules/kwiksher/resources/template/`:
+すべてプロジェクトの `Solar2D/lua_modules/kwiksher/resources/template/` の下にあります：
 
-| Syntax | File | Shape |
+| 構文 | ファイル | シェイプ |
 |---|---|---|
-| **Action catalog** | `commands/model.lua` → `M.commands` | `{ class = { verb = { param = default } } }` |
-| Rendering template | `commands/pageX/actionX.lua` | the Mustache body per `{{#class}}{{#verb}}` — the renderer, **not** the syntax source |
-| **Class defaults** | `components/pageX/<group>/defaults/<class>.lua` | a Lua table literal (`name`, `properties`, `actions`, `from`/`to`, …) |
-| Effect params | `components/pageX/<group>/defaults/filters.json` | the parameter table the filter/composite/generator templates flatten |
+| **アクションカタログ** | `commands/model.lua` → `M.commands` | `{ class = { verb = { param = default } } }` |
+| レンダリングテンプレート | `commands/pageX/actionX.lua` | `{{#class}}{{#verb}}` に基づく Mustache ボディ — 文法ソースではなく、レンダラーです |
+| **クラスのデフォルト設定** | `components/pageX/<group>/defaults/<class>.lua` | Luaのテーブルリテラル (`name`, `properties`, `actions`, `from`/`to`, …) |
+| エフェクトパラメータ | `components/pageX/<group>/defaults/filters.json` | パラメータテーブル：フィルター/コンポジット/ジェネレーターのテンプレートをフラット化します |
 
-**`M.commands` in `commands/model.lua` is the CLI's action catalog.** It is the
-table the editor's own action-command builder reads, and its verbs and parameter
-names match the `{{#…}}` sections of `actionX.lua` and the runtime's `AC.*`
-helpers — it is the catalog that actually gets rendered.
+**`commands/model.lua`における`M.commands`は、CLIのアクションカタログです。** これはエディタ独自のアクションコマンドビルダーが読み取るテーブルであり、その動詞とパラメータ名は、`actionX.lua`の`{{#…}}`セクションおよびランタイムの`AC.*`ヘルパーと一致しています。つまり、実際にレンダリングされるカタログとなります。
 
-**Parsing `actionX.lua` for syntax is rejected.** It is a Mustache *renderer*: its
-substitutions are positional and unquoted, several sections are commented out, and
-it carries no defaults. The catalog is data, and it already carries the default
-value of every parameter, which is what help must print.
+**構文解析のための `actionX.lua` は拒否されました。** これは Mustache *レンダラー*です。置換は位置指定かつクォートなしで行われ、いくつかのセクションはコメントアウトされており、デフォルト値も保持していません。カタログはデータであり、すべてのパラメータのデフォルト値が既に含まれています。ヘルプが出力すべき内容は、まさにそれです。
 
-> The plugin's `kwik/editor/action/_model.lua` is a **different** catalog — the
-> editor's action-*table* UI, not this one. The two disagree with each other and
-> with the runtime; `commands/model.lua` is the one this CLI follows.
+> このプラグインの `kwik/editor/action/_model.lua` は**異なる**カタログです。これは、このカタログではなくエディターのアクション-*table* UI を指しています。両者の間には、実行時のデータとの不一致が生じています。この CLI が従うのは `commands/model.lua` です。
 
-## Rules
+## ルール
 
-- **Bare `kwik help` stays project-free** (the static page, as today). Every
-  syntax topic resolves a project like the other nouns (`--project <path>`, else
-  the current directory); without a readable plugin tree it is exit 3 with the
-  `kwik update` hint.
-- **One reader for the catalog.** `commands` / `command` load `commands/model.lua`
-  through the same code `command add --actions` validates with — so help cannot
-  describe a verb validation would reject.
-- **`class` shows what `layer add --class` writes.** It reuses the same discovery
-  and defaults loader, and prints the same table (with the effect group's
-  `filters.json` flattened).
-- **Text by default, `--json` for agents.** Text is a readable table plus a
-  copy-pasteable example; `--json` is the machine form:
+- **Bare `kwik help` stays project-free** (現在の静的なページと同様)。すべての構文トピックは、他の名詞（`--project <path>`や現在のディレクトリなど）と同様にプロジェクトを解決します。読み取り可能なプラグインツリーがない場合、`kwik update`のヒントと共に終了コード3で終了します。
+- **カタログ用のリーダー。** `commands` / `command` load `commands/model.lua` through the same code `command add --actions` validates with — so help cannot describe a verb validation would reject.
+- **`class`は`layer add --class`の書き込み内容を表示します。** 同一のディスカバリーおよびデフォルトローダーを再利用し、同じテーブル（エフェクトグループの`filters.json`をフラット化したもの）を出力します。
+- デフォルトではテキスト形式、エージェント向けには `--json` が使用されます。テキスト形式は読みやすい表とコピー＆ペースト可能な例を提供し、`--json` はマシン形式です。
 
   ```json
   {"classes":[{"name":"animation","verbs":[{"name":"play","params":{"_target":""}}]}]}
   {"classes":[{"name":"linear","group":"animation","defaults":{ "…": "…" }}]}
   ```
 
-- **No network, no writes.** Help only reads the installed plugin; it never touches
-  `App/`, never needs the Simulator, and exits 0.
-- `commands` / `classes` list the whole catalog (what the plugin provides), not
-  just the classes a given page uses — the question being answered is "what can I
-  write", not "what exists here".
+- **ネットワーク接続も書き込みも不要です。** Helpはインストールされたプラグインを読み取るだけで、`App/`に触れることはなく、Simulatorを使用する必要もありません。処理終了時のステータスは0です。
+- `commands` / `classes` は、特定のページで使用されているクラスだけでなく、カタログ全体（プラグインが提供するものすべて）をリストアップします。これは「ここには何があるか」ではなく、「何を書くことができるか」という問いに答えるためのものです。
 
-## Next
+## 次へ
 
-- [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) — the classes `help class` explains
-- [Command actions]({{% relref "/kwik_CLI/command_actions" %}}) — the actions `help command` explains
-- [Commands]({{% relref "/kwik_CLI/commands" %}}) — the full command surface
+- [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}}) — `help class` クラスによる解説
+- [コマンドアクション]({{% relref "/kwik_CLI/command_actions" %}}) — `help command` が説明するアクション
+- [コマンド]({{% relref "/kwik_CLI/commands" %}}) — すべてのコマンド機能

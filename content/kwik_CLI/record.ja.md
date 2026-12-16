@@ -1,22 +1,18 @@
 ---
-title: "Recording"
+title: "録画"
 chapter: true
 weight: 14
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 0c0fa91320dda384
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented and verified.** `kwik record` (SPEC.md §25), with the
-> capture routes served by the plugin's `kwik/server/` and the end-to-end
-> integration at `kwik test test/e2e --record`.
+> **ステータス：実装および検証済み。** `kwik record` (SPEC.md §25) に基づき、プラグインの `kwik/server/` によってキャプチャルートが提供され、`kwik test test/e2e --record` でエンドツーエンドの統合が完了しています。
 
-`kwik record` records the running Simulator to a video: it starts a frame-capture
-loop inside the Simulator, waits, stops it, and assembles the frames with `ffmpeg`
-into an `.mp4`.
+`kwik record` は、実行中の Simulator を動画として記録します。Simulator 内でフレームキャプチャのループを開始して待機し、停止した後、`ffmpeg` を使用してフレームを `.mp4` に組み立てます。
 
-It works **without OS Screen Recording permission** and without window chrome, and
-is usable both by hand and from the end-to-end spec — so an animation or
-interaction can be reviewed, and analyzed by an AI, after the fact.
+OSの画面収録の許可を必要とせず、ウィンドウの枠組み（ウィンドウ・クローム）も表示されません。手動での操作はもちろん、エンドツーエンドの仕様に基づいた検証も可能です。そのため、アニメーションやインタラクションを後からレビューしたり、AIで分析したりすることができます。
 
 ```text
 kwik record [path] [--out <file>] [--url <base>] [--book <b> --page <p>]
@@ -24,7 +20,7 @@ kwik record [path] [--out <file>] [--url <base>] [--book <b> --page <p>]
                    [--keep-frames] [--timeout <s>] [--force] [--stop] [--json]
 ```
 
-Alias: `rec` → `record`.
+エイリアス: `rec` → `record`
 
 ```bash
 $K record test/sample-books --book animation --page blink --fps 15 --seconds 3 --out /tmp/blink.mp4
@@ -32,17 +28,13 @@ $K record --stop                         # stop and report a hand-run recording 
 $K record --book animation --page blink --frames 60 --keep-frames --json
 ```
 
-## Why the capture is inside the Simulator
+## なぜキャプチャがSimulatorの内部で行われるのか
 
-The OS route (`screencapture`) needs Screen Recording permission and a window id,
-and captures the whole desktop. Polling `/api/screenshot` from the CLI would cost
-one HTTP round trip per frame.
+OSルート（`screencapture`）を使用するには、画面収録の許可とウィンドウIDが必要であり、デスクトップ全体をキャプチャします。CLIから`/api/screenshot`をポーリングすると、フレームごとに1回のHTTPラウンドトリップが発生します。
 
-Instead the Simulator captures its **own** frames on a timer — the same
-`display.captureScreen` + `display.save` pair `screenshot` uses — the CLI asks when
-to stop, and reads the frames off disk. No new Solar2D API.
+シミュレーターがタイマーに従って**独自の**フレームをキャプチャします（これは `screenshot` が使用するものと同じ `display.captureScreen` + `display.save` のペアです）。その後、CLI が停止のタイミングを確認し、ディスクからフレームを読み取ります。新しい Solar2D API は必要ありません。
 
-## Plugin routes
+## プラグインのルート
 
 ```
 GET    /api/recording/start?fps=<n>&maxFrames=<n>[&force=1]  -> {id, dir, pattern, fps, frame}
@@ -51,76 +43,56 @@ GET    /api/recording/status                                  -> {recording=true
 DELETE /api/recording                                         -> {removed=true}
 ```
 
-- `start` refuses with `{error="already recording", …}` while one is running, unless
-  `force=1` (cancel and restart). `maxFrames` is mandatory and capped (1800).
-- `stop` cancels the timer and reports the frame count, the **absolute** directory,
-  and the filename pattern. A Simulator restart loses an in-flight recording —
-  that reports `frames=0`, not an error.
-- `status` lets `kwik record --stop` find and stop a hand-run recording.
-- `DELETE` removes the frame files.
+- `start` refuses with `{error="already recording", …}` while one is running, unless `force=1` (cancel and restart). `maxFrames` is mandatory and capped (1800).
+- `stop`はタイマーを停止し、フレーム数、**絶対**パスのディレクトリ、およびファイル名パターンを報告します。シミュレーターを再起動すると実行中のレコーディングが失われますが、その場合はエラーではなく`frames=0`が報告されます。
+- `status`を使用して、`kwik record --stop`で手動録画を検索して停止します。
+- `DELETE` はフレームファイルを削除します。
 
-The frames land in `system.TemporaryDirectory` under a flat name
-(`<id>-frame-%05d.png`), so no `mkdir` is needed and the CLI reads them directly
-with `kwik.fs`.
+フレームは `system.TemporaryDirectory` 内のフラットな名前（`<id>-frame-%05d.png`）の下に保存されるため、`mkdir` は不要です。また、CLI は `kwik.fs` を使用してそれらを直接読み取ります。
 
-## Flow
+## フロー
 
-1. Require a project; default `--out` is
-   `<project>/.kwik/logs/recording.mp4` (the fixed-dir convention of
-   `simulator.log` and `screenshot.png`).
-2. With `--book` / `--page`: select and render the page first (a cold Simulator
-   shows the previous page).
+1. プロジェクトが必要です。デフォルトでは `--out` は `<project>/.kwik/logs/recording.mp4` になります（`simulator.log` および `screenshot.png` の固定ディレクトリの慣習に従います）。
+2. `--book` / `--page` の場合：まずページを選択してレンダリングしてください（シミュレーターが起動した直後の状態では、前のページが表示されます）。
 3. `GET …/api/recording/start`.
-4. Wait `--seconds` (**default 5**) or until `--frames` are reported, bounded by
-   `--timeout` (default duration + 10 s).
+4. `--seconds`（デフォルトは5）秒待機するか、あるいは`--frames`が報告されるまで待機します。ただし、最大待機時間は`--timeout`（デフォルトは期間 + 10秒）までとなります。
 5. `GET …/api/recording/stop`.
-6. Assemble with `ffmpeg`.
-7. Unless `--keep-frames`: `DELETE …/api/recording`.
+6. `ffmpeg`でアセンブルします。
+7. `--keep-frames`: `DELETE …/api/recording` が成立しない限り。
 
-`--json` prints `{path, frames, fps, requestedFps, seconds, bytes, frames_dir}`.
+`--json` は `{path, frames, fps, requestedFps, seconds, bytes, frames_dir}` を出力します。
 
-## `ffmpeg` assembly
+## `ffmpeg` アセンブリ
 
 ```
 ffmpeg -y -framerate <fps> -i <dir>/<pattern> -c:v libx264 -pix_fmt yuv420p \
        -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" <out>
 ```
 
-- `libx264` + `yuv420p` needs **even** width and height; the stage is 480 × 295, so
-  the `scale` filter is required.
-- `-framerate <fps>` is the *input* rate, kept equal to the recording fps so
-  playback is real-time even if the Simulator dropped frames. `--json` reports both
-  `requestedFps` and the effective `frames/seconds` — **dropped frames are not a
-  failure**.
-- `.mp4` by default; an `--out` ending `.mov` keeps H.264 in mov.
-- A non-zero `ffmpeg` exit is exit 3 with the last stderr lines.
+- `libx264` + `yuv420p` の幅と高さは**偶数**である必要があります。ステージのサイズは 480 × 295 なので、`scale` フィルターが必要です。
+- `-framerate <fps>`は*入力*レートです。シミュレーターでフレームドロップが発生した場合でも、再生がリアルタイムで行われるよう、録画時のfpsと同じ値に設定されています。`--json`は`requestedFps`と実効`frames/seconds`の両方を報告しますが、**フレームドロップはエラーではありません**。
+- デフォルトでは`.mp4`ですが、`--out`で終わる`.mov`を使用すると、mov形式のままH.264を維持できます。
+- `ffmpeg` が 0 以外の値で終了した場合、終了コードは 3 となり、最後に stderr に出力された行が表示されます。
 
-## Exit codes
+## 終了コード
 
-**1** usage, **3** the server or `ffmpeg` failed, **4** the server is unreachable.
-A missing `ffmpeg` is exit 3 with the frames **kept**, and the directory named.
+**1** は使用中、**3** はサーバーまたは `ffmpeg` のエラー、**4** はサーバーに接続できない状態を示します。`ffmpeg` が見つからない場合は、フレームを**保持**した状態で終了コード 3 となり、ディレクトリ名が表示されます。
 
-## Guardrails
+## ガードレール
 
-- **Frames are capped** — by `maxFrames`, by `stop`, and by the route's absolute
-  cap. A Simulator restart means "no frames", not an error.
-- **`captureScreen` is synchronous and allocates a texture per call.** 15 fps is a
-  safe default; 60 will drop frames.
-- **One recording at a time.**
-- **No audio** — out of scope.
+- **フレーム数の上限** — `maxFrames`、`stop`、およびルートの絶対的な上限によって制限されます。シミュレーターの再起動は「フレームなし」を意味しており、エラーではありません。
+- **`captureScreen`は同期処理で行われ、呼び出しごとにテクスチャを割り当てます。** 15 fpsが安全なデフォルト値です。60 fpsに設定するとフレームドロップが発生する可能性があります。
+- 一度に1つの録音のみ可能です。
+- **音声なし** — 対象外です。
 
-## In the test suite
+## テストスイート内で
 
-`kwik test test/e2e --record` records every e2e page: `--record` (with
-`--record-fps`, default 15, and `--record-hold`, default 2 s) makes the e2e support
-layer record each page around its `kwik run`, then stop, assemble, and write
-`<project>/.kwik/logs/record/<page>.mp4`.
+`kwik test test/e2e --record`はすべてのe2eページを記録します。`--record`（`--record-fps`：デフォルト15、および`--record-hold`：デフォルト2sを使用）により、e2eサポートレイヤーは各ページをその`kwik run`の周囲で記録し、停止、組み立て、そして`<project>/.kwik/logs/record/<page>.mp4`の書き込みを行います。
 
-A failed recording is a **warning**, not a page failure, and the normal e2e result
-is unchanged.
+録画の失敗は**警告**であり、ページの失敗ではありません。通常のe2eの結果には影響しません。
 
-## Next
+## 次へ
 
-- [Screenshots]({{% relref "/kwik_CLI/screenshot" %}}) — the single-frame version of this
-- [Running a project]({{% relref "/kwik_CLI/run" %}}) — launching and observing the Simulator
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [スクリーンショット]({{% relref "/kwik_CLI/screenshot" %}}) — これの単一フレーム版
+- [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}}) — シミュレーターの起動と動作確認
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

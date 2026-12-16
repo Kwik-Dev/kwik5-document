@@ -1,15 +1,14 @@
 ---
-title: "HTTP requests"
+title: "HTTPリクエスト"
 chapter: true
 weight: 12
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: ff51c155bce0de93
+translated_at: "2026-12-16"
 ---
 
-`kwik request` sends one HTTP request and prints the response. It is a thin,
-scriptable front for the host's `kwik.http.request`, and it exists so the
-[interaction endpoint]({{% relref "/kwik_CLI/interact" %}}) can be driven and
-stubbed without a browser or `curl`.
+`kwik request`は、1つのHTTPリクエストを送信してそのレスポンスを表示します。これはホストの`kwik.http.request`に対する軽量でスクリプト可能なフロントエンドであり、ブラウザや`curl`を使用せずに[interaction endpoint]({{% relref "/kwik_CLI/interact" %}})を制御したりスタブ化したりできるようにするために存在しています。
 
 ```text
 kwik request <method> <url> [--json-body <json>] [--body <text>] [--file <path>]
@@ -23,40 +22,38 @@ $K request POST http://127.0.0.1:9090/api/interaction/dispatch \
    --json-body '{"layer":"kwkwitch","channel":"tap"}' --json
 ```
 
-## Body and headers
+## 本文とヘッダー
 
-| Flag | What it sends |
+| フラグ | 送信内容 |
 |---|---|
-| `--json-body <json>` | the body as JSON, with `Content-Type: application/json` |
-| `--body <text>` | the text verbatim |
-| `--file <path>` | the file's contents (`.json` is treated as JSON) |
-| `--header <name:value>` | one header; repeatable |
-| `--timeout <seconds>` | request timeout |
+| `--json-body <json>` | JSON形式のボディ、`Content-Type: application/json` |
+| `--body <text>` | テキストの逐次的な内容 |
+| `--file <path>` | ファイルの内容（`.json` は JSON として扱われます） |
+| `--header <name:value>` | ヘッダー1つ：繰り返し可能 |
+| `--timeout <seconds>` | リクエストがタイムアウトしました |
 
-## Exit codes
+## 終了コード
 
-The exit code reflects the **exchange**, not the HTTP status:
+終了コードはHTTPステータスではなく、**通信内容**を反映します。
 
-- **0** — any completed request, whatever its status (like `curl`).
-- **4** — the endpoint could not be reached.
-- **3** — only with `--fail`, on a non-2xx status.
+- **0** — ステータス（`curl`など）に関わらず、完了したすべてのリクエスト。
+- **4** — エンドポイントに接続できませんでした。
+- **3** — ステータスコードが2xx以外の場合のみ、`--fail`を使用します。
 
-`--json` prints `{status, ok, headers, body}`; without it, the body is printed.
+`--json`は`{status, ok, headers, body}`をプリントします。これがない場合、ボディのみがプリントされます。
 
-## The host binding
+## ホストのバインディング
 
-`kwik.http.request(method, url, opts)` returns `{status, ok, headers, body}`:
+`kwik.http.request(method, url, opts)` は `{status, ok, headers, body}` を返します：
 
-- a **table body is JSON-encoded** and the `Content-Type` defaults to
-  `application/json` (unless the caller named one);
-- a **non-2xx status is a result, not an error**, so the caller can read whatever
-  body the endpoint sent with it;
-- `opts.headers` is a name → value table, `opts.timeout` is in seconds.
+- **テーブルのボディはJSONエンコードされており**、呼び出し側で名前が指定されていない限り、デフォルトでは `Content-Type` が `application/json` に設定されます。
+- **2xx以外のステータスコードはエラーではなく「結果」として扱われます**。そのため、呼び出し側はエンドポイントから返されたレスポンスボディの内容を読み取ることができます。
+- `opts.headers` は名前と値のテーブル、`opts.timeout` は秒単位の数値です。
 
-`kwik.http.download` is unchanged — this is a second, separate binding.
+`kwik.http.download` は変更されません。これは2つ目の、独立したバインディングです。
 
-## Next
+## 次へ
 
-- [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) — the endpoint `request` was built for
-- [Internals]({{% relref "/kwik_CLI/internals" %}}) — the full Go→Lua host API
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) — `request` 用に構築されたエンドポイントです
+- [Internals]({{% relref "/kwik_CLI/internals" %}}) — GoからLuaへのフルホストAPI
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

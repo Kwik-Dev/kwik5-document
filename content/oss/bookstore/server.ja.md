@@ -1,38 +1,33 @@
 ---
-title: Book Server
+title: ブックサーバー
 weight: 3
 aliases:
   - "/advanced/bookstore/server/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: fd3f8bafe9434fd9
+translated_at: "2026-12-16"
 ---
 
-## Preparation
+## 準備
 
-After you publish the book projects, the bookshop folder is packed by the CLI:
+ブックプロジェクトを公開すると、CLIによってbookshopフォルダがパックされます。
 
 ```bash
 kwik bookserver pack bookFree bookOne
 ```
 
-`pack_assets` walks `Solar2D/App/<book>/assets/` and writes, per book:
+`pack_assets`は`Solar2D/App/<book>/assets/`を歩き、1ブックごとに以下のように記述します：
 
-* `bookshop/<book>/assets.json` — `{ "<assetDir>": [ { "<page>": {date, size} }, … ] }`, the shape
-  `downloadManager.saveDownloadablesAsJson()` decodes; `date` and `size` are the archive's mtime and
-  byte size, which is what `isUpdateAvailable()` compares against what the device has installed;
-* `bookshop/<book>/<assetDir>/<page>.zip` — one archive per page folder, **rooted at `<page>/`**,
-  because the runtime extracts it into `Application Support/<book>/<assetDir>/` and then moves
-  `<page>` up one level;
-* `bookshop/<book>/bg.png` — the online thumbnail (`images/page1/bg@4x.png`).
+* `bookshop/<book>/assets.json` — `{ "<assetDir>": [ { "<page>": {date, size} }, … ] }`、`downloadManager.saveDownloadablesAsJson()`の形状をデコードします。`date`と`size`はアーカイブのmtimeとバイトサイズであり、`isUpdateAvailable()`はこれらをデバイスにインストールされているものと比較します。
+* `bookshop/<book>/<assetDir>/<page>.zip` — ページフォルダごとに1つのアーカイブを用意してください。**`<page>/`をルート**とし、ランタイムがそれを`Application Support/<book>/<assetDir>/`に展開した後、`<page>`を1レベル上に移動させるためです。
+* `bookshop/<book>/bg.png` — オンラインサムネイル（`images/page1/bg@4x.png`）
 
-It takes the books from the command line, or none to pack every app with an `assets/` folder, and
-`--server <dir>` writes somewhere other than `<project>/BookServer/bookshop`.
+コマンドラインからブックを指定するか、あるいは何も指定しないことで、すべてのアプリを `assets/` フォルダでパックします。また、`--server <dir>` は `<project>/BookServer/bookshop` 以外の場所に書き込みます。
 
-This replaces the Solar2D app the template shipped (`BookServer/compress_assets/main.lua`), which
-shelled out to a generated `.command` and so needed the Simulator and a shell. The packer is part of
-the CLI now — one copy, never two — and the samples no longer carry it.
+これは、テンプレートに同梱されていたSolar2Dアプリ（`BookServer/compress_assets/main.lua`）に代わるものです。従来のアプリは生成された`.command`を呼び出す仕組みだったため、Simulatorとシェルが必要でした。現在、パッカーはkwik-CLIの一部となっており（二重に存在することはありません）、サンプルには含まれなくなりました。
 
-The result is one folder per book:
+結果は、ブックごとに1つのフォルダにまとめられます。
 
 ```
 BookServer/bookshop/bookFree
@@ -44,8 +39,7 @@ BookServer/bookshop/bookOne
   assets.json  bg.png  images/page1.zip  page2.zip  audios/…
 ```
 
-`kwik bookserver pack bookFree bookOne` writes exactly that tree, and it is how this
-sample's `bookshop/` was produced. Serve it with anything:
+`kwik bookserver pack bookFree bookOne` はまさにそのツリーを書き込み、これによってこのサンプルの `bookshop/` が生成されます。あらゆるものと組み合わせてお使いいただけます：
 
 ```bash
 kwik bookserver pack bookFree bookOne
@@ -54,8 +48,7 @@ curl -s http://localhost:8080/bookshop/bookFree/assets.json
 ```
 
 
-Notice: for a bookstore with multiple languages where Use Online Image is true, the thumbnail is
-requested with the lang ID appended to the book folder, for instance
+注意：Use Online Image が true に設定されている多言語対応のブックストアの場合、サムネイルは、例えば以下のように book フォルダーに lang ID が追加された状態でリクエストされます。
 
 * http://localhost:8080/bookshop/bookFreeen/bg.png
 
@@ -76,7 +69,7 @@ requested with the lang ID appended to the book folder, for instance
 ---
 ## http-server
 
-Please prepare a http-server and put the contents of BookServer folder.
+http-serverを準備し、BookServerフォルダの内容を入れてください。
 
 http-server
 
@@ -101,13 +94,11 @@ http-server
     shows one failed request per book (`error in fetchAssets`) and the embedded books still open.
 
 ----
-## A private bookshop: per-book origin and credentials
+## プライベートなブックショップ：ブックごとのオリジンとクレジット
 
-`model.URL` is one base for every book, and with it alone the store sends no request headers at
-all — so every bookshop has to be world-readable. That makes `productNames` and the IAP flow
-cosmetic for a paid book: whoever reads the URL out of `assets.json` can fetch the zip.
+`model.URL`はすべてのブックのベースとなるもので、これ単体ではストアはリクエストヘッダーを一切送信しません。そのため、すべてのブックショップはワールド・リーダブル（誰でも読み取り可能）である必要があります。これにより、有料のブックにおける`productNames`やIAPフローは形式的なものとなります。`assets.json`からURLを読み取った人は、誰でもzipを取得できるからです。
 
-A book may therefore point at its own server and bring its own credentials (issue #61):
+したがって、ブックが自身のサーバーを指し示し、独自の認証情報を持たせることが可能です (issue #61):
 
 ```lua
 -- App/bookstore.lua
@@ -128,60 +119,38 @@ model.books.bookOne = {
 }
 ```
 
-* `url` moves that book's `assets.json`, **every** `<assetDir>/<page>.zip` and the online thumbnail
-  `<url><book><version>/bg.png`. All three or none: a book cannot half-move.
-* `headers` and `auth` are sent with each of those requests. `auth` wins key by key, because it is
-  the one that can be fresh; returning `nil` means a plain GET. It runs once per request, so the
-  token is exactly as long-lived as you mint it.
-* A `403` is retried **once** after `auth()` is called again — an expired token is the common case,
-  not an error. A `401` is not retried. Either way that book fails with a message the dialog shows,
-  and it stays *unreachable* rather than becoming "not purchased"; the other books in the same
-  pass are unaffected, so a mixed library (one public book, one gated) downloads both.
-* With neither field set the store fetches `<model.URL><book>/…` with no headers, exactly as the
-  samples do — nothing to change in an existing project.
+* `url`を実行すると、そのブックの`assets.json`、**すべての**`<assetDir>/<page>.zip`、およびオンラインのサムネイル`<url><book><version>/bg.png`が移動します。これら3つの要素は常にセットで移動します。ブックの一部だけを移動させることはできません。
+* これらのリクエストには、それぞれ `headers` と `auth` が送信されます。`auth` は、最新の状態を保持できるため、キーごとに優先されます。`nil` が返される場合は、プレーンな GET リクエストとなります。これはリクエストごとに一度実行されるため、トークンの有効期間は、作成した設定と全く同じになります。
+* `auth()`が再度呼び出された後、`403`は**1回**リトライされます。これはエラーではなく、トークンの期限切れが一般的なケースです。`401`はリトライされません。いずれの場合も、そのブックはダイアログに表示されるメッセージと共に失敗し、「未購入」になるのではなく、*アクセス不能*な状態のままとなります。同じパス内にある他のブックには影響されないため、混合ライブラリ（公開されているブックと制限されているブックが混在している場合）でも、両方のダウンロードが可能です。
+* どちらのフィールドも設定されていない場合、ストアはヘッダーなしで `<model.URL><book>/…` を取得します。これはサンプルと全く同じ動作であるため、既存のプロジェクトに変更を加える必要はありません。
 
-The server is yours; the store only sends what the hook returns. The Journey Store's
-`POST /v1/entitlement/…` route is one shape (it keeps its R2 bucket unaddressable and mints a
-short-lived token per request), and a Worker in front of a private R2 bucket is enough to try it:
-answer `401` when no `Authorization` arrives, `403` when the token is rejected or expired, `404`
-when the object really is missing, and stream the object otherwise.
+サーバーの制御はユーザー側にあります。ストアはフックが返した内容のみを送信します。Journey Storeの `POST /v1/entitlement/…` ルートは一つの形態（R2バケットを直接アクセス不能に保ち、リクエストごとに短期間有効なトークンを発行する）ですが、プライベートなR2バケットの前にWorkerを配置するだけで試用可能です。`Authorization` が届かない場合は `401` を、トークンが拒否または期限切れの場合は `403` を、オブジェクトが実際に存在しない場合は `404` を返し、それ以外の場合はオブジェクトをストリームとして配信します。
 
-> A token cannot travel in the query string. The store already appends its own cache-buster
-> (`?a=<os.time()>` for the manifest and the zips, `?time=<os.time()>` for the thumbnail), so a
-> `?t=<token>` in `url` would be mangled into a second `?`. The credential has to be a header —
-> which is what `headers`/`auth` are for.
+> トークンをクエリ文字列で送信することはできません。ストア側ですでに独自のキャッシュバスター（マニフェストとzipには `?a=<os.time()>`、サムネイルには `?time=<os.time()>`）が付与されているため、 `url` 内に `?t=<token>` を含めると、2つ目の `?` として書き換えられてしまいます。認証情報はヘッダーとして渡す必要があります。そのために `headers` や `auth` が用意されています。
 
-### Where the bookshop lives — Cloudflare R2
+### 本屋さんの居場所 — Cloudflare R2
 
-The samples serve `BookServer/bookshop/` with `python3 -m http.server`. A deployment serves the
-same tree from **Cloudflare R2**, and that is the option this section describes: it is what a paid
-bookshop needs, because the bucket stays private and a **Cloudflare Worker** in front of it is what
-checks the `Authorization` header this store sends.
+サンプルは `BookServer/bookshop/` と `python3 -m http.server` を使用しています。デプロイメントでは同じツリーを **Cloudflare R2** から配信します。本セクションで説明するのはこのオプションです。バケットがプライベートに保たれ、その前段にある **Cloudflare Worker** がこのストアから送信される `Authorization` ヘッダーをチェックするため、これは有料のブックショップに最適な選択肢となります。
 
-Two buckets, one per environment, storage class Standard:
+各環境に1つずつ、計2つのバケット。ストレージクラスはStandard：
 
-| bucket | for | lifecycle |
+| バケット | 〜向け | ライフサイクル |
 | --- | --- | --- |
-| `bookshop` | production | no expiry rule |
-| `bookshop-sandbox` | the test bed, and anything not shipped yet | no expiry rule |
+| `bookshop` | プロダクション | 有効期限なしのルール |
+| `bookshop-sandbox` | テストベッド、および未出荷のすべてのもの | 有効期限なしのルール |
 
-Create them once per account:
+アカウントごとに1回のみ作成できます：
 
 ```bash
 npx wrangler r2 bucket create bookshop-sandbox   # needs Workers R2 Storage: Edit
 npx wrangler r2 bucket create bookshop
 ```
 
-Or the same in the dashboard, **R2 → Create bucket**. Bookstore content is **inventory, not
-artifacts**: nothing from a book belongs in the render buckets `kwik` / `kwik-sandbox`, whose `art/`
-objects expire after 30 days by design. Do not put a lifecycle rule on either bookshop bucket — a
-book that expires is a book a customer can no longer download. Delete with an explicit wipe, never a
-cron.
+または、ダッシュボードの **R2 → Create bucket** からも同様です。Bookstoreのコンテンツは**アーティファクトではなくインベントリ（在庫）**です。本のコンテンツを、設計上 `art/` オブジェクトが30日後に期限切れとなるレンダー用バケット `kwik` / `kwik-sandbox` に入れてはいけません。どちらのbookshopバケットにもライフサイクルルールを設定しないでください。期限切れになった本は、お客様がダウンロードできなくなってしまうためです。削除する場合は、cronではなく、必ず明示的なワイプ（wipe）を行ってください。
 
-#### The object key is the request path
+#### オブジェクトキーはリクエストパスです
 
-The Worker strips the leading slash and reads that key, so the URL the store already builds and the
-bucket layout are the same thing:
+Workerは先頭のスラッシュを削除してそのキーを読み取るため、ストアが構築するURLとバケットのレイアウトは同一のものになります。
 
 ```
 GET /bookshop/bookOne/assets.json       -> bookshop/bookOne/assets.json
@@ -189,7 +158,7 @@ GET /bookshop/bookOne/images/page1.zip  -> bookshop/bookOne/images/page1.zip
 GET /bookshop/bookOne/bg.png            -> bookshop/bookOne/bg.png
 ```
 
-Upload the tree `kwik bookserver pack` produced, keeping that layout:
+生成されたツリー `kwik bookserver pack` を、そのレイアウトを維持したままアップロードしてください：
 
 ```bash
 cd BookServer
@@ -198,7 +167,7 @@ for f in $(find bookshop -type f); do
 done
 ```
 
-#### The Worker answers four statuses
+#### Workerは4つのステータスに対応しています
 
 ```toml
 # wrangler.toml
@@ -207,12 +176,12 @@ binding = "BOOKS"
 bucket_name = "bookshop-sandbox"    # bookshop in production
 ```
 
-| request | answer | what the store does |
+| リクエスト | 回答 | ストアの機能について |
 | --- | --- | --- |
-| no `Authorization` header | **401** | no retry; the book reads as *unreachable*, never as "not purchased", and the dialog shows the message |
-| token rejected or expired | **403** | calls `auth()` again and retries **exactly once** |
-| the object really is missing | **404** | fails that book only, never confused with 403 |
-| valid token | **200** | streams the object, `content-type` from the extension |
+| `Authorization` ヘッダーなし | **401** | 再試行は行われません。ブックは「未購入」ではなく「アクセス不可」と表示され、ダイアログにメッセージが表示されます。 |
+| トークンが拒否されたか、期限切れです | **403** | `auth()`を再度呼び出し、**一度だけ**リトライします |
+| オブジェクトが本当に見つかりません | **404** | そのブックのみで失敗が発生します。403エラーとは無関係です。 |
+| 有効なトークン | **200** | 拡張機能からオブジェクト `content-type` をストリームします |
 
 ```bash
 openssl rand -hex 32 > .deploy-secret    # the secret the Worker verifies tokens against
@@ -220,38 +189,29 @@ npx wrangler secret put AUTH_SECRET      # paste that value; it is never in wran
 npx wrangler deploy                      # -> https://<worker>.<account>.workers.dev
 ```
 
-`openssl rand -hex 32` writes 64 hex characters and nothing else into that file:
+`openssl rand -hex 32` は、そのファイルに 64 文字の 16 進数のみを書き込みます。
 
 ```console
 $ cat .deploy-secret
 4f3a9c1e77b2d0a5c8e61f04d9b73a2c5e08f1d6b4a97c3e2f5d81b0a6c4e93f
 ```
 
-That string **is** `AUTH_SECRET` — the filename is only where this checkout keeps it, and it holds the
-bare value, not `AUTH_SECRET=…`. A secret you already have goes in the same way:
-`printf '%s' '<your value>' > .deploy-secret`.
+その文字列は `AUTH_SECRET` です。ファイル名は、このチェックアウトが保持している場所にのみ存在し、そこには `AUTH_SECRET=…` ではなく、生の値を保持しています。すでにお持ちのシークレットも同様の方法で格納されます： `printf '%s' '<your value>' > .deploy-secret`。
 
-`wrangler secret put` takes the **name**, and asks for the value separately — wrangler's own help
-calls `key` *"the variable name to be accessible in the Worker"*. So the `AUTH_SECRET` in the command
-is the key, not the secret: the Worker reads it as `env.AUTH_SECRET`. The value is pasted at the hidden
-prompt, or piped; both set the same thing:
+`wrangler secret put`は**名前**を受け取り、値は別途入力する形式になっています。wrangler自身のヘルプでも、`key`について *"the variable name to be accessible in the Worker"* と説明されています。したがって、コマンド内の`AUTH_SECRET`はシークレットではなくキーであり、Workerはそれを`env.AUTH_SECRET`として読み取ります。値は、非表示のプロンプトで貼り付けるか、パイプで渡すことで設定できます。どちらの方法でも結果は同じです。
 
 ```bash
 npx wrangler secret put AUTH_SECRET                                        # paste at "Enter a secret value:"
 printf '%s' "$(cat .deploy-secret)" | npx wrangler secret put AUTH_SECRET   # or feed the file in
 ```
 
-Nothing has to exist beforehand for the name to work: no shell variable, no `AUTH_SECRET=` line.
+名前を使用するために、シェル変数や `AUTH_SECRET=` 行などの事前の準備は一切必要ありません。
 
-The local `wrangler dev` secret (`.dev.vars`, git-ignored) is a **different** value on purpose: a
-token minted from one does not verify against the other. `.dev.vars` is the file that names the key
-(`AUTH_SECRET=<value>`); `.deploy-secret` is the value alone. Neither is read by the Worker at
-runtime — Cloudflare holds its own copy and injects `env.AUTH_SECRET`.
+ローカルの `wrangler dev` シークレット（`.dev.vars`、git-ignored）は、意図的に**異なる**値に設定されています。これは、一方のトークンでもう一方を検証することはできないためです。`.dev.vars` はキー（`AUTH_SECRET=<value>`）を指定するファイルであり、`.deploy-secret` は値のみを記述したものです。どちらも実行時に Worker によって読み込まれることはありません。Cloudflare が独自のコピーを保持し、`env.AUTH_SECRET` を注入します。
 
-> Selling the books through the App Store or Google Play adds one more piece — a server that verifies
-> the store's transaction and mints the token: [Store Purchases, Verified]({{% relref "paid_iap.md" %}}).
+> App StoreやGoogle Playを通じてブックを販売する場合、ストアの取引を検証してトークンを発行するためのサーバーがもう一つ必要になります：[Store Purchases, Verified]({{% relref "paid_iap.md" %}})。
 
-Then point the paid book at it. `url` is the **prefix** — the store appends `<book><version>/`:
+次に、有料のブックを指定します。`url`は**プレフィックス**であり、ストアが`<book><version>/`を付加します。
 
 ```lua
 model.books.bookOne = {
@@ -260,38 +220,29 @@ model.books.bookOne = {
 }
 ```
 
-> Solar2D has no HMAC-SHA256, so the app cannot mint a signed token by itself: either `auth()`
-> fetches one from your own endpoint, or `headers` carries a static token that never expires.
+> Solar2DにはHMAC-SHA256が搭載されていないため、アプリ単体で署名付きトークンを発行することはできません。`auth()`で独自のエンポイントからトークンを取得するか、あるいは期限のない静的なトークンを`headers`に持たせる必要があります。
 
-A complete implementation of everything above — Worker, HS256 check, `mint.mjs`, `upload.sh`,
-`wipe-bucket.sh`, `check-contract.sh` and the 401/403/404/200 assertions — is
-[`kwik5-sample-bookstore/cloudflare/`](https://github.com/Kwik-Dev/kwik5-sample-bookstore/tree/main/cloudflare).
-Its README carries the same table plus the create/verify commands
-(`wrangler r2 bucket list`, `wrangler r2 bucket lifecycle list <bucket>`).
+Worker、HS256チェック、`mint.mjs`、`upload.sh`、`wipe-bucket.sh`、`check-contract.sh`、および401/403/404/200のアサーションを含む、上記すべての完全な実装は [`kwik5-sample-bookstore/cloudflare/`](https://github.com/Kwik-Dev/kwik5-sample-bookstore/tree/main/cloudflare) です。そのREADMEには、同様のテーブルに加え、create/verifyコマンド（`wrangler r2 bucket list`、`wrangler r2 bucket lifecycle list <bucket>`）が記載されています。
 
 ----
-## Update an asset
+## アセットを更新する
 
-Repack the book — the manifest's `date` / `size` are what tell an installed copy that a newer
-version is on the server:
+ブックをリパックします — マニフェストの `date` / `size` は、インストール済みのコピーに対して、サーバー上に新しいバージョンが存在することを通知するためのものです。
 
 ```bash
 kwik bookserver pack bookOne
 ```
 
-The store then shows the book as `update` (`statusOf` → `update`), and a download replaces the
-installed `Application Support/bookOne/` tree. There is no per-asset update entry point any more:
-the old `compress_assets` app had `command.updateAsset`, and the CLI's packer rewrites the whole
-book, which is idempotent and cheaper than tracking which page moved.
+ストアにはブックが `update` (`statusOf` → `update`) として表示され、ダウンロードによってインストール済みの `Application Support/bookOne/` ツリーが置き換えられます。アセットごとの更新エントリーポイントは存在しません。旧バージョンの `compress_assets` アプリには `command.updateAsset` がありましたが、CLIのパッカーはブック全体を書き換えます。これはべき等であり、どのページが移動したかを追跡するよりも効率的です。
 
 ---
-## Assets folder
+## アセットフォルダ
 
-* Spritesheet
-* Word audio
-* Video
-    * use pngs
-* Particles
+* スプライトシート
+* 音声の単語
+* ビデオ
+    * PNGを使用します
+* パーティクル
 * Web View
 
 

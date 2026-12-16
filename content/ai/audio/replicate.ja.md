@@ -1,79 +1,81 @@
 ---
-title: Replicate
+title: 複製
 weight: 50
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: f9a45cfbbc4ccdb1
+translated_at: "2026-12-16"
 ---
 
-Replicate.com hosts a variety of machine learning models for audio generation, which can be broadly categorized into **Music Generation**, **Text-to-Speech (TTS)/Voice Generation**, and **Sound Effects (SFX) & Audio Processing**.
+Replicate.comでは、オーディオ生成のためのさまざまな機械学習モデルを提供しています。これらは大きく**音楽生成**、**Text-to-Speech (TTS)/音声生成**、そして**効果音 (SFX) & オーディオ処理**の3つのカテゴリーに分類されます。
 
-Here is a list of some of the most prominent and frequently used audio generation models available on Replicate via their API:
+ReplicateのAPIを通じて利用可能な、最も注目すべき、かつ頻繁に使用されているオーディオ生成モデルのリストを以下に示します：
 
-### 1. Music Generation (Text-to-Music)
+### 1. 音楽生成 (Text-to-Music)
 
-These models create full musical tracks, instrumentals, or loops from a text prompt or melody input.
+これらのモデルは、テキストプロンプトやメロディの入力から、フル楽曲、インストゥルメンタル、またはループを作成します。
 
-| Model Name | Developer/Origin | Key Features |
+| モデル名 | 開発者 / オリジン | 主な機能 |
 | :--- | :--- | :--- |
-| [ ]  **meta/musicgen** | Meta | Generate music from a text prompt or a melody (using a reference audio input). Highly popular and offers "melody" and "large" versions. by selecting a stereo- model version |
-| **stability-ai/stable-audio-2.5** | Stability AI | Generate high-quality music and sound from text prompts, supporting full-length songs and sound design. |
-| **minimax/music-1.5** | Minimax | Generate full-length songs (up to 4 mins) with natural vocals and rich instrumentation. |
-| **minimax/music-01** | Minimax | Quickly generate up to 1 minute of music with lyrics and vocals, often using a reference track for style. |
-| [ ] **google/lyria-2** | Google | Generates 48kHz stereo audio from text-based prompts. |
-| **riffusion/riffusion** | Riffusion | Generates music in real-time using Stable Diffusion, often focused on generating loops and visualizing music as a spectrogram. |
-| **lucataco/ace-step** | Luca Tacconelli | A Text-to-Music generation model designed as a foundation model. |
+| [ ] **meta/musicgen** | Meta | テキストプロンプト、またはメロディ（リファレンスオーディオ入力を使用）から音楽を生成します。非常に人気が高く、「melody」と「large」の2つのモデルバージョンが用意されています。ステレオモデルを選択してください。 |
+| **stability-ai/stable-audio-2.5** | Stability AI | テキストプロンプトから高品質な音楽やサウンドを生成します。フルレングスの楽曲制作からサウンドデザインまで幅広く対応しています。 |
+| **minimax/music-1.5** | Minimax | 自然なボーカルと豊かな楽器演奏による、フルレングス（最大4分）の楽曲を生成します。 |
+| **minimax/music-01** | Minimax | リファレンスとなるトラックを使用してスタイルを指定することで、歌詞やボーカルを含む最大1分間の楽曲を素早く生成できます。 |
+| [ ] **google/lyria-2** | Google | テキストによるプロンプトから、48kHzのステレオオーディオを生成します。 |
+| **riffusion/riffusion** | Riffusion | Stable Diffusionを使用してリアルタイムで音楽を生成します。主にループの生成や、音楽をスペクトログラムとして可視化することに特化しています。 |
+| **lucataco/ace-step** | Luca Tacconelli | 基盤モデルとして設計された、テキストから音楽を生成するモデルです。 |
 
-### 2. Text-to-Speech (TTS) & Voice Generation
+### 2. テキスト読み上げ (TTS) & 音声生成
 
-These models convert text into spoken audio and often include features like voice cloning and emotional expression.
+これらのモデルはテキストを音声に変換するもので、ボイスクローニングや感情表現などの機能を備えていることが多くあります。
 
-| Model Name | Developer/Origin | Key Features |
+| モデル名 | 開発者 / オリジン | 主な機能 |
 | :--- | :--- | :--- |
-| **minimax/speech-02-turbo** | Minimax | Low-latency Text-to-Audio (T2A) for real-time applications, offering voice synthesis and emotional expression. |
-| **minimax/speech-02-hd** | Minimax | High-fidelity Text-to-Audio (T2A) optimized for voiceovers and audiobooks. |
-| **jaaari/kokoro-82m** | jaaari | A popular text-to-speech model based on StyleTTS2. |
-| **suno-ai/bark** | Suno AI | A transformer-based model that can generate highly realistic, natural-sounding, and expressive speech, including music, sound effects, and non-speech sounds. |
-| **minimax/voice-cloning** | Minimax | Specifically for cloning a voice to be used with their `speech-02-hd` and `speech-02-turbo` models. |
-| **zsxkib/dia** | Nari Labs | Generates realistic dialogue audio from text, including non-verbal cues and voice cloning. |
+| **minimax/speech-02-turbo** | Minimax | 音声合成と感情表現機能を備えた、リアルタイムアプリケーション向けの低遅延Text-to-Audio (T2A) です。 |
+| **minimax/speech-02-hd** | Minimax | ナレーションやオーディオブックに最適化された、高精度なText-to-Audio (T2A) です。 |
+| **jaaari/kokoro-82m** | 申し訳ありませんが、翻訳対象となるテキストが入力されていないようです。翻訳が必要な英文をご提示ください。 | StyleTTS2をベースにした、人気の高いテキスト読み上げモデルです。 |
+| **suno-ai/bark** | Suno AI | 音楽、効果音、非言語音を含む、極めてリアルで自然かつ表現力豊かな音声を生成できる、Transformerベースのモデルです。 |
+| **minimax/voice-cloning** | Minimax | `speech-02-hd`および`speech-02-turbo`モデルで使用するための、音声クローニングに特化した機能です。 |
+| **zsxkib/dia** | Nari Labs | テキストから、非言語的な合図やボイスクローニングを含む、リアルな対話オーディオを生成します。 |
 
-### 3. Sound Effects (SFX) & Video-to-Audio
+### 3. 効果音 (SFX) & ビデオからオーディオへの変換
 
-These models focus on generating short sound samples or generating audio to match video content.
+これらのモデルは、短いサウンドサンプルの生成、またはビデオコンテンツに合わせたオーディオの生成に特化しています。
 
-| Model Name | Developer/Origin | Key Features |
+| モデル名 | 開発者 / オリジン | 主な機能 |
 | :--- | :--- | :--- |
-| [ ]  **stackadoc/stable-audio-open-1.0** | Stability AI (Open) | Optimized for generating short audio samples, **sound effects (SFX)**, and production elements from text prompts. |
-| **zsxkib/mmaudio** | zsxkib | A **Video-to-Audio** synthesis model that generates high-quality audio (SFX, ambient sound) to match the visual content of an input video. |
+| [ ] **stackadoc/stable-audio-open-1.0** | Stability AI (オープンソース) | テキストプロンプトから、短いオーディオサンプルや**効果音（SFX）**、制作要素を生成するために最適化されています。 |
+| **zsxkib/mmaudio** | 申し訳ありませんが、入力されたテキスト「zsxkib」は意味をなさない文字列であるため、翻訳することができません。翻訳が必要なテキストを入力してください。 | 入力されたビデオの視覚的な内容に合わせて、高品質なオーディオ（効果音や環境音）を生成する**Video-to-Audio**合成モデルです。 |
 
-### 4. Speech Recognition & Audio Analysis
+### 4. 音声認識とオーディオ分析
 
-These models process existing audio to extract information such as transcriptions, timestamps, and speaker identification.
+これらのモデルは、既存のオーディオを処理して、文字起こし、タイムスタンプ、話者識別などの情報を抽出します。
 
-| Model Name | Developer/Origin | Key Features |
+| モデル名 | 開発者 / オリジン | 主な機能 |
 | :--- | :--- | :--- |
-| **victor-upmeet/whisperx** | Victor Upmeet | Automatic Speech Recognition (ASR) with word-level timestamps and speaker diarization for accurate transcription and timecode generation. |
+| **victor-upmeet/whisperx** | Victor Upmeet | 単語レベルのタイムスタンプと話者分離（ダイアライゼーション）を備えた自動音声認識（ASR）により、正確な文字起こしとタイムコード生成を実現します。 |
 
 
-For Text-to-Speech (TTS) and Voice Generation, the most effective models for creating a **conversation between multiple people** are those specifically designed for **multi-speaker dialogue**.
+テキスト読み上げ（TTS）および音声生成において、**複数人による会話**を作成するのに最も効果的なモデルは、**マルチスピーカーの対話**に特化して設計されたものです。
 
-Based on industry capabilities and models available through platforms like Replicate, here are the key models/platforms that can produce this kind of output:
+Replicateなどのプラットフォームで利用可能な業界の機能やモデルに基づくと、このような出力を生成できる主なモデルやプラットフォームは以下の通りです。
 
-### 5. Top Models/Platforms for Multi-Voice Dialogue
+### 5. マルチボイス対話に最適なトップモデル・プラットフォーム
 
-| Model/Service | Key Feature for Dialogue | How it Works (General Concept) |
+| モデル/サービス | ダイアログの主要機能 | 仕組み（基本コンセプト） |
 | :--- | :--- | :--- |
-| **Microsoft VibeVoice** | Explicitly designed for **long-form, multi-speaker conversational audio** (e.g., podcasts). | Can synthesize long-form speech for up to **4 speakers** using a conversational approach to maintain a natural "vibe" and turn-taking. |
-| **zsxkib/dia (Dia 1.6B)** | **Realistic Dialogue Generation** using speaker tags. | You input your script with speaker tags (e.g., `[S1]`, `[S2]`) and the model generates the conversation, including non-verbal cues like laughter or coughing. |
-| **lucataco/higgs-audio-v2** | Demonstrates **zero-shot generation of natural multi-speaker dialogues** in multiple languages. | It's a powerful foundation model with deep language understanding, allowing it to generate realistic conversations. |
-| **Google Cloud Text-to-Speech** | Has a **Multi-Speaker TTS** capability. | You use a specialized voice (`en-US-Studio-MultiSpeaker`) and define the turns with different speakers (e.g., Speaker R, Speaker S) in a structured markup. |
-| **ElevenLabs (via its Studio interface)** | Offers tools to **generate natural dialogue between multiple speakers** using their advanced models (like v3). | The associated editor/studio allows you to assign a unique voice to each line of dialogue in a script. |
+| **Microsoft VibeVoice** | **長時間の複数話者による会話形式のオーディオ**（ポッドキャストなど）に特化して設計されています。 | 会話のような自然な雰囲気や、発話のやり取りを維持しながら、最大**4人**のスピーカーによる長文の音声を合成できます。 |
+| **zsxkib/dia (Dia 1.6B)** | 話者タグを使用した**リアルな対話生成** | 話者タグ（例：`[S1]`、`[S2]`）を含むスクリプトを入力すると、モデルが笑い声や咳などの非言語的な合図を含む会話を生成します。 |
+| **lucataco/higgs-audio-v2** | 複数の言語における、**自然なマルチスピーカー対話のゼロショット生成**を実現します。 | 高度な言語理解を備えた強力な基盤モデルであり、リアルな会話の生成が可能です。 |
+| **Google Cloud Text-to-Speech** | **マルチスピーカーTTS**機能を搭載しています。 | 専用のボイス（`en-US-Studio-MultiSpeaker`）を使用し、構造化されたマークアップによって異なる話者（例：Speaker R、Speaker S）のターンを定義します。 |
+| **ElevenLabs (Studio インターフェース経由)** | 高度なモデル（v3など）を使用することで、**複数の話者間における自然な対話の生成**を可能にするツールを提供します。 | 専用のエディタ/スタジオを使用することで、スクリプトの各セリフに固有の声を割り当てることができます。 |
 
-### Summary of the Technique
+### 手法の概要
 
-The common technique across these services is to use **speaker separation/tagging** within the text input:
+これらのサービスに共通する手法は、テキスト入力内で**話者の分離/タグ付け**を行うことです。
 
-1.  **Write the script:** You write the conversation as you would a screenplay.
-2.  **Tag the lines:** You add a specific tag or instruction to each line to tell the model which voice should speak it (e.g., `"Speaker 1: Hello."`, `"Speaker 2: Hi there!"`).
-3.  **Model assigns voices:** The model then generates the audio, ensuring a different, consistent, and naturally flowing voice for each speaker throughout the dialogue.
+1.  **スクリプトの作成:** シナリオを書くときと同じように、会話を記述します。
+2.  **行にタグを付ける:** 各行に特定のタグや指示（例：`"Speaker 1: Hello."`、`"Speaker 2: Hi there!"`）を追加することで、どのボイスで読み上げるかをモデルに指示できます。
+3.  **モデルによる音声の割り当て:** 次にモデルがオーディオを生成します。これにより、会話全体を通して、各話者に対して異なる、一貫性のある自然な流れの音声が適用されます。
 
-**Note:** The models available on Replicate are constantly changing as new research is published. You should always check the official [Replicate Explore page](https://replicate.com/explore) or the specific model collection for the most up-to-date list and features.
+**注意：** Replicateで利用可能なモデルは、新しい研究の発表に伴い常に更新されています。最新のリストや機能については、必ず公式の [Replicate Explore page](https://replicate.com/explore) または特定のモデルコレクションを随時ご確認ください。

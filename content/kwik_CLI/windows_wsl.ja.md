@@ -2,34 +2,28 @@
 title: "Windows (WSL)"
 chapter: true
 weight: 2
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 0728f311771aa61e
+translated_at: "2026-12-16"
 ---
 
-On Windows, Kwik runs in **WSL**. PowerShell and `cmd.exe` are not supported
-terminals for the CLI, and the Simulator to launch is the **Windows** Solar2D /
-Corona Simulator — never a Linux build of it, even though one may be installed
-beside you inside WSL.
+Windowsでは、Kwikは**WSL**上で動作します。PowerShellや `cmd.exe` は、CLIのサポート対象外のターミナルです。また、起動するシミュレーターは**Windows**版のSolar2D / Corona Simulatorとなります。WSL内にLinux版がインストールされている場合でも、そちらは使用されません。
 
-This page is the whole environment spec: which terminal, which binary, which
-Simulator, where the project lives.
+このページには、使用するターミナル、バイナリ、シミュレーター、およびプロジェクトの保存場所といった、環境仕様のすべてが記載されています。
 
-## The rules
+## ルール
 
-| | Use this | Do not use this |
+|  | これを使用してください | これを使用しないでください |
 |---|---|---|
-| terminal | any WSL2 shell — bash, zsh | PowerShell, `cmd.exe`, a Windows Terminal profile that opens one of them |
-| CLI | the **Linux** build, installed inside WSL | a Windows `.exe` build of `kwik` |
-| Simulator | the **Windows** Solar2D / Corona Simulator (`Corona Simulator.exe`), launched from WSL | any **Linux** Solar2D — the snap `solar2d`, `/opt/Corona/Corona Simulator` |
-| project | on the Windows filesystem, `/mnt/c/…` | inside the WSL filesystem (`/home/$USER/…`, `\\wsl$\…`) |
+| ターミナル | bashやzshなど、あらゆるWSL2シェルに対応 | PowerShell、`cmd.exe`、およびそのうちの1つを開くWindows Terminalプロファイル |
+| CLI | WSL内にインストールされた**Linux**ビルド | Windows `kwik`向けの`.exe`ビルド |
+| シミュレーター | WSLから起動した**Windows**版 Solar2D / Corona Simulator (`Corona Simulator.exe`) | **Linux** 版の Solar2D — snap `solar2d`, `/opt/Corona/Corona Simulator` |
+| プロジェクト | Windowsのファイルシステム上で、`/mnt/c/…` | WSLファイルシステム内 (`/home/$USER/…`, `\\wsl$\…`) |
 
-The pairing looks odd and is deliberate: a Linux CLI in WSL drives a *Windows*
-Simulator. The Simulator is a Windows program because that is where Photoshop,
-the PSDs and the exported texture pages are; a Linux Simulator inside WSL renders
-through a different image path, has no Photoshop next to it, and is not the
-runtime the PSD → book pipeline is tested against.
+この組み合わせは一見奇妙に見えますが、意図的なものです。WSL上のLinux CLIが、*Windows*上のシミュレーターを制御します。シミュレーターがWindowsプログラムである理由は、PhotoshopやPSD、書き出されたテクスチャページがWindows上にあるためです。WSL内のLinuxシミュレーターでは異なるイメージパスを通じてレンダリングが行われ、Photoshopも隣接しておらず、PSDからブックへのパイプラインのテスト対象となるランタイムでもありません。
 
-## Install the CLI inside WSL
+## WSL内にCLIをインストールする
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
@@ -37,15 +31,11 @@ kwik version
 kwik doctor
 ```
 
-`install.sh` decides by `uname -s`, so inside WSL it installs
-`kwik_<version>_linux_<arch>.tar.gz`. Nothing has to be installed on the Windows
-side for the CLI itself. See [Installing kwik]({{% relref "/kwik_CLI/install" %}})
-for pinning a version or a directory.
+`install.sh`は`uname -s`によって決定されるため、WSL内には`kwik_<version>_linux_<arch>.tar.gz`がインストールされます。CLI自体のためにWindows側にインストールする必要はありません。バージョンの固定やディレクトリの指定については、[Installing kwik]({{% relref "/kwik_CLI/install" %}})を参照してください。
 
-## Point it at the Windows Simulator
+## Windows Simulatorに向けて実行してください
 
-Discovery is the problem the other way round: the CLI is a Linux build, so its
-default search list is the *Linux* one —
+Discoveryの問題は、その逆です。CLIはLinuxビルドであるため、デフォルトの検索リストが*Linux*のものになっているからです。
 
 ```text
 /snap/bin/solar2d
@@ -54,45 +44,38 @@ default search list is the *Linux* one —
 /opt/Corona/Corona Simulator
 ```
 
-— i.e. exactly the binary this page tells you not to use. Under WSL the Simulator
-path has to be given, and the sources are tried in this order:
+— つまり、このページで「使用しないでください」と明記されているバイナリそのものです。WSL環境ではSimulatorのパスを指定する必要があり、ソースは以下の順序で試行されます：
 
 1. `--solar2d <path>`
 2. `KWIK_SOLAR2D_PATH`
-3. the path remembered in `.kwik/project.json` (`solar2d.path`)
-4. the platform default (the Linux list above)
+3. `.kwik/project.json` (`solar2d.path`) で記憶されたパス
+4. プラットフォームのデフォルト設定（上記のLinuxリスト）
 
-The Windows installer is 32-bit, so on a 64-bit machine it lands in
-`Program Files (x86)`. Put this in `~/.bashrc`:
+Windowsのインストーラーは32ビットであるため、64ビットの環境では`Program Files (x86)`にインストールされます。これを`~/.bashrc`に記述してください：
 
 ```bash
 export KWIK_SOLAR2D_PATH="/mnt/c/Program Files (x86)/Corona Labs/Corona/Corona Simulator.exe"
 ```
 
-or per run, or per project:
+実行ごと、またはプロジェクトごとに：
 
 ```bash
 kwik run MyBook --solar2d "/mnt/c/Program Files (x86)/Corona Labs/Corona/Corona Simulator.exe"
 kwik run MyBook && kwik doctor MyBook     # shows which candidate won
 ```
 
-Only a path found by **default discovery** is written into the manifest;
-`--solar2d` and `KWIK_SOLAR2D_PATH` stay per-invocation choices and never become
-the project's default. `kwik doctor` prints every candidate it tried when it finds
-nothing, which is the fastest way to see you are pointing at a snap install.
+**default discovery** によって見つかったパスのみがマニフェストに書き込まれます。`--solar2d` と `KWIK_SOLAR2D_PATH` は実行ごとの選択肢として保持され、プロジェクトのデフォルトになることはありません。何も見つからなかった場合、`kwik doctor` は試行したすべての候補を表示します。これは、指定したパスが snap インストールであるかどうかを最も素早く確認する方法です。
 
-## The exporter panel
+## エクスポートパネル
 
-The same split applies to `kwik exporter`: Photoshop is a Windows program, so the
-CLI resolves its three prerequisites across the boundary rather than inside the
-distro.
+同様の分割が `kwik exporter` にも適用されます。Photoshop は Windows プログラムであるため、CLI はディストリビューションの内部ではなく、境界を越えて 3 つの前提条件を解決します。
 
-| | How it is answered from WSL |
+|  | WSLからの応答方法 |
 |---|---|
-| which Photoshop | the Windows installs under `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`, newest first (`--path` and `KWIK_PHOTOSHOP_PATH` still win) |
-| is it running | Windows' `tasklist`, not `pgrep` — `pgrep` cannot see a Windows process, and it *does* match a WSL command line that merely mentions the string, which reported Photoshop as running when it was not |
-| where the panel data is | `%APPDATA%` asked from `cmd.exe`, then converted with `wslpath -u`. Neither the variable nor the Windows profile name exists inside the distro |
-| starting it | `kwik exporter launch` runs the `.exe` through interop, from the drive root so it does not inherit a UNC working directory |
+| どのPhotoshopをご利用ですか？ | Windowsのインストールは`/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`以下で行われ、新しいものから順に表示されます（`--path`と`KWIK_PHOTOSHOP_PATH`が依然として優勢です）。 |
+| 実行中ですか？ | Windowsの`tasklist`ではなく`pgrep` — `pgrep`はWindowsのプロセスを検知できません。その結果、単に文字列が含まれているだけのWSLコマンドラインと一致してしまい、Photoshopが起動していないにもかかわらず、起動中であると誤って報告してしまいました。 |
+| パネルデータの場所 | `cmd.exe`から`%APPDATA%`を取得し、`wslpath -u`で変換しました。変数およびWindowsのプロファイル名は、ディストリビューション内に存在しません。 |
+| 開始しています | `kwik exporter launch`は、UNC作業ディレクトリを継承しないよう、ドライブのルートからinteropを介して`.exe`を実行します。 |
 
 ```text
 $ kwik exporter status
@@ -102,38 +85,26 @@ warn exporter panel is not connected (no plugin heartbeat in .kwik/exporter)
     open Photoshop and the Kwik Exporter panel (Window ▸ Extensions ▸ Kwik Exporter)
 ```
 
-The mailbox itself never crosses the boundary: it is a directory inside the
-project (`<project>/.kwik/exporter/outbox|inbox`), which both sides read through
-the same `/mnt/c` path. See [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}).
+メールボックス自体が境界を越えることはありません。これはプロジェクト内のディレクトリ（`<project>/.kwik/exporter/outbox|inbox`）であり、両方のサイドから同じ `/mnt/c` パスを通じて読み取られます。詳細は [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}) をご覧ください。
 
-## Where the project goes
+## プロジェクトの保存先
 
-Keep projects under `/mnt/c/…`. The Simulator is a Windows process: it reads
-`Solar2D/main.lua`, the images and the exported PSD pages through Windows
-paths, and the exporter writes its output next to the PSD. A project inside the
-WSL filesystem is only reachable through the `\\wsl$\` share — a network-style
-hop for every texture — and any Windows-side tool (Photoshop, the exporter, VS
-Code opened from the Windows start menu) then edits a different tree than the one
-`git` sees in WSL.
+プロジェクトは`/mnt/c/…`未満に抑えてください。シミュレーターはWindowsプロセスとして動作します。これはWindowsのパスを経由して`Solar2D/main.lua`や画像、書き出されたPSDページを読み込み、エクスポート機能はPSDと同じ場所にファイルを出力します。WSLのファイルシステム内にあるプロジェクトは`\\wsl$\`の共有フォルダ経由でしかアクセスできず、テクスチャごとにネットワーク経由のような通信が発生します。そのため、Windows側のツール（Photoshop、エクスポート機能、Windowsのスタートメニューから起動したVS Codeなど）は、`git`がWSL内で見ているものとは異なるディレクトリを編集することになります。
 
-Under `/mnt/c` the only remaining mismatch is the *form* of the path; see the
-first gap below.
+`/mnt/c` において、残っている不一致はパスの *形式* のみです。以下の最初のギャップを参照してください。
 
-### A concrete location
+### 具体的な場所
 
-Pick one home for books on the Windows side and stay in it. Two that work:
+Windows環境では、ブックの保存先を1つに決めて統一することをお勧めします。推奨される2つの方法を紹介します：
 
-| Windows | WSL (what you type) | good for |
+| Windows | WSL (入力内容) | 〜に最適 |
 |---|---|---|
-| `C:\Users\<username>\Documents\Kwik` | `/mnt/c/Users/$USER/Documents/Kwik` | one folder of books, nothing else in it |
-| `C:\Users\<username>\GitHub` | `/mnt/c/Users/$USER/GitHub` | books versioned beside your other repositories |
+| `C:\Users\<username>\Documents\Kwik` | `/mnt/c/Users/$USER/Documents/Kwik` | ブックが1つのフォルダのみで、それ以外には何も含まれていません |
+| `C:\Users\<username>\GitHub` | `/mnt/c/Users/$USER/GitHub` | 他のリポジトリと並んで、ストーリーブックのバージョン管理が可能です |
 
-`<username>` is your Windows profile name; in the WSL column it is `$USER`, which
-the shell expands — so those paths are literal, nothing to substitute by hand.
+`<username>`はWindowsのプロファイル名です。WSLの列では`$USER`となっており、これはシェルによって展開されます。そのため、これらのパスはそのままの記述であり、手動で置換する必要はありません。
 
-Both are ordinary Windows directories under your profile, which is the point:
-Photoshop, the exporter and the Simulator open them by double-click, and WSL
-sees the same bytes. The whole setup then reads:
+どちらもユーザープロファイル内の通常のWindowsディレクトリであり、そこが重要なポイントです。Photoshop、エキスポーター、そしてSimulatorはダブルクリックでこれらを開き、WSLからも同じバイトデータとして認識されます。全体の構成は以下の通りです：
 
 ```bash
 # in WSL
@@ -143,47 +114,33 @@ kwik new MyBook                     # creates ./MyBook here
 kwik run MyBook                     # → C:\Users\<username>\Documents\Kwik\MyBook
 ```
 
-`kwik new MyBook` creates `./MyBook` relative to the current directory (or pass
-`--dir <path>`), so the directory you `cd` into is the decision. One book per
-subdirectory, and the tree is just a git repository — nothing outside it is
-written except `~/.kwik/…` inside WSL.
+`kwik new MyBook`は現在のディレクトリを基準に（または`--dir <path>`を指定して）`./MyBook`を作成します。そのため、`cd`したディレクトリが決定基準となります。サブディレクトリごとに1つのブックが作成され、ツリーは単なるgitリポジトリとして扱われます。WSL内の`~/.kwik/…`を除き、その外部には何も書き込まれません。
 
-Three things to avoid in the path:
+パス内で避けるべき3つの事項：
 
-- **A `Documents` folder that is redirected to OneDrive.** On most Windows 11
-  installs `C:\Users\<username>\Documents` is really
-  `C:\Users\<username>\OneDrive\Documents`. It exists, it looks right, and the sync
-  client then fights the Simulator over PSDs and the exporter's output. Check it
-  in WSL — a redirected folder shows up as a link — and if it is redirected use a
-  plain folder such as `C:\Users\<username>\Kwik` or
-  `C:\Users\<username>\GitHub` instead:
+- **OneDriveにリダイレクトされている`Documents`フォルダ**。ほとんどのWindows 11環境では、`C:\Users\<username>\Documents`は実際には`C:\Users\<username>\OneDrive\Documents`になっています。フォルダ自体は存在し、見た目も正しく表示されますが、その結果、同期クライアントがPSDファイルやエクスポート出力に対してSimulatorと競合を起こしてしまいます。WSLで確認してみてください（リダイレクトされたフォルダはリンクとして表示されます）。もしリダイレクトされている場合は、代わりに`C:\Users\<username>\Kwik`や`C:\Users\<username>\GitHub`のような通常のフォルダを使用してください。
 
   ```bash
   ls -l /mnt/c/Users/$USER | grep Documents
   # drwxrwxrwx ... Documents -> OneDrive/Documents      ← redirected, avoid it
   ```
-- **The WSL filesystem** (`/home/$USER/…`, or `\\wsl$\…` from Explorer) — see above.
-- **A path on a network share or under `C:\Program Files`** — the Simulator and
-  the exporter write next to the PSD, and neither is allowed to there.
+- **WSLファイルシステム** (`/home/$USER/…`、またはExplorerからは`\\wsl$\…`) — 上記を参照してください。
+- **ネットワーク共有上のパス、または `C:\Program Files` の下にあるパス** — シミュレーターとエクスポート機能は PSD と同じ場所に書き込みを行いますが、どちらもその場所への書き込みは許可されていません。
 
-Spaces are fine — the CLI quotes every path it passes — so
-`C:\Users\John Smith\Documents\Kwik Books` works; the table above just keeps it
-boring.
+スペースが含まれていても問題ありません。CLIがすべてのパスを引用符で囲むため、`C:\Users\John Smith\Documents\Kwik Books` も機能します。上の表は単に分かりやすく記載しているだけです。
 
-## What the CLI does differently here
+## ここでの CLI の動作の違い
 
-`kwik.platform().wsl` is the switch — it reads `WSL_DISTRO_NAME` / `WSL_INTEROP` and
-the kernel release string, so a container of the same distro still counts as plain
-Linux. Four things change, all of them because the Simulator is a Windows program:
+`kwik.platform().wsl` はスイッチです。`WSL_DISTRO_NAME` / `WSL_INTEROP` およびカーネルのリリース文字列を読み取るため、同じディストリビューションのコンテナであっても、通常の Linux としてカウントされます。シミュレーターが Windows プログラムであることに起因して、以下の 4 点が変更されます。
 
-| What | Why it has to |
+| 何でしょうか？ | なぜ必要なのか |
 |---|---|
-| discovery looks **only** for the Windows Simulator | a snap or `/opt` Solar2D is a different runtime, so it is not offered as a fallback. `Program Files (x86)` is checked first: the installer is 32-bit, so a 64-bit machine has no `Program Files` copy |
-| `-no-console` goes **without a value** | the Windows Simulator reads a value there as a project path (`Simulator.cpp:260`), so `-no-console YES` — the macOS spelling — becomes "open the project `YES`" |
-| the project path is **translated and absolute** (`wslpath -w`) | a Windows process cannot open `/mnt/c/…`, and its working directory is not yours |
-| `--singleton` uses **`tasklist`/`taskkill` by image name** | `pgrep` and `kill` cannot see or signal a Windows process. The tools are located through `wslpath -u C:\Windows\System32`, not `$PATH`: `appendWindowsPath` is configurable and often absent |
+| discovery は Windows Simulator **のみ**を検索します | snapや`/opt` Solar2Dは異なるランタイムであるため、フォールバックとしては提供されません。`Program Files (x86)`が最初にチェックされます。インストーラーは32ビットであるため、64ビットの環境には`Program Files`のコピーが存在しません。 |
+| `-no-console` は**値なし**で動作します | Windows Simulatorでは、そこにある値をプロジェクトパス（`Simulator.cpp:260`）として読み取ってしまうため、macOSでの表記である`-no-console YES`が「プロジェクトの`YES`を開く」となってしまいます。 |
+| プロジェクトパスは**翻訳済みかつ絶対パス**です (`wslpath -w`) | Windowsプロセスが `/mnt/c/…` を開くことができません。また、作業ディレクトリの権限がありません。 |
+| `--singleton`は、**`tasklist`/`taskkill`の画像名による**検索を使用します | `pgrep`および`kill`は、Windowsプロセスを検知またはシグナルを送ることができません。これらのツールは`$PATH`ではなく`wslpath -u C:\Windows\System32`からアクセスしてください。なお、`appendWindowsPath`は設定可能ですが、存在しない場合が多くあります。 |
 
-`kwik doctor` reports what it found, and `kwik version` says so on its host line:
+`kwik doctor` は検出結果を報告し、`kwik version` はそのホスト行にその旨を表示します。
 
 ```text
 $ kwik doctor
@@ -195,7 +152,7 @@ kwik 0.1.0
     host: linux/amd64 (WSL — the Simulator is the Windows one)
 ```
 
-A run then hands the Simulator exactly what Windows expects:
+実行すると、Simulator に Windows が期待する通りのデータが渡されます。
 
 ```text
 $ kwik run MyBook
@@ -205,20 +162,14 @@ $ kwik run MyBook
  ok simulator started (pid 4242)
 ```
 
-and the Simulator's own log confirms it from the other side —
-`Loading project from: C:\Users\<username>\Documents\Kwik\MyBook\Solar2D`.
+また、シミュレーター自体のログによって、その裏側からも `Loading project from: C:\Users\<username>\Documents\Kwik\MyBook\Solar2D` であることが確認されています。
 
-A project on the distro's filesystem works too (the path arrives as
-`\\wsl.localhost\…`), which is what makes a first trial painless; it stays second
-best for the reason above.
+ディストリビューションのファイルシステム上のプロジェクトでも動作するため（パスは `\\wsl.localhost\…` として渡されます）、初回試行はスムーズに行えます。ただし、上記の理由により、次点の設定となります。
 
-Two flags still describe macOS only, and say so rather than failing silently:
-`--refresh` (relaunch on resource change is a macOS user default) and the
-Simulator **window activation** in `--editor` (best-effort through `powershell.exe`;
-`--no-activate` skips it).
+2つのフラグは依然としてmacOSのみを対象としており、エラーを隠蔽するのではなく、その旨を明示しています。具体的には、`--refresh`（リソース変更時の再起動はmacOSのユーザーデフォルト設定です）と、`--editor`におけるシミュレーターの**ウィンドウアクティベーション**（`powershell.exe`を通じてベストエフォートで実行されますが、`--no-activate`ではスキップされます）です。
 
-## Related
+## 関連事項
 
-- [Running a project]({{% relref "/kwik_CLI/run" %}}) — the launch line, log modes, `--editor`
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes and the platform matrix
-- [System requirements]({{% relref "/introduction/system_requirements" %}}) — Photoshop, Solar2D, VS Code
+- [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}}) — 起動コマンド、ログモード、`--editor`
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコードとプラットフォームのマトリックス
+- [システム要件]({{% relref "/introduction/system_requirements" %}}) — Photoshop, Solar2D, VS Code

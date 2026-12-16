@@ -1,5 +1,5 @@
 ---
-title: "Workflow"
+title: "ワークフロー"
 chapter: true
 weight: 1
 cascade:
@@ -7,81 +7,80 @@ cascade:
     render: never
     list: never
     publishResources: false
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: e1a0752ec446352c
+translated_at: "2026-12-16"
 ---
 
-Marketing Authoring/Developing Deploying
+マーケティング・制作・デプロイ
 
-## TODO Storytelling
+## TODO ストーリーテリング
 
 https://kwiksher.com/doc/design/learning/visualstorytelling/
 
 
-## TODO Kwiksher messages
+## TODO Kwiksher メッセージ
 - https://kwiksher.com/doc/design/
 - https://kwiksher.com/doc/design/overview/
 
-## TODO Solar2D with Kwik
+## TODO Solar2D と Kwik を使用した開発
 
-Workflow overview
+ワークフローの概要
 
-- Plan & Design your app and development process
+- アプリの計画と設計、そして開発プロセスを構築しましょう
 
-  - (To Be Discussed) Like [Spec-Driven Development?](https://github.com/github/spec-kit)
-    - spec/task/implementation
+  - （検討事項）[Spec-Driven Development?](https://github.com/github/spec-kit) のような手法について
+    - 仕様 / タスク / 実装
 
-- Phase I: Creating App resources
+- フェーズ I: アプリのリソース作成
 
     Photoshop: kwik exporter
 
     Assets
-    - audios
-    - images
-    - particles
-    - sprites
-    - thumbnails
-    - videos
+    - オーディオ
+    - 画像
+    - パーティクル
+    - スプライト
+    - サムネイル
+    - ビデオ
     - www
 
-- Phase II: Solar2D Simulator
+- フェーズ II: Solar2D Simulator
 
     implementation with kwik editor
 
     optimization
-    - shared assets
-    - png to jpeg conversion
+    - 共有アセット
+    - PNGからJPEGへの変換
 
     orchestration - bookshelf
 
     analytics and monetization
 
-- Phase III: Solar2D Simulator - release
+- フェーズ III: Solar2D Simulator - リリース
 
-   deployment
+デプロイ
     - [build.settings](https://docs.coronalabs.com/guide/distribution/buildSettings/index.html)
     - config.lua
     - main.lua
-    - app icon
-    - splash/launch screen
-    - bookshelf server
+    - アプリのアイコン
+    - スプラッシュ画面 / ローンチ画面
+    - bookshelf サーバー
 
-   test
+テスト
 
-   app store
-    - description
-    - screenshots
-    - movie
+App Store
+    - 説明
+    - スクリーンショット
+    - 動画
 
-   release
-    - alpha
-    - beta
-    - production
+リリース
+    - アルファ
+    - ベータ版
+    - プロダクション
 
-- [Marketing](https://kwiksher.com/doc/design/marketing/)
-   - web page
-   - [promotion](https://kwiksher.com/doc/design/submitting/promotion/)
-   - [Inspired by others](https://kwiksher.com/doc/design/inspired_by_others/)
+- [マーケティング](https://kwiksher.com/doc/design/marketing/) - ウェブページ - [プロモーション](https://kwiksher.com/doc/design/submitting/promotion/) - [インスピレーション](https://kwiksher.com/doc/design/inspired_by_others/)
 
 
 ---
@@ -89,35 +88,22 @@ Workflow overview
 ref: https://www.theknowledgeacademy.com/blog/game-development-process/
 
 
-1) Pre-production phase
+1) プリプロダクション工程
 
-   - Game idea conceptualization:
-   - Market research and target audience analysis
-   - Game Design Document (GDD) creation
-   - Game concept art development and visual styling
+   - ゲームのコンセプト立案： - 市場調査およびターゲット層の分析 - ゲームデザインドキュメント（GDD）の作成 - ゲームコンセプトアートの開発およびビジュアルスタイリング
 
-2) Production phase
+2) 制作フェーズ
 
-   - Prototyping
-   - Asset creation
-   - Programming
-   - Level design
-   - Quality assurance (QA)
+   - プロトタイピング - アセット作成 - プログラミング - レベルデザイン - 品質保証 (QA)
 
 
-3)  Post-production phase
+3)  ポストプロダクション工程
 
-      - Game polishing and optimization
-      - Playtesting and iteration
-      - Finalizing game assets
+      - ゲームのブラッシュアップと最適化
+      - プレイテストとイテレーション
+      - ゲームアセットの最終仕上げ
 
 
-Best practices for the Game Development Process
+ゲーム開発プロセスにおけるベストプラクティス
 
-  - Clear communication
-  - Agile development
-  - Regular playtesting
-  - Version control
-  - Documentation
-  - Quality assurance
-  - Iterative development
+  - 円滑なコミュニケーション - アジャイル開発 - 定期的なプレイテスト - バージョン管理 - ドキュメント作成 - 品質保証 - 反復的な開発

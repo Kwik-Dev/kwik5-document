@@ -1,48 +1,36 @@
 ---
-title: "Utilities"
+title: "ユーティリティ"
 chapter: true
 weight: 18
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: ebf8f0caba6ff21f
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik install`, `kwik font` and `kwik psd` (SPEC.md §27),
-> with the detail in `docs/UTILITIES.md`.
+> **ステータス：実装済み。** `kwik install`、`kwik font`、および `kwik psd`（SPEC.md §27）について、詳細は `docs/UTILITIES.md` を参照してください。
 
-Three commands that replace three scripts which used to ship in the
-`Kwik-Dev/kwik5-project-template`:
+`Kwik-Dev/kwik5-project-template`に同梱されていた3つのスクリプトを、以下の3つのコマンドで置き換えることができます：
 
-| Old script | Command |
+| 旧スクリプト | コマンド |
 |---|---|
-| `update_kwik.sh` / `.bat` | **`kwik install`** — retired |
+| `update_kwik.sh` / `.bat` | **`kwik install`** — リタイア済み |
 | `fetch_google_fonts.sh` | `kwik font` |
 | `create_layered_psd.py` | `kwik psd` |
-| `BookServer/compress_assets/main.lua` (a Solar2D app) | **`kwik bookserver pack`** |
+| `BookServer/compress_assets/main.lua` (Solar2Dアプリ) | **`kwik bookserver pack`** |
 
-The work is the bundled script `pack_assets.py`; `kwik bookserver pack` is the front door to it, so
-the step reads as part of the store pipeline rather than as "run a script":
+このワークは、バンドルされたスクリプト `pack_assets.py` です。`kwik bookserver pack` はその入り口となるため、このステップは「スクリプトを実行する」というよりも、ストアのパイプラインの一部として機能します。
 
 ```bash
 kwik bookserver pack bookFree bookOne            # no names: every app with an assets/ folder
 kwik bookserver pack bookOne --server /tmp/shop --json
 ```
 
-It walks `Solar2D/App/<book>/assets/` and writes `bookshop/<book>/assets.json`,
-`bookshop/<book>/<assetDir>/<page>.zip` (each archive rooted at `<page>/`, which is where the runtime
-expects it) and `bookshop/<book>/bg.png`, the online thumbnail — the tree the store fetches, with the
-`date` and `size` per archive that tell an installed copy an update is available. The template's
-Solar2D app did the same job by shelling out to a generated `.command`, so it needed the Simulator;
-this needs `python3` and nothing else. There is no packer in a project any more — not in the samples,
-and not in the template.
+これは `Solar2D/App/<book>/assets/` を走査し、`bookshop/<book>/assets.json`、`bookshop/<book>/<assetDir>/<page>.zip`（それぞれがランタイムの想定場所である `<page>/` をルートとするアーカイブ）、およびオンラインのサムネイルである `bookshop/<book>/bg.png` を書き込みます。これはストアが取得するツリー構造であり、各アーカイブにはインストール済みのコピーに対してアップデートが可能であることを示す `date` と `size` が含まれています。テンプレートの Solar2D アプリは、生成された `.command` を外部コマンドとして実行することで同様の処理を行っていたため、Simulator が必要でした。しかし、本ツールは `python3` さえあれば動作します。サンプルプロジェクトにもテンプレートにも、もはやパッカーは含まれていません。
 
-> **The `update_kwik` scripts are gone.** Module installation is now **native to the
-> CLI**: `kwik install` resolves the release, verifies the asset's sha256, extracts
-> to a temporary tree, swaps `lua_modules/kwiksher`, copies the release's other
-> `lua_modules`, and installs the Simulator skins.
+> **`update_kwik` スクリプトは廃止されました。** モジュールのインストールは、**CLIのネイティブ機能**になりました。`kwik install` がリリースを解決してアセットの sha256 を検証し、一時的なツリーに展開して `lua_modules/kwiksher` を入れ替え、リリースの他の `lua_modules` をコピーした上で、Simulator のスキンをインストールします。
 >
-> There is **no script path**. Passing `--installer` is a **usage error**, not a
-> silently ignored flag — an invocation that once selected a different installer
-> must not look like it worked.
+> **スクリプトのパスが指定されていません**。`--installer` を渡すことは**使用上の誤り**であり、単にフラグが無視されるわけではありません。以前に別のインストーラーを選択した呼び出しが、成功したかのように見えてしまうことがあってはなりません。
 
 ## `kwik install`
 
@@ -51,22 +39,15 @@ kwik install [path] [--tag <tag>] [--plugin <file.tgz>] [--no-modules] [--no-ski
                     [--yes] [--force] [--dry-run] [--json]
 ```
 
-Installing writes into the project **and** into the machine-global Skins directory,
-so the command **asks for approval first** and the default answer is **no**.
+インストールを実行すると、プロジェクト内とマシン全体のグローバルなSkinsディレクトリの両方に書き込みが行われるため、コマンド実行時には**まず承認が求められ**、デフォルトの設定は**「いいえ（no）」**になっています。
 
-0. **Ask for approval.** The prompt names the release, the digest prefix, the target
-   `lua_modules` and the skins directory. `--yes` accepts non-interactively;
-   `--dry-run` never prompts; a stdin that cannot answer proceeds and says so.
-1. **Resolve the release.** `--tag` pins it, otherwise the **newest release that
-   publishes the plugin tarball** (walking the releases, not `latest`). None → **5**.
-2. **Download** the asset to a temp file, verifying its digest as `sha256` → **4** on
-   mismatch.
-3. **Extract to a temporary tree**, then replace `Solar2D/lua_modules/kwiksher` — the
-   only atomic step; a failed extraction leaves the old tree intact.
-4. **Copy** the release's other `lua_modules` (everything except `kwiksher`), unless
-   `--no-modules`.
-5. **Install the skins** into the Simulator skins directory, unless `--no-skins`.
-6. **Record** `plugin.tag`, `plugin.digest` and `plugin.installedAt` in the manifest.
+0. **承認を求めます。** プロンプトには、リリース名、ダイジェストのプレフィックス、ターゲットの `lua_modules`、および skins ディレクトリが表示されます。`--yes` は非対話形式で受け付けます。`--dry-run` はプロンプトを表示しません。回答できない stdin が入力された場合は、処理を続行した上でその旨を表示します。
+1. **リリースを解決します。** `--tag` がピン留めされている場合はそれを、そうでない場合は **プラグインのtarballを公開している最新のリリース**（`latest`ではなく、リリースを順に辿ります）を使用します。指定がない場合は **5** となります。
+2. アセットを一時ファイルに**ダウンロード**します。ダイジェストを検証し、不一致がある場合は `sha256` → **4** となります。
+3. **一時的なツリーに展開**してから `Solar2D/lua_modules/kwiksher` を置き換えます。これは唯一のアトミックなステップであり、展開に失敗した場合でも元のツリーはそのまま保持されます。
+4. `--no-modules`でない限り、リリースの他の`lua_modules`（`kwiksher`以外のすべて）を**コピー**します。
+5. `--no-skins`でない限り、**スキンを**Simulator skinsディレクトリにインストールしてください。
+6. マニフェストに `plugin.tag`、`plugin.digest`、および `plugin.installedAt` を記録してください。
 
 ```bash
 $K install --dry-run           # show the plan, prompt nothing, write nothing
@@ -75,15 +56,11 @@ $K install --tag 20260601-1200 # pin a release
 $K install --plugin ./kwik5-plugin.tgz
 ```
 
-`--plugin <file.tgz>` installs a local tarball and skips the download, for offline or
-development use. `--force` reinstalls even when the tag matches.
+`--plugin <file.tgz>`はローカルのtarballをインストールするため、ダウンロードをスキップします。オフライン環境や開発用途に適しています。`--force`は、タグが一致している場合でも再インストールを行います。
 
-`kwik new` step 5 and `kwik update` do the same work in their own context: `new`
-**does not prompt** (creating the project *is* the request), and `kwik update` gains
-`--tag`, `--force` and `--no-skins` from this command.
+`kwik new` ステップ5と同様に、`kwik update` も自身のコンテキスト内で同じ作業を行います。`new` は**プロンプトを表示しません**（プロジェクトの作成自体がリクエストとなります）。また、このコマンドによって `kwik update` が `--tag`、`--force`、および `--no-skins` を取得します。
 
-> **One caveat:** the `lua_modules` copy is **additive** — a module removed upstream
-> lingers, where the old shell script pruned it. Only the plugin-tree swap is atomic.
+> **注意点：** `lua_modules` のコピーは**加算方式**です。以前のシェルスクリプトでは削除されていたアップストリームのモジュールが、そのまま残ってしまうことがあります。プラグインツリーの入れ替えのみがアトミック（不可分）に行われます。
 
 ## `kwik font`
 
@@ -92,16 +69,11 @@ kwik font [list] [--json]                       # the pinned catalog
 kwik font fetch [--font <name>]… [--target <dir>] [--force] [--dry-run] [--json]
 ```
 
-The catalog keeps the old script's **exact file names** — `Roboto-Regular.ttf`,
-`Roboto-Bold.ttf`, `Roboto-Italic.ttf`, `Roboto-Medium.ttf`,
-`NotoSansJP-{Regular,Bold,Medium}.ttf` — plus a URL and a `sha256` for each.
-`--font` selects the file stem (`Roboto-Regular`) and is repeatable.
+カタログには、旧スクリプトの**正確なファイル名**（`Roboto-Regular.ttf`、`Roboto-Bold.ttf`、`Roboto-Italic.ttf`、`Roboto-Medium.ttf`、`NotoSansJP-{Regular,Bold,Medium}.ttf`）に加え、それぞれのURLと`sha256`が保持されています。`--font`はファイル名（`Roboto-Regular`）を選択するもので、繰り返し実行が可能です。
 
-- `fetch` downloads with sha256 verification; a file already matching is reported as
-  **`skipped`**, so a second run changes nothing.
-- The default target is `Solar2D/App/<book>/assets/fonts` when a book resolves, else
-  `Solar2D/fonts` (script parity, with a warning).
-- **`list` works offline** and needs no project.
+- `fetch` は sha256 検証を伴うダウンロードを行います。すでに一致するファイルが存在する場合は **`skipped`** と表示されるため、2回目以降の実行で変更は発生しません。
+- ブックの解決時にはデフォルトのターゲットは`Solar2D/App/<book>/assets/fonts`となり、それ以外の場合は`Solar2D/fonts`となります（スクリプトの互換性を維持していますが、警告が表示されます）。
+- **`list`はオフラインで動作し**、プロジェクトを作成する必要もありません。
 
 ```bash
 $K font                                              # the catalog
@@ -116,20 +88,12 @@ kwik psd [new] <config.yaml> [--out <scene.psd>] [--layers-dir <dir>]
 kwik psd check <config.yaml> [--json]
 ```
 
-- **`check` is native** — no Python. It reads the YAML scene spec, validates it,
-  resolves the canvas from the project's `build.settings` orientation (default
-  **1920 × 1280** landscape / **1280 × 1920** portrait — not the old script's
-  1920 × 1080), and reports each layer's bounds, flagging out-of-bounds ones.
-- **`new` runs the Python toolchain** (`psd-tools` / `Pillow` / `PyYAML`) on the
-  **CLI-bundled** copy of the script; `--script <path>` overrides it. It writes
-  `scene.psd` plus one PNG per layer.
+- **`check`はネイティブ環境で動作します** — Pythonは不要です。YAML形式のシーン仕様を読み込んで検証し、プロジェクトの`build.settings`の向き（デフォルトは横向き **1920 × 1280** / 縦向き **1280 × 1920**。旧スクリプトの1920 × 1080とは異なります）に基づいてキャンバスを解決します。さらに、各レイヤーの境界を報告し、範囲外のレイヤーをフラグで通知します。
+- **`new`** は、**CLI同梱版**のスクリプト上で Python ツールチェーン（`psd-tools` / `Pillow` / `PyYAML`）を実行します。`--script <path>` を使用すると、この動作を上書きできます。出力として `scene.psd` と、レイヤーごとに 1 枚の PNG ファイルが書き出されます。
 
-**Wrapping, not reimplementing, is deliberate:** authoring a layered PSD needs a PSD
-writer and a text rasterizer, which would expand the thin Go host. `kwik psd` wraps
-`python3` the way `kwik record` wraps `ffmpeg`, and `doctor` checks the tool.
+**再実装ではなくラッパーを採用しているのは、意図的な設計です：** レイヤー構造を持つPSDを作成するには、PSDライターとテキストラスタライザーが必要となり、軽量なGoホストの規模が膨らんでしまうためです。`kwik psd`は`python3`をラップし、`kwik record`は`ffmpeg`をラップ、そして`doctor`がツールをチェックします。
 
-A missing interpreter or dependency is a **diagnosed** failure. A Python error is exit
-8; a bad config is 1 or 3.
+インタープリタや依存関係の不足は、**診断済み**の失敗です。Pythonのエラーは終了コード8、設定ミスは1または3となります。
 
 ## `kwik icon`
 
@@ -141,40 +105,30 @@ kwik icon check <dir>           # sizes + the iOS no-alpha rule (exit 3)
 kwik icon install <dir>         # copy into Solar2D/ (Images.xcassets, AndroidResources/res, …)
 ```
 
-SPEC.md §29 and `docs/ICONS.md` in `kwik5-CLI`. It turns one square artwork into the layered
-`icon.psd`, every icon image for iOS / Android / launch / splash / desktop, and installs them.
-`check` is native (no Python); `new`/`render` need `pillow`, `numpy` and `psd-tools`. The PSD's reserved layer names (`background`, `icon`,
-`foreground`, `splash`) make it the source of truth, so `render` always agrees with Photoshop.
-See [App Icon Launch/Splash image]({{% relref "/essentials/app_icon_launch_splash" %}}) for the
-size tables it automates, and [Commands]({{% relref "/kwik_CLI/commands" %}}) for the flags.
+SPEC.mdの§29および`kwik5-CLI`内の`docs/ICONS.md`を参照してください。これは、1枚の正方形のアートワークから、iOS / Android / ローンチ / スプラッシュ / デスクトップ用のすべてのアイコン画像を生成し、レイヤー構造を持つ`icon.psd`へと変換してインストールします。`check`はネイティブ環境（Python不要）で動作しますが、`new`/`render`の実行には`pillow`、`numpy`、および`psd-tools`が必要です。PSD内の指定されたレイヤー名（`background`、`icon`、`foreground`、`splash`）が「信頼できる唯一の情報源（source of truth）」となるため、`render`は常にPhotoshopの状態と一致します。自動生成されるサイズ表については[App Icon Launch/Splash image]({{% relref "/essentials/app_icon_launch_splash" %}})を、フラグについては[Commands]({{% relref "/kwik_CLI/commands" %}})を確認してください。
 
-## Errors and flags
+## エラーとフラグ
 
-§13's taxonomy, unchanged:
+§13の分類（変更なし）:
 
-| Code | Meaning |
+| コード | 意味 |
 |---|---|
-| 1 | usage (including the removed `--installer`) |
-| 3 | conflict (target exists without `--force`) |
-| 4 | network / API / **checksum mismatch** |
-| 5 | no usable release asset |
-| 8 | install / tool failure |
-| 9 | not a project |
+| 1 | 使用方法（削除された `--installer` を含む） |
+| 3 | 競合が発生しています（ターゲットが存在しますが、`--force` がありません） |
+| 4 | ネットワーク / API / **チェックサムの不一致** |
+| 5 | 利用可能なリリースアセットがありません |
+| 8 | インストール / ツールの失敗 |
+| 9 | プロジェクトではありません |
 
-All three take `--dry-run` and `--json`; `--force` where they overwrite; `kwik install`
-takes `--yes` for the approval prompt. Every external download is **pinned and
-sha256-verified** — a mismatch is exit 4, never a silent file.
+これら3つはすべて `--dry-run` と `--json` を受け取り、`--force` で上書きを行います。`kwik install` は承認プロンプトのために `--yes` を取得します。すべての外部ダウンロードは**ピン留めされ、sha256によって検証されます**。不一致が発生した場合は exit 4 で終了し、ファイルがサイレントに読み込まれることはありません。
 
-## The editor command
+## エディターコマンド
 
-The repo also ships **`kwik editor`** (documented in `docs/EDITOR.md`), which drives
-the editor controller: one `noun [verb]` command against the running Simulator, or
-`--headless` for a JSONL session. It is implemented (`lua/commands/editor.lua`) but
-sits outside the SPEC sections covered here.
+このリポジトリには、エディターコントローラーを制御する**`kwik editor`**（詳細は`docs/EDITOR.md`に記載）も含まれています。これは、実行中のSimulatorに対しては1つの`noun [verb]`コマンド、JSONLセッションに対しては`--headless`を使用します。これは（`lua/commands/editor.lua`）として実装されていますが、本稿で扱うSPECセクションの範囲外となります。
 
-## Next
+## 次へ
 
-- [Installing kwik]({{% relref "/kwik_CLI/install" %}}) — getting the binary itself
-- [Creating a project]({{% relref "/kwik_CLI/new" %}}) — now calls `kwik install`
-- [Running a project]({{% relref "/kwik_CLI/run" %}}) — `kwik update`
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [kwikのインストール]({{% relref "/kwik_CLI/install" %}}) — バイナリ自体の取得
+- [プロジェクトの作成]({{% relref "/kwik_CLI/new" %}}) — 現在は `kwik install` と呼びます
+- [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}}) — `kwik update`
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

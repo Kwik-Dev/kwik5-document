@@ -1,58 +1,40 @@
 ---
-title: Bookstore
+title: ブックストア
 weight: 40
 aliases:
   - "/advanced/bookstore/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 61ec7323ec51593f
+translated_at: "2026-12-16"
 ---
 
-Bookstore
+ブックストア
 
-The Bookstore module in Kwik handles multiple books in the App folder. Each book's assets can be downloaded from your server.
+KwikのBookstoreモジュールは、Appフォルダ内の複数のブックを管理します。各ブックのアセットは、お客様のサーバーからダウンロード可能です。
 
-A bookshop that sells paid books needs its own origin and credentials, and in practice that means a
-private bucket with a Worker in front of it — covered end to end in
-[Book Server]({{% relref "server.md" %}}) → *A private bookshop*: Cloudflare R2 buckets, the
-401/403/404/200 contract the store expects, and the `url` / `headers` / `auth` fields.
+有料の書籍を販売する書店には、独自のオリジンと認証情報が必要です。実務的には、Workerを介したプライベートなバケット構成を意味します。これについては [Book Server]({{% relref "server.md" %}}) で詳しく解説しています。*プライベートな書店*：Cloudflare R2 buckets、ストアが期待する401/403/404/200のコントラクト、そして `url` / `headers` / `auth` フィールドについて説明します。
 
 
 <img src="{{< ref-img "./img/kwik5-library-psd.png" >}}" width="800" class="popup-image">
 
-The library page of `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` — the store this
-section builds. (The 2024 screenshot that used to sit here was a mock-up with no PSD behind it.)
+このセクションが構築するストア、`kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` のライブラリ ページです。（以前ここに表示されていた2024年のスクリーンショットは、PSDが存在しないモックアップでした。）
 
-The same page in the running app, element by element (the numbers are the callouts in the legend
-beside each figure):
+実行中のアプリ内の同じページを、要素ごとに示します（数字は各図の横にある凡例のコールアウトです）：
 
 <img src="{{< ref-img "./img/kwik5-library-elements.png" >}}" width="900" class="popup-image">
 
-What the library page does today, against what a store needs:
+現在のライブラリのページが提供している機能と、ストアに求められる要件との違い：
 
-- [x] **Book status** — in the store logic (`smc/bookstoreFSM.lua:87-127`): `isPurchased`
-  (`IAP.getInventoryValue("unlock_" .. name)`, or `isFree`) and `isDownloaded`
-  (`downloadManager.hasDownloaded`, i.e. `<book><version>/copyright.txt` in the app's Application
-  Support folder), and the tap branches on them. The reader sees it as *which buttons the thumbnail
-  has* (`view/thumbnailUtil.lua:70-82`), not as a label.
-  The sample also shows it as a line: the library page carries a `statusTxt` layer
-  (`dynamictext`), and `Solar2D/App/bookstoreStatus.lua` fills it from the same three calls —
-  `statusOf(book, version)` → `saved | update | get | buy`, `statusLine()` → the text,
-  `pending()` → the books paid for but not on the device:
+- [x] **ブックのステータス** — ストアのロジック内（`smc/bookstoreFSM.lua:87-127`）では、`isPurchased`（`IAP.getInventoryValue("unlock_" .. name)`、または`isFree`）と`isDownloaded`（`downloadManager.hasDownloaded`、つまりアプリの Application Support フォルダ内の `<book><version>/copyright.txt`）によって管理され、タップ時の分岐が決定されます。リーダーにはラベルとしてではなく、*サムネイルにどのボタンが表示されているか*（`view/thumbnailUtil.lua:70-82`）として表示されます。サンプルでは、以下の行でも示されています。ライブラリのページには `statusTxt` レイヤー（`dynamictext`）があり、`Solar2D/App/bookstoreStatus.lua` は同じ3つのコールからその内容を埋めます — `statusOf(book, version)` → `saved | update | get | buy`、`statusLine()` → テキスト、`pending()` → 購入済みだがデバイスにないブック：
 
   <img src="{{< ref-img "./img/kwik5-library-status.png" >}}" width="700" class="popup-image">
 
-  The line is a *page layer*, not a runtime `display.newText()`: layers are drawn by the page's own
-  machinery, and a text object created from the page adapter never appeared in the editor preview
-  (rectangles did, text did not).
+このラインはランタイムの `display.newText()` ではなく、*ページレイヤー*です。レイヤーはページ独自の仕組みによって描画されます。また、ページアダプターから作成されたテキストオブジェクトは、エディタのプレビューには表示されませんでした（矩形は表示されましたが、テキストは表示されませんでした）。
 
-- [ ] **Online icon** — partial: `view/marker.lua` draws a red dot at the thumbnail's corner while
-  `isUpdateAvailable(book)`; it is an *update available* badge, not an online/downloaded icon.
-- [x] **Restore** — `restoreBtn` → `controller/command.lua` `CMD.restore` → `IAP.restorePurchases()`
-  (iap_badger `iap.restore(false, …)`), then the thumbnails refresh.
-- [x] **Restore & download all** — `restoreBtn` restores purchases on tap (the store binds it) and
-  a **long tap** runs `status.downloadAll()`, which fetches every book that is paid for but not on
-  the device yet, one at a time. The workaround is the reader's own path, replayed through the state
-  machine, because the store has no queue (`isDownloadQueue()` is a stub):
+- [ ] **オンラインアイコン** — 部分的な表示：`view/marker.lua` は、`isUpdateAvailable(book)` の実行中にサムネイルの隅に赤いドットを表示します。これは「アップデートがあります」というバッジであり、オンラインまたはダウンロード済みを示すアイコンではありません。
+- [x] **復元** — `restoreBtn` → `controller/command.lua` `CMD.restore` → `IAP.restorePurchases()` (iap_badger `iap.restore(false, …)`) を実行すると、サムネイルが更新されます。
+- [x] **すべてを復元してダウンロード** — `restoreBtn`はタップするだけで購入履歴を復元します（ストアによる紐付け）。**長押し**すると`status.downloadAll()`が実行され、購入済みでまだデバイスに保存されていないすべてのブックを、一つずつ順番に取得します。ストアにはキューが存在しないため（`isDownloadQueue()`はスタブです）、ステートマシンを通じてユーザー自身のパスを再生するという回避策をとっています。
 
   ```lua
   local fsm = require("components.bookstore.smc.bookstoreFSM").getInstance()
@@ -61,93 +43,30 @@ What the library page does today, against what a store needs:
   fsm.smc:backThumbnail()            -- Downloaded         -> ThumbnailDisplayed
   ```
 
-  `downloadManager.startDownload()` is never called directly: when it finishes,
-  `onDownloadComplete` fires `onSuccess`, which exists only on `NetworkMap.Downloading`, and the
-  store's `_default` raises `Undefined Transition` from any other state. Polling is on
-  `fsm.smc:getState()` (the state belongs to the storeContext, not to the instance). Verified end to
-  end against `BookServer`: `downloadable_bookFree.json 6` → `startDownload #downlodables 6` →
-  `moveAsset` → `bookFree/copyright.txt` → the status line flips to `saved`.
-  Three caveats from the same run: `NetworkMap.Downloading:Entry` calls `ctxt:startDownload()` with no
-  book, so the console prints `Error smc:startDownload id is null` (harmless — the download was
-  already started, but it is a plugin bug worth reporting); a book whose dialog cannot download
-  (paid and unpurchased, or versioned where the version is picked in the dialog) stops the run
-  instead of being forced; and the asset record such a download leaves behind has no sizes, which
-  makes the book read as `update` for ever until `status.reconcile(book)` fills them in from the
-  fetched copy in the sandbox's `tmp/` (see [TODO](#todo), *download all*).
+`downloadManager.startDownload()` is never called directly: when it finishes, `onDownloadComplete` fires `onSuccess`, which exists only on `NetworkMap.Downloading`, and the store's `_default` raises `Undefined Transition` from any other state. Polling is on `fsm.smc:getState()` (the state belongs to the storeContext, not to the instance). Verified end to end against `BookServer`: `downloadable_bookFree.json 6` → `startDownload #downlodables 6` → `moveAsset` → `bookFree/copyright.txt` → the status line flips to `saved`. Three caveats from the same run: `NetworkMap.Downloading:Entry` calls `ctxt:startDownload()` with no book, so the console prints `Error smc:startDownload id is null` (harmless — the download was already started, but it is a plugin bug worth reporting); a book whose dialog cannot download (paid and unpurchased, or versioned where the version is picked in the dialog) stops the run instead of being forced; and the asset record such a download leaves behind has no sizes, which makes the book read as `update` for ever until `status.reconcile(book)` fills them in from the fetched copy in the sandbox's `tmp/` (see [TODO](#todo), *download all*).
 
-- [x] **Book table view** — implemented in the sample: `App/bookTOC/table.lua` (page `table`,
-  listed in `index.lua`) plus `components/table/page/statusTable.lua`. One row per book, the four
-  states as columns — `Name / Free? / Purchased? / Downloadable? / Downloaded? / Update?` — filled
-  from `status.booleans(book)`, with `< Library`, `Restore` (→ `IAP.restorePurchases()`) and
-  `Download all` (→ `status.downloadAll()`). Open it by tapping the status line on the library page,
-  or start on it with `env.page = "table"`.
-  Every cell is an **image**, not a text object: the words are pre-rendered into
-  `App/bookTOC/assets/images/table/<key>.png|@2x|@4x` and placed as `display.newImageRect`s laid out
-  from the images' own widths. That is deliberate — a `display.newText()` created from a page
-  component is constructed with the right string, position and alpha and still does not draw in the
-  editor preview, while images do (the store draws its own thumbnails that way). A cell whose
-  inventory is not up yet shows `?` (`status.booleans` returns `nil` for `purchased` when iap_badger
-  has no inventory).
-  One presentation caveat of the Simulator, not of the page: the stock editor skins are 960x590 and
-  `scale = "adaptive"` fills the window, so 25 px are cropped off the top and the bottom of every
-  page — which is where the library's status line and its `Restore` plate sit. The sample ships a
-  960x640 skin instead (exactly the 480x320 page at scale 2):
+- [x] **ブックのテーブルビュー** — サンプル内の `App/bookTOC/table.lua`（`table` ページ、`index.lua` に記載）および `components/table/page/statusTable.lua` に実装されています。1つのブックにつき1行で、4つのステータスが列として表示されます — `Name / Free? / Purchased? / Downloadable? / Downloaded? / Update?` — これらは `status.booleans(book)` から取得され、`< Library`、`Restore` (→ `IAP.restorePurchases()`)、および `Download all` (→ `status.downloadAll()`) が含まれます。ライブラリページのステータスラインをタップするか、`env.page = "table"` から開始することで開くことができます。すべてのセルはテキストオブジェクトではなく、**画像**です。文字はあらかじめ `App/bookTOC/assets/images/table/<key>.png|@2x|@4x` としてレンダリングされ、各画像の幅に合わせて `display.newImageRect` として配置されます。これは意図的な仕様です。ページコンポーネントから作成された `display.newText()` は、正しい文字列、位置、アルファ値を持っていてもエディタのプレビューには描画されませんが、画像は描画されます（ストアが独自のサムネイルを描画する仕組みと同様です）。インベントリがまだ更新されていないセルには `?` が表示されます（iap_badger にインベントリがない場合、`status.booleans` は `purchased` に対して `nil` を返します）。なお、これはページ自体の仕様ではなく、シミュレータの表示上の注意点です。ストックエディタのスキンは 960x590 で、`scale = "adaptive"` がウィンドウ全体を埋めるため、すべてのページの上下で 25 px が切り取られます。ライブラリのステータスラインとその `Restore` プレートはこの位置に配置されています。サンプルには、代わりに 960x640 のスキンが同梱されています（これは 480x320 のページをスケール 2 にしたものと正確に一致します）：
 
   ```bash
   kwik script run --script Scripts/editor_skin.py editor_skin
   ```
 
-  The two installed Kwik skins are also mislabeled — `kwikEditorLandscape` declares 590x960 and
-  opens as a 960x590 *landscape* window (Solar2D rotates it, because `build.settings` asks for
-  `landscapeRight`), while `kwikEditorLandscape960x590` declares 960x590 and opens as a 590x960
-  *portrait* window that clips the page. The layout itself is the `table.psd` mock in
-  [Components]({{% relref "components.md" %}}#tablepsd--designed-not-in-the-project), and in the
-  running app each element with its legend:
+インストールされている2つのKwikスキンにも誤ったラベルが付いています。`kwikEditorLandscape`では590x960と宣言されていますが、実際には960x590の*横向き*ウィンドウとして開きます（`build.settings`が`landscapeRight`を要求するため、Solar2Dが回転処理を行います）。一方、`kwikEditorLandscape960x590`では960x590と宣言されていますが、実際には590x960の*縦向き*ウィンドウとして開き、ページがクリップされてしまいます。レイアウト自体は[Components]({{% relref "components.md" %}}#tablepsd--designed-not-in-the-project)にある`table.psd`のモックアップであり、実行中のアプリでは各要素が以下の凡例とともに表示されます：
 
   <img src="{{< ref-img "./img/kwik5-table-elements.png" >}}" width="900" class="popup-image">
-- [x] **Scroll view** — `App/bookstoreScroll.lua` scrolls a *list of existing objects*: nothing is
-  reparented and no names change, so the store still finds its own layers (`sceneGroup.bookFreeIcon`)
-  and every tap listener stays on the object it was put on. The finger drags the page's `bg` layer,
-  which is why a tap that starts on a row or a cover still taps while a drag that starts on empty
-  page scrolls. Offsets clamp at both ends, and rows outside the window are hidden by visibility
-  rather than masked — the editor preview has no stencil. The table's rows are laid out from the
-  model (`ROW_FIRST + 30·n`) so the list grows with the books; with the sample's two books nothing
-  overflows, and a temporary eight-row probe is what verified it. The plugin does ship a `scroll`
-  layer class (`components/kwik/layer_scroll.lua`), but it is a `widget.newScrollView` whose content
-  comes from the PSD group it was exported with, so rows built at runtime cannot go into it.
-- [ ] **Portrait view for library** — not implemented, and deliberately out of scope for the sample:
-  the pages are 1920x1280 landscape only.
-- [x] **Library filter (All / Downloaded / NotPurchased)** — in the sample:
-  `Photoshop/bookTOC/libraryFilter/page.layers.yaml` → `libraryFilter.psd` → the library's
-  `filterBar`, `filterOn`, `filterAll`, `filterDownloaded`, `filterNotPurchased` layers, and
-  `App/bookstoreFilter.lua` decides which books are shown. The store cannot be asked to filter: the
-  state machine does carry the argument (`showThumbnail(filter)` → `createThumbnail(filter)` →
-  `view/thumbnail.lua`'s `create(filter)`), but that view never reads it and it is bytecode. So the
-  filter is applied to the page's own book layers (`<book>Icon`, `<book>Label`) through
-  `status.statusOf` — the same call the status line uses: `update` counts as downloaded, and `buy`
-  is the only "not purchased" state (`get` is bought, just not on the device). The mode lives in the
-  module, so it survives leaving the library and coming back. See
-  `docs/img/library-filter-{all,downloaded,notpurchased}.png` in the sample, and the three states
-  side by side:
+- [x] **スクロールビュー** — `App/bookstoreScroll.lua` は*既存のオブジェクトのリスト*をスクロールします。親要素の変更や名前の変更は行われないため、ストアは引き続き自身のレイヤー（`sceneGroup.bookFreeIcon`）を見つけることができ、すべてのタップリスナーは設定されたオブジェクトに保持されます。指でページの `bg` レイヤーをドラッグするため、行やカバーの上で開始されたタップはそのままタップとして機能し、空白のページから開始されたドラッグはスクロールとして機能します。オフセットは両端でクランプ（固定）され、ウィンドウ外の行はマスクではなく可視性の設定によって非表示になります（エディタのプレビューにはステンシルがないためです）。テーブルの行はモデル（`ROW_FIRST + 30·n`）に基づいてレイアウトされるため、ブックの数に応じてリストが増加します。サンプルにある2冊のブックではオーバーフローは発生しませんが、一時的な8行のプローブによってその動作を確認済みです。このプラグインには `scroll` レイヤークラス（`components/kwik/layer_scroll.lua`）が付属していますが、これはエクスポート時の PSD グループからコンテンツを取得する `widget.newScrollView` であるため、実行時に作成された行をそこに入れることはできません。
+- [ ] **ライブラリのポートレート表示** — 未実装です。サンプル版では意図的にスコープ外としており、ページは1920x1280のランドスケープ（横向き）のみとなります。
+- [x] **ライブラリフィルター（すべて / ダウンロード済み / 未購入）** — サンプルでは: `Photoshop/bookTOC/libraryFilter/page.layers.yaml` → `libraryFilter.psd` → ライブラリの `filterBar`, `filterOn`, `filterAll`, `filterDownloaded`, `filterNotPurchased` レイヤーとなり、`App/bookstoreFilter.lua` がどのブックを表示するかを決定します。ストア側にフィルターを要求することはできません。ステートマシンは引数を保持していますが（`showThumbnail(filter)` → `createThumbnail(filter)` → `view/thumbnail.lua` の `create(filter)`）、そのビューは引数を読み取らず、またバイトコードであるためです。したがって、フィルターは `status.statusOf` を通じて、ページ自身のブックレイヤー（`<book>Icon`, `<book>Label`）に対して適用されます。これはステータスラインが使用しているものと同じ呼び出しです。`update` はダウンロード済みとしてカウントされ、`buy` が唯一の「未購入」状態です（`get` は購入済みですが、デバイスにはありません）。このモードはモジュール内に存在するため、ライブラリを離れて戻ってきた後も保持されます。サンプルの `docs/img/library-filter-{all,downloaded,notpurchased}.png` と、3つの状態を並べたものを参照してください：
 
   <img src="{{< ref-img "./img/kwik5-filter-states.png" >}}" width="700" class="popup-image">
 
-The PSDs behind these layers are the library and dialog files listed in
-[Components]({{% relref "components.md" %}}#photoshop-files).
+これらのレイヤーの背後にあるPSDは、[Components]({{% relref "components.md" %}}#photoshop-files)に記載されているライブラリおよびダイアログファイルです。
 
 ### App/bookstore.lua
 
-> `bookignored` (an optional table) hides the given book names from the Kwik editor's book table.
-> This project lists none — every book in `App/` is part of the sample.
+> `bookignored`（オプションのテーブル）を指定すると、Kwikエディタのブックテーブルから指定したブック名が非表示になります。このプロジェクトでは何も指定していません。`App/`にあるすべてのブックはサンプルの一部です。
 
-The model lives in `App/bookstore.lua`; the plugin's own
-`lua_modules/kwiksher/kwik/components/bookstore/` supplies the controller, view and base model, and
-`Solar2D/components/store/` — which ships with the template — is a different thing entirely (the
-simple-unlock IAP glue, not the bookstore). See
-[Where the code lives]({{% relref "components.md" %}}#where-the-code-lives).
-`components/bookstore/index.lua` is the plugin's example config and writes its URL, TOC and books
-onto the shared model when it is required, so it is loaded **first** and the project's values are
-set after it.
+モデルは `App/bookstore.lua` に存在します。プラグイン独自の `lua_modules/kwiksher/kwik/components/bookstore/` がコントローラー、ビュー、およびベースモデルを提供します。また、テンプレートに付属している `Solar2D/components/store/` は、それとは全く別のもの（bookstore ではなく、simple-unlock IAP glue）です。詳細は [Where the code lives]({{% relref "components.md" %}}#where-the-code-lives) を参照してください。`components/bookstore/index.lua` はプラグインのサンプル設定であり、必要に応じて URL、TOC、およびブックを共有モデルに書き込みます。そのため、これが**最初**にロードされ、その後にプロジェクトの値が設定されます。
 
 ```lua
 local M = {}
@@ -211,49 +130,32 @@ M.model = model
 return M
 ```
 
-For the language-versioned variant of this store — two languages per book, `libraryEn`/`libraryJP`
-and a version picker in the dialog — see [Book Versions]({{% relref "versions.md" %}}), which
-documents the `kwik5-sample-bookstore-i18n` project.
+言語ごとに分かれたこのストアのバリアント（1つのブックにつき2言語、`libraryEn`/`libraryJP`、およびダイアログ内のバージョン選択機能）については、`kwik5-sample-bookstore-i18n`プロジェクトのドキュメントである[Book Versions]({{% relref "versions.md" %}})をご参照ください。
 
-`versions = {}` on both books means "one version, no language variants": the storefront then looks
-up `<book>Icon` and `<book>_<lang>` in the page's scene group. `info` (the dialog's text) comes from
-`titles/descriptions` above, which the model copies into `model.info` per language in `initPages()`.
+両方のブックにある `versions = {}` は「単一バージョン、言語バリエーションなし」を意味します。その後、ストアフロントはページのシーングループ内から `<book>Icon` と `<book>_<lang>` を検索します。`info`（ダイアログのテキスト）は、上記の `titles/descriptions` から取得され、モデルが `initPages()` 内の言語ごとに `model.info` へとコピーします。
 
-A book can also carry `url`, `headers` and `auth` — its own origin and the credentials to read it,
-so a paid book need not be world-readable. See
-[A private bookshop]({{% relref "server.md" %}}#a-private-bookshop-per-book-origin-and-credentials);
-neither field is set here, so this sample is fetched from `model.URL` exactly as before.
+ブックには `url`、`headers`、`auth`（そのブック自体のオリジンと、それを読むための資格情報）を持たせることもできます。そのため、有料のブックは必ずしもワールド・リーダブル（誰でも閲覧可能）である必要はありません。[A private bookshop]({{% relref "server.md" %}}#a-private-bookshop-per-book-origin-and-credentials) を参照してください。ここではどちらのフィールドも設定されていないため、このサンプルは以前と同様に `model.URL` からそのまま取得されます。
 
 
 ---
- Bookstore app contains the multiple kwik projects(books) inside. The lua files of each book are embedded in the app binary but the assets such as images, audio files of each book are not embedded in the app binary. They are downloadable from a web server. Due to Apple's regulation, Solar2D does not allow to load the lua files (programming code) via Internet. The lua files must be embedded in the app binary but the other assets can be transferred from http server to the app.
+書店アプリには、複数の Kwik プロジェクト（ブック）が含まれています。各ブックの Lua ファイルはアプリのバイナリ内に埋め込まれていますが、画像や音声ファイルなどのアセットはバイナリには含まれず、ウェブサーバーからダウンロードする仕組みになっています。Apple の規制により、Solar2D ではインターネット経由で Lua ファイル（プログラムコード）を読み込むことができません。そのため、Lua ファイルはアプリのバイナリに埋め込む必要がありますが、その他のアセットについては HTTP サーバーからアプリへ転送することが可能です。
 
-A library page controls which book to be loaded with In App Purchase. User clicks a book icon on thumbnail view on a library page, and a purchase dialog appears if user wants to buy one. A project called bookTOC(Table Of Content) contains library.psd and dialog.psd
+ライブラリのページでは、アプリ内課金によって読み込まれるブックを制御します。ユーザーがライブラリページのサムネイルビューでブックのアイコンをクリックすると、購入を希望する場合に購入ダイアログが表示されます。bookTOC(Table Of Content)というプロジェクトには、library.psdとdialog.psdが含まれています。
 
-When you like to add new books, you need to add the book to `Solar2D/App/bookstore.lua` (`model.books`) — the TOC book itself has no catalogue file.
+新しいブックを追加する場合は、まず `Solar2D/App/bookstore.lua` (`model.books`) にブックを追加する必要があります。TOCブック自体にはカタログファイルが含まれていないためです。
 
->You can create as many as books but Bookstore is not designed to hold hundreds of books.
+> ブックをいくつでも作成できますが、Bookstoreは数百冊ものブックを管理するようには設計されていません。
 
 ---
-## Sample file
+## サンプルファイル
 
-The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bookstore draft
-(`base-proj`). It is a Kwik 5 project created with `kwik new`, with the draft's books, PSDs and
-`BookServer` copied in and adapted to the Kwik 5 page layout.
+このサンプルは、オリジナルの書店ドラフト（`base-proj`）から再構築された`kwik5-sample-bookstore`プロジェクトです。`kwik new`を使用して作成されたKwik 5プロジェクトであり、ドラフト内のブック、PSD、および`BookServer`がコピーされ、Kwik 5のページレイアウトに合わせて調整されています。
 
-> **What was adapted from the draft**
+> **ドラフトからの変更点**
 >
-> | draft (Kwik 4 era) | this project (Kwik 5) |
-> | --- | --- |
-> | `App/<book>/components/<page>/index.lua` (scene model) | `App/<book>/<page>.lua`; the CLI and editor look for the page at the book root, `components.<page>.index` stays as the runtime's fallback |
-> | `App/bookTOC` had no `index.lua` | `App/bookTOC/index.lua` = `{ "library", "dialog" }` |
-> | `LIBRARY_PAGES = {en = "scenes.library"}` | `{ en = "components.library", [""] = "components.library" }` — `""` is the single-language lookup, and `App.<TOC book>.components.<page>.index` is what `showOverlay()` builds |
-> | `components/bookstore/index.lua` overwrites the shared model when required | `App/bookstore.lua` requires it **first**, then writes the project's values, so the project wins |
-> | `config.lua` 320x480, suffixes 1.5/3.0 | 480x320 landscape, suffixes 2.0/4.0 — the pages compose into 1920x1280 PSD pixels, i.e. 480x320 design space at scale 0.25 |
+> | 下書き (Kwik 4時代) | 本プロジェクト (Kwik 5) | | --- | --- | | `App/<book>/components/<page>/index.lua` (シーンモデル) | `App/<book>/<page>.lua`; CLIとエディタはブックのルートにあるページを探します。`components.<page>.index`はランタイムのフォールバックとして残ります | | `App/bookTOC`には`index.lua`がありませんでした | `App/bookTOC/index.lua` = `{ "library", "dialog" }` | | `LIBRARY_PAGES = {en = "scenes.library"}` | `{ en = "components.library", [""] = "components.library" }` — `""`は単一言語のルックアップであり、`App.<TOC book>.components.<page>.index`は`showOverlay()`が構築するものです | | `components/bookstore/index.lua`は必要に応じて共有モデルを上書きします | `App/bookstore.lua`は**まず最初に**それを読み込み、その後にプロジェクトの値を書き込むため、プロジェクト側の設定が優先されます | | `config.lua` 320x480、サフィックス 1.5/3.0 | 480x320 横向き、サフィックス 2.0/4.0 — ページは1920x1280のPSDピクセルとして構成されます。つまり、スケール0.25の480x320のデザイン空間です |
 >
-> Every layer file's `layerProps` are PSD pixels with `x`/`y` as the layer **centre**; the runtime
-> multiplies by 0.25. That is why the numbers in `components/<page>/layers/*.lua` and the layer
-> bounding boxes in the PSD agree exactly.
+> 各レイヤーファイルの `layerProps` は PSD のピクセルであり、`x`/`y` をレイヤーの**中心**としています。ランタイム実行時に 0.25 倍されるため、`components/<page>/layers/*.lua` の数値と PSD 内のレイヤー境界ボックスが正確に一致するようになっています。
 
 ```
   Photoshop
@@ -294,24 +196,22 @@ The sample is the `kwik5-sample-bookstore` project, rebuilt from the original bo
     └── copyright.txt
 ```
 
-`assets/images/<page>/<layer>.png` are the PSD layers cut at @1x/@2x/@4x (480x320, 960x640,
-1920x1280 for a full-page layer); the bookstore's button layers are re-used per book by
-`copyDisplayObject()`, which is why they are separate layers at their own rects.
+`assets/images/<page>/<layer>.png`は、@1x/@2x/@4x（フルページのレイヤーの場合、480x320、960x640、1920x1280）で切り出されたPSDレイヤーです。ブックストアのボタンレイヤーは、`copyDisplayObject()`によってブックごとに再利用されるため、それぞれの矩形（rect）を持つ独立したレイヤーになっています。
 
 BookServer
-  - `kwik bookserver pack` walks `Solar2D/App/<book>/assets/` and zips each
+  - `kwik bookserver pack`が`Solar2D/App/<book>/assets/`を歩き、それぞれをジッパーで閉じます
     page folder into `BookServer/bookshop/<book>/`, writing `assets.json` (the zip's date and size)
     and `bg.png` (the online thumbnail) beside it, so the store can be exercised without the
     Simulator. The packer is the CLI's: `kwik bookserver pack bookFree bookOne`.
 
-- Using node.js, install http-server and run
+- node.jsを使用して、http-serverをインストールし、実行します
 
   ```
   cd BookServer
   http-server
   ```
 
-  Set the url of http://localhost:8080/bookshop in Solar2D/App/bookstore.lua
+Solar2D/App/bookstore.lua 内の http://localhost:8080/bookshop の URL を設定してください
 
   ``` lua
   -- App/bookstore.lua: load the plugin's example config first, then set the URL
@@ -326,13 +226,13 @@ BookServer
 
 Solar2D
 
-- Open main.lua with the simulator
+- シミュレーターで main.lua を開きます
 
 
 ---
 ## Solar2D
 
-Solar2D project has main.lua in the root directory.
+Solar2Dプロジェクトのルートディレクトリにはmain.luaがあります。
 
   ```
       ├─App
@@ -351,15 +251,14 @@ Solar2D project has main.lua in the root directory.
 
 - main.lua
 
-  The book and its first page are two fields in `env`; the bootstrap itself is done by
-  `kwik.bootstrap(env.props)` further down the file.
+ブックとその最初のページは `env` における2つのフィールドです。ブートストラップ自体は、ファイルのさらに下にある `kwik.bootstrap(env.props)` によって行われます。
 
   ```lua
   env.book = "bookTOC"
   env.page = "library"
   ```
 
-  App/bookTOC/index.lua has a table of page names, so `env.page` names the page to open.
+App/bookTOC/index.lua には各ページの名称がテーブルとして格納されており、`env.page` が開くページを指定します。
 
   ```lua
   local scenes = {
@@ -371,7 +270,7 @@ Solar2D project has main.lua in the root directory.
 
 - build.settings
 
-  You may need to add permissions for your app. The following permissions are default
+アプリに権限を追加する必要がある場合があります。以下の権限はデフォルトの設定です。
   ```
       android  = {
         usesPermissions  = {
@@ -385,7 +284,7 @@ Solar2D project has main.lua in the root directory.
 
 - config.lua
 
-  please add google license key for android device.
+Androidデバイス用のGoogleライセンスキーを追加してください。
 
   ```
     license =
@@ -398,79 +297,64 @@ Solar2D project has main.lua in the root directory.
   ```
 
 ---
-## bookTOC
+## ブックの目次
 
-**library.psd** shows the thumbnail of books and the buttons for purchase and download
+**library.psd** には、ブックのサムネイルと購入およびダウンロードのボタンが表示されます
 
 <img src="{{< ref-img "./img/kwik5-library-psd.png" >}}" width="900" class="popup-image">
 
-The composite above is `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` (1920x1280). Its layers
-are the page: `bg`, `rect3`…`rect12` (the library grid and the button plates), `bookFreeIcon`,
-`bookOneIcon`, `bookOneLabel`, `restoreBtn`, `purchaseBtn`, `savingTxt`, `savedBtn`, `downloadBtn`,
-`statusTxt` (the status line), and the five filter layers `filterBar`, `filterOn`, `filterAll`,
-`filterDownloaded`, `filterNotPurchased` — the last five come from their own file,
-`Photoshop/bookTOC/libraryFilter.psd`, whose layer list is
-`Photoshop/bookTOC/libraryFilter/page.layers.yaml`.
+上記のコンポジットは `kwik5-sample-bookstore/Photoshop/bookTOC/library.psd` (1920x1280) です。レイヤー構成は、ページである `bg`、`rect3`…`rect12` (ライブラリのグリッドとボタンプレート)、`bookFreeIcon`、`bookOneIcon`、`bookOneLabel`、`restoreBtn`、`purchaseBtn`、`savingTxt`、`savedBtn`、`downloadBtn`、`statusTxt` (ステータスライン)、そして5つのフィルターレイヤー `filterBar`、`filterOn`、`filterAll`、`filterDownloaded`、`filterNotPurchased` となります。最後の5つのレイヤーは、独自のファイル `Photoshop/bookTOC/libraryFilter.psd` から構成されており、そのレイヤーリストは `Photoshop/bookTOC/libraryFilter/page.layers.yaml` です。
 
-* Each `{{bookName}}Icon`
+* 各 `{{bookName}}Icon`
 
-  it is a placeholder and the following layers are copied to the position of each `{{bookName}}Icon`
+これはプレースホルダーであり、続くレイヤーが各 `{{bookName}}Icon` の位置にコピーされます。
 
-    * downloadBtn
-    * savedBtn
-    * savingTxt
-    * purchaseBtn
-* restoreBtn
+    * ダウンロード
+    * 保存ボタン
+    * テキストを保存中
+    * 購入ボタン
+* 復元ボタン
 
-  it restores a book purchased history from one of online store(Apple, Google, Amazon)
+オンラインストア（Apple、Google、Amazon）で購入したブックの履歴を復元します。
 
-  > In Kwik 5 the placeholder is expanded at authoring time, so the PSD carries one icon layer per
-  > book — `bookFreeIcon`, `bookOneIcon` — which is the name the runtime looks up
-  > (`sceneGroup[book.name .. "Icon"]`). `copyDisplayObject()` places each copied button at
-  > `icon + layer - content/2`, so a button's own position is the offset from the icon.
+> Kwik 5では、プレースホルダーは作成時に展開されます。そのため、PSDにはブックごとに1つのアイコンレイヤー（`bookFreeIcon`、`bookOneIcon`）が含まれており、それがランタイムが検索する名前（`sceneGroup[book.name .. "Icon"]`）となります。`copyDisplayObject()`は、コピーされた各ボタンを`icon + layer - content/2`に配置するため、ボタン自体の位置はアイコンからのオフセット値となります。
 
-**dilaog.psd** shows a book image and the IAP buttons and information text
+**dilaog.psd** には、ブックの画像、IAPボタン、および情報テキストが表示されています。
 
   <img src="{{< ref-img "./img/kwik5-dialog-psd.png" >}}" width="450" class="popup-image">
 
-  In the Simulator, tapping `bookOneIcon` on the library page opens this page as an overlay
-  (`MainMap.DisplayingDialog` → `DialogMap.INIT` → `DialogMap.BookNotPurchased`); the store's own
-  screenshot helper captures the window at the editor preview scale, so the figure above is the
-  PSD composite rather than a capture.
+シミュレーターのライブラリページで `bookOneIcon` をタップすると、このページがオーバーレイとして開きます (`MainMap.DisplayingDialog` → `DialogMap.INIT` → `DialogMap.BookNotPurchased`)。ストア独自のスクリーンショット作成ヘルパーは、エディターのプレビュースケールでウィンドウをキャプチャするため、上記の図はキャプチャではなく PSD の合成画像です。
 
-* downloadBtn
-* savedBtn
-* savingTxt
-* purchaseBtn
-* infoTxt
-* hideOverlayBtn
+* ダウンロード
+* 保存ボタン
+* テキストを保存中
+* 購入ボタン
+* 情報テキスト
+* overlayを非表示にするボタン
 
-  > `infoTxt` must be a text object — the dialog assigns `infoTxt.text`. The other layers are images.
+> `infoTxt`はテキストオブジェクトである必要があります。ダイアログは`infoTxt.text`を割り当てます。その他のレイヤーは画像です。
 
 ---
-## bookFree
+## ブック無料
 
-The free book. `Photoshop/bookFree/` holds `page1.psd`, `page2.psd`, `page4.psd` and `canvas.psd`;
-`App/bookFree/index.lua` lists the three pages, and `App/bookFree/page<N>.lua` is each page model.
+無料のブック `Photoshop/bookFree/` には `page1.psd`、`page2.psd`、`page4.psd`、`canvas.psd` が含まれています。`App/bookFree/index.lua` は3つのページをリスト化しており、`App/bookFree/page<N>.lua` は各ページのモデルです。
 
 - page1.psd — `bg`, `title`, `gotoBtn`
 
   <img src="{{< ref-img "./img/kwik5-bookfree-page1-psd.png" >}}" width="600" class="popup-image">
 
-- page2.psd — `bg` and the goto buttons (`gotoTOC`, `gotoTitle`, `gotoPreviousBook`,
-  `gotoNextBook`)
+- page2.psd — `bg` および移動ボタン (`gotoTOC`, `gotoTitle`, `gotoPreviousBook`, `gotoNextBook`)
 
   <img src="{{< ref-img "./img/kwik5-bookfree-page2-psd.png" >}}" width="600" class="popup-image">
 
-- Goto TOC
-- Goto page1
-- Goto Next Book
+- 目次へ移動
+- 1ページ目へ移動
+- 次のブックへ
 
 ---
 ## bookOne
 
-The paid book — the one the store unlocks. Its art is served from `BookServer/bookshop/bookOne/`,
-so its `assets/images/page<N>/` entries are what the packer zips.
+ストアでアンロックされる有料のブックについて：アートワークは `BookServer/bookshop/bookOne/` から配信されるため、パッカーがzip圧縮するのは `assets/images/page<N>/` のエントリとなります。
 
 page1.psd — `bg`, `title`, `gotoBtn`
 
@@ -480,15 +364,15 @@ page1.psd — `bg`, `title`, `gotoBtn`
 
   <img src="{{< ref-img "./img/kwik5-bookone-page2-psd.png" >}}" width="600" class="popup-image">
 
-- Goto TOC
-- Goto Title
-- Goto Previous Book
+- 目次へ移動
+- タイトルへ移動
+- 前のブックへ移動
 
 ---
 ## BookServer
-Please use the script to zip the image, audio files as zip files
+このスクリプトを使用して、画像と音声ファイルをzip形式で圧縮してください。
 
-* `kwik bookserver pack` (was `compress_assets/main.lua`, a Solar2D app)
+* `kwik bookserver pack`（旧 `compress_assets/main.lua`、Solar2D アプリ）
 
     ```lua
 
@@ -510,21 +394,17 @@ Please use the script to zip the image, audio files as zip files
 ---
 ## TODO
 
-Against what the samples now contain (`kwik5-sample-bookstore` for one language,
-`kwik5-sample-bookstore-i18n` for the versioned store). Done items say where the work landed.
+現在のサンプルに含まれている内容（1つの言語については `kwik5-sample-bookstore`、バージョン管理されたストアについては `kwik5-sample-bookstore-i18n`）との比較です。「Done」項目には、作業の成果物がどこに格納されたかが記載されています。
 
-- [x] **library.psd, dialog.psd** — both are in the sample (`Photoshop/bookTOC/`) and drive the
-  library and dialog pages.
-- [x] **textLabels.psd, page_custscene.psd** — neither existed in any draft (the drafts kept the
-  labels as ordinary layers inside library/dialog, and the cut-scene page as code only), so both are
-  now scaffolded in the sample from a YAML layer list, built with the CLI, and used:
+- [x] **library.psd, dialog.psd** — いずれもサンプル（`Photoshop/bookTOC/`）に含まれており、ライブラリとダイアログのページを構成します。
+- [x] **textLabels.psd, page_custscene.psd** — いずれもドラフトには存在しませんでした（ドラフトでは、ラベルはlibrary/dialog内の通常のレイヤーとして保持され、カットシーンのページはコードのみで構成されていたため）。そのため、これら両方のファイルは、Kwik-CLIを使用してYAMLのレイヤーリストからサンプル内にスキャフォールディング（雛形作成）され、使用されるようになりました。
 
   ```bash
   kwik script run create_layered_psd Photoshop/bookTOC/textLabels/page.layers.yaml \
                                   Photoshop/bookTOC/textLabels.psd
   ```
 
-  * `Photoshop/bookTOC/textLabels.psd` — the words as plates: `labelRestore`,
+  * `Photoshop/bookTOC/textLabels.psd` — 文字をプレートとして：`labelRestore`,
     `labelDownloadAll`, `labelBack`, `labelBuy`, `labelDownload`, `labelSaved`, `labelLibrary`,
     `labelTable`, `nameBookFree`, `nameBookOne`, `loadingTxt`. Its layers are cut into
     `App/bookTOC/assets/images/textLabels/`, but only **two** of them are read at runtime:
@@ -536,7 +416,7 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
 
     <img src="{{< ref-img "./img/kwik5-textlabels-plates.png" >}}" width="620" class="popup-image">
 
-  * `Photoshop/bookTOC/page_custscene.psd` — `scrim` (dark full-page plate), `spinner`, `loadingTxt`.
+  * `Photoshop/bookTOC/page_custscene.psd` — `scrim` (ダークなフルページプレート)、`spinner`、`loadingTxt`。
     That is the new `cutscene` page (`App/bookTOC/cutscene.lua` + its component): it shows the scrim,
     the spinner and "Loading…", puts up the pending book's name from `textLabels.psd`, holds 900 ms,
     then opens the book. `App/bookstoreNav.lua` is the entry point —
@@ -553,15 +433,13 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     `nameBookOne` are dark on white, so on the near-black scrim they are drawn on a light chip; without
     it the book's name is invisible, which is how this page first shipped.
 
-- [x] **restore.psd / showOverlay** — `restore` is a layer of `library.psd` (`restoreBtn`), not its own
-  file, and the overlay path is in use: `restoreBtn` → `IAP.restorePurchases()`, and `app:showOverlay`
-  → `components.dialog.index` for the purchase dialog:
+- [x] **restore.psd / showOverlay** — `restore` は `library.psd` (`restoreBtn`) のレイヤーであり、単独のファイルではありません。また、オーバーレイのパスが使用されています：`restoreBtn` → `IAP.restorePurchases()`、および購入ダイアログについては `app:showOverlay` → `components.dialog.index` となります。
 
   <img src="{{< ref-img "./img/kwik5-dialog-elements.png" >}}" width="900" class="popup-image">
 
-- [x] **library filter**
+- [x] **ライブラリフィルター**
 
-  - [x] `All / Downloaded / NotPurchased` — done in the single-language sample; the state machine
+  - [x] `All / Downloaded / NotPurchased` — 単一言語のサンプルおよびステートマシンで完了済み
     still builds an empty `filter` table (`smc/bookstoreFSM.lua`) and `view/thumbnail.lua`'s
     `create(filter)` still never reads it, so the filter is applied on top of the store instead of
     through it (see the bullet list above for what that means). What landed:
@@ -571,16 +449,13 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     the five layers added to `App/bookTOC/library.lua`, and `App/bookstoreFilter.lua`. The i18n twin
     does not have it yet.
 
-- [x] **build.settings — omit the editor template** — done: `excludeFiles.all` lists
-  `lua_modules/kwiksher/resources/template/*` (plus the icons and the `.command`/`.bat`/`.vbs`
-  helpers), which is what `editor.template/assets` became in Kwik 5.
+- [x] **build.settings — エディタテンプレートの除外** — 完了：`excludeFiles.all`が`lua_modules/kwiksher/resources/template/*`（およびアイコンと`.command`/`.bat`/`.vbs`のヘルパー）をリストアップしています。これはKwik 5における`editor.template/assets`の仕様です。
 
-- [ ] **library page portrait** — not implemented, and left out of scope on purpose: the pages are
-  1920×1280 landscape only, and the sample's editor window is 960×640 to match.
+- [ ] **ライブラリページのポートレート表示** — 未実装であり、意図的にスコープ外としています。ページは1920×1280のランドスケープ（横向き）のみに対応しており、サンプル内のエディタウィンドウもそれに合わせて960×640となっています。
 
-- [x] **restore**
+- [x] **復元**
 
-  - [x] **download all** — `status.downloadAll()` in `Solar2D/App/bookstoreStatus.lua`: a long tap on
+  - [x] **すべてダウンロード** — `status.downloadAll()` 内の `Solar2D/App/bookstoreStatus.lua`: 長押しして
     `restoreBtn`, or the `Download all` cell of the table page, walks the books through the store's
     own transitions (`smc:clickImage` → `smc:startDownload` → `smc:backThumbnail`), one at a time.
     A download started that way leaves `Application Support/<book>_assets.json` with `date` but no
@@ -590,14 +465,8 @@ Against what the samples now contain (`kwik5-sample-bookstore` for one language,
     `status.reconcile(book)` fills the sizes in from the copy the download manager fetched into the
     sandbox's `tmp/`, and `statusOf` calls it once per book when it first sees that `update`; with
     it the run ends on `bookFree: saved`, without it on `bookFree: update`.
-  - [x] **status recovered (downloaded) book** — `status.booleans(book)` /
+  - [x] **ステータス：復元済み（ダウンロード済み）のブック** — `status.booleans(book)` /
     `downloadManager.hasDownloaded` feed both the status line on the library and the table view.
 
-- [x] **scroll view for library/table page** — done: `App/bookstoreScroll.lua`, attached in
-  `components/table/page/statusTable.lua` (rows `ROW_FIRST + 30·n`, window 90…300 design px, clipped
-  by visibility) and in `components/library/page/bookstore.lua` (the grid block; with the twelve
-  cells the page declares it fits exactly, so the library's offset clamps at 0 and only the table
-  scrolls once there are more than about seven books). `scroll` is one of the plugin's layer
-  classes, but its content comes from the PSD group it was exported with, and the table's rows are
-  built at runtime, which is why this is code and not a page-model change.
+- [x] **ライブラリ/テーブルページのスクロールビュー** — 完了：`App/bookstoreScroll.lua`、`components/table/page/statusTable.lua`に添付（行は`ROW_FIRST + 30·n`、ウィンドウ幅は90…300デザインpx、表示範囲でクリップ）および`components/library/page/bookstore.lua`（グリッドブロック。ページの設定では12個のセルがぴったり収まるようになっているため、ライブラリのオフセットは0で固定され、ブックが約7冊を超えるとテーブルのみがスクロールします）に添付。`scroll`はプラグインのレイヤークラスの一つですが、そのコンテンツはエクスポート時のPSDグループに依存しており、テーブルの行は実行時に構築されるため、ページモデルの変更ではなくコードによる実装としています。
 

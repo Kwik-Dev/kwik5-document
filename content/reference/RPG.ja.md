@@ -1,34 +1,36 @@
 ---
-title: "RPG Maker MV"
+title: "RPGツクール MV"
 chapter: true
 weight: 100
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 3c715d88ba65c5be
+translated_at: "2026-12-16"
 ---
 
-> RPG Maker
+> RPGツクール
 
-## RPG MakerMV
+## RPGツクールMV
 
-RPG workflow analysis how to apply it for Kwik
+RPGワークフロー分析：Kwikへの適用方法
 
-- dialogue
+- ダイアログ
     fountain screen writing > json/yaml/lua > dialogue
     port scene/dialogue  to a kwik5 component
       startProcessing()
 
-- battle
+- バトル
     RPG MV >> HX80G
 
 
-### RPG Maker MV's battle system
+### RPG Maker MVのバトルシステム
   - https://forums.solar2d.com/t/source-code-for-my-rpg-game/356530
     - https://forums.rpgmakerweb.com/index.php?threads/mv-battle-system-resources-tga.122960/
-      - Side View Battle System
-      - Active Turn System
-      - Chrono Trigger Battle system
-      - Tactics Battle System
-      - Linear battle system
+      - サイドビュー・バトルシステム
+      - アクティブターンシステム
+      - クロノ・トリガーのバトルシステム
+      - タクティカルバトルシステム
+      - リニアなバトルシステム
 
       - https://plaza.komodo.jp/products/rpg-maker-mv
 
@@ -54,9 +56,9 @@ RPG workflow analysis how to apply it for Kwik
     - https://rmmv.neocities.org/
     - https://github.com/LowWah/WwI-Solar2D-Redacted
 
-  [Godotベースに移行した『ACTION GAME MAKER』が2025年のリリースに向けて開発中](https://www.gamespark.jp/article/2024/07/12/143165.html)
+[Godotベースに移行した『ACTION GAME MAKER』が2025年のリリースに向けて開発中](https://www.gamespark.jp/article/2024/07/12/143165.html)
 
-  - [Ebitengine　Goで書かれた2Dゲーム開発](https://levtech.jp/media/article/focus/detail_434/)
+  - [Ebitengine: Go言語による2Dゲーム開発](https://levtech.jp/media/article/focus/detail_434/)
 
 
 ##  FLUX.1 > HX80G

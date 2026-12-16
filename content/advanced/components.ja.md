@@ -1,14 +1,16 @@
 ---
-title: "Components"
+title: "コンポーネント"
 chapter: true
 weight: 9
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: eb44393a0c8573bb
+translated_at: "2026-12-16"
 ---
 
-> Components
+> コンポーネント
 
-For instance components/pageX/page/swip.lua enables a page transition, and components/pageX/audios folder can have multiple audio lua files for instance short/audioOne.lua, long/audioTwo.lua. short audio file is loaded in to memory with audio.loadSound(), and long audio file is streaming with audio.loadStream().
+例えば、components/pageX/page/swip.lua はページ遷移を可能にし、components/pageX/audios フォルダには short/audioOne.lua や long/audioTwo.lua といった複数のオーディオ Lua ファイルを格納できます。short のオーディオファイルは audio.loadSound() でメモリにロードされ、long のオーディオファイルは audio.loadStream() でストリーミング再生されます。
 
 
 ```lua
@@ -34,30 +36,28 @@ return scene
 
 ```
 
-  {{<img src="./img/2022-12-01-18-31-03.png" width="300" class="popup-image">}}
+{{<img src="./img/2022-12-01-18-31-03.png" width="300" class="popup-image">}}
 
-### page
+### ページ
 
-- common
-- controllers
-  - swipe
-  - keyboard
+- 共通
+- コントローラー - スワイプ - キーボード
 
-### audio
+### オーディオ
 
-### group
+### グループ
 
-### timer
+### タイマー
 
 
 ---
-## Common components
+## 共通コンポーネント
 
-You can add a common component to components/common directory
+共通コンポーネントは components/common ディレクトリに追加できます。
 
 {{<img src="./img/2022-07-26-15-46-42.png" width="240" class="popup-image">}}
 
-And let it pass in arguments of bootstrap function in main.lua
+main.lua の bootstrap 関数の引数として渡してください
 
 ```lua
 local common = {commands = {"myEvent"}, components = {"myComponent"}}
@@ -69,9 +69,9 @@ require("controller.index").bootstrap({
 
 ```
 
-Common components are executed after all the layer components of a scene are rendered. So you can access a layer component by UI.layers table.
+共通コンポーネントは、シーン内のすべてのレイヤーコンポーネントがレンダリングされた後に実行されます。そのため、UI.layersテーブルを使用してレイヤーコンポーネントにアクセスできます。
 
-for instance, the following myComponent.lua attaches a tap listener
+例えば、以下の myComponent.lua はタップリスナーをアタッチします
 
 ```lua
 
@@ -104,13 +104,13 @@ return M
 
 ```
 
-## component/layers lua
+## component/layers Lua
 
-you can copy a lua file of layer - App/{book}/components/{page}/layers/{layer}.lua to the custom/components.
+App/{book}/components/{page}/layers/{layer}.lua の Lua ファイルを custom/components にコピーできます。
 
-For instance, App/snowMan/components/page1/layers/ground.lua to be copied to custom/components folder
+例えば、App/snowMan/components/page1/layers/ground.lua を custom/components フォルダにコピーする場合
 
-y9u can specify it in main.lua
+main.lua で指定できます。
 
 ```lua
 ...
@@ -120,7 +120,7 @@ local common = {commands = {"myEvent"}, components = {"ground"}}
 ...
 ```
 
-then set isSharedAsset property true in custom/components/hat.lua. then hat will be called every page in snowMan book. custom components are called after the calls to each layer module, so the hat will be front.
+次に、custom/components/hat.lua 内の isSharedAsset プロパティを true に設定します。これにより、snowMan ブックのすべてのページで hat が呼び出されるようになります。カスタムコンポーネントは各レイヤーモジュールの呼び出し後に実行されるため、hat は最前面に表示されます。
 
 ```lua
 ...

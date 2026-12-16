@@ -1,12 +1,14 @@
 ---
-title: "Import component Layer"
+title: "コンポーネントのレイヤーをインポート"
 chapter: true
 weight: 13
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 56ba212706cfca76
+translated_at: "2026-12-16"
 ---
 
-In a page index lua file, you can use "imported" class.
+page indexのLuaファイルでは、"imported" クラスを使用できます。
 
   ```lua
   layers = {
@@ -17,8 +19,7 @@ In a page index lua file, you can use "imported" class.
   ```
 
 rectCopied_imported.lua
-  - x, y
-  - color is (1, 1, 0) yellow
+  - x, y - 色は (1, 1, 0) のイエローです
 
   ```lua
   local props={
@@ -72,9 +73,7 @@ buttonGroup1 -.import.-> buttonGroup
 
 TODO
 
-- [ ] REST API
-  - layerProps, classProps
-  - group props
+- [ ] REST API - layerProps, classProps - プロパティのグループ化
 
     ```lua
     props = {
@@ -83,15 +82,13 @@ TODO
     }
     ```
 
-- [ ] GUI class "imported"
-  - selectLayer
-  - properties
+- [ ] GUI クラス "imported" - selectLayer - プロパティ
 
 ----
-### Page1
-- buttonGroup1, bouttonGroup2 are imported from parts/buttonGroup
+### 1ページ目
+- buttonGroup1 と bouttonGroup2 は parts/buttonGroup からインポートされています
 
-  In a page index lua
+Luaによるページインデックス
     ```lua
     layers = {
       {  bg={} },
@@ -101,15 +98,9 @@ TODO
 
     {{<img src="./img/2023-06-12-15-58-10.png" width="300" class="popup-image">}}
 
-  components/layers
+コンポーネント/レイヤー
 
-  - bg.lua
-  - square.lua
-  - square_import.lua
-  - buttonGroup1
-  - buttonGroup1_import.lua
-  - buttonGroup2
-  - buttonGroup2_import.lua
+  - bg.lua - square.lua - square_import.lua - buttonGroup1 - buttonGroup1_import.lua - buttonGroup2 - buttonGroup2_import.lua
 
 
 - page1 buttonGroup1_import.lua
@@ -144,9 +135,9 @@ TODO
   ```
 
 ----
-### Parts
+### パーツ
 
--  redGroup/rectCopied is imported from buttonGroup/Rect
+-  redGroup/rectCopied は buttonGroup/Rect からインポートされています
 
     ```lua
     local layerProps = {
@@ -173,28 +164,23 @@ TODO
     }
   ```
 
-  {{<img src="./img/2023-06-12-15-59-27.png" width="300" class="popup-image">}}
+{{<img src="./img/2023-06-12-15-59-27.png" width="300" class="popup-image">}}
 
-components/layers files
+コンポーネント / レイヤーファイル
 
-  - bg.lua
-  - square.lua
-  - square_animation.lua
-  - buttonGroup
+  - bg.lua - square.lua - square_animation.lua - buttonGroup
     - redRect.lua
     - redRect_button.lua
     - redRect_linear.lua
     - greenRect.lua
-    - blueRect.lua
-  - redGroup
+    - blueRect.lua - redGroup
     - rectCopied.lua
     - rectCopied_import.lua
     - circleRed.lua
 
 - parts redGroup/rectCopied_imported.lua
 
-  - props.layerProps
-  - props.classProps
+  - props.layerProps - props.classProps
 
     ```lua
     local M={
@@ -227,15 +213,15 @@ components/layers files
     -- this import need to call redRect.lua, redRect_button.lua redRect_linear.lua
     ```
 ---
-### Instance Name
+### インスタンス名
 
-the syntax is {{parent}}.{{name}}. You can access it like
+構文は {{parent}}.{{name}} です。以下のようにアクセスできます。
 
 - local obj = UI.sceneGroup("three.eight")
 
-  > A parent.name should be unique in all the layers in a page
+> 1つのページ内のすべてのレイヤーにおいて、parent.nameは一意である必要があります。
 
-  Application.lua
+Application.lua
 
   ```lua
   function newModule(name)
@@ -253,9 +239,9 @@ the syntax is {{parent}}.{{name}}. You can access it like
   ```
 
 
-  for example, let's make an instance of layer group - three
+例えば、レイヤーグループ「three」のインスタンスを作成してみましょう。
 
-  {{<img src="./img/2023-06-13-14-20-24.png" width="300" class="popup-image">}}
+{{<img src="./img/2023-06-13-14-20-24.png" width="300" class="popup-image">}}
 
   ```lua
        layers = {
@@ -275,7 +261,7 @@ the syntax is {{parent}}.{{name}}. You can access it like
 
     {{<img src="./img/2023-06-13-12-04-33.png" width="200" class="popup-image">}}
 
-  You can import it to another page like this
+このように、別のページにインポートすることもできます。
 
    ```lua
    layers = {
@@ -333,13 +319,13 @@ the syntax is {{parent}}.{{name}}. You can access it like
 
 ----
 
-### imported class in the page index lua
+### page index.lua でインポートされたクラス
 
-See the detain in [get_started/import_component/]
+詳細は [get_started/import_component/] をご覧ください。
 
-set "imported" class in a page index lua
+page indexのLuaで"imported"クラスを設定する
 
-for example, in compoennts/page1.lua
+例えば、components/page1.lua 内で
 ```lua
 layers = {
   ...
@@ -348,9 +334,9 @@ layers = {
   }
 ```
 
-rectCopied_imported.lua, it recycles the layer specified in props.path, and assigns a new different properties.
+rectCopied_imported.lua は、props.path で指定されたレイヤーを再利用し、新しい異なるプロパティを割り当てます。
 
-for instance, buttonGroup/redRect exists in parts.psd, and imported into page1 index.lua
+例えば、parts.psd 内に buttonGroup/redRect が存在し、それが page1 index.lua にインポートされている場合などです。
 
 ```lua
 local props={

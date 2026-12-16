@@ -1,14 +1,14 @@
 ---
-title: editor select
+title: エディタの選択
 weight: 24
-summary: "Address one row of the running editor — a layer, an asset, an action, or one actionCommand of an action — so its panel opens where a screenshot can be taken."
-translation: pending
-translation_note: English body; Japanese pending
+summary: "実行中のエディタ内の特定の要素（レイヤー、アセット、アクション、またはアクション内の1つのactionCommand）を選択して、スクリーンショットを撮影できる状態でパネルを開きます。"
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 2036e047b48dde87
+translated_at: "2026-12-16"
 ---
 
-`kwik editor select` addresses **one row of the table in the running editor** and drives that
-row's own selection handler. It is how a screenshot of a populated panel is taken without a
-human clicking.
+`kwik editor select` は**実行中のエディタ内のテーブルの1行**を対象とし、その行独自のセレクションハンドラーを駆動します。これにより、手動でクリックすることなく、データが入力されたパネルのスクリーンショットを撮影できます。
 
 ```bash
 kwik editor select --layer background            # a layer row (the default)
@@ -19,75 +19,59 @@ kwik editor select --action autoPlay --index 1   # the first actionCommand of th
 kwik editor select --action autoPlay --edit      # the Edit button, for that action
 ```
 
-The editor must be running with its HTTP server on — `env.props.httpServer = true`, or
-`kwik run --http-server`. Without it every row answers **exit 4** and says so.
+エディタは、HTTPサーバーを — `env.props.httpServer = true` または `kwik run --http-server` で実行している必要があります。サーバーが起動していない場合、すべての行は **exit 4** を返し、その旨が表示されます。
 
-## Address fields
+## 住所フィールド
 
-| flag | addresses | table it resolves to |
+| フラグ | アドレス | それが解決するテーブル |
 |---|---|---|
-| `--layer <path>` | a layer, `parent/child` for a nested one | `layerTable` |
-| `--class <name>` | the layer row whose component class is `<name>`; with `--layer` it filters that row instead | `layerTable` |
-| `--asset <name>` | an asset | `assetTable` |
-| `--action <name>` | an action of the current page | `actionTable` |
-| `--action <name> --index <n>` | the *n*th actionCommand of that action, 1-based | `actionCommandTable` |
-| `--table <name>` | picks the table when two addresses are given, or names one of the editing surfaces below | any served table |
+| `--layer <path>` | 1つのレイヤー、入れ子にする場合は `parent/child` | `layerTable` |
+| `--class <name>` | コンポーネントクラスが `<name>` であるレイヤーの行。`--layer` の場合は、その行をフィルタリングします。 | `layerTable` |
+| `--asset <name>` | アセット | `assetTable` |
+| `--action <name>` | 現在のページの操作 | `actionTable` |
+| `--action <name> --index <n>` | そのアクションの*n*番目のactionCommand（1から始まるインデックス） | `actionCommandTable` |
+| `--table <name>` | 2つのアドレスが指定されている場合はそのテーブルを選択し、そうでない場合は以下の編集サーフェスから1つを指定します。 | 提供されているすべてのテーブル |
 
-A row that is not there is a **miss, exit 3**, and the message names what it looked for — an
-`--index` past the end reports how many actionCommands the action holds.
+行が存在しない場合は **miss, exit 3** となり、メッセージには検索された名前が表示されます。末尾を越えた `--index` は、その actionCommand が保持している action の数を報告します。
 
-## The action panel's two editing surfaces
+## アクションパネルにある2つの編集サーフェス
 
-`commandView` is the command-class palette; `commandbox` is the per-class entry box. Both take
-a **command class** (`page.autoPlay`), which is *not* the component class `--class` names for
-`layerTable` — which is why `--table` is required here:
+`commandView`はコマンドクラスのパレット、`commandbox`はクラスごとの入力ボックスです。どちらも**コマンドクラス**（`page.autoPlay`）を受け取ります。これは、コンポーネントクラスが`layerTable`に対して使用する`--class`とは異なるため、ここで`--table`が必要になります。
 
 ```bash
 kwik editor select --table commandView --class page.autoPlay
 kwik editor select --table commandbox  --class page.autoPlay --index 1
 ```
 
-`--index` is `commandbox`-only; with `commandView` it is a usage error. `--new` records that you
-are in the create flow.
+`--index`は`commandbox`専用です。`commandView`を使用すると使用エラーが発生します。`--new`は、作成フロー内であることを記録します。
 
-> **These two show the catalogue's defaults, not what a command stores.**
-> Both dispatch `selectActionCommand` with `isNew = true`, so the properties they publish come
-> from `resources/template/commands/model.lua`. To document an existing command, use
-> `--action <name> --index <n>` above: that decodes the action's stored model. The two can
-> disagree — `page.autoPlay` stores `delay`, `duration` and `effect`, none of which the
-> catalogue declares, while the catalogue's `time` is read by nothing.
+> **これら2つはカタログのデフォルト値を示すものであり、コマンドが実際に保存している内容ではありません。** 両者は `isNew = true` を伴って `selectActionCommand` をディスパッチするため、公開されるプロパティは `resources/template/commands/model.lua` に由来します。既存のコマンドをドキュメント化する場合は、上記の `--action <name> --index <n>` を使用してください。これにより、アクションに保存されているモデルがデコードされます。これら2つの内容は一致しない場合があります。例えば、`page.autoPlay` はカタログで宣言されていない `delay`、`duration`、`effect` を保存していますが、カタログの `time` はどこからも読み込まれません。
 
-## Opening an action
+## アクションの開始
 
-`--edit` is the human-equivalent click on the action list's **Edit** button. It has no row of
-its own — its handler dispatches `editor.action.selectAction` for the selected action — so the
-caller names that action:
+`--edit`は、アクションリストの**Edit**ボタンを人間がクリックした操作に相当します。これ自体は独立した行を持っておらず、ハンドラーが選択されたアクションに対して`editor.action.selectAction`をディスパッチするため、呼び出し側はそのアクションの名前を指定します。
 
 ```bash
 kwik editor select --action autoPlay --edit
 ```
 
-After it the action editor is open on the stored model, and a following
-`--action autoPlay --index 1` publishes one command's properties.
+完了すると、保存されたモデルでアクションエディタが開き、続いて `--action autoPlay --index 1` が1つのコマンドのプロパティを公開します。
 
-## Exit codes
+## 終了コード
 
-| code | meaning |
+| コード | 意味 |
 |---|---|
-| 0 | the row was selected; the panel shows it |
-| 1 | usage — a missing or contradictory address, or a flag the named table does not take |
-| 3 | miss — no such layer, class, asset, action, or index |
-| 4 | no server, or the table is not served by the installed plugin |
+| 0 | 行が選択されました。パネルに表示されます。 |
+| 1 | 使用方法 — 指定されたアドレスが見つからないか、矛盾しているか、あるいは指定されたテーブルが受け付けないフラグです |
+| 3 | エラー：指定されたレイヤー、クラス、アセット、アクション、またはインデックスが見つかりません |
+| 4 | サーバーが存在しないか、またはインストールされているプラグインによってテーブルが提供されていません。 |
 
-## Taking the screenshot
+## スクリーンショットを撮影しています
 
-`select` changes the editor; it does not capture it. Use the endpoint's screenshot route, or
-capture the window:
+`select` はエディタを変更するものであり、キャプチャするものではありません。エンドポイントのスクリーンショット用ルートを使用するか、ウィンドウをキャプチャしてください。
 
 ```bash
 screencapture -x -o -l <windowid> panel.png
 ```
 
-Quit the simulator with `osascript -e 'tell application "Corona Simulator" to quit'` rather than
-`pkill` — a killed simulator makes macOS show its "unexpectedly quit, reopen windows?" dialog on
-the next launch, and every following launch stalls behind it.
+シミュレーターを終了する際は、`pkill` ではなく `osascript -e 'tell application "Corona Simulator" to quit'` を使用してください。シミュレーターが強制終了されると、次回の起動時に macOS の「予期せず終了しました。ウィンドウを再度開きますか？」というダイアログが表示され、それ以降の起動のたびに動作が停滞する原因となります。

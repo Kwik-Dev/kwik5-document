@@ -1,8 +1,10 @@
 ---
-title: A Workflow Behavior Tree
+title: ワークフロー・ビヘイビアツリー
 weight: 2
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 89ea43cbcd47d64e
+translated_at: "2026-12-16"
 ---
 
 ```
@@ -93,7 +95,7 @@ translation_note: English body; Japanese pending
 |    |    |    [Go to retreat scene]
 ```
 
-- File structure
+- ファイル構造
 
   ```
   .

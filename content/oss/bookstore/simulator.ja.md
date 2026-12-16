@@ -1,32 +1,30 @@
 ---
-title: Simulator
+title: シミュレーター
 weight: 6
 aliases:
   - "/advanced/bookstore/simulator/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 7df6fd4387ecefa0
+translated_at: "2026-12-16"
 ---
 
-Simulator & Device Build
+シミュレーターおよび実機ビルド
 
-## Run with Simulator
-* `kwik run` on this project loads `Solar2D/main.lua` with `env.book = "bookTOC"`, `env.page = "library"`; tapping a book icon opens the purchase dialog (the IAP overlay).
-* Files > Show Project Sandbox, you find downloaded zip and bg.png.
-* If you want to refresh the state beginning, delete the files from the Sandbox folders. TemporaryFiles must be cleared because the files from Internet are cached there.
+## シミュレーターで実行
+* このプロジェクトの `kwik run` をロードすると、`env.book = "bookTOC"` を使用した `Solar2D/main.lua`（`env.page = "library"`）が表示されます。ブックアイコンをタップすると、購入ダイアログ（IAP オーバーレイ）が開きます。
+* Files > Show Project Sandbox から、ダウンロードした zip ファイルと bg.png を確認できます。
+* 状態を最初からリフレッシュしたい場合は、Sandboxフォルダ内のファイルを削除してください。インターネットから取得したファイルがキャッシュされるため、TemporaryFilesをクリアする必要があります。
 
-## Build for device
+## デバイス向けにビルド
 
-After everything works in the Simulator, two different things get their real values, depending on
-which store the project uses:
+シミュレーターですべての動作を確認した後、プロジェクトが使用しているストアに応じて、以下の2つの要素に実際の値が適用されます。
 
-**This sample — the bookstore.** The knobs are in `Solar2D/App/bookstore.lua`, not in
-`components/store/`:
+**このサンプル — 本屋。** ノブは `Solar2D/App/bookstore.lua` にあり、`components/store/` にはありません。
 
-* `model.debug = false` — the store's own flag; `true` also makes iap_badger complain on a device.
-* `model.books[*].productNames` — the identifier registered for each book at Apple / Google / Amazon.
-  A versioned store (see [Book Versions]({{% relref "versions.md" %}})) registers one product per book and the
-  language is part of the download URL, not of the product ID.
-* `model.URL` — point it at your own server, or the store will ask `localhost` for assets.
+* `model.debug = false` — ストア独自のフラグです。`true` は、デバイス上で iap_badger のエラーを引き起こす原因にもなります。
+* `model.books[*].productNames` — Apple、Google、Amazonの各ブックに登録されている識別子です。バージョン管理されたストア（[Book Versions]({{% relref "versions.md" %}}) を参照）では、ブックごとに1つの製品が登録されます。言語は製品IDの一部ではなく、ダウンロードURLの一部として扱われます。
+* `model.URL` — 独自のサーバーを指定してください。そうしないと、ストアがアセットを `localhost` に要求してしまいます。
 
 ```lua
 -- Solar2D/App/bookstore.lua
@@ -43,18 +41,12 @@ model.books = {
 }
 ```
 
-The purchase path lives in the plugin (`controller/IAP.lua`), which this bookstore model drives; it
-uses iap_badger with the catalogue built from `model.books`.
+購入プロセスは、このブックストアモデルによって制御されるプラグイン（`controller/IAP.lua`）内にあります。これは、`model.books`から構築されたカタログを使用するiap_badgerを利用しています。
 
-**A page-lock project — `Solar2D/components/store/`.** If the project unlocks *pages* instead of
-selling books (`unlock = { product = … }` on a page, or a Buy Product interaction), the identifiers
-and the iap_badger salt are project files and stay in `components/store/`:
+**ページロック形式のプロジェクト — `Solar2D/components/store/`。** ブックの販売（ページごとの `unlock = { product = … }` や「製品を購入」インタラクション）ではなく、*ページ*のロックを解除するプロジェクトの場合、識別子と iap_badger ソルトはプロジェクトファイルとなり、`components/store/` に保持されます。
 
-* `Solar2D/components/store/model.lua` — `products.<key>.apple` / `.google` / `.amazon`, `salt`
-  (change it for every shipping build: iap_badger hashes the inventory file with it, which is what
-  stops an inventory copied from another device from granting content) and `debug = false`.
-* `Solar2D/components/store/IAP.lua` — reads `catalogue`, `filename`, `salt` and `debugMode` out of
-  `model.lua`; nothing to edit there for a device build.
+* `Solar2D/components/store/model.lua` — `products.<key>.apple` / `.google` / `.amazon`, `salt`（出荷用ビルドごとに変更してください：iap_badger はこれを使用してインベントリファイルのハッシュ値を生成します。これにより、他のデバイスからコピーされたインベントリによってコンテンツが付与されるのを防ぎます）および `debug = false`。
+* `Solar2D/components/store/IAP.lua` — `model.lua`から`catalogue`、`filename`、`salt`、`debugMode`を読み取ります。デバイスビルド用に編集する必要はありません。
 
 ```lua
 -- Solar2D/components/store/model.lua
@@ -71,5 +63,4 @@ M.products = {
 }
 ```
 
-A bookstore does not need that folder — the two purchase paths are different code
-(`components.bookstore.controller.IAP` vs `components.store.IAP`) and only one of them is on.
+書店にはそのフォルダは必要ありません。2つの購入パスは異なるコード（`components.bookstore.controller.IAP` と `components.store.IAP`）であり、そのうちの片方しか有効ではないためです。

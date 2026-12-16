@@ -1,27 +1,20 @@
 ---
-title: "Interaction dispatch"
+title: "インタラクションのディスパッチ"
 chapter: true
 weight: 11
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 182a84f709890ad7
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik interact` and `kwik request`
-> (`lua/commands/interact.lua`, `lua/commands/request.lua`, `lua/lib/http.lua`,
-> `host/http.go`), with `interact_test.go`, `host/http_test.go` and the
-> interaction dispatch specs.
+> **ステータス：実装済み。** `kwik interact` および `kwik request` (`lua/commands/interact.lua`, `lua/commands/request.lua`, `lua/lib/http.lua`, `host/http.go`) は、`interact_test.go`、`host/http_test.go` およびインタラクション・ディスパッチ仕様とともに実装されています。
 
-The Kwik Simulator's server exposes an **interaction endpoint**. It receives an
-event for a named scene layer and synthesizes the matching pointer or touch event
-onto it, so the layer's button, drag, swipe, … fires exactly as it would from real
-input.
+Kwik Simulatorのサーバーは、**インタラクション・エンドポイント**を公開しています。指定されたシーンのレイヤーに対するイベントを受け取り、それに対応するポインターまたはタッチイベントを合成してレイヤーに送るため、そのレイヤー上のボタン、ドラッグ、スワイプなどが、実際の入力と同じように正確に動作します。
 
-`kwik interact` lists the layer objects a project has, and dispatches one event
-(or an ordered list) at them. It is how a coding agent can exercise a page's
-interactions without a human at the mouse.
+`kwik interact`はプロジェクト内のレイヤーオブジェクトをリストアップし、単一のイベント（または順序付けられたリスト）をそれらにディスパッチします。これにより、コーディングエージェントはマウスを操作する人間がいなくても、ページのインタラクションを実行できるようになります。
 
-> **The endpoint is under construction**, so every request can be pointed at a
-> stub with `--url`, and `--dry-run` prints the body and sends nothing.
+> **エンドポイントは現在構築中**です。そのため、すべてのリクエストは `--url` を含むスタブに向けられるか、`--dry-run` によってボディがプリントされ、何も送信されない状態になります。
 
 ```text
 kwik interact [list] [--book <book>] [--page <page>] [--json]
@@ -29,27 +22,22 @@ kwik interact send <layer> [flags]
 kwik interact sequence --file <events.json> | --events '<json>' [flags]
 ```
 
-Aliases: `dispatch` → `interact`, `mouse` → `interact`, and `send` also answers to
-`dispatch` / `tap` / `mouse`.
+エイリアス：`dispatch` → `interact`、`mouse` → `interact`、および `send` は `dispatch` / `tap` / `mouse` とも呼ばれます。
 
 ## `interact list`
 
-`list` reads the **local project** — the same scenes [`kwik layer`]({{% relref "/kwik_CLI/layer_add" %}})
-reads — so it works while the endpoint is under construction and names what a
-dispatch may target.
+`list`は、[`kwik layer`]({{% relref "/kwik_CLI/layer_add" %}})が読み込むものと同じ**ローカルプロジェクト**を読み取ります。そのため、エンドポイントの構築中であっても動作し、ディスパッチのターゲットを指定することができます。
 
 ```bash
 $K interact list --book interaction --page button
 $K interact list --json
 ```
 
-It reports each page's layer objects. A malformed scene is warned about, not
-fatal: the other pages may still be dispatchable.
+各ページのレイヤーオブジェクトをレポートします。シーンの形式に不備がある場合は警告が表示されますが、致命的なエラーにはなりません。他のページは引き続き書き出しが可能です。
 
 ## `interact send`
 
-`send` builds the endpoint's request body and POSTs it to
-`<base>/api/interaction/dispatch`.
+`send` はエンドポイントのリクエストボディを構築し、`<base>/api/interaction/dispatch` へPOSTします。
 
 ```bash
 # tap the kwkwitch button on the reference interaction/button page
@@ -64,68 +52,50 @@ $K interact send kwkwitch --table layerTable --channel select
 $K interact send kwkwitch --dry-run --json
 ```
 
-- `--channel` is one of `tap`, `touch`, `swipe`, `accelerometer`, `release`,
-  `select`, `alt`, `control`, `rightClick`. An unknown channel is exit 1 listing
-  the valid ones — the CLI refuses rather than letting the server guess.
-- `--page` defaults to the page in the same book that declares the layer, which is
-  exactly what `list` is for. A layer the project does not know is **warned about
-  and still sent**: the endpoint is authoritative, and nested or editor names are
-  not all in the scene.
-- `--table` names the editor table (`layerTable` is the default, and the only one
-  the scene channels ignore). An unknown table is exit 1.
-- `--no-target` sends the event with no `event.target`. The endpoint injects the
-  layer by default because the interaction classes read their properties through
-  it.
-- `--expect-events` fails (exit 3) when the dispatch fired nothing — the
-  endpoint's silent-failure mode has no other symptom. `--expect-no-events` is the
-  inverse.
-- A `--url` that already names a route is used as it stands; `--path` overrides
-  the route. The default base is `http://127.0.0.1:9090`.
+- `--channel` は、`tap`、`touch`、`swipe`、`accelerometer`、`release`、`select`、`alt`、`control`、`rightClick` のいずれかである必要があります。不明なチャンネルが指定された場合、サーバー側で推測するのではなく、CLIがエラーを返して停止します。
+- `--page`は、そのレイヤーが宣言されているのと同じブック内のページをデフォルトとして使用します。これはまさに`list`の目的です。プロジェクトが認識していないレイヤーについては、**警告が表示されますが、そのまま送信されます**。エンドポイントが優先されるため、ネストされた名前やエディタ名がすべてシーン内に存在するとは限らないからです。
+- `--table` はエディターのテーブル名を指定します（デフォルトは `layerTable` で、シーンのチャンネルはこのテーブルのみを無視します）。不明なテーブルが指定された場合は、終了コード 1 で終了します。
+- `--no-target`は`event.target`を含まないイベントを送信します。インタラクションクラスがそのプロパティを読み取るため、エンドポイントはデフォルトでレイヤーを注入します。
+- ディスパッチが何も返さなかった場合、`--expect-events` は失敗（exit 3）となります。エンドポイントのサイレント失敗モードには、これ以外の症状はありません。`--expect-no-events` はその逆の動作となります。
+- すでにルート名が指定されている `--url` はそのまま使用され、`--path` はそのルートを上書きします。デフォルトのベースは `http://127.0.0.1:9090` です。
 
-**Exit codes:** a `success: false` body is exit 3; an unreachable endpoint is
-exit 4.
+**終了コード:** `success: false` ボディの場合は終了コード3、エンドポイントに到達できない場合は終了コード4となります。
 
-### Request body
+### リクエストボディ
 
-The endpoint's body is built from the flags. There is no `universe` field — the
-`channel` determines both the target table and the call.
+エンドポイントのボディはフラグから構築されます。`universe` フィールドは存在せず、`channel` がターゲットテーブルとコール（呼び出し）の両方を決定します。
 
-| Field | Flag | Notes |
+| フィールド | フラグ | 備考 |
 |---|---|---|
-| `layer` | positional | resolved against the scene, or against an editor table |
-| `channel` | `--channel` | default `tap` |
-| `class` | `--class` | selects the class child of a layer |
-| `book` / `page` | `--book` / `--page` | if given, select them first |
-| `numTaps` | `--num-taps` | `tap` defaults to `1` — a tap-type button filters on it |
-| `phase` | `--phase` | for `touch`: `began`, `moved`, `ended`, `cancelled` |
-| `x` / `y` | `--x` / `--y` | content coordinates; default to the object's |
-| `deltaX` / `deltaY` | `--delta-x` / `--delta-y` | end point relative to the object |
-| `direction` | `--direction` | for `swipe`: `up`, `down`, `left`, `right` |
-| `id` | `--id` | touch id for multitouch bookkeeping |
-| `target` | `--no-target` | injects `event.target`; default on |
-| `settleMs` | `--settle-ms` | delay before reading the response, for timer effects |
+| `layer` | 位置指定の | シーン、またはエディタテーブルに対して解決されます |
+| `channel` | `--channel` | デフォルト `tap` |
+| `class` | `--class` | レイヤーの子要素であるクラスを選択します |
+| `book` / `page` | `--book` / `--page` | 指定されている場合は、まずそれらを選択してください。 |
+| `numTaps` | `--num-taps` | `tap`のデフォルトは`1`です。タップ型のボタンでフィルタリングできます。 |
+| `phase` | `--phase` | `touch`：`began`、`moved`、`ended`、`cancelled`用 |
+| `x` / `y` | `--x` / `--y` | コンテンツの座標（デフォルトはオブジェクトの座標） |
+| `deltaX` / `deltaY` | `--delta-x` / `--delta-y` | オブジェクトからの相対的なエンドポイント |
+| `direction` | `--direction` | `swipe`：`up`、`down`、`left`、`right`用 |
+| `id` | `--id` | マルチタッチによるブック管理のためのTouch ID |
+| `target` | `--no-target` | `event.target`を注入します。デフォルトはオンです。 |
+| `settleMs` | `--settle-ms` | タイマー効果のための、レスポンス読み込み前のディレイ |
 
-The response carries `route` (the actual call used), `stateBefore`/`stateAfter`,
-and `sceneEvents` — the list of scene events the dispatch fired, which is the most
-useful thing to assert on.
+レスポンスには、`route`（実際に使用されたコール）、`stateBefore`/`stateAfter`、および、アサーションに最も適した、ディスパッチによって発行されたシーンイベントのリストである`sceneEvents`が含まれています。
 
 ## `interact sequence`
 
-One event is not enough for a drag or a pinch. `sequence` posts an ordered list to
-`/api/interaction/sequence`, dispatched in order with an optional step delay:
+ドラッグやピンチ操作には、単一のイベントでは不十分な場合があります。`sequence` は、オプションでステップ間の遅延を設定できる、順序付けられたリストを `/api/interaction/sequence` に送信します。
 
 ```bash
 $K interact sequence --file drag.json        # {"events":[…],"stepMs":50}
 $K interact sequence --events '[{"channel":"touch","layer":"ellipse_0","phase":"began"}]'
 ```
 
-Each event needs a valid `channel`; the body is either a bare list or an object
-with an `events` list and an optional `stepMs`.
+各イベントには有効な `channel` が必要です。ボディは、単なるリスト、または `events` リストとオプションの `stepMs` を持つオブジェクトのいずれかである必要があります。
 
 ## `kwik request`
 
-`kwik request` is the raw HTTP verb behind `interact`, useful for `/hprint` and
-other routes on the Simulator's server:
+`kwik request`は`interact`の背後で動作する生のHTTPメソッドであり、`/hprint`やシミュレーターのサーバー上の他のルートで活用できます。
 
 ```bash
 $K request POST http://127.0.0.1:9090/hprint --json-body '"hello"'
@@ -139,39 +109,22 @@ kwik request <method> <url> [--json-body <json>] [--body <text>] [--file <path>]
                            [--header name:value] [--timeout s] [--fail] [--json]
 ```
 
-- `--json-body <json>` sends the body as JSON and sets `Content-Type:
-  application/json`; `--body <text>` sends it verbatim; `--file <path>` reads it
-  (`.json` is treated as JSON).
-- `--header <name:value>` is repeatable; `--timeout <seconds>`; `--fail` exits 3
-  on a non-2xx.
+- `--json-body <json>`はボディをJSONとして送信し、`Content-Type: application/json`を設定します。`--body <text>`はそのままの形式で送信します。`--file <path>`はそれを読み取ります（`.json`はJSONとして扱われます）。
+- `--header <name:value>` は繰り返し実行可能です。`--timeout <seconds>`、および 2xx 以外のステータスコードの場合に終了コード 3 で終了する `--fail`。
 - `--json` prints `{status, ok, headers, body}`; otherwise the body is printed.
 
-The exit code reflects the **exchange**, not the HTTP status — 0 for any completed
-request (like `curl`), 4 when it could not be reached. Use `--fail` to also fail on
-a non-2xx status.
+終了コードはHTTPステータスではなく、**通信の成否**を反映します。リクエストが完了した場合（`curl`など）は0、接続できなかった場合は4となります。2xx以外のステータスでもエラーとして扱いたい場合は、`--fail`を使用してください。
 
-The host binding behind it is `kwik.http.request(method, url, opts)`, which
-returns `{status, ok, headers, body}`. A table body is JSON-encoded with
-`Content-Type: application/json`, and a non-2xx status is a **result, not an
-error**, so the caller can read the body the endpoint sent with it. `download` is
-unchanged.
+背後にあるホストバインディングは `kwik.http.request(method, url, opts)` で、`{status, ok, headers, body}` を返します。テーブルのボディは `Content-Type: application/json` で JSON エンコードされます。2xx 以外のステータスは**エラーではなく結果**として扱われるため、呼び出し元はエンドポイントから送信されたボディを読み取ることができます。`download` は変更されません。
 
-## Running the endpoint
+## エンドポイントの実行
 
-The command needs the Simulator's HTTP server: `env.props.httpServer = true` in
-`Solar2D/main.lua`, with the refresh watcher off. Without it, pointing `--url` at a
-stub is the way to exercise the CLI.
+このコマンドを実行するには、リフレッシュウォッチャーをオフにした状態で、`Solar2D/main.lua`内のSimulatorのHTTPサーバー（`env.props.httpServer = true`）が必要です。それを使用しない場合は、`--url`をスタブに向けてCLIを実行してください。
 
-**Testing without a Simulator.** The Go unit tests start a stub HTTP server with
-`httptest`, point `interact send --url <stub>` at it, and assert the method, path,
-`Content-Type` and JSON body the CLI sent, plus the exit codes for a failed
-dispatch, a silent dispatch and an unreachable one. `./kwik test` also runs the
-interaction dispatch spec, which drives the reference `interaction/button` page
-(`kwkwitch`, `readMe/en`) through a Python stub endpoint. Neither needs a live
-Simulator.
+**シミュレーターを使用しないテスト** Goのユニットテストでは、スタブHTTPサーバーを `httptest` で起動し、`interact send --url <stub>` をそこへ向けます。そして、CLIが送信したメソッド、パス、`Content-Type`、およびJSONボディを検証します。あわせて、ディスパッチの失敗、サイレント・ディスパッチ、および到達不能な場合の終了コードも確認します。また、`./kwik test` ではインタラクション・ディスパッチの仕様も実行します。これは、Pythonのスタブエンドポイントを介して、リファレンス `interaction/button` ページ（`kwkwitch`, `readMe/en`）を制御するものです。どちらのテストも、ライブのSimulatorを必要としません。
 
-## Next
+## 次へ
 
-- [Commands]({{% relref "/kwik_CLI/commands" %}}) — the full command surface
-- [Command actions]({{% relref "/kwik_CLI/command_actions" %}}) — what a dispatched event fires
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [コマンド]({{% relref "/kwik_CLI/commands" %}}) — すべてのコマンド機能
+- [コマンドアクション]({{% relref "/kwik_CLI/command_actions" %}}) — ディスパッチされたイベントの内容
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

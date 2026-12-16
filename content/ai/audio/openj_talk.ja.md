@@ -1,22 +1,24 @@
 ---
 title: Open JTalk
 weight: 50
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 6b16f678d88220cc
+translated_at: "2026-12-16"
 ---
 
-To convert the text in the array into Japanese and use **Open JTalk** to create MP3 files for each entry, follow these steps:
+配列内のテキストを日本語に変換し、**Open JTalk** を使用して各エントリーの MP3 ファイルを作成するには、以下の手順に従ってください。
 
-Install
+インストール
 
-- Ubuntu/Devian (WSL2)
+- Ubuntu/Debian (WSL2)
 
     ```
     sudo apt update
     sudo apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001
     ```
 
-- Mac
+- macOS
 
     ```
     brew install open-jtalk
@@ -24,8 +26,8 @@ Install
 
 ---
 
-### 1. **Translate the Text into Japanese**
-Here’s the translated text in Japanese:
+### Please provide the text you would like me to translate.
+Please provide the English text you would like me to translate.
 ```python
 text_with_timestamps = [
     (0, 1.6, "待って。誰だった？"),
@@ -38,24 +40,24 @@ text_with_timestamps = [
 
 ---
 
-### 2. **Install Open JTalk**
-If you haven’t already installed Open JTalk, follow these steps:
+### 2. **Open JTalkをインストールする**
+まだ Open JTalk をインストールしていない場合は、以下の手順に従ってください。
 
-#### On Ubuntu/Debian:
+#### Ubuntu/Debianの場合：
 ```bash
 sudo apt update
 sudo apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001
 ```
 
-#### On macOS (using Homebrew):
+#### macOS（Homebrewを使用する場合）:
 ```bash
 brew install open-jtalk
 ```
 
 ---
 
-### 3. **Prepare the Script**
-Save the following Python script to generate MP3 files using Open JTalk:
+### 3. **スクリプトの準備**
+Open JTalkを使用してMP3ファイルを生成するための、以下のPythonスクリプトを保存してください：
 
 ```python
 import os
@@ -102,25 +104,18 @@ for i, (start, end, text) in enumerate(text_with_timestamps):
 
 ---
 
-### 4. **Run the Script**
-1. Save the script to a file, e.g., `generate_audio.py`.
-2. Run the script:
-   ```bash
-   python3 generate_audio.py
-   ```
+### 4. **スクリプトを実行する**
+1. スクリプトをファイル（例：`generate_audio.py`）に保存してください。
+2. スクリプトを実行： ```bash python3 generate_audio.py ```
 
 ---
 
-### 5. **Output**
-The script will generate MP3 files for each text entry in the `output_audio` directory. Each file will be named `output_0.mp3`, `output_1.mp3`, etc.
+### 5. **出力**
+このスクリプトは、`output_audio`ディレクトリ内にある各テキストエントリに対してMP3ファイルを生成します。各ファイルには、`output_0.mp3`、`output_1.mp3`といった名前が付けられます。
 
 ---
 
-### Notes:
-- Ensure **ffmpeg** is installed for WAV-to-MP3 conversion:
-  ```bash
-  sudo apt install ffmpeg  # On Ubuntu/Debian
-  brew install ffmpeg      # On macOS
-  ```
-- Adjust the `voice_path` variable if you’re using a different voice file.
-- Open JTalk’s output may sound robotic. For more natural-sounding Japanese TTS, consider using **Google Text-to-Speech** or **VoiceText**.
+### 備考：
+- WAVからMP3への変換を行うために、**ffmpeg**がインストールされていることを確認してください。 ```bash sudo apt install ffmpeg # On Ubuntu/Debian brew install ffmpeg # On macOS ```
+- 別の音声ファイルを使用している場合は、`voice_path` 変数を調整してください。
+- Open JTalkの出力は、機械的な音声に聞こえる場合があります。より自然な日本語のTTSをご希望の場合は、**Google Text-to-Speech**や**VoiceText**の使用をご検討ください。

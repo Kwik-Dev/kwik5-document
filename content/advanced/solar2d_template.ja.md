@@ -1,20 +1,22 @@
 ---
-title: Solar2D Template
+title: Solar2D テンプレート
 weight: 8
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 5c70da7e28f7aead
+translated_at: "2026-12-16"
 ---
 
-> Project Template
+> プロジェクトテンプレート
 
-you can check out App/book folder from github instead of using Kwik UXP plugin to publish a book folder.
+ブックフォルダを公開する際、Kwik UXP pluginを使用する代わりに、GitHubからApp/bookフォルダを確認することも可能です。
 
 // TODO github url
 
-The checked out book folder has page1 folder without any *.lua nor image files. If you want to rename the page name, just use Finder or File Explorer, and change the table value in index.lua
+チェックアウトしたブックのフォルダ内にある page1 フォルダには、*.lua ファイルや画像ファイルが含まれていません。ページ名を変更したい場合は、Finder または File Explorer を使用して名前を変更し、index.lua 内のテーブルの値を書き換えてください。
 
 - assets/images/page1
-- commands/page1
+- コマンド/ページ1
 - components/page1
 
 - index.lua
@@ -24,8 +26,7 @@ The checked out book folder has page1 folder without any *.lua nor image files. 
     return scenes
     ```
 
-- components/page1/index.lua
-  > empty layers
+- components/page1/index.lua > 空のレイヤー
 
   ```lua
   local sceneName = ...
@@ -49,6 +50,6 @@ The checked out book folder has page1 folder without any *.lua nor image files. 
     return scene
     ```
 
-  {{<img src="./img/2023-06-16-13-12-30.png" width="600" class="popup-image">}}
+{{<img src="./img/2023-06-16-13-12-30.png" width="600" class="popup-image">}}
 
 

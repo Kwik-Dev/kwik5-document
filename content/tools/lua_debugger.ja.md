@@ -1,27 +1,29 @@
 ---
-title: "Lua Debugger"
+title: "Lua デバッガー"
 chapter: true
 weight: 80
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 5833488130cbf019
+translated_at: "2026-12-16"
 ---
 
-## Local Lua Debugger
+## ローカル Lua デバッガー
 
-For debugging with Local Lua Debugger, launch.json should be placed in your workspace folder. For instance,
+Local Lua Debuggerを使用してデバッグを行うには、launch.jsonをワークスペースフォルダ内に配置する必要があります。例えば、
 
 {{<img src="./img/2022-12-26-13-41-14.png" width="600" class="popup-image">}}
 
 {{<img src="./img/2022-12-26-13-41-51.png" width="600" class="popup-image">}}
 
 
-Assuming Kwik projects are located in ~/Kwik folder and this is your workspace folder of Visual Studio Code. launch.json will be created under .vscode/ folder
+Kwikプロジェクトが ~/Kwik フォルダにあり、そこが Visual Studio Code のワークスペースフォルダであると仮定します。この場合、launch.json は .vscode/ フォルダ内に作成されます。
 
 - ~/Kwik/.vscode/launch.json
 
-  > Corona Simulator.app is specified and ${file} is in the last argument
+> Corona Simulator.app が指定されており、最後の引数に ${file} が含まれています
 
-  this is for Mac
+これはMac用です
 
   ```json
     "version": "0.2.0",
@@ -46,7 +48,7 @@ Assuming Kwik projects are located in ~/Kwik folder and this is your workspace f
   }
   ```
 
-  for Windows
+Windows版
 
   ```json
   {
@@ -67,15 +69,15 @@ Assuming Kwik projects are located in ~/Kwik folder and this is your workspace f
   }
   ```
 
-- SingleBook project contains Photsohop/book/*.psd and lua files under Solar2D/src folder
+- SingleBookプロジェクトには、Solar2D/srcフォルダ内にPhotoshopのbook/*.psdファイルとLuaファイルが含まれています。
 
   - ~/Kwik/SingleBook/Solar2D/src/main.lua
 
-  {{<img src="./img/2022-12-26-13-47-35.png" width="300" class="popup-image">}}
+{{<img src="./img/2022-12-26-13-47-35.png" width="300" class="popup-image">}}
 
-- open main.lua in Visual Studio Code and press F5 (Run > Start Debugging)
+- Visual Studio Code で main.lua を開き、F5 キーを押します（実行 > デバッグの開始）。
 
-  main.lua needs lldebugger.start()
+main.lua で lldebugger.start() を呼び出す必要があります。
   ```lua
 
   if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then

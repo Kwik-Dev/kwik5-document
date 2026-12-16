@@ -1,59 +1,57 @@
 ---
-title: Behavior Tree - unit test
+title: ビヘイビアツリー - ユニットテスト
 weight: 2
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: aadac17cf6b3f9c5
+translated_at: "2026-12-16"
 ---
 
-- [ ] clone kwik-project-template
+- [ ] kwik-project-template をクローン
 
     ```bash
     git clone https://github.com/Kwik-Dev/kwik5-project-template kwik-project
     ```
 
-- [ ] create a new book for unit testing - unitest
-  - [New Project Manually](introduction/kwik_editor/#new-project-manually)
+- [ ] ユニットテスト用の新しいブックを作成 - unitest - [New Project Manually](introduction/kwik_editor/#new-project-manually)
 
     ```bash
     kwik book new Solar2D MyTest "animation button"
     ```
-  - [ ] set env.book and env.gotoPage with the unit test book's name
+  - [ ] ユニットテスト用のブック名を使用して、env.book と env.gotoPage を設定します
 
     ```
     env.book = "MyTest"
     env.page = "animation"
     ```
 
-- [ ] set beheviorTree module and unitest .tree files for animation and button page
+- [ ] アニメーションおよびボタンページの behaviorTree モジュールと unitest .tree ファイルを設定
 
-    - [ ] generate actions/conditions/views files from .tree
+    - [ ] .tree ファイルからアクション、条件、ビューのファイルを生成する
 
     TODO
 
-    - [ ] remove TheLastSpark files like cabin_scene.tree, forst_scene.lua etc
+    - [ ] cabin_scene.tree や forst_scene.lua といった TheLastSpark のファイルを削除する
 
-    - [ ]  create a github repository
+    - [ ] GitHub リポジトリを作成する
 
       kwik5-sample-books/Solar2D/App/TheLastSpark/behaviorTree
 
-       - [ ] create templates for actions, conditions and views with a sample .tree
+       - [ ] サンプルとなる .tree ファイルを使用して、アクション、条件、およびビューのテンプレートを作成します
 
 - [ ] animation.tree
 
 - [ ] button.tree
 
-- [ ] images from font awesome
+- [ ] Font Awesomeの画像
 
-animation
-- [ ] dispatching from
-  - [ ] behavior tree
-  - [ ] animation onComplete to Btree condition(boolean)
+アニメーション
+- [ ] - からのディスパッチ [ ] ビヘイビアツリー [ ] アニメーションのonCompleteをBtreeの条件（boolean）へ
 
-button action
-  - [ ] Btree condition(boolean)
+ボタンのアクション
+  - [ ] Btree条件（真偽値）
 
 TODO kwik editor skin 2x ⭐️
-  - [ ] 2x layout modification
-    - [ ] Bug: shapes are not scaled with env.scale = 0.5
-  - [ ] font
-    - [ ] animation and button with text replacement
+  - [ ] レイアウト変更 ×2
+    - [ ] バグ：env.scale = 0.5 のときにシェイプがスケールされません - [ ] フォント
+    - [ ] アニメーションおよびテキスト置換機能付きボタン

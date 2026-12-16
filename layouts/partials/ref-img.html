@@ -22,4 +22,7 @@
 {{ if strings.Contains $src "icons/" }}
   {{ $url = printf "%simg/icons/%s" $dir $file }}
 {{ end }}
-{{ return ($url | relURL) }}
+{{/* Hugo lower-cases content paths in URLs — `content/…/Audio/` is published at `…/audio/`,
+     and `kwik_CLI/` at `kwik_cli/` — so the resolved path must be lower-cased too, or a directory
+     that is capitalised on disk points at a URL the build never creates. */}}
+{{ return (lower $url | relURL) }}

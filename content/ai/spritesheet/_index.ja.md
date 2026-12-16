@@ -1,8 +1,10 @@
 ---
-title: (TODO) Spritesheet
+title: (TODO) スプライトシート
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 483d8ff08d1ab944
+translated_at: "2026-12-16"
 ---
 
-how to get a spritesheet
+スプライトシートの取得方法

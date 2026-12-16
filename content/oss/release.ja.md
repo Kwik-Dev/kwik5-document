@@ -1,76 +1,59 @@
 ---
-title: "Cutting a release"
+title: "リリースを作成する"
 weight: 30
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 6fed043b99c7f7c2
+translated_at: "2026-12-16"
 ---
 
 
-Four channels, four independent versions. Each is published by the repository that builds it, from a
-tag whose shape says what the tag is.
+4つのチャンネルがあり、それぞれ独立したバージョンが存在します。各バージョンは、ビルドを行ったリポジトリによって公開され、そのタグの形式によって内容が判別できるようになっています。
 
-| channel | tag | who tags | artifact | version the artifact declares |
+| チャンネル | タグ | タグ付けしたユーザー | アーティファクト | アーティファクトが宣言するバージョン |
 |---|---|---|---|---|
-| CLI | `v0.1.0` | a human, on a commit | `kwik_<ver>_<os>_<arch>.tar.gz` | `kwik version` (Go build info) |
-| plugin | `YYYYMMDD-HHMM` | a human, on a commit | `kwik5-plugin.tgz` | `version.txt` inside the tarball |
-| exporter | `v0.1.0` | a human, on a commit | `*.ccx` + `version.txt` | `plugin/manifest.json`, and `version.txt` beside the asset |
-| template | `YYYYMMDD-HHMM` | the workflow itself, on every push to `main` | `version.txt` + source archive | `version.txt` |
+| CLI | `v0.1.0` | コミットした開発者 | `kwik_<ver>_<os>_<arch>.tar.gz` | `kwik version` (Go ビルド情報) |
+| プラグイン | `YYYYMMDD-HHMM` | コミットした開発者 | `kwik5-plugin.tgz` | tarball 内の `version.txt` |
+| エクスポート機能 | `v0.1.0` | コミットした開発者 | `*.ccx` + `version.txt` | アセットの横に `plugin/manifest.json` と `version.txt` が表示されます |
+| テンプレート | `YYYYMMDD-HHMM` | `main` へのプッシュのたびに実行されるワークフロー自体 | `version.txt` + ソースアーカイブ | `version.txt` |
 
-Only the template tags itself. The other three take a human's tag, because the tag is the moment
-somebody decided this tree is a release.
+テンプレートタグのみが対象です。他の3つは人間がタグを付けます。そのタグが、そのツリーをリリースとして確定させる瞬間となるからです。
 
-The other eight public repositories publish no artifact that `kwik install` resolves. The deploy lane
-pins the site and this manual by **commit** instead — `deploy/guides.lock` and `deploy/reference.lock`
-in `Kwik-Dev/kwik5-siteground`.
+他の8つの公開リポジトリには、`kwik install` が解決できるアーティファクトは公開されていません。デプロイレーンでは、サイトとこのマニュアルを **commit** によってピン留めしています。具体的には `Kwik-Dev/kwik5-siteground` 内の `deploy/guides.lock` と `deploy/reference.lock` です。
 
-Their tags, in four groups:
+タグは以下の4つのグループに分類されます：
 
-| repositories | tags |
+| リポジトリ | タグ |
 |---|---|
-| `kwik5-plugin_build`, `kwik5-sample-books`, `kwik5-document`, `kwik5-guides` | the stage tag below; `kwik5-sample-books` also has ten `2025…` tags from when it was a `base-proj` producer, the bucket that was retired |
-| `plugin_movie` | `v0.1`, and two `archive/…` tags kept for history. Its `build.yml` publishes `plugin.movie-<version>.zip` on any `v*` tag, but `v0.1` predates that workflow, so the repository has no release yet |
-| `kwikTheCat`, `biscuit-comes-home` | none |
-| `Solar2D-Graphics-Extensions` | none — its branches (`dev_apple`, `master`) are the only refs |
+| `kwik5-plugin_build`, `kwik5-sample-books`, `kwik5-document`, `kwik5-guides` | 以下のステージタグ `kwik5-sample-books` には、かつて `base-proj` プロデューサーだった際の `2025…` タグが10個含まれています。なお、そのバケットは廃止されています。 |
+| `plugin_movie` | `v0.1`、および履歴として保持されている2つの `archive/…` タグがあります。`build.yml` は任意の `v*` タグに対して `plugin.movie-<version>.zip` を公開しますが、`v0.1` はそのワークフローよりも前のものであるため、リポジトリにはまだリリースがありません。 |
+| `kwikTheCat`, `biscuit-comes-home` | 翻訳対象のテキストを入力してください。 |
+| `Solar2D-Graphics-Extensions` | なし — ブランチ（`dev_apple`, `master`）のみが参照されています |
 
-## The order, and why
+## 順序とその理由
 
-1. **`kwik5-plugin`** — `git tag 20261127-1200 && git push origin 20261127-1200`. The workflow builds the
-   tarball, verifies it declares that tag, publishes it, then notifies the version feed.
-2. **`kwik5-exporter`** — `git tag v0.1.0 && git push origin v0.1.0`. The workflow checks out
-   `kwik5-project-template` at `template_ref` (default `develop`) and builds `base-proj` from it, so the
-   panel's release records which template tree its scaffolding came from.
-3. **`kwik5-CLI`** — `git tag v0.1.0 && git push origin v0.1.0`. GoReleaser runs the Go tests first and
-   refuses a dirty tag.
-4. **`kwik5-project-template`** — nothing to tag: a push to `main` is a release. If a skeleton change
-   needs its own snapshot, dispatch the workflow.
+1. **`kwik5-plugin`** — `git tag 20261127-1200 && git push origin 20261127-1200`. このワークフローは、tarballのビルド、タグの宣言の検証、公開、そしてバージョンフィードへの通知を順に行います。
+2. **`kwik5-exporter`** — `git tag v0.1.0 && git push origin v0.1.0`。このワークフローは、`template_ref`（デフォルトは`develop`）で`kwik5-project-template`をチェックアウトし、それをもとに`base-proj`を構築します。そのため、パネルのリリースには、スキャフォールディングの元となったテンプレートツリーが記録されます。
+3. **`kwik5-CLI`** — `git tag v0.1.0 && git push origin v0.1.0`. GoReleaser はまず Go のテストを実行し、未コミットの変更（dirty tag）がある場合は処理を中断します。
+4. **`kwik5-project-template`** — タグ付けは不要です。`main` へのプッシュがリリースとなります。スケルトンの変更に対して個別のスナップショットが必要な場合は、ワークフローを実行してください。
 
-`kwik install` reads `requires.cli` out of the tarball it downloaded and refuses with exit 3 rather than
-half-installing an incompatible plugin, so the CLI's floor has to be honest, not aspirational.
+`kwik install`はダウンロードしたtarballから`requires.cli`を読み込み、互換性のないプラグインを中途半端にインストールするのではなく、exit 3でエラーを返します。そのため、CLIの最低限の動作要件は、理想ではなく、あくまで実態に基づいた正直なものである必要があります。
 
-## Repairing a release
+## リリースを修復する
 
-Every workflow publishes with `gh release upload --clobber` when the tag already has a release, and
-`gh release create` only when it does not. That makes a release re-runnable: if an asset is missing or
-was attached to the wrong tag, run the workflow again with `workflow_dispatch` and name the tag. Nothing
-is retagged, because a moved tag breaks every project that pinned it.
+タグにすでにリリースが存在する場合、すべてのワークフローは `gh release upload --clobber` で公開されます。リリースが存在しない場合にのみ `gh release create` が実行されます。これにより、リリースを再実行することが可能になります。アセットが不足している場合や、誤ったタグにアタッチされた場合は、`workflow_dispatch` を使用してタグ名を指定した上で、ワークフローを再度実行してください。タグを移動させると、そのタグをピン留めしているすべてのプロジェクトが壊れてしまうため、タグの付け直しは行われません。
 
-The exporter's dispatch takes two inputs — `tag` (required, must already exist) and `template_ref`
-(optional) — which is also how a panel is built against a template branch other than `develop`.
+エクスポートの実行には、2つの入力が必要です。1つ目は必須となる `tag`（既存である必要があります）で、2つ目はオプションの `template_ref` です。これは、`develop` 以外のテンプレートブランチに対してパネルを構築する場合と同じ仕組みです。
 
-## The stage tag
+## stageタグ
 
-Each repository in the release set also carries one tag named `YYYYMMDD-stage` — `20261128-stage` for the
-first one — published as a **pre-release**. The flag is the whole trick: `kwik install` and `kwik update`
-skip pre-releases when they resolve "the latest", so a stage tag can never be mistaken for the stable
-channel, while the stage lane can pin it **by tag**, which is an operator's explicit choice. The release
-body lists the stage set: one commit per repository, and the artifact each one contributes.
+リリースセット内の各リポジトリには、**pre-release**として公開される「`YYYYMMDD-stage` — `20261128-stage`」という名前のタグが付与されています。このフラグが重要な仕組みとなっています。`kwik install`および`kwik update`は、「最新」を解決する際にpre-releaseをスキップするため、ステージタグが安定版（stable）チャネルと誤認されることはありません。一方で、ステージレーンでは**タグによって**ピン留めすることが可能であり、これはオペレーターによる明示的な選択となります。リリースの本文には、ステージセット（各リポジトリにつき1つのコミットと、それが提供するアーティファクト）が記載されます。
 
-A stage tag pins a lane; it does not ship anything. That is why `kwik5-document`, `kwik5-guides`,
-`kwik5-sample-books` and `kwik5-plugin_build` have a stage tag with no assets at all.
+ステージタグはレーンを固定するためのものであり、それ自体が何かを出荷するわけではありません。そのため、`kwik5-document`、`kwik5-guides`、`kwik5-sample-books`、および`kwik5-plugin_build`には、アセットが一切含まれていないステージタグが付与されています。
 
-## The version feed
+## バージョンフィード
 
-`kwik5-CLI/versions.json` is the one place a client can learn what is current without four API calls:
+`kwik5-CLI/versions.json` を使用すれば、4回のAPIコールを行うことなく、最新の情報を一箇所で確認できます。
 
 ```json
 {
@@ -83,24 +66,13 @@ A stage tag pins a lane; it does not ship anything. That is why `kwik5-document`
 }
 ```
 
-It is a **feed, not a source of pins**: what a project installs still comes from each repository's own
-release, and the pins live in the project's `.kwik/project.json`. Two ways it updates — a
-`repository_dispatch` from a producing workflow (`{channel, tag, protocol?}`), or the daily refresh that
-queries whichever channels the job's token can read. A producing repository therefore needs a
-`VERSIONS_TOKEN` secret with write access to `kwik5-CLI`; without it, the feed simply lags until the
-scheduled refresh, and the release still succeeds.
+これは**ピンのソースではなく、フィードです**。プロジェクトがインストールするものは、依然として各リポジトリ独自のリリースから取得され、ピンはプロジェクトの `.kwik/project.json` に保存されます。更新方法には2通りあります。一つは、生成ワークフロー（`{channel, tag, protocol?}`）からの `repository_dispatch`、もう一つは、ジョブのトークンが読み取り可能なチャンネルを照会する毎日のリフレッシュです。したがって、生成リポジトリには `kwik5-CLI` への書き込み権限を持つ `VERSIONS_TOKEN` シークレットが必要です。これがない場合、フィードはスケジュールされたリフレッシュまで遅延しますが、リリース自体は正常に完了します。
 
-A `null` channel means "not known yet", not "absent" — the CLI falls back to asking that repository
-directly.
+`null` チャンネルは「不明」であることを意味しており、「存在しない」という意味ではありません。その場合、CLIは該当のリポジトリに直接問い合わせを行います。
 
-## Before you tag
+## タグを付ける前に
 
-- `make check` in `kwik5-CLI` — not `go test ./...`. The Makefile's fourth target runs the specs, which
-  is where the embedded script set is covered.
-- `bun run build && bun run test:exporter` in `kwik5-exporter`, after a fresh
-  `./copy_photoshop.sh && ./copy_solar2d.sh`. A bundle built without `base-proj` installs and then fails
-  the first `kwik new`.
-- `hugo` and `python3 scripts/check-docs.py` in this repository: the manual is published from the commit
-  `deploy/reference.lock` pins, so a broken table ships silently otherwise.
-- `cd guides && hugo` for the site; the deploy lane builds it from the `deploy/guides.lock` pin, so
-  bumping that pin is its own reviewed commit.
+- `kwik5-CLI`における`make check` — `go test ./...`ではありません。Makefileの4番目のターゲットがスペックを実行しますが、そこに組み込みスクリプトセットの解説が含まれています。
+- `./copy_photoshop.sh && ./copy_solar2d.sh`をクリーンにした直後の`kwik5-exporter`における`bun run build && bun run test:exporter`です。`base-proj`なしでビルドされたバンドルは、インストールはされますが、最初の`kwik new`で失敗します。
+- このリポジトリの `hugo` と `python3 scripts/check-docs.py` について：マニュアルは `deploy/reference.lock` のコミットから公開されているため、そうしないとテーブルの破損が検知されずにリリースされてしまいます。
+- サイトの`cd guides && hugo`について：deploy laneは`deploy/guides.lock`のピンからビルドを行うため、そのピンを更新する作業自体が、レビュー対象となる個別のコミットとなります。

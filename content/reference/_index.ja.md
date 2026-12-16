@@ -1,5 +1,5 @@
 ---
-title: "Reference"
+title: "リファレンス"
 chapter: true
 weight: 100
 cascade:
@@ -7,8 +7,10 @@ cascade:
     render: never
     list: never
     publishResources: false
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 001f2ec17593c105
+translated_at: "2026-12-16"
 ---
 
 ---

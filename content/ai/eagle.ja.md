@@ -1,11 +1,13 @@
 ---
 title: Eagle
 weight: 100
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 7648d7753977c538
+translated_at: "2026-12-16"
 ---
 
-WorkFlow
+ワークフロー
 
 - [ ] Eagle API https://developer.eagle.cool/plugin-api
 
@@ -15,14 +17,14 @@ WorkFlow
 
 Eagle
 
-- search "-" excludes a word
+- 「-」を検索ワードに含めると、その単語を除外できます
 
-  "-@" excludes @2x, @4x
+"-@" を指定すると、@2x および @4x が除外されます
 
-- shortcut for search is command + F
+- 検索のショートカットは Command + F です
 
-  {{<img src="./img/2024-10-29-15-02-51.png" width="1080" class="popup-image">}}
+{{<img src="./img/2024-10-29-15-02-51.png" width="1080" class="popup-image">}}
 
-  it shows text file too
+テキストファイルも表示されます。
 
-  {{<img src="./img/2024-10-29-15-04-45.png" width="1080" class="popup-image">}}
+{{<img src="./img/2024-10-29-15-04-45.png" width="1080" class="popup-image">}}

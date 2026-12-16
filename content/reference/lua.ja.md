@@ -2,8 +2,10 @@
 title: "Lua"
 chapter: true
 weight: 100
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 92de3f6b794c4d40
+translated_at: "2026-12-16"
 ---
 
 ```lua
@@ -92,18 +94,13 @@ classDiagram
     Orc --|> OrcEnemy
 ```
 
-In this diagram:
+この図では：
 
-Arrows with a hollow triangle (<|--) represent inheritance. The class at the base of the arrow is the superclass, and the class at the head of the arrow is the subclass.
-Arrows with a diamond (--|>) represent composition. The class at the base of the arrow is composed of the class at the head of the arrow.
-This means:
+白抜きの三角形が付いた矢印（<|--）は継承を表します。矢印の根元にあるクラスがスーパークラス、矢印の先端にあるクラスがサブクラスです。菱形が付いた矢印（--|>）はコンポジションを表します。これは、矢印の根元にあるクラスが、矢印の先端にあるクラスによって構成されていることを意味します。具体的には以下の通りです：
 
-Boss and OrcEnemy are subclasses of Enemy.
-OrcBoss is a subclass of Boss.
-OrcBoss and OrcEnemy are composed of Orc.
-Please note that this is a simplified representation and might not capture all the nuances of your Lua code. For example, the copy(Orc) operation is not represented in the diagram. Also, the new() methods in the diagram represent the setmetatable({}, Class) operations in your Lua code. The method() in Orc is a placeholder for all the methods and properties in Orc that you might define.
+BossとOrcEnemyはEnemyのサブクラスです。OrcBossはBossのサブクラスです。OrcBossとOrcEnemyはOrcで構成されています。なお、これは簡略化された表現であり、Luaコードのすべての細かなニュアンスを反映しているわけではないことにご注意ください。例えば、copy(Orc)の操作は図には含まれていません。また、図内のnew()メソッドは、Luaコードにおけるsetmetatable({}, Class)の操作を表しています。Orcのmethod()は、定義される可能性のあるOrcのすべてのメソッドとプロパティを示すプレースホルダーです。
 
-I hope this helps! If you have any other questions or need further clarification, feel free to ask.
+お役に立てれば幸いです。ご不明な点やさらに詳しい説明が必要な場合は、お気軽にお問い合わせください。
 
 ---
 ```js
@@ -159,9 +156,9 @@ class OrcBoss extends Boss {
 }
 ```
 
-In TypeScript, multiple inheritance is not directly supported. However, you can achieve a similar effect by using composition, where OrcBoss contains an instance of Orc and delegates calls to its methods. This way, OrcBoss has the properties and methods of both Boss and Orc.
+TypeScriptでは多重継承が直接サポートされていません。しかし、コンポジション（合成）を利用することで同様の効果を得ることができます。例えば、OrcBossがOrcのインスタンスを保持し、そのメソッドへの呼び出しを委譲するように実装します。これにより、OrcBossはBossとOrcの両方のプロパティとメソッドを利用できるようになります。
 
-Please note that the method() in Orc and OrcBoss is a placeholder for the actual implementation you might have in your Lua code. You’ll need to replace the comments with the actual code that should be executed in those methods. If you have any further questions or need additional assistance, feel free to ask!
+OrcおよびOrcBossにおけるmethod()は、Luaコード内で実際に実装される内容のプレースホルダーです。コメント部分を、それらのメソッド内で実行すべき実際のコードに置き換えてください。ご不明な点やサポートが必要な場合は、お気軽にお問い合わせください。
 
 ----
 

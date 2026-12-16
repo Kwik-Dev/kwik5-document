@@ -1,57 +1,51 @@
 ---
-title: Vending machine UI
+title: 自動販売機UI
 weight: 30
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 4eeb735c60f5a369
+translated_at: "2026-12-16"
 ---
 
 
 https://rive.app/marketplace/11435-28552-vending-machine-ui/
 
-### MAIN
+### メイン
 
 {{<img src="./img/2025-05-17-19-31-59.png" width="800" class="popup-image">}}
 
-- Main > Inputs >  Choosescreens
+- メイン > 入力 > 画面選択
 
-  - ChooseBuyScellenln
-  - ChooseFlavor_mainSreen
-  - QtyPrice
-  - Pulse
-  - Minus
-  - Get
-  - Cancel
+  - 購入する - フレーバーを選択 - メイン画面 - 数量・価格 - パルス - マイナス - 取得 - キャンセル
 
-  ### Choose screen
+  ### 画面を選択
 
 
-  {{<img src="./img/2025-05-17-19-38-42.png" width="800" class="popup-image">}}
+{{<img src="./img/2025-05-17-19-38-42.png" width="800" class="popup-image">}}
 
-  - choose by screen
-  - choose flavor main screen
+  - 画面から選択 - メイン画面からフレーバーを選択
 
-  #### Get Cancel Screen
+  #### キャンセル画面を表示
 
-  {{<img src="./img/2025-05-17-20-07-21.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-17-20-07-21.png" width="600" class="popup-image">}}
 
-  - Listener:hit get > enjoy screen on
+  - リスナー：ヒットを取得 > スクリーンをオンにして楽しむ
 
-  #### Enjoy screen
+  #### 画面をお楽しみください
 
-  - Listener:
-  {{<img src="./img/2025-05-17-20-00-50.png" width="600" class="popup-image">}}
+  - リスナー: {{<img src="./img/2025-05-17-20-00-50.png" width="600" class="popup-image">}}
 
-  {{<img src="./img/2025-05-17-19-46-50.png" width="800" class="popup-image">}}
+{{<img src="./img/2025-05-17-19-46-50.png" width="800" class="popup-image">}}
 
 
-  #### Game screen
+  #### ゲーム画面
 
-  - Listener: Hit here > Pressed
+  - リスナー：ここをタップ > 押されました
 
-  {{<img src="./img/2025-05-17-20-14-31.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-17-20-14-31.png" width="600" class="popup-image">}}
 
-  - IsTimerOn
+  - タイマーがオンの状態です
 
-  {{<img src="./img/2025-05-17-20-16-17.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-17-20-16-17.png" width="600" class="popup-image">}}
 
-  {{<img src="./img/2025-05-17-19-50-49.png" width="800" class="popup-image">}}
+{{<img src="./img/2025-05-17-19-50-49.png" width="800" class="popup-image">}}

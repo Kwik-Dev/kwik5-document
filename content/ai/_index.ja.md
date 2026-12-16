@@ -1,18 +1,20 @@
 ---
-title: (TODO) Generative AI
+title: (TODO) 生成AI
 weight: 40
 cascade:
   build:
     render: never
     list: never
     publishResources: false
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: e9651e4afedf3bd9
+translated_at: "2026-12-16"
 ---
 
-Generative AI
+生成AI
 
-As AI assistants and agents grow exponentially, they also replicate human creativity. While humans continue to evolve linearly, carrying forward our creative experiences from the past into the future, collaborating with AI introduces new creative experiences for us—perhaps AI feels the same way.
+AIアシスタントやエージェントが指数関数的に増加するにつれ、彼らは人間の創造性を模倣するようになっています。人間は過去の創造的な経験を未来へと引き継ぎながら、線形的に進化を続けていますが、AIとのコラボレーションは私たちに新しい創造的体験をもたらします。おそらく、AIにとっても同様のことが言えるでしょう。
 
 ```mermaid
 graph TB
@@ -74,7 +76,7 @@ creatorC((content creator)) -.-> Adobe
 
 ```
 
-## generative AI
+## 生成AI
 
 
 ```mermaid
@@ -176,9 +178,9 @@ Adobe -. publish .-> assets
 
   ```
 
-  > links are updated when creating/deleting a component(audio, video etc) in kwik editor
+> Kwik Editorでコンポーネント（オーディオ、ビデオなど）を作成または削除すると、リンクが自動的に更新されます。
   >
-  > read with self.assetsSelector:onClick or selectBook.loadPage()
+> self.assetsSelector:onClick または selectBook.loadPage() を使用して読み込みます
 
 - editor/assets/index.lua
 
@@ -219,7 +221,7 @@ Adobe -. publish .-> assets
 
 ----
 
-Image Tile View - a vscode extension
+Image Tile View - VS Code拡張機能
 
 - https://marketplace.visualstudio.com/items?itemName=ayatough.image-tile-viewer
 

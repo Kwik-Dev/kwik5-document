@@ -1,6 +1,8 @@
 ---
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 13bebb2f9bb40c24
+translated_at: "2026-12-16"
 ---
 
 https://console.cloud.google.com/vertex-ai/studio/media
@@ -9,32 +11,31 @@ https://console.cloud.google.com/vertex-ai/studio/media
 Close-up portrait of an Asian fashion model with bob hair, she is wearing a sleeveless A-line summer dress with square neck, medium-width shoulder straps. Fabric is pale yellow with small African violets. Semi formal. She is wearing pearl studs
 ```
 
-1. prompt
+1. プロンプト
 ```
 Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sleeveless A-line summer dress with square neck, medium-width shoulder straps. Fabric is dark blue with white polkadots . Semi formal. She is wearing  pearl studs
 ```
 
-  - export
-    - upscale x2
+  - 書き出し
+    - 2倍にアップスケール
 
       {{<img src="./img/2025-05-10-19-11-47.png" width="600" class="popup-image">}}
 
-1. from history to select it in new prompt
+1. 履歴から選択して新しいプロンプトで使用します
 
-  {{<img src="./img/2025-05-10-19-19-55.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-10-19-19-55.png" width="600" class="popup-image">}}
 
-1. inpaint with
+1. ～でインペイント
 
-  - use the exported image
-  - inpaint
+  - 書き出した画像を使用 - インペイント
 
     ```
     A beautiful parl necklace
     ```
 
-1. Subject Reference from 1:1 to 9:16
+1. アスペクト比 1:1 から 9:16 へのリファレンス
 
-    - Subject- person
+    - 対象者
 
     ```
     Long shot photo of a fashion model [1] wearing a midi floral dress in glamour pose.
@@ -46,9 +47,9 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
     A long shot photo of a fashion model, pos sibly of Southeast Asian descent, with long, dark, slightly wavy hair styled in loose curls, wearing a vibrant midi floral dress. The dress has a fitted bodice and a flowing skirt with a high waist and bold floral patterns in deep reds and blues, against a bright white background. The model is posed in a glamour shot with a graceful, confident stance, one leg slightly bent at the knee. Her expression is radiant with a soft, gentle smile, and her makeup is sophisticated and radiant with highlighters. The scene is bathed in soft, natural light that enhances her features and the intricate details of her dress. The background is a minimalist white space that creates a stark contrast against the vibrant tones of the dress and the fashion model. The overall impression is a photo that is both elegant and captivating.
     ```
 
-    - fashion model to fashion model[1]
+    - ファッションモデルからファッションモデルへ[1]
 
-1. change color with Subject Reference
+1. Subject Referenceを使用して色を変更
 
     ```
     change the dress color of the fashion model[1] to blue
@@ -60,20 +61,20 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
     Change the dress color of the fashion model [1] to a deep shade of blue, replacing the current color with a rich, vibrant blue hue. The model's pose and styling, including the accessories and makeup, remain the same, focusing on this key change to the dress color. Ensure that the blue of the dress is a striking color, contrasting against the existing backdrop and model's skin tone. Keep the image within a high-fashion editorial aesthetic, showcasing the blue dress with style and impact, using photography of high-quality, and high resolution.
     ```
 
-    - blue to pastel blue
+    - 青からパステルブルーへ
 
 
-1. background
+1. 背景
 
-    - Product Background
+    - 製品の背景
 
     ```
     Outdoor setting of a botanical garden with a nature-inspired theme
     ```
 
-    - change portrait to landscape 16:9
+    - ポートレートから16:9のランドスケープに変更
 
-1. veo2 in AI studio
+1. AI Studio での veo2
 
     https://aistudio.google.com/generate-video
 
@@ -86,24 +87,24 @@ Close-up portrait of a Japanese fashion model with bob hair, she is wearing a sl
 
 Photoshop
 
-1. generative expand
+1. 生成AIによる拡張
 
-  https://www.adobe.com/products/photoshop/generative-expand.html
+https://www.adobe.com/products/photoshop/generative-expand.html
 
 
   ```
   Long shot photo of a fashion model in glamour pose.
   ```
 
-  {{<img src="./img/2025-05-11-12-36-48.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-11-12-36-48.png" width="600" class="popup-image">}}
 
 
-1. merge the layers in a new psd
+1. レイヤーを結合して新しいPSDを作成します
 
-  - content aware fill for inpainting to fix parts
+  - インペインティング（インペイント）によるコンテンツに応じた塗りつぶしで、一部を修正します
 
-  {{<img src="./img/2025-05-11-12-46-00.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-05-11-12-46-00.png" width="600" class="popup-image">}}
 
-1. remove background
+1. 背景を削除
 
-1. change background
+1. 背景を変更

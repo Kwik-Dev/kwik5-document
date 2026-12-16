@@ -1,41 +1,35 @@
 ---
-title: "Building a repository by hand"
+title: "リポジトリを手動で構築する"
 weight: 10
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: d1827ca1236e64fa
+translated_at: "2026-12-16"
 ---
 
 
-Only five of the twelve Kwik-authored repositories produce an artifact worth publishing. The rest are
-built only to be run, checked or read — a book opens in the Simulator, a site is a `hugo` invocation,
-and three repositories have nothing to compile at all. The order below is the dependency order: the
-exporter reads a `kwik5-project-template` checkout, and the plugin tarball is packed by
-`kwik5-plugin_build`.
+Kwikが作成した12のレポジトリのうち、公開する価値のあるアーティファクトを生成するのは5つだけです。残りのレポジトリは、実行、チェック、または閲覧することのみを目的として構築されています。例えば、あるブックはSimulatorで開かれ、あるサイトは`hugo`の呼び出しによって動作し、3つのレポジトリにはコンパイル対象となるものが一切含まれていません。以下の順序は依存関係の順序を示しています。エクスポートには`kwik5-project-template`のチェックアウトが必要であり、プラグインのtarballは`kwik5-plugin_build`によってパッケージ化されます。
 
-`guaardvark` — the fork in this chapter — is not in the table: it is not built from here and publishes
-nothing, and its own installer (`./start.sh`, or the GPU compose file) is what [`Running it all
-locally`]({{% relref "/oss/local" %}}) drives.
+`guaardvark`（この章のフォーク）はテーブルには含まれていません。ここからビルドされることも、何かを公開することもありません。独自のインストーラー（`./start.sh`、またはGPU composeファイル）が、[`Running it all locally`]({{% relref "/oss/local" %}})によって制御されます。
 
-## What each tree needs
+## 各ツリーの要件
 
-| repository | toolchain | the command that proves it |
+| リポジトリ | ツールチェーン | それを証明するコマンド |
 |---|---|---|
-| `kwik5-CLI` | Go 1.26+, `git`, `curl` | `make check` |
-| `kwik5-plugin` | nothing — Lua source | `./build.sh --no-upload` in `kwik5-plugin_build` |
-| `kwik5-exporter` | bun, Node 20 (for webpack) | `bun run build && bun run test:exporter` |
-| `kwik5-project-template` | nothing | `git clone` it and read the tree |
-| `kwik5-document` | Hugo 0.166 **extended** | `hugo` + `python3 scripts/check-docs.py` |
-| `kwik5-guides` | Hugo 0.166 **extended** | `cd guides && hugo` |
-| `kwik5-sample-books` | nothing (`.psd` + generated Lua) | open a book in the Simulator |
-| `kwikTheCat` | nothing (`.psd` + committed Lua) | open the book in the Simulator, or build it as an app |
+| `kwik5-CLI` | Go 1.26以降、`git`、`curl` | `make check` |
+| `kwik5-plugin` | なし — Lua ソース | `kwik5-plugin_build`内の`./build.sh --no-upload` |
+| `kwik5-exporter` | bun、Node 20 (webpack用) | `bun run build && bun run test:exporter` |
+| `kwik5-project-template` | なし | `git clone` を開いて、ツリーを確認してください |
+| `kwik5-document` | Hugo 0.166 **拡張版** | `hugo` + `python3 scripts/check-docs.py` |
+| `kwik5-guides` | Hugo 0.166 **拡張版** | `cd guides && hugo` |
+| `kwik5-sample-books` | なし (`.psd` + 生成された Lua) | Simulatorでブックを開く |
+| `kwikTheCat` | なし (`.psd` + コミット済み Lua) | Simulatorでブックを開くか、アプリとしてビルドしてください |
 | `biscuit-comes-home` | python3 + `uv`, `pyyaml` `pillow` `psd-tools` | `Scripts/build_book.sh --check` |
-| `Solar2D-Graphics-Extensions` | Xcode, Rust (`resvg`), the Solar2D native build | `mac/build.sh` |
-| `plugin_movie` | Xcode, MSVC, Android NDK, the Corona plugin headers | `ci/corona-native.sh` + `mac/build.sh` |
-| `kwik5-plugin_build` | bash, the committed `bin/luac` | `./build.sh --no-upload` |
+| `Solar2D-Graphics-Extensions` | Xcode、Rust (`resvg`)、および Solar2D ネイティブビルド | `mac/build.sh` |
+| `plugin_movie` | Xcode、MSVC、Android NDK、および Corona プラグインのヘッダーファイル | `ci/corona-native.sh` + `mac/build.sh` |
+| `kwik5-plugin_build` | bash, コミットされた `bin/luac` | `./build.sh --no-upload` |
 
-Clone them side by side — the exporter's two copy scripts default to `~/GitHub/kwik5-project-template`,
-and the packer defaults to `lua/plugin` beside its own checkout. Every path has an environment variable
-or an argument that overrides it.
+それらを並べて複製してください。エクスポート用の2つのコピー用スクリプトはデフォルトで `~/GitHub/kwik5-project-template` に設定されており、パッカーは独自のチェックアウトの横でデフォルトとして `lua/plugin` に設定されています。すべてのパスには、これを上書きするための環境変数または引数が用意されています。
 
 ## `kwik5-CLI`
 
@@ -47,21 +41,17 @@ make check                      # the bar: build, gofmt, go test, then every spe
 ./kwik test                     # the same specs, with the reference-gated ones skipped
 ```
 
-`make check` is four targets — `build`, `fmt-check` (`gofmt -l`, a dirty list is a failure), `go-test`,
-`specs`. `specs` runs `./kwik test test/internal/`. Some specs need a sibling
-`~/GitHub/kwik5-sample-books` checkout; they skip when it is absent, which is what happens in CI.
+`make check`には、`build`、`fmt-check`（`gofmt -l`のような不完全なリストはNGです）、`go-test`、`specs`の4つのターゲットがあります。`specs`は`./kwik test test/internal/`を実行します。一部の仕様では兄弟となる`~/GitHub/kwik5-sample-books`のチェックアウトが必要ですが、それがない場合はスキップされます。CI環境ではこの状態になります。
 
-A released binary, without a toolchain:
+ツールチェーンを含まない、リリース済みのバイナリ：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
 ```
 
-## `kwik5-plugin` — through its packer
+## `kwik5-plugin` — パッカー経由で
 
-The plugin repository has no build of its own; it is Lua that a Simulator loads. The tarball is built
-by `kwik5-plugin_build`, which expects the source at `lua/plugin` (a symlink to the plugin checkout
-locally):
+プラグインリポジトリ自体にはビルドは含まれていません。シミュレーターが読み込むのはLuaです。tarballは `kwik5-plugin_build` によってビルドされます。その際、 `lua/plugin`（ローカルのプラグインチェックアウトへのシンボリックリンク）にソースコードがあることが前提となります。
 
 ```bash
 cd kwik5-plugin_build
@@ -70,25 +60,17 @@ ls -l lua/plugin                # → your kwik5-plugin checkout
 ls -l kwik5-plugin.tgz
 ```
 
-`build.sh` copies `lua/plugin` and `metadata.json` into `build/plugins/2017.3032/lua/lua_51/`, compiles
-every `.lua` with the committed `bin/luac -s`, and tars `kwik.lua metadata.lua kwik` — plus `resources/`
-and `version.txt` when they exist. Three details are load-bearing:
+`build.sh` が `lua/plugin` と `metadata.json` を `build/plugins/2017.3032/lua/lua_51/` にコピーし、コミットされた `bin/luac -s` を使用してすべての `.lua` をコンパイルした後、`kwik.lua metadata.lua kwik` を tar 形式でアーカイブします。その際、存在する場合は `resources/` と `version.txt` も含まれます。重要な詳細は以下の3点です：
 
-- **`lua/plugin/**/template/` is skipped**, because `luac` cannot parse the lustache `{{ }}` syntax in
-  it. A release that compiled those files would ship a broken template.
-- **`bin/luac` is a Mach-O x86_64 binary.** On an arm64 Mac it runs under Rosetta; the same directory
-  ships `bin/luac.exe`, which is why the release workflow runs on Windows.
-- **`--no-upload` matters.** Without it the script POSTs the tarball onto the latest
-  `kwik5-project-template` release with a personal token from `.env`. CI never uses that path; it
-  uses `--no-upload` and publishes the tarball itself.
+- **`luac` 内の lustache `{{ }}` 構文を解析できないため、`lua/plugin/**/template/` はスキップされました。これらのファイルをコンパイルしたリリースでは、テンプレートが破損した状態で配布されることになります。**
+- **`bin/luac`はMach-O x86_64バイナリです。** arm64のMacではRosetta経由で動作します。同じディレクトリには`bin/luac.exe`も同梱されているため、リリースワークフローはWindows上で実行されます。
+- **`--no-upload`は非常に重要です。** これがないと、スクリプトは`.env`のパーソナル・トークンを使用して、最新の`kwik5-project-template`リリースにターボールをPOSTしてしまいます。CIはそのパスを使用しません。CIは`--no-upload`を使用し、自らターボールを公開します。
 
-`version.txt` is the tarball's own identity — `version=` plus the `requires.cli=` floor. The committed
-value is `0.0.0-dev`; the release workflow overwrites the line with the tag it publishes under.
+`version.txt`は、`version=`と`requires.cli=`のフロアを合わせた、tarball自体の識別子です。コミットされた値は`0.0.0-dev`ですが、リリースワークフローによって、公開時のタグでその行が上書きされます。
 
 ## `kwik5-exporter`
 
-`plugin/kwik/base-proj/` is **generated and gitignored** (about 67 MiB, 658 files). A fresh clone must
-run the two copy scripts before anything else:
+`plugin/kwik/base-proj/` は**自動生成され、gitignored に設定されています**（約 67 MiB、658 ファイル）。新規にクローンした場合は、まず最初に 2 つのコピー用スクリプトを実行する必要があります。
 
 ```bash
 cd kwik5-exporter
@@ -99,18 +81,11 @@ bun run build               # prebuild checks base-proj exists, then webpack →
 bun run test:exporter       # the headless protocol tests
 ```
 
-The copy scripts read a sibling checkout of `kwik5-project-template` (`~/GitHub/kwik5-project-template`
-by default). Override with `KWIK5_TEMPLATE_DIR`, `KWIK5_TEMPLATE_SOLAR2D` or
-`KWIK5_TEMPLATE_RESOURCE_DIR`. If `base-proj/` is missing, `bun run build` stops in
-`scripts/check-base-proj.mjs` — running `webpack` directly would ship a bundle that installs fine and
-then fails the first `kwik new`.
+コピー用スクリプトは、`kwik5-project-template`（デフォルトでは`~/GitHub/kwik5-project-template`）のシブリング・チェックアウトを読み取ります。`KWIK5_TEMPLATE_DIR`、`KWIK5_TEMPLATE_SOLAR2D`、または`KWIK5_TEMPLATE_RESOURCE_DIR`を使用して上書きできます。`base-proj/` が存在しない場合、`bun run build` は `scripts/check-base-proj.mjs` で停止します。`webpack` を直接実行すると、インストールは正常に完了するものの、最初の `kwik new` で失敗するバンドルが出力される可能性があります。
 
-To try the panel, load `dist/manifest.json` with the Adobe UXP Developer Tool (**Add Plugin → Load**),
-then **Plugins ▸ Kwik Exporter**. To see what a user gets, use UDT's **Package** action. There is no
-packer in the repository, and the `com.kwiksher.kwik5.exporter_PS.ccx` sitting in the checkout root
-predates `src/exporter/` — do not install that one.
+パネルを試すには、Adobe UXP Developer Toolで`dist/manifest.json`をロード（**Add Plugin → Load**）してから、**Plugins ▸ Kwik Exporter**を選択してください。ユーザーが実際に受け取る内容を確認するには、UDTの**Package**アクションを使用します。リポジトリ内にパッカーは含まれていません。また、チェックアウトのルートにある`com.kwiksher.kwik5.exporter_PS.ccx`は`src/exporter/`より前のバージョンであるため、こちらはインストールしないでください。
 
-## `kwik5-document` — this manual
+## `kwik5-document` — 本マニュアル
 
 ```bash
 hugo server                     # → http://localhost:1313/
@@ -118,21 +93,16 @@ hugo --minify                   # → public/
 python3 scripts/check-docs.py   # tables that render as pipes, and links that go nowhere
 ```
 
-The theme is a Hugo module pinned in `go.mod`, so `hugo` resolves it during the build; the first build
-needs the network, later ones do not. Never rewrite URLs after the build — Relearn's search index, asset
-fingerprints and previous/next navigation all derive from `baseURL`, which is passed on the command line:
+このテーマは `go.mod` にピン留めされた Hugo モジュールであるため、ビルド時に `hugo` によって解決されます。最初のビルドにはネットワーク接続が必要ですが、それ以降のビルドでは不要です。ビルド後に URL を書き換えないでください。Relearn の検索インデックス、アセットのフィンガープリント、および前後のナビゲーションはすべて、コマンドラインから渡される `baseURL` に基づいています。
 
 ```bash
 hugo --minify --baseURL https://kwiksher.github.io/kwik5docs/
 hugo --minify --baseURL https://kwiksher.com/cloud-sandbox/reference/
 ```
 
-`scripts/check-docs.py` is the only linter. It reports (1) a markdown table whose delimiter row is
-missing or the wrong width, and (2) an internal link that resolves to no file — resolving a directory
-link to its `_index.md`. Known-broken links are recorded in `scripts/link-baseline.txt` rather than
-ignored, so the check fails only on something new; fixing a link means deleting its line.
+`scripts/check-docs.py`は唯一のリンターです。このリンターは、(1) 区切り行が不足している、または幅が正しくないMarkdownテーブル、および (2) ファイルが存在しない内部リンク（ディレクトリリンクを`_index.md`として解決する場合を含む）を報告します。既知のリンク切れは無視されるのではなく`scripts/link-baseline.txt`に記録されるため、チェックは新しい問題が発生したときのみ失敗します。リンクを修正するには、該当する行を削除してください。
 
-## `kwik5-guides` — the landing page and `/guides`
+## `kwik5-guides` — ランディングページと`/guides`
 
 ```bash
 cd kwik5-guides/guides
@@ -140,34 +110,23 @@ hugo server                     # → http://localhost:1313/
 hugo                            # → guides/public/
 ```
 
-No theme, no Hugo module, no network at build time. `docs/guides/*.md` is mounted into the site, never
-copied, so editing a page edits the site.
+テーマもHugoモジュールも不要で、ビルド時にネットワーク接続も必要ありません。`docs/guides/*.md`はサイトにマウントされるため、コピーされることはありません。そのため、ページを編集するだけでサイト全体に反映されます。
 
-## The sample books
+## サンプルブック
 
-Three repositories, three different relationships between the source and the app. None of them has a
-build that produces an artifact, and none of them is a release channel.
+3つのリポジトリがありますが、それぞれソースとアプリの関係性は異なります。いずれのリポジトリも、アーティファクトを生成するビルドは含まれておらず、リリースチャネルでもありません。
 
-### `kwik5-sample-books` — the reference checkout
+### `kwik5-sample-books` — リファレンス用チェックアウト
 
-`Photoshop/book` (the `.psd`s) plus `Solar2D/App/book` and the shell scripts around them. It is what the
-CLI's reference-gated specs read, so a spec that needs it skips when `~/GitHub/kwik5-sample-books` is
-absent — which is the case in CI. Nothing is generated to run it: open `Solar2D/main.lua` in the
-Simulator.
+`Photoshop/book`（および`.psd`）と`Solar2D/App/book`、そしてそれらを取り巻くシェルスクリプトです。これはCLIのリファレンス・ゲート付きスペックが読み取るもので、`~/GitHub/kwik5-sample-books`が存在しない場合は、そのスペックの読み込みがスキップされます（CI環境ではこれに該当します）。これを実行するための生成物は何もありません。Simulatorで`Solar2D/main.lua`を開いてください。
 
-### `kwikTheCat` — a published book
+### `kwikTheCat` — 出版されたブック
 
-A twelve-page picture book (a cat goes fishing; tapping the fish and the hook in time moves the story
-on, and the last page is coloured by touch). `Photoshop/kwikTheCat` holds the layered book;
-`Solar2D/App/kwikTheCat` is the code it exports to. The tree carries `dev` and `prod` variants of
-`main.lua`, `config.lua` and `build.settings`; there is nothing to compile, so the build is
-`kwik run` in the Simulator, and for a store build the Solar2D build of the `prod` variant.
+12ページの絵本（猫が釣りをする物語。魚や釣り針をリズムよくタップすることで物語が進み、最後のページはタッチで色付けできます） `Photoshop/kwikTheCat` はレイヤー構造のブックを保持し、`Solar2D/App/kwikTheCat` は書き出されるコードです。ツリーには `main.lua`、`config.lua`、`build.settings` の `dev` および `prod` バリアントが含まれています。コンパイルの必要はないため、ビルドは Simulator 上で `kwik run` として行い、ストア向けのビルドには `prod` バリアントの Solar2D ビルドを使用します。
 
-### `biscuit-comes-home` — a book generated from text
+### `biscuit-comes-home` — テキストから生成されたブック
 
-The one repository whose build is a pipeline. A single Fountain screenplay is the only authored
-source; it is expanded into per-page models and layer specs, and from there into both the Photoshop
-document and the Solar2D Lua:
+ビルドプロセスがパイプラインとして構築されている単一のリポジトリです。Fountain形式の脚本のみが唯一の作成ソースとなり、それがページごとのモデルやレイヤー仕様へと展開され、最終的にPhotoshopドキュメントとSolar2D Luaの両方へと書き出されます。
 
 ```text
 Scripts/book.fountain
@@ -185,23 +144,15 @@ Scripts/build_book.sh            # rebuild everything from Scripts/book.fountain
 Scripts/build_book.sh --check    # verify only; non-zero exit on any drift
 ```
 
-Art generation needs a running Guaardvark on `http://127.0.0.1:5055` with the Cast subjects behind
-the pages trained; everything after that is deterministic. `page.psd`, `png/`, the emitted Solar2D assets
-and `.venv/` are all derived and not in git — `build_book.sh` regenerates them, which is what makes
-`--check` a real gate rather than a diff against a stale tree. Four checks stand beside it:
-`Scripts/asset_gate.py` (every installed layer image md5-matches its source),
-`Scripts/overscan_check.py` (the bleed is a crop of a larger source, zero mirrored columns),
-`Scripts/frame_proof.py` (layers inside the 1920×1280 frame) and `kwik asset check`.
+アート生成には、Castの被写体がページの後方に配置された状態で、`http://127.0.0.1:5055`上でGuaardvarkを実行しておく必要があります。それ以降の工程はすべて決定論的です。`page.psd`、`png/`、出力されたSolar2Dアセット、および`.venv/`はすべて派生したものであり、gitには含まれていません。`build_book.sh`がこれらを再生成します。これにより、`--check`は古いツリーに対する差分ではなく、真のゲートとして機能します。その検証を行うために、以下の4つのチェックが行われます：`Scripts/asset_gate.py`（インストールされたすべてのレイヤー画像がソースのmd5と一致すること）、`Scripts/overscan_check.py`（ブリードはより大きなソースのクロップであり、ミラーリングされた列が存在しないこと）、`Scripts/frame_proof.py`（レイヤーが1920×1280のフレーム内に収まっていること）、および`kwik asset check`です。
 
-## The two native Solar2D plugins
+## Solar2D ネイティブプラグイン2種
 
-Neither is part of the Kwik panel or the plugin tarball. Both are ordinary Solar2D plugins: a book that
-wants one declares it in `build.settings` and installs it the way Solar2D installs plugins.
+どちらも Kwik パネルやプラグインの tarball には含まれていません。これらは通常の Solar2D プラグインです。ブック内でプラグインが必要な場合は `build.settings` で宣言し、Solar2D がプラグインをインストールするのと同じ方法でインストールします。
 
 ### `Solar2D-Graphics-Extensions`
 
-`plugin.gfxe` teaches the runtime to decode SVG 1.1/2.0 (via `resvg`), animated WEBP, QOI, PNG and JPEG,
-and to use scalable images as textures and masks.
+`plugin.gfxe`は、`resvg`を介したSVG 1.1/2.0、アニメーションWEBP、QOI、PNG、JPEGのデコード機能に加え、スケーラブルな画像をテクスチャやマスクとして使用する方法をランタイムに学習させます。
 
 ```bash
 cd Solar2D-Graphics-Extensions/mac
@@ -210,28 +161,17 @@ cd Solar2D-Graphics-Extensions/mac
 ./setup_directories.sh     # the layout the build expects
 ```
 
-Three things to know before you start:
+開始前に知っておくべき3つの事項：
 
-- **The default branch is `dev_apple`, not `main`.** `master` sits beside it; check out `dev_apple`.
-- **A prebuilt `mac/plugin_gfxe.dylib` is committed**, so the macOS side can be exercised without
-  building the C or the Rust at all.
-- **macOS and iOS are the unfinished half.** The repository's own README asks for help building the
-  plugin for macOS and iOS with `resvg`; `linux` is absent, and the Android and win32 trees are the ones
-  that are complete. The API documentation and a runnable example project are in `Corona/`.
+- **デフォルトブランチは `dev_apple` であり、`main` ではありません。** `master` はその隣にあります。詳細は `dev_apple` をご確認ください。
+- **ビルド済みの `mac/plugin_gfxe.dylib` がコミットされている**ため、CやRustをビルドすることなく、macOS側を動作させることができます。
+- **macOSとiOSはまだ開発途上の状態です。** リポジトリのREADMEでも、macOSおよびiOS向けにプラグインをビルドするための支援が求められています。`resvg`は存在せず、`linux`は欠落しています。現在、Androidとwin32のツリーが完成している状態です。APIドキュメントと実行可能なサンプルプロジェクトは`Corona/`に用意されています。
 
 ### `plugin_movie`
 
-`plugin.movie` plays Ogg Theora files and renders them into a `CoronaExternalTexture`, so a video can fill
-a `ShapeObject` or an `ImageRect`, with the audio kept in sync and the video loopable. It is a fork of
-`ANSH3LL/plugin_movie` under the `Kwik-Dev` organisation, and the fork is what added CI to it.
+`plugin.movie`はOgg Theoraファイルを再生し、それらを`CoronaExternalTexture`にレンダリングします。これにより、オーディオの同期を保ちながら、ビデオで`ShapeObject`や`ImageRect`を埋め尽くしたり、ループ再生させたりすることが可能です。これは`Kwik-Dev`組織による`ANSH3LL/plugin_movie`のフォークであり、このフォークによってCIが追加されました。
 
-The awkward dependency is the **Corona Native SDK**: building any Corona/Solar2D plugin normally needs the
-tree the Simulator installs (`$HOME/Library/Application Support/Corona/Native`, or `%CORONA_ROOT%` on
-Windows), and none of it is redistributable. `ci/corona-native.sh` provisions a `CORONA_ROOT`-shaped tree
-from public sources instead — the plugin API and Lua 5.1 headers at a pinned Solar2D commit, plus `lua2c`
-stubs that hand over the committed `shared/generated/plugin_movie.c`. Everything else the plugin links
-against is vendored: `macosxlibs/`, `win32libs/`, `android/corona-libs/`, `android/jni/` (one directory per ABI),
-`libraries/` (libogg, libvorbis, libtheora) and `shared/include/`.
+厄介な依存関係として**Corona Native SDK**があります。通常、Corona/Solar2Dのプラグインをビルドするには、Simulatorがインストールするディレクトリツリー（`$HOME/Library/Application Support/Corona/Native`、またはWindowsでは`%CORONA_ROOT%`）が必要ですが、これらは再配布できません。`ci/corona-native.sh`では、代わりにパブリックソースから`CORONA_ROOT`形式のツリーを用意しています。これには、特定のSolar2DコミットにおけるプラグインAPIとLua 5.1のヘッダー、およびコミットされた`shared/generated/plugin_movie.c`を渡すための`lua2c`スタブが含まれます。プラグインがリンクするその他の要素はすべて同梱されています：`macosxlibs/`、`win32libs/`、`android/corona-libs/`、`android/jni/`（ABIごとに1ディレクトリ）、`libraries/`（libogg、libvorbis、libtheora）、および`shared/include/`。
 
 ```bash
 ci/corona-native.sh "$PWD/.ci/corona-native"          # provision CORONA_ROOT (~15 files)
@@ -245,18 +185,11 @@ CORONA_NATIVE="$PWD/.ci/corona-native" bash ci/build-android.sh "$PWD/dist/andro
 pwsh ci/build-windows.ps1 -CoronaRoot "$PWD/.ci/corona-native" -OutDir "$PWD/dist/win32"
 ```
 
-`dist/`, `.ci/` and `android/libs/` are gitignored. Two traps:
+`dist/`、`.ci/`、および`android/libs/`はgitignoredされています。注意点が2つあります：
 
-- **`shared/generated/plugin_movie.c` must be regenerated by hand** when `shared/plugin_movie.lua` changes.
-  The committed C is what `lua2c` emits, but `lua2c` needs a 32-bit Lua from the Simulator install, so
-  neither CI nor the stub provisioning can run it. Edit the Lua, regenerate on a machine with Corona or
-  Solar2D installed, commit both — otherwise every build keeps shipping the old glue, silently.
-- **A Windows DLL needs the Corona import libs.** `win32/Plugin.vcxproj` links
-  `$(CORONA_ROOT)\Corona\win\lib\*.lib`, which only ship with the Simulator, so without them the build
-  is a compile check (`msbuild /t:ClCompile`) of all three translation units and nothing is linked.
+- `shared/plugin_movie.lua`が変更された場合、`shared/generated/plugin_movie.c`は手動で再生成する必要があります。コミットされているC言語のコードは`lua2c`が出力するものですが、`lua2c`の実行にはシミュレーターのインストールに含まれる32ビットのLuaが必要であるため、CIやスタブのプロビジョニングでは実行できません。Luaファイルを編集し、CoronaまたはSolar2Dがインストールされているマシンで再生成して、両方をコミットしてください。そうしないと、ビルドのたびに古いグルーコードが静かに同梱され続けてしまいます。
+- WindowsのDLLにはCoronaのインポートライブラリが必要です。`win32/Plugin.vcxproj`は`$(CORONA_ROOT)\Corona\win\lib\*.lib`をリンクしますが、これらはシミュレーターにのみ同梱されているため、これらがないと3つの翻訳単位すべてがコンパイルチェック（`msbuild /t:ClCompile`）されるだけで、何もリンクされません。
 
-## Where nothing is compiled at all
+## コンパイルが一切行われない環境
 
-**`kwik5-project-template`** is a skeleton: `git clone` it and read it. Its release is a tag, a
-`version.txt` and GitHub's source archive — the `.ccx` and the tarball that a project needs come from the
-two repositories that build them.
+**`kwik5-project-template`** はスケルトン（骨組み）に過ぎません。`git clone` して読み解く必要があります。そのリリースはタグであり、`version.txt` であり、GitHub のソースアーカイブでもあります。プロジェクトに必要な `.ccx` や tarball は、それらを構築する 2 つのリポジトリから生成されます。

@@ -1,23 +1,18 @@
 ---
-title: "Asset library"
+title: "アセットライブラリ"
 chapter: true
 weight: 15
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 98439ffb3956d6d5
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik asset list|show|check|link|unlink|sync|html`
-> (SPEC.md §23, §23.12), plus the `--asset` shortcut on `layer add` / `layer set`.
+> **ステータス：実装済み。** `kwik asset list|show|check|link|unlink|sync|html` (SPEC.md §23, §23.12)、および `layer add` / `layer set` の `--asset` ショートカット。
 
-`kwik asset` gives the CLI the console equivalent of the editor's **asset
-editor**, and makes the `audio`, `video`, `particles`, `sprite`, `web` and `sync`
-classes point at a real file in `<book>/assets/` **and** record that use in
-`<book>/assets/model.lua`.
+`kwik asset`を使用すると、CLI上でエディターの**asset editor**と同等の機能を利用できるようになります。これにより、`audio`、`video`、`particles`、`sprite`、`web`、および`sync`の各クラスが`<book>/assets/`内の実際のファイルを指すようになり、その使用状況が`<book>/assets/model.lua`に記録されます。
 
-**The gap this closes.** Today `kwik layer add --class video` renders a class file
-whose `properties.url` is the plugin default's placeholder, and nothing tells the
-runtime which video file it plays; nor does anything write `assets/model.lua`. A
-user has to edit the class file and `model.lua` by hand after every `layer add`.
+**この課題を解決します。** 現在、`kwik layer add --class video`は`properties.url`にプラグインのデフォルトのプレースホルダーが設定されたクラスファイルをレンダリングしますが、ランタイムに対してどのビデオファイルを再生するかを伝える仕組みがなく、`assets/model.lua`を書き込むこともできません。そのため、ユーザーは`layer add`のたびに、クラスファイルを編集して手動で`model.lua`を行う必要があります。
 
 ```text
 kwik asset [list] [<book>] [<folder>]           list the files under <book>/assets
@@ -35,13 +30,11 @@ kwik asset html [<book>]                        write <book>/DESIGN-BOOK-ASSET.h
         [--no-durations] [--json] [--project <path>]
 ```
 
-Aliases: `ls` → `list`, `use` → `link`, `doctor` → `check`, `page`/`report` → `html`.
-`--folder <name>` is the long form of the `<folder>` positional.
+エイリアス: `ls` → `list`, `use` → `link`, `doctor` → `check`, `page`/`report` → `html`. `--folder <name>` は `<folder>` 位置指定子のロングフォームです。
 
-## `model.lua` is the asset model
+## `model.lua` はアセットモデルです
 
-The file is `Solar2D/App/<book>/assets/model.lua`. `path` is the folder under
-`assets/` — the file is `assets/<path>/<name>` — and `links` is the page/layer map:
+ファイルは `Solar2D/App/<book>/assets/model.lua` です。`path` は `assets/` の下にあるフォルダで、ファイルは `assets/<path>/<name>` です。また、`links` はページ/レイヤーのマップです。
 
 ```lua
 local M = {
@@ -58,24 +51,23 @@ return M
 links = { { page = "video", layers = { "rect_0" } } }
 ```
 
-**One asset per layer per class**, per page. `link` enforces it by removing the
-layer from every other entry of the same section.
+1ページにつき、**クラスごとにレイヤー1つにつき1つのアセット**のみを使用してください。`link`は、同じセクション内の他のエントリから該当するレイヤーを削除することで、このルールを強制します。
 
-## Which class names which asset
+## どのクラスがどの資産を指しているか
 
-The property differs per class:
+プロパティはクラスごとに異なります：
 
-| Class | Property ← asset | Example |
+| クラス | アセット | 例 |
 |---|---|---|
 | `video` | `properties.url` | `videos/kwikplanet.mp4` |
-| `video_png` | `properties.url` — the **folder** key, no extension | `url = "videos/my_png_seq"` |
-| `particles` | `properties.filename` (the **emitter**, not the texture) | `particles/air_stars.json` |
-| `sprite` | `properties.filename` **and** `properties.sheetInfo` | `sprites/uma.png` / `sprites/uma.lua` |
-| `web` | `properties.url` (with `isLocal`), subpaths kept | `pages/app/index.html` |
-| `audio` | `properties.filename` **and** `properties.folder` | `Crickets.wav` + `short` |
-| `sync` | `audioProps.filename` **and** `textProps.sentenceDir` | `sync/alphabet.mp3` / `sync/alphabet` |
+| `video_png` | `properties.url` — 拡張子なしの**フォルダ**キー | `url = "videos/my_png_seq"` |
+| `particles` | `properties.filename` （テクスチャではなく、**エミッター**） | `particles/air_stars.json` |
+| `sprite` | `properties.filename` **および** `properties.sheetInfo` | `sprites/uma.png` / `sprites/uma.lua` |
+| `web` | `properties.url`（`isLocal`を含む）、サブパスを保持 | `pages/app/index.html` |
+| `audio` | `properties.filename` **および** `properties.folder` | `Crickets.wav` + `short` |
+| `sync` | `audioProps.filename` **および** `textProps.sentenceDir` | `sync/alphabet.mp3` / `sync/alphabet` |
 
-A real video link is a layer plus one class file:
+実際のビデオリンクは、1つのレイヤーと1つのクラスファイルで構成されます：
 
 ```lua
 -- App/replacement/components/video/layers/rect_0_video.lua
@@ -86,107 +78,68 @@ properties = {
 },
 ```
 
-## `list`, `show` and `check`
+## `list`、`show`、および`check`
 
-- **`list`** is the console asset table. It scans `<book>/assets/` the way the
-  editor does, and prints one section per folder — `audios` split into
-  short/long/sync, `images` grouped by page, and a `videos/<dir>/` that holds no
-  file of its own listed as a **folder asset** (a `video_png` sequence).
-  `--linked` also prints each file's links as `<page>/<layer>`; `--orphans` prints
-  only the files with none. It reads no Lua, so it works on a book with no
-  `model.lua`. Every run re-scans — there is no cache.
-- **`show`** reads `model.lua` as Lua and prints each section's entries with
-  `name`, `path`, whether the file/folder is there, and its links. It never writes.
-- **`check`** is the read-only health report. It writes nothing and exits 3 when
-  anything is found:
+- **`list`** はコンソールの資産テーブルです。エディタと同様に `<book>/assets/` をスキャンし、フォルダごとに 1 セクションずつ出力します。`audios` は short/long/sync に分割され、`images` はページごとにグループ化されます。また、独自のファイルを持たない **folder asset**（`video_png` シーケンス）として `videos/<dir>/` もリストされます。`--linked` は各ファイルのリンクを `<page>/<layer>` として出力し、`--orphans` はリンクがないファイルのみを出力します。Lua は読み込まないため、`model.lua` がないブックでも動作します。実行のたびに再スキャンが行われるため、キャッシュはありません。
+- **`show`** は `model.lua` を Lua として読み込み、各セクションのエントリを `name`、`path`、ファイルやフォルダの有無、およびそのリンクと共に表示します。書き込み処理は一切行いません。
+- **`check`** は読み取り専用のヘルスレポートです。書き込み処理は行わず、問題が検出された場合は終了コード 3 で終了します。
 
-  | Finding | Test |
-  |---|---|
-  | `broken` | an entry's file/folder is not under `assets/` |
-  | `dangling` | a link names a page (or layer) the project does not have |
-  | `unlinked` | a class file names a key with no `model.lua` entry |
-  | `stale` | an entry/link nothing in the code references |
-  | `duplicate` | two entries with the same key, or a layer in two entries of one section |
-  | `bad-entry` | empty `name`, empty page, `@2x`/`@4x` as the only file, a `video_png` entry that is not a folder, a `web` entry not under `assets/www/` |
+| 検索中 | テスト |
+|---|---|
+| `broken` | エントリのファイルまたはフォルダが `assets/` の配下にありません |
+| `dangling` | プロジェクト内に存在しないページ（またはレイヤー）の名前がリンクされています |
+| `unlinked` | クラスファイルに `model.lua` エントリのないキーが指定されています |
+| `stale` | コード内に参照されているエントリーやリンクはありません |
+| `duplicate` | 同じキーを持つ2つのエントリ、または1つのセクション内の2つのエントリに含まれるレイヤー |
+| `bad-entry` | 空の `name`、空のページ、`@2x`/`@4x` のみが含まれるファイル、フォルダではない `video_png` エントリ、`assets/www/` の下にない `web` エントリ |
 
-## `link` — choose a file, set it on a layer
+## `link` — ファイルを選択し、レイヤーに設定します
 
-`kwik asset link <asset> <layer> --class video --book <book> --pages <pages>` is
-the console version of the editor's flow — select a layer, open the asset table,
-choose a file, save:
+`kwik asset link <asset> <layer> --class video --book <book> --pages <pages>`はエディターのワークフローをコンソール版にしたものです。レイヤーを選択し、アセットテーブルを開いて、ファイルを選び、保存します。
 
-1. resolve the asset and the pages;
-2. require the layer in each page's scene (exit 3 otherwise);
-3. write `components/<page>/layers/<layer>_<class>.lua`:
-   - **generated** from the plugin's defaults plus the class template, exactly like
+1. アセットとページを解決します。
+2. 各ページのシーン内にレイヤーが必要です（存在しない場合は終了コード3で終了します）。
+3. `components/<page>/layers/<layer>_<class>.lua`: - プラグインのデフォルト設定とクラステンプレートから**生成**されます。
      `layer add --class`, with the asset property filled in and any `key=value`
      applied; or
-   - **edited in place** when the file exists — `layer set`'s textual rule, so
+   - ファイルが存在する場合は、その場で上書き編集されます — `layer set`のテキストルールに基づいています。
      comments, ordering and every other key survive a re-link;
-4. add `<class>` to the layer's `class={ … }` in the scene, unless `--no-attach`;
-5. update `<book>/assets/model.lua`: find-or-create the entry in the class's
-   section, set its `path`, and add `<page>/<layer>` to its `links` — removing
-   `<layer>` from any **other** entry of that section on that page first.
+4. `--no-attach`でない限り、シーン内のレイヤーの`class={ … }`に`<class>`を追加します。
+5. アップデート `<book>/assets/model.lua`: クラスのセクション内にあるエントリを検索または作成し、その `path` を設定して `links` に `<page>/<layer>` を追加します。その際、まず同じページのそのセクション内にある**他の**エントリから `<layer>` を削除してください。
 
-**Asset resolution** tries, in order: an absolute path under the project; a path
-relative to the book's `assets/` (`videos/kwikplanet.mp4`); a bare filename
-searched across every folder. A bare name matching more than one file is **exit 3
-listing the candidates**; a name matching nothing is exit 3 naming the folders
-searched — unless `--copy` is given, in which case the file is copied into
-`<book>/assets/<folder>/`.
+**アセットの解決**は、以下の順序で試行されます。まずプロジェクト内の絶対パス、次にブックの `assets/` (`videos/kwikplanet.mp4`) からの相対パス、最後にすべてのフォルダを対象としたファイル名による検索です。ファイル名が複数のファイルに一致する場合は、**候補となるファイルをリストアップして exit 3** を返します。一致するファイルが見つからない場合は、検索したフォルダ名を提示して exit 3 を返します。ただし、`--copy` が指定されている場合は、ファイルは `<book>/assets/<folder>/` へコピーされます。
 
-### `--class audio` has no layer
+### `--class audio` にレイヤーがありません
 
 ```bash
 $K asset link Thunder.wav --class audio --type short --page page1
 ```
 
-This writes `components/<page>/audios/short/Thunder.lua`, the paired
-`models/<page>/audios/short/Thunder.json`, and appends `Thunder` to the scene's
-`components.audios.short`. In `model.lua`, `audios` gets the entry with a
-`{ page = "page1" }` link (no `layers`).
+これにより、`components/<page>/audios/short/Thunder.lua`とペアとなる`models/<page>/audios/short/Thunder.json`が書き込まれ、シーンの`components.audios.short`に`Thunder`が追加されます。`model.lua`では、`audios`は`{ page = "page1" }`のリンクを持つエントリを取得します（`layers`は含まれません）。
 
-`--type` defaults to `short`; `long` and `sync` are the other subclasses.
-`--page` is **required** (there is no layer to infer it from), and passing
-`<layer>` is exit 1.
+`--type` のデフォルト値は `short` です。その他のサブクラスには `long` と `sync` があります。`--page` は**必須**です（推論するためのレイヤーが存在しないため）。また、`<layer>` を渡すと終了ステータス 1 が返されます。
 
-Audio is page-level, not layer-level. The `sync` **class** is the exception — it
-has a layer form and a `syncs` model section, and takes `<layer>`, not
-`--class audio --type sync`.
+オーディオはレイヤー単位ではなく、ページ単位で管理されます。例外は `sync` **class** です。これにはレイヤー形式と `syncs` モデルセクションがあり、`--class audio --type sync` ではなく `<layer>` を使用します。
 
-`--copy` is the one place the CLI writes pixels or audio, and only when asked; it
-never overwrites an existing file without `--force`.
+`--copy`は、CLIがピクセルやオーディオを書き込む唯一の場所であり、それは指示があった場合に限られます。`--force`がない限り、既存のファイルを上書きすることはありません。
 
-## `unlink` and `sync`
+## `unlink`および`sync`
 
-- **`unlink <asset>`** removes the page/layer link from the entry, and with an
-  explicit `<layer>` and `--class` also clears the class file's asset property —
-  leaving the class attached and its other properties alone. It is the inverse of
-  `link`, not `layer remove`. **The media file itself is never deleted**: it may be
-  shared by several pages and books.
-- **`sync`** makes `model.lua` trustworthy after a hand edit, an export or a
-  merge. It reads every page's scene and each layer's class files, extracts the
-  asset each class names, plus each page's `components.audios[<type>]` list, and
-  compares that against `model.lua`:
+- **`unlink <asset>`** は、エントリーからページ/レイヤーのリンクを削除します。さらに、明示的に `<layer>` と `--class` を使用することで、クラスファイルのアセットプロパティもクリアします。これにより、クラスはアタッチされたまま、他のプロパティは保持されます。これは `layer remove` ではなく、`link` の逆の動作です。**メディアファイル自体が削除されることはありません**。メディアファイルは、複数のページやブックで共有される可能性があるためです。
+- **`sync`** は、手動での編集、エクスポート、またはマージの後に `model.lua` を信頼できる状態にします。各ページのシーンと各レイヤーのクラスファイルを読み取り、各クラスが指定するアセットと各ページの `components.audios[<type>]` リストを抽出して、それらを `model.lua` と比較します。
 
-  | Report | Meaning | Action |
-  |---|---|---|
-  | `linked` | named in both | none |
-  | `missing` | a class names an asset `model.lua` does not have | add the entry and link |
-  | `broken` | an entry names a file that is not under `assets/` | report; exit 3, or `--prune` drops it |
-  | `stale` | an entry or link nothing in the code references | report; `--prune` drops it |
+| レポート | 意味 | アクション |
+|---|---|---|
+| `linked` | 両方に記載されている | 翻訳対象のテキストを入力してください。 |
+| `missing` | クラス名が指定されたアセット `model.lua` に存在しません | エントリーを追加してリンクを貼ります |
+| `broken` | エントリが、`assets/` 配下にないファイルを指しています | レポート：終了コード3、または `--prune` によってドロップされます |
+| `stale` | コード内で参照されていないエントリまたはリンク | レポート：`--prune` によってドロップされました |
 
-  Without `--prune`, `sync` adds only and prints what it would drop. It never
-  reorders entries or invents a section: the file is merged textually, and a
-  `model.lua` that cannot be parsed is exit 3 with the line to fix.
+`--prune`がない場合、`sync`は追加のみを行い、削除される予定の項目を表示します。エントリの並べ替えやセクションの新規作成は一切行われません。ファイルはテキストとしてマージされます。解析できない`model.lua`がある場合は、修正が必要な行とともに終了コード3で終了します。
 
-## `html` — the whole `assets/` tree as one page
+## `html` — `assets/` ツリー全体を1つのページとして
 
-`kwik asset html [<book>]` writes `<book>/DESIGN-BOOK-ASSET.html`: every file under
-`<book>/assets/`, grouped the way a reviewer reads it, carrying the three facts
-`ls` cannot show — **pixel size** (a sheet that is not 1280×960 is a build defect),
-**unique colors** (a PNG with one color is a failed render, not art) and
-**duration** (`ffprobe`; a 0.2 s ambience is not a 20 s loop).
+`kwik asset html [<book>]`は`<book>/DESIGN-BOOK-ASSET.html`を書き出します。これは`<book>/assets/`内のすべてのファイルを、レビュアーの閲覧順にグループ化したものです。これには`ls`では確認できない3つの重要な要素が含まれています。**ピクセルサイズ**（1280×960以外のシートはビルドエラーとなります）、**固有の色**（単色のみのPNGはアートではなく、レンダリングの失敗を意味します）、そして**再生時間**（`ffprobe`。0.2秒のアンビエンスは20秒のループではありません）です。
 
 ```bash
 $K asset html --book biscuit_design
@@ -195,100 +148,61 @@ $K asset html --book biscuit_design
 # 13 page folders hold no images
 ```
 
-The sections are fixed, in this order:
+セクションは固定されており、以下の順序で構成されます：
 
-| Section | What it shows |
+| セクション | 表示内容 |
 |---|---|
-| **Summary** | files, total size, and the counts by kind |
-| **Spritesheets** | each sheet with `width × height`, bytes and color count — the one row a wrong-size sheet fails on |
-| **Video** | a player per file with the `ffprobe` duration, then `design_seq/` PNG frames counted separately |
-| **Audio** | a table of duration / size / player, one row per file |
-| **Thumbnails**, **Shared images** | the `thumbnails/` and `images/shared/` folders, since neither belongs to a page |
-| **Page images** | one block per page folder, plus a warning naming every page folder that holds **no** images at all (normal for a shape-only or text-only page) |
-| **Sidecars** | every `.lua` / `.json` / `.yaml` / `.md5` / … file with its size |
+| **概要** | ファイル、合計サイズ、および種類別の内訳 |
+| **スプライトシート** | 各シートの `width × height`、バイト数、およびカラー数 — サイズが異なるシートが含まれている場合にエラーとなる行です |
+| **ビデオ** | 1ファイルにつき1つのプレイヤーを使用し、再生時間は `ffprobe`、PNGフレーム数は別途 `design_seq/` としてカウントされます。 |
+| **オーディオ** | ファイルごとに、再生時間、サイズ、プレイヤーを表示する一覧表 |
+| **サムネイル**、**共有画像** | どちらもページには属していないため、`thumbnails/` および `images/shared/` フォルダは対象外となります |
+| **ページ画像** | 1ページにつき1つのフォルダを使用します。また、画像が**一切**含まれていないページフォルダ（シェイプのみ、またはテキストのみのページの場合に一般的です）には、警告名が付与されます。 |
+| **サイドカー** | すべての `.lua` / `.json` / `.yaml` / `.md5` / … ファイルとそのサイズ |
 
-A PNG with a single color gets a **red border** — almost always a failed render.
-Paths in the page are relative (`assets/…`), so it opens straight from the file
-system with no server; images are `loading="lazy"` and nothing is base64-embedded,
-because the tree is tens of megabytes and an embedded copy would be stale after the
-next build.
+単色のPNGには**赤い境界線**が表示されますが、これはほぼ確実にレンダリングの失敗を意味します。ページ内のパスは相対パス（`assets/…`）であるため、サーバーを介さずファイルシステムから直接開かれます。画像は `loading="lazy"` であり、ツリーのサイズが数十メガバイトに及ぶため、base64による埋め込みは行われていません。埋め込みを行うと、次のビルドの際にデータが古くなってしまうためです。
 
-Flags:
+フラグ:
 
-- `--out <path>` — write somewhere other than `<book>/DESIGN-BOOK-ASSET.html`.
-- `--no-durations` — skip the `ffprobe` pass, and the page says durations are
-  omitted. The same happens automatically when `ffprobe` is not on `PATH` (the
-  command warns about it).
-- `--json` — print the report instead of the summary line: `book`, `out`, `files`,
-  `bytes`, `counts{image,video,audio,sidecar,other}`, `pages`, `empty_pages`,
-  `ffprobe`. The HTML is still written — `--json` changes what is printed, not what
-  is produced.
+- `--out <path>` — `<book>/DESIGN-BOOK-ASSET.html`以外の場所に書き込みます。
+- `--no-durations` — `ffprobe` パスをスキップすると、ページ上に再生時間が省略されている旨が表示されます。これは `ffprobe` が `PATH` にない場合にも自動的に発生します（その際、コマンドが警告を表示します）。
+- `--json` — サマリー行の代わりにレポートを出力します：`book`, `out`, `files`, `bytes`, `counts{image,video,audio,sidecar,other}`, `pages`, `empty_pages`, `ffprobe`。HTML自体は引き続き書き込まれます。`--json` は出力内容を変更するものであり、生成される内容そのものを変更するものではありません。
 
-The page is built by `lib.asset_html.build()`, which does no printing, so the editor
-can call the same function later. Two host primitives were added for it and are
-usable on their own: `kwik.image.info(path)` (width, height, format, color count —
-Go's decoders, because Lua 5.1 cannot decode a multi-megapixel PNG) and
-`kwik.fs.stat(path)` (bytes / is-dir / mtime, so a report can size a tree without
-reading it). Probing an external tool is `lib.shell.which(name)`, **not**
-`shell.available`: the latter runs `<name> --version`, which `ffmpeg` and `ffprobe`
-reject, so it reports a false negative.
+このページは `lib.asset_html.build()` によって構築されており、印刷機能は持たないため、エディタは後で同じ関数を呼び出すことができます。そのために2つのホストプリミティブが追加されており、単独でも使用可能です。一つは `kwik.image.info(path)`（width, height, format, color count — Lua 5.1 では数メガピクセルの PNG をデコードできないため、Go のデコーダーを使用します）、もう一つは `kwik.fs.stat(path)`（bytes / is-dir / mtime — これにより、レポートは中身を読み込むことなくツリーのサイズを特定できます）です。外部ツールの調査は `lib.shell.which(name)` であり、**`shell.available` ではありません**。後者は `<name> --version` を実行しますが、これは `ffmpeg` と `ffprobe` によって拒否されるため、誤ったネガティブ結果を報告してしまいます。
 
-**Exit codes:** 3 for a book with no `assets/`, an unknown book, or an output path
-that cannot be written; 9 when the directory is not a project.
+**終了コード:** `assets/`が含まれていないブック、不明なブック、または書き込み不可能な出力パスを指定した場合は 3、ディレクトリがプロジェクトではない場合は 9 が返されます。
 
-## The editor is not a co-writer
+## エディターは共同執筆者ではありません
 
-The editor's `renderAssets` re-renders `assets/model.lua` whole from a template
-that carries **only `videos`**, and only when a `video`/`sprite`/`particles`/`audio`
-class is published. So unless the editor is told to leave the file alone, a CLI or
-hand edit can be lost, and non-`videos` sections are not preserved.
+エディターの `renderAssets` は、**`videos` のみを保持する**テンプレートから `assets/model.lua` 全体を再レンダリングします。これは `video`/`sprite`/`particles`/`audio` クラスが公開された時にのみ実行されます。そのため、エディターに対してファイルをそのままにするよう指示しない限り、CLIによる操作や手動での編集内容は失われ、non-`videos` セクションも保存されません。
 
-**The agreed fix is editor-side**: a setting (`env.props.assetModelWrite = false`)
-makes the editor stop writing `model.lua` entirely, and `link`/`sync` are then
-stable. Until that flag ships, `kwik asset` warns when a Simulator for the book is
-reachable with the write enabled, and `check` flags a `model.lua` written in the
-editor's old shape as `bad-entry` rather than silently repairing it.
+**合意された修正案はエディタ側での対応です**：設定（`env.props.assetModelWrite = false`）によってエディタによる`model.lua`の書き込みを完全に停止させることで、`link`/`sync`が安定します。このフラグがリリースされるまでの間、`kwik asset`は書き込みが有効な状態でブックのシミュレーターにアクセス可能な場合に警告を表示し、`check`はエディタの旧形式で書き込まれた`model.lua`を、黙って修復するのではなく`bad-entry`としてフラグ立てします。
 
-`sync` is the repair, `check` the report, and both say so.
+`sync`は修理、`check`はレポートを指しており、どちらもそのように記載されています。
 
-## Rules
+## ルール
 
-- **One asset per layer per class**, per page. `link` enforces it; `sync` reports
-  a violation rather than picking a winner.
-- **Assets are never deleted.** `kwik asset` has no `remove` verb: a file under
-  `assets/` may be shared or expensive to regenerate, and `unlink` already stops
-  referencing it.
-- **The editor's old shapes are reported, not silently rewritten** — `name = ""`,
-  a `path` stripped of its kind folder, a link with an empty `layers` list.
-- `--dry-run` prints every file it would write and every entry it would add or
-  drop, and writes nothing. `link`/`unlink`/`sync` are **all-or-nothing** across
-  the selected pages and `model.lua` — if `model.lua` cannot be updated, no class
-  file is written.
-- **Exit codes:** 9 not a project; 3 conflicts (unknown class, missing layer,
-  missing or ambiguous asset, unparseable `model.lua`, a `broken` entry under
-  `sync`); 1 usage (`--class` missing, `<layer>` given to an audio link).
+- 1ページにつき、**クラスごとにレイヤー1つにつき1つのアセット**のみ使用可能です。`link`がこれを強制し、`sync`はどちらを採用するかを判断するのではなく、違反を報告します。
+- **アセットが削除されることはありません。** `kwik asset` には `remove` という動詞はありません。`assets/` にあるファイルは、共有されている場合や再生成にコストがかかる場合があるため、`unlink` がその参照を停止したとしても、ファイル自体は保持されます。
+- **エディター内の古いシェイプは、黙って書き換えられるのではなく、報告されます** — `name = ""`、種類別のフォルダから削除された `path`、および空の `layers` リストを持つリンク。
+- `--dry-run`は、書き込み予定のすべてのファイルと、追加または削除予定のすべてのエントリを表示しますが、実際には何も書き込みません。`link`/`unlink`/`sync`は、選択されたページと`model.lua`に対して**オール・オア・ナッシング**で動作します。つまり、`model.lua`が更新できない場合、クラスファイルは一切書き込まれません。
+- **終了コード:** 9 プロジェクトではありません; 3 競合が発生しました（不明なクラス、レイヤーの不足、アセットの不足または曖昧さ、解析不能な `model.lua`、`sync` 内の `broken` エントリ）; 1 使用法のエラー（`--class` が不足、またはオーディオリンクに `<layer>` が指定されています）
 
-## The `--asset` shortcut
+## `--asset` ショートカット
 
-The common case is not a separate ritual — `--asset` on `layer add` / `layer set`:
+一般的なケースでは、個別の作業を行う必要はありません — `--asset` on `layer add` / `layer set`:
 
 ```bash
 $K layer add rect_0 --class video --asset kwikplanet.mp4  --book MyBook --pages video
 $K layer set rect_0 --class video --asset logo_393645.mp4 --book MyBook --pages video
 ```
 
-- `layer add … --class video --asset <file>` renders the class file **with** the
-  asset property and writes the `model.lua` link in one pass. It needs `--class`
-  and is exit 1 without one.
-- `layer set … --class video --asset <file>` is the re-point: it edits the
-  existing class file's property and moves the link — "choose a different video
-  for this layer" in the editor. Other `key=value` pairs may accompany it.
-- `--asset` is not accepted with `--image` (whose pixels are resolved by
-  `assets/images/<page>/`) or for a shape; a `--class` that names no asset warns
-  and ignores it.
+- `layer add … --class video --asset <file>`は、アセットプロパティを**含めた**クラスファイルをレンダリングし、1回のパスで`model.lua`のリンクを書き込みます。実行には`--class`が必要であり、これがない場合はエラー（exit 1）となります。
+- `layer set … --class video --asset <file>`はリポイント（re-point）です。これは既存のクラスファイルのプロパティを編集し、リンクを移動させます。エディタ上では「このレイヤーの別のビデオを選択」と表示されます。これには、他の`key=value`ペアが伴う場合があります。
+- `--asset`は、`assets/images/<page>/`によってピクセルが解釈される`--image`、またはシェイプには使用できません。アセット名が指定されていない`--class`は、警告が表示された上で無視されます。
 
-## Next
+## 次へ
 
-- [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) — classes, templates and dummy assets
-- [Layer properties]({{% relref "/kwik_CLI/props" %}}) — where a class's properties live
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) — exit codes
+- [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}}) — クラス、テンプレート、およびダミーアセット
+- [Layer properties]({{% relref "/kwik_CLI/props" %}}) — クラスのプロパティが格納される場所
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) — エラーコード

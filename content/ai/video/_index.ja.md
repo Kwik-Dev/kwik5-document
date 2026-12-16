@@ -1,134 +1,133 @@
 ---
-title: (TODO) Video
+title: (TODO) ビデオ
 weight: 50
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: f0a0b93189e7ab01
+translated_at: "2026-12-16"
 ---
 
-how to get a video file
+ビデオファイルの取得方法
 
 
-- [x] bug main.lua from kwik exporter
-- [ ] bug 'App.LULU.assets.model' not found:
-- [ ] bug  assets are not displayed for selecting another book
-- [x] kwik editor portrait in installer shell
-- [x] bug url is empty when selecting a video from asset table
+- [x] Kwik Exporter の main.lua にバグがあります
+- [ ] バグ 'App.LULU.assets.model' が見つかりません：
+- [ ] バグ：別のブックを選択する際にアセットが表示されません
+- [x] インストーラーシェル内の kwik editor ポートレート
+- アセットテーブルからビデオを選択した際、bug url が空になります
     - [ ] model.properties.filename = "sprites/"..asset.name
-- [ ] bug save.lua:69: bad argument #1 to 'pairs' (table expected, got nil)
-- [x] bug select action for button onTap not working?
-- [x] bug? create button default is touch?
+- [ ] バグ save.lua:69: 'pairs' の引数 #1 が不正です（table が必要ですが、nil が渡されました）
+- [x] ボタンの onTap でアクションが選択できないバグがありますか？
+- [x] バグでしょうか？作成ボタンのデフォルト設定はタッチになっていますか？
 
-## 1. Generative Process
+## 1. 生成プロセス
 
-- input: images, text for prompts to LLM
-- output: generated .png/.mp4 files
+- 画像、およびLLMへのプロンプト用テキスト
+- 出力：生成された .png/.mp4 ファイル
 
-### Original
+### オリジナル
 
-  {{IMG}}
+{{IMG}}
 
-### Sora - head orientation
+### Sora - 頭部の向き
 
 ```
 Change the girl's head orientation so she is looking straight at the camera. Her eyes should look directly forward with a soft, gentle expression, maintaining the orginal hat and face.
 ```
 
-  {{IMG}}
+{{IMG}}
 
 
 
-### Photoshop natural filter super zoom
+### Photoshopの自然なフィルター：スーパーズーム
 
-  {{IMG}}
+{{IMG}}
 
 
-### Photoshop generative expand & inpainting
+### Photoshopの生成拡張とインペインティング
 
 ```
 full body shot of a 19 centrtury europian red long dressed chidlren
 ```
 
-generative expand and in painting with "Long sleeves"
+「Long sleeves」を使用した生成的な拡張とインペインティング
 
-  {{IMG}}
-
-
-"Long sleeves with a white globe"
-
-  {{IMG}}
+{{IMG}}
 
 
-### Replicate framepack
+白い地球のプリントが入った長袖
+
+{{IMG}}
+
+
+### フレームパックを複製
 
 ```
 A white ball is shining brightly and a girl smile with surprise
 ```
 
-  {{IMG}}
+{{IMG}}
 
 
-### Final Selection for  Kwik5 Demo
+### Kwik5 デモの最終選考
 
-  {{IMG}}
+{{IMG}}
 
 
 ```
 A girl pets her kitten
 ```
 
-  {{IMG}}
+{{IMG}}
 
 
 ----
 
-## 2. Level Design Process in Photoshop - Kwik Exporter
+## 2. Photoshopを使用したレベルデザインのプロセス - Kwik Exporter
 
-  - input: .psd files
-  - output: .png and .lua files for Solar2D
-
-
-  {{IMG}}
+  - .psd ファイルから、Solar2D 用の .png および .lua ファイルを出力します
 
 
-### Layout
+{{IMG}}
 
-  - safearea (1920x1280)  iPhoneX 2776x1440
-  - cat layer
 
-  {{IMG}}
+### レイアウト
+
+  - safearea (1920x1280) iPhoneX 2776x1440 - cat レイヤー
+
+{{IMG}}
 
 
 ### Kwik Exporter
 
-  {{IMG}}
+{{IMG}}
 
 
-## 3. Code in Solar2D simulator - Kwik editor
+## 3. Solar2D シミュレーターでのコード実行 - Kwik editor
 
-  - input:  .lua, .png, .mp3, .mp4 etc
-  - output: iOS/Android app
+  - .lua、.png、.mp3、.mp4など — 出力：iOS/Androidアプリ
 
-  {{IMG}}
+{{IMG}}
 
 ----
 
-Appendix
+付録
 
-- [Creative Cloud for individual plans](https://helpx.adobe.com/firefly/get-set-up/learn-the-basics/generative-credits-faq.html#monthly-generative-credits)
+- [Creative Cloud 個人向けプラン](https://helpx.adobe.com/firefly/get-set-up/learn-the-basics/generative-credits-faq.html#monthly-generative-credits)
 
 
 
-  - Creative Cloud Single App => Standard 500 credits/mo
+  - Creative Cloud Single App => スタンダード 500 クレジット/月
 
     https://www.adobe.com/products/firefly/plans.html
 
-- Replicate > framepack default 3 seconds,  $0.42 to run on Replicate
+- Replicate > framepack デフォルト 3 秒、Replicate での実行コスト $0.42
 
-  https://replicate.com/zsxkib/framepack?prediction=v82r69jz35rj20cqrf2ac0y37g
+https://replicate.com/zsxkib/framepack?prediction=v82r69jz35rj20cqrf2ac0y37g
 
-  37 + 38 = 75 seconds (about 1 minute and 15 seconds) to complete both sections.
+両方のセクションを完了するのに、合計75秒（約1分15秒）かかります。
 
-  > As of now, Replicate.com's public models do not support inpainting with a reference image as the fill source.
+> 現時点では、Replicate.comの公開モデルは、リファレンス画像を塗りつぶしのソースとして使用するインペインティングには対応していません。
 
 ----
 

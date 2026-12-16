@@ -1,8 +1,10 @@
 ---
-title: (TODO) Particles
+title: (TODO) パーティクル
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 315be926dd126a16
+translated_at: "2026-12-16"
 ---
 
-how to get particles
+パーティクルの取得方法

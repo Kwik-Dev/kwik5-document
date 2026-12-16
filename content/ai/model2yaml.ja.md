@@ -1,11 +1,13 @@
 ---
-title: Model to Asset generation
+title: モデルからアセットへの生成
 weight: 3
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 9f094c5fff5b7be1
+translated_at: "2026-12-16"
 ---
 
-extract layers and audio specifications from Model
+Modelからレイヤーとオーディオ仕様を抽出します
 
 - kwik5-sample-books/Solar2D/App/TheLastSpark/asset_guide_and_yamls.prompt.md
 
@@ -78,17 +80,17 @@ extract layers and audio specifications from Model
 
         ```
 
-## Model to Mockup files
+## モデルからモックアップファイルへ
 
-Mockup audio and images are created by the following script. These mockup files help prevent errors caused by missing assets and provide a clear reference for creators and developers to define and organize file names. Update their versions, for psd files, you can use Kwik exporter extension to publish images to the Solar2D project
+以下のスクリプトを使用して、モックアップのオーディオと画像を作成します。これらのモックアップファイルを用意しておくことで、アセット不足によるエラーを防ぐとともに、クリエイターや開発者がファイル名を定義・整理するための明確なリファレンスとして活用できます。バージョンを更新する際は、PSDファイルについては Kwik Exporter 拡張機能を使用して、画像を Solar2D プロジェクトへ書き出すことができます。
 
 - Misc/espeak_ng/create_wav_mp3.py
 
-  This script reads a YAML file containing entries with names and optional descriptions, then uses espeak-ng to generate spoken audio files (WAV or MP3) for each entry. The output files are named after the entry names.
+このスクリプトは、名前とオプションの記述を含むエントリが記載されたYAMLファイルを読み込み、espeak-ngを使用して各エントリの音声ファイル（WAVまたはMP3）を生成します。出力ファイルには、エントリの名前が付けられます。
 
-  it means sfx_rustling_cloth.wav is created by inputting "sfx rustling cloth" text to speech
+これは、「sfx rustling cloth」というテキストを音声合成（text to speech）に入力することで、sfx_rustling_cloth.wav が作成されたことを意味します。
 
-  > eSpeak ng is tts https://github.com/espeak-ng/espeak-ng
+> eSpeak ng は TTS です https://github.com/espeak-ng/espeak-ng
 
   ```sh
   python create_wav_mp3.py forest_scene_audios.yaml
@@ -96,7 +98,7 @@ Mockup audio and images are created by the following script. These mockup files 
 
 - Misc/psd_tools/create_layered_psd.py
 
-  this script reads a YAML file describing layers (position, size, color, text, etc.) and generates a layered PSD file using psd-tools and Pillow. Each layer is also saved as a PNG.
+このスクリプトは、レイヤー（位置、サイズ、色、テキストなど）を記述したYAMLファイルを読み込み、psd-toolsとPillowを使用してレイヤー構造を持つPSDファイルを生成します。また、各レイヤーはPNGとしても保存されます。
 
   ```sh
   python3 create_layered_psd.py forest_scene_layers forest.psd

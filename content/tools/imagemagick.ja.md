@@ -1,27 +1,29 @@
 ---
-title: "image magick"
+title: "ImageMagick"
 chapter: true
 weight: 60
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 4f7a509e0fabd36f
+translated_at: "2026-12-16"
 ---
 
 
-## Setup graphicsmagick
+## GraphicsMagickのセットアップ
 
-* Mac users, first download and install GraphicsMagick. In Mac OS X, you can simply use Homebrew
+* Macユーザーの方は、まずGraphicsMagickをダウンロードしてインストールしてください。macOSであれば、Homebrewを使用するのが簡単です。
 
     ```
     brew install graphicsmagick
     ```
 
-* Windows users, you can download the installer from http://www.graphicsmagick.org/download.html
+* Windowsユーザーの方は、http://www.graphicsmagick.org/download.htmlからインストーラーをダウンロードできます。
 
     **GraphicsMagick-X.X.XX-Q8-win32-dll.exe** should work for you.
 
-### background as jpeg
+### 背景をJPEGとして保存
 
-See [snowman sample](../essentials/snowman/index.html#background-as-jpeg). The following script to convert background png to jpeg
+[snowman sample](../essentials/snowman/index.html#background-as-jpeg)をご覧ください。背景のPNGをJPEGに変換するためのスクリプトは以下の通りです。
 
 - [convert_background_to_jpeg.lua](https://github.com/Kwik-Dev/kwik5-sample-books/blob/develop/convert_background_to_jpeg.lua)
 
@@ -61,7 +63,7 @@ See [snowman sample](../essentials/snowman/index.html#background-as-jpeg). The f
     echo "Successfully renamed and resized the image."
   ```
 
-### create a mask
+### マスクを作成
 
     https://blog.kyubuns.dev/entry/2022/12/07/185311
 

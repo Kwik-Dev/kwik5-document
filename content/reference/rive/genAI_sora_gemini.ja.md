@@ -1,15 +1,13 @@
 ---
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: cbea6109e1b08382
+translated_at: "2026-12-16"
 ---
 Sora
 - https://help.openai.com/en/articles/9957612-generating-videos-on-sora
 
-  - Re-cut - trim and extend this video in a new storyboard
-  - Remix - describe changes and create new videos based on your generation
-  - Blend - transition elements from this video and another video
-  - Loop - create a seamless loop based on any part of the video
-  - At this time, there is no API access for Sora.
+  - Re-cut - 新しいストーリーボードでこのビデオをトリミングまたは延長します - Remix - 生成された内容に基づいて変更内容を記述し、新しいビデオを作成します - Blend - このビデオと別のビデオの要素をブレンド（遷移）させます - Loop - ビデオの任意の箇所からシームレスなループを作成します - 現在、SoraへのAPIアクセスは提供されていません。
 
 - [OpenAIの動画生成AI「Sora」の機能・料金・使い方を解説します](https://philipptarohiltl.com/openai-sora-ai-video-generator-guide/)
 
@@ -20,12 +18,12 @@ Gemini
 
   - https://developers.googleblog.com/en/gemini-2-5-video-understanding/
 
-- [Generate videos in Gemini and Whisk with Veo 2](https://blog.google/products/gemini/video-generation/)
+- [Veo 2 を使用して Gemini と Whisk で動画を生成する](https://blog.google/products/gemini/video-generation/)
 
   - https://medium.com/data-science-collective/getting-started-with-veo-2-a3e6e02508c7
 
-    1. Gemini App
-    1. Google Labs > VideoFX or Whisk
+    1. Gemini アプリ
+    1. Google Labs > VideoFX または Whisk
     1. Google AI Studio
 
     [Vertex AI Studio > Media Studio](https://medium.com/google-cloud/fashion-with-imagen-veo-part-1-ad21fe468d14) ⭐️
@@ -45,18 +43,16 @@ Gemini
 
     - https://medium.com/@davidlfliang/guide-getting-started-with-google-gemini-2-0-image-generation-bf97cd15a9cf
 
-  - Images with Text Rendering
-  - Multi-Scene Image Generation
-  - Image Editing
-    - Object Insertion
-    - Object Removal
-    - Background Replacement
-    - Style/Type Transformation
-    - Face Editing
-    - Character Replacement
-    - Picture in Picture
+  - テキスト描画機能付き画像生成 - マルチシーン画像生成 - 画像編集
+    - オブジェクトの挿入
+    - オブジェクト削除
+    - 背景の置換
+    - スタイル・タイプ変換
+    - 顔の編集
+    - キャラクターの置換
+    - ピクチャー・イン・ピクチャー
 
-   image 2 code(p5js)
+画像をコード（p5js）に変換
    ```
     You are a creative coding expert who turns images into
       clever code sketches using p5js. A user will upload an image and you will
@@ -105,116 +101,104 @@ Gemini
   ```
 
 
-  https://simonwillison.net/2025/Apr/18/gemini-image-segmentation/
+https://simonwillison.net/2025/Apr/18/gemini-image-segmentation/
 
-言語:Typescript / python
-ライブラリ:React、Tailwind CSS
-UIテンプレ:shadcn/ui
-フレームワーク:Next.js / React Native
-バックエンド:supabase
+言語: TypeScript / Python ライブラリ: React, Tailwind CSS UIテンプレート: shadcn/ui フレームワーク: Next.js / React Native バックエンド: Supabase
 
 
-MCPでどんどんGenerative コンテンツをつくって、良質なものを選別して、ヒット作品を育てる
+MCPで次々とジェネレーティブコンテンツを生成し、その中から良質なものを厳選して、ヒット作へと育て上げます。
 
-kwik5はREST APIもどきを仕込んであって、MCP (REST API) もちゃんと作ればできるかなと思ってます。soraとかgemini image generationを触ってるとこなのですが、gen AIで素材つくって、rive editorで rig アニメーションがデザイナー・クリエイターがアニメションエンジニアとして生成AIの世界でも生き残るんじゃないかと思ってます
+kwik5には擬似的なREST APIが組み込まれているため、MCP (REST API) を適切に構築すれば実現可能ではないかと考えています。現在はSoraやGeminiの画像生成などを扱っていますが、生成AIで素材を作り、Riveエディタでリグ・アニメーションを作成することで、デザイナーやクリエイターがアニメーションエンジニアとして生成AIの世界でも生き残っていけるのではないかと感じています。
 
 https://withloveapp.substack.com/p/the-power-of-functions-in-rive-learn
 
-ロボットの顔や操作UIをriveでつくるのもありかかと。 riveのruntimeはオープンソースなので solar2dのpluginつくるのもありかなと思ってますが、withloveappのface/rigのステートマシンベースのアニメーションって、　AI アバターにも広まるでしょう。なので 「あたなたの写真をアップすると、(rive ベース)の あなたのAI アバターができますというSaaSはありかもと思ってます。
+Riveを使ってロボットの顔や操作UIを作成するのも一つの手です。Riveのruntimeはオープンソースなので、Solar2D用のpluginを作成するのも面白いかもしれません。withloveappのface/rigのようなステートマシンベースのアニメーションは、今後AIアバターの分野でも普及していくでしょう。そのため、「写真をアップロードするだけで、（Riveベースの）自分専用のAIアバターが作成できる」といったSaaSには、大きな可能性があると考えています。
 
-riveで作った こんな音楽プロモも新しい感じなので、藤川さんには紹介済みです　
+Riveで作成されたこのような音楽プロモーションも新しいスタイルですので、すでに藤川さんには紹介済みです。
 
 https://rive.app/blog/a-diy-collective-rewrites-the-rules-of-music-promotion
 
-riveはno codeツールなので、kwik5+prompotingだけでrig animationできると良いのですが、MCPでもそのあたり補完するのかなと思ってます。
+Riveはノーコードツールなので、Kwik 5とプロンプトだけでリグアニメーションができるようになると理想的ですが、MCPによってそのあたりの機能が補完されることを期待しています。
 
 ----
 
 
-## Feature Comparison: Gemini 2.0 Image, OpenAI Sora, and Grok
+## 機能比較：Gemini 2.0 Image、OpenAI Sora、およびGrok
 
-| Feature                          | Gemini 2.0 Image                | OpenAI Sora           | Grok (Aurora)                   |
+| 機能 | Gemini 2.0 Image | OpenAI Sora | Grok (Aurora) |
 |-----------------------------------|---------------------------------|-----------------------|----------------------------------|
-| **Images with Text Rendering**    | Yes, high accuracy[4]           | Yes (assumed, Sora is primarily video, but OpenAI models like DALL·E excel at text in images)[4] | Yes, but less reliable; sometimes struggles with details[4] |
-| **Multi-Scene Image Generation**  | Yes, with multi-turn memory and follow-up edits[4] | Yes (Sora is designed for multi-scene video, so likely supports this for images as well) | Yes, can combine concepts, but less control over scene transitions[4] |
-| **Image Editing**                 |                                 |                       |                                  |
-| Object Insertion                  | Yes, precise and maintains context[4][6] | Yes (based on DALL·E and Sora capabilities) | Yes, but may introduce unintended changes or artifacts[4][6] |
-| Object Removal                    | Yes, with high fidelity[4][6]   | Yes                   | Yes, but sometimes alters other parts of the image[4][6]     |
-| Background Replacement            | Yes, maintains subject integrity[6] | Yes                  | Yes, but can affect subject details[6]                        |
-| Style/Type Transformation         | Yes, supports style and type changes via prompt[4][6] | Yes                   | Yes, but can be inconsistent; more creative, less predictable[4][5] |
-| Face Editing                      | Yes, maintains facial features and pose[5] | Yes (DALL·E/Sora)    | Yes, but may alter pose or introduce unrealistic changes[5]   |
-| Character Replacement             | Yes, with consistent results[5] | Yes                   | Yes, but can change unrelated features (e.g., pose, face)[5]  |
-| Picture in Picture                | Yes, supports compositional edits[4] | Yes                  | Yes, but with less compositional control[4]                   |
+| **テキスト描画を含む画像** | はい、高い精度[4]を実現しています | はい（Soraは主に動画を対象としていますが、DALL·EのようなOpenAIのモデルは画像内のテキスト生成に優れています）[4] | はい、ただし信頼性は低く、細部の描写に苦戦することがあります[4] |
+| **マルチシーン画像生成** | はい、マルチターンメモリとフォローアップ編集[4]に対応しています。 | はい（Soraはマルチシーンのビデオ向けに設計されているため、画像についても同様にサポートされている可能性が高いです） | コンセプトを組み合わせることは可能ですが、シーンのトランジションの制御は制限されます[4] |
+| **画像編集** |  |  |  |
+| オブジェクトの挿入 | はい、正確かつ文脈を維持します[4][6] | はい（DALL·EおよびSoraの機能に基づいています） | はい。ただし、意図しない変更やアーティファクトが発生する可能性があります[4][6] |
+| オブジェクト削除 | はい、高い忠実度で[4][6] | はい | はい、ただし、時として画像内の他の部分まで変化させてしまうことがあります[4][6] |
+| 背景の置換 | はい、被写体の整合性を維持します[6] | はい | はい、ただし被写体の細部に影響を与える可能性があります[6] |
+| スタイル・タイプ変換 | はい、プロンプトによるスタイルやタイプの変更に対応しています[4][6] | はい | はい、ただし一貫性に欠ける場合があり、より独創的で予測不可能なものになります[4][5] |
+| 顔の編集 | はい、顔の特徴やポーズを維持します[5] | はい (DALL·E/Sora) | はい、ただしポーズが変わったり、不自然な変化が生じたりする可能性があります[5] |
+| キャラクターの置換 | はい、一貫した結果が得られます[5] | はい | はい。ただし、無関係な機能（ポーズや顔など）が変化してしまう可能性があります[5] |
+| ピクチャー・イン・ピクチャー | はい、コンポジション編集[4]に対応しています。 | はい | はい、ただし構図のコントロール機能は少なくなります[4] |
 
 ---
 
-### Details by Feature
+### 機能別の詳細
 
-**Images with Text Rendering**
-- Gemini 2.0 and OpenAI (DALL·E/Sora) both excel at rendering readable, accurate text within images[4].
-- Grok can render text but struggles with fidelity and may produce odd or less polished results[4].
+**テキスト描画を含む画像**
+- Gemini 2.0とOpenAI (DALL·E/Sora)は、どちらも画像内に読みやすく正確なテキストを描画することに長けています[4]。
+- Grokはテキストを描画できますが、忠実性に欠けることがあり、不自然だったり洗練されていない結果が出力されたりする可能性があります[4]。
 
-**Multi-Scene Image Generation**
-- Gemini 2.0 supports multi-turn, memory-based edits, enabling stepwise scene changes[4].
-- Sora, as a video model, is designed for multi-scene generation and likely supports this for static images.
-- Grok can generate images with multiple concepts, but lacks fine control over transitions and memory for sequential edits[4].
+**マルチシーン画像生成**
+- Gemini 2.0はマルチターンおよびメモリベースの編集をサポートしており、段階的なシーン変更が可能です[4]。
+- 動画モデルであるSoraは、マルチシーンの生成を目的に設計されており、静止画についても同様の機能がサポートされている可能性が高いです。
+- Grokは複数のコンセプトを含む画像を生成できますが、遷移の微調整や、連続した編集を行うためのメモリ機能には欠けています[4]。
 
-**Image Editing**
-- Both Gemini 2.0 and Grok allow for object insertion/removal, background swaps, and style changes, but Gemini maintains higher consistency and fidelity[4][5][6].
-- Grok is more creative but less predictable-edits may unintentionally change other image aspects[5][6].
-- Face and character edits are more stable in Gemini; Grok may alter pose or facial features unintentionally[5].
-- Picture-in-picture and compositional edits are supported by all, but Gemini offers more precise control[4].
+**画像編集**
+- Gemini 2.0とGrokはどちらもオブジェクトの挿入・削除、背景の入れ替え、スタイルの変更が可能ですが、Geminiの方がより高い一貫性と忠実度を維持できます[4][5][6]。
+- Grokはよりクリエイティブですが、予測可能性は低いため、意図せず他の画像要素が変化してしまう可能性があります[5][6]。
+- Geminiでは顔やキャラクターの編集がより安定していますが、Grokではポーズや顔の特徴が意図せず変化してしまう可能性があります[5]。
+- ピクチャー・イン・ピクチャーや構図の編集はすべてでサポートされていますが、Geminiを使用するとより精密なコントロールが可能です[4]。
 
 **OpenAI Sora**
-- Sora is primarily a video generation model, but OpenAI's image models (like DALL·E 3 and ChatGPT-4o) are leading in text rendering, multi-scene, and advanced editing[4].
-- Sora's capabilities for static image editing are inferred from OpenAI's broader ecosystem, as direct image editing features are not the primary focus of Sora.
+- Soraは主に動画生成モデルですが、OpenAIの画像モデル（DALL·E 3やChatGPT-4oなど）は、テキストのレンダリング、マルチシーン、高度な編集機能において業界をリードしています[4]。
+- Soraの主な機能は静止画の編集ではないため、その能力はOpenAIのより広範なエコシステムから推測されるものです。
 
 ---
 
-## Summary
+## 概要
 
-- **Gemini 2.0**: Best for precise, consistent, and high-fidelity image editing, especially when multiple sequential edits or context preservation are needed[4][5][6].
-- **OpenAI Sora**: Excels at multi-scene and text rendering; static image editing strengths align with DALL·E and ChatGPT-4o, which are industry leaders in these tasks[4].
-- **Grok**: Strong in creative, less restrictive edits, but less reliable for professional or highly controlled image editing; may introduce unexpected changes[4][5][6].
+- **Gemini 2.0**: 精度の高い、一貫性のある高品質な画像編集に最適です。特に、連続した編集やコンテキストの維持が必要な場合に真価を発揮します[4][5][6]。
+- **OpenAI Sora**: マルチシーンの生成やテキストレンダリングに優れています。静止画編集における強みは、これらのタスクにおける業界リーダーであるDALL·EやChatGPT-4oと同様です[4]。
+- **Grok**: クリエイティブで制約の少ない編集には強いですが、プロフェッショナルな用途や高度に制御された画像編集においては信頼性に欠ける場合があり、予期しない変更が加えられる可能性があります[4][5][6]。
 
-If you need professional, reliable edits and text in images, Gemini 2.0 and OpenAI’s tools are superior. For rapid, creative, and social media-style edits, Grok is a strong choice, albeit with less predictability and polish.
+プロフェッショナルで信頼性の高い画像編集やテキスト処理が必要な場合は、Gemini 2.0やOpenAIのツールが優れています。一方で、スピード重視でクリエイティブな、SNS向けの編集を行いたいのであれば、予測可能性や洗練さには欠けるものの、Grokも有力な選択肢となります。
 
-Citations:
-[1] https://www.tomsguide.com/ai/ai-image-video/i-put-grok-against-gemini-in-a-7-round-image-face-off-heres-the-winner
-[2] https://techpoint.africa/guide/grok-3-vs-chatgpt-vs-gemini/
-[3] https://www.youtube.com/watch?v=riA2-swfrtk
-[4] https://www.cohorte.co/letters/i-compared-chatgpt-gemini-and-grok--heres-what-each-one-actually-does-best
-[5] https://www.plivo.com/blog/grok-3-vs-gemini-2-0-ai-image-editing-capabilities/
-[6] https://www.youtube.com/watch?v=hlSHVexitm0
-[7] https://www.linkedin.com/posts/haiphunghiem_comparing-10-different-models-including-activity-7275693130060865536-jBFq
-[8] https://www.youtube.com/watch?v=PRTaCisH45s&vl=fr-CH
+引用: [1] https://www.tomsguide.com/ai/ai-image-video/i-put-grok-against-gemini-in-a-7-round-image-face-off-heres-the-winner [2] https://techpoint.africa/guide/grok-3-vs-chatgpt-vs-gemini/ [3] https://www.youtube.com/watch?v=riA2-swfrtk [4] https://www.cohorte.co/letters/i-compared-chatgpt-gemini-and-grok--heres-what-each-one-actually-does-best [5] https://www.plivo.com/blog/grok-3-vs-gemini-2-0-ai-image-editing-capabilities/ [6] https://www.youtube.com/watch?v=hlSHVexitm0 [7] https://www.linkedin.com/posts/haiphunghiem_comparing-10-different-models-including-activity-7275693130060865536-jBFq [8] https://www.youtube.com/watch?v=PRTaCisH45s&vl=fr-CH
 
 ---
-Answer from Perplexity: https://www.perplexity.ai/search/compare-the-following-features-0ul33zLfRiqwGvIVOvtHfw?utm_source=copy_output
+Perplexityからの回答: https://www.perplexity.ai/search/compare-the-following-features-0ul33zLfRiqwGvIVOvtHfw?utm_source=copy_output
 
 
 
 
-vibe drawing は codingよりも流行りますねー soraとgemini 2.0 imageをお試し中、目的は rive editor ようの素材つくりなんですが、fireflyでつくった画像から、soraとgeminiであくびしてる猫
+vibe drawing は coding よりも流行っていますね。現在 Sora と Gemini 2.0 image を試しているところです。目的は Rive editor 用の素材作りなのですが、Firefly で作成した画像をもとに、Sora と Gemini であくびをしている猫を作っています。
 
-- original
+- オリジナル
 
   <img src="{{< ref-img "./img/Firefly 20250508172607.png" >}}" width="600">
 
 
 
-Yawning Cat Stretch Remix waking up on feet, yawning, stretching self
+Yawning Cat Stretch Remix：足で立ち上がり、あくびをしながら体を伸ばす猫
 
-- sola
+- Solar2D
 
   <img src="{{< ref-img "./img/Sora_20250508_1842_Yawning Cat Stretch_remix_01jtqmc62efbcaqffybz4hb2z1.png" >}}" width="600">
 
-- gemini
+- Gemini
 
 
   <img src="{{< ref-img "./img/2025-05-10-11-21-53.png" >}}" width="600" class="popup-image">
 
-  fixed prompt
+プロンプトを修正しました
   ```
    a simple illustrative cartoon of a white cat, sleepy, just woken up, and yawning, with slant eyes, feet, and tail
   ```

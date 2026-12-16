@@ -1,36 +1,37 @@
 ---
 title: Elevenlabs
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 6366f7472f83fd7a
+translated_at: "2026-12-16"
 ---
 
 > Elevenlabs
 
-generator in kwik visual editor for example sync text & audio
+例えば、Kwik visual editorのジェネレーターを使用すれば、テキストとオーディオの同期が可能です。
 
 
 - GitHub/lua-mecab-master/test.lua
 - server/tests/elevenlabs_post.http
 - editor/tests/suite_page2_sync2audio.lua
 
-Steps
+手順
 
-1. input text
+1. 入力テキスト
 2. mecab.command
-3. post elevenlabs
-4. save files in tmp
-5. copy.command to App/book/assets
+3. ElevenLabsの後に投稿
+4. ファイルをtmpに保存
+5. copy.command を App/book/assets にコピー
     - .mp3
     -  .txt
 
 
-steaming
+ストリーミング
 
-- https://scotth.tech/plugin/musicStreaming
-  - https://forums.solar2d.com/t/streaming-audio-from-remote-location/307364/8
+- https://scotth.tech/plugin/musicStreaming - https://forums.solar2d.com/t/streaming-audio-from-remote-location/307364/8
 
-video
+ビデオ
 
   - https://forums.solar2d.com/t/access-to-source-code-for-video-player/356511/5
 
@@ -45,26 +46,26 @@ mecab
 - https://github.com/polm/lua-mecab
 
 
-1. mecab　--output-format-type=wakati
+1. mecab --output-format-type=wakati
 
    ```
    echo "Elevenlabsへようこそ！ \n以下の再生ボタンをクリックして、このテキストを日本語の音声に変換してください。ドロップダウンメニューを使用して、自分のテキストを追加したり、声をカスタマイズしたりできます。\n" | mecab　--output-format-type=wakati
    ```
 
-1. output with linebreaks
+1. 改行を入れて出力してください
 
    ```
    Elevenlabs へ ようこそ ！
    以下 の 再生 ボタン を クリック し て 、 この テキスト を 日本語 の 音声 に 変換 し て ください 。 ドロップダウンメニュー を 使用 し て 、 自分 の テキスト を 追加 し たり 、 声 を カスタマイズ し たり でき ます 。
    ```
 
-1. escape linebreaks with \n
+1. 改行は \n を使用してエスケープしてください
 
    ```
    Elevenlabs へ ようこそ ！ \n以下 の 再生 ボタン を クリック し て 、 この テキスト を 日本語 の 音声 に 変換 し て ください 。\n ドロップダウンメニュー を 使用 し て 、 自分 の テキスト を 追加 し たり 、 声 を カスタマイズ し たり でき ます 。
    ```
 
-1. convert it to timecodes with ElevenLabs
+1. ElevenLabsを使用してタイムコードに変換します
 
 
     httpYac
@@ -91,13 +92,13 @@ mecab
 
     - test_decode64_words()
 
-       - character_start_times_seconds
-       - character_end_times_seconds
+       - キャラクターの開始時間（秒）
+       - キャラクターの終了時間（秒）
 
     - test_decode64_mp3()
       - udio_base64
 
-  =>
+=>
 
    ```
    0       1.242   Elevenlabs
@@ -210,4 +211,4 @@ mecab
     end
   ```
 
- {{<img src="img/bing_image.png" width= 600  class="popup-image">}}
+{{<img src="img/bing_image.png" width= 600  class="popup-image">}}

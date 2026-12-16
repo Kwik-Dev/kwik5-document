@@ -1,37 +1,33 @@
 ---
-title: "Running it all locally"
+title: "すべてローカル環境で実行する"
 weight: 15
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 018e2d7da2dd4d65
+translated_at: "2026-12-16"
 ---
 
-Kwik 5 works without a kwiksher.com account, and without Kwik Cloud. The hosted half — the Worker on
-Cloudflare, the Runpod GPUs behind `kwik cloud render`, the credit ledger and the Polar licence check —
-is **not in any of these repositories**, and cannot be: it is the paid product. What is in them is
-everything a book needs, and it all runs against localhost.
+Kwik 5は、kwiksher.comのアカウントやKwik Cloudがなくても動作します。Cloudflare上のWorker、`kwik cloud render`の背後にあるRunpod GPU、クレジット台帳、そしてPolarによるライセンスチェックといったホスト側の機能は、**これらのリポジトリのいずれにも含まれておらず**、含まれることもありません。それらは有料製品だからです。これらのリポジトリに含まれているのは、ブックに必要なすべての機能であり、そのすべてがlocalhost上で動作します。
 
-There is one rule. Anything that can reach a vendor should default to loopback, and where it cannot,
-there is a flag or an environment variable that points it somewhere else.
+ルールは1つだけです。ベンダーに到達可能なものはすべてデフォルトでループバックを使用し、それが不可能な場合は、フラグまたは環境変数を使用して別の場所を指定します。
 
-## What actually leaves the machine
+## 実際にマシンから外部へ出力されるもの
 
-| what | where it goes | how to point it elsewhere |
+| 何でしょうか？ | 保存先 | 別の場所を指定する方法 |
 |---|---|---|
-| `install.sh` — the `kwik` binary | GitHub Releases, `Kwik-Dev/kwik5-CLI` | `KWIK_REPO=owner/repo`, `KWIK_VERSION`, `KWIK_INSTALL_DIR` |
-| `kwik new` — the project skeleton | `git clone https://github.com/Kwik-Dev/kwik5-project-template.git` @ `develop` | `--template <path-or-url>`, `--branch <ref>` |
-| `kwik install` / `kwik update` — modules and the panel | GitHub Releases: `kwik5-plugin.tgz`, then the `.ccx` | `--plugin <file.tgz>`, `--tag <tag>`, `--frozen` |
-| `kwik cloud …`, the TUI's cloud pane | the Worker, `https://kwik5-cloud-api.kwiksher.workers.dev` | `KWIK_CLOUD_URL`, `kwik cloud login --endpoint <url>` |
+| `install.sh` — `kwik` バイナリ | GitHub Releases, `Kwik-Dev/kwik5-CLI` | `KWIK_REPO=owner/repo`, `KWIK_VERSION`, `KWIK_INSTALL_DIR` |
+| `kwik new` — プロジェクトのスケルトン | `git clone https://github.com/Kwik-Dev/kwik5-project-template.git` @ `develop` | `--template <path-or-url>`, `--branch <ref>` |
+| `kwik install` / `kwik update` — モジュールとパネル | GitHub Releases: `kwik5-plugin.tgz`、そして`.ccx` | `--plugin <file.tgz>`, `--tag <tag>`, `--frozen` |
+| `kwik cloud …`、TUIのクラウドペイン | Worker, `https://kwik5-cloud-api.kwiksher.workers.dev` | `KWIK_CLOUD_URL`, `kwik cloud login --endpoint <url>` |
 | `kwik script run render_*`, `upscale_plates` | Guaardvark, `http://localhost:5055` | `GUAARDVARK_URL`, `GUAARDVARK_SERVER`, `GUAARDVARK_CLI`, `GUAARDVARK_VIDEO_DIR` |
-| the panel, the Simulator, a running book | nothing — the CLI drives the panel through files in `.kwik/exporter/` | — |
-| this manual, the site | `hugo` | `--baseURL`; `hugo.toml` already defaults to `http://localhost:1313/` |
+| パネル、Simulator、実行中のブック | 何もありません — kwik-CLI が `.kwik/exporter/` 内のファイルを通じてパネルを制御します | — |
+| このマニュアル、およびサイト | `hugo` | `--baseURL`; `hugo.toml` はデフォルトで `http://localhost:1313/` に設定されています |
 
-A release build of the manual is the one place `kwiksher.com` is meant to appear: `hugo --baseURL
-https://kwiksher.com/cloud-sandbox/reference/`. A fork passes its own.
+マニュアルのリリースビルドは、`kwiksher.com` が表示される予定の唯一の場所です：`hugo --baseURL https://kwiksher.com/cloud-sandbox/reference/`。フォーク版には、独自のものが含まれます。
 
-## A full local build, no accounts
+## アカウント不要の完全なローカルビルド
 
-The three repositories clone as siblings, because the packer's `lua/plugin` is a symlink
-(`ln -s ../../kwik5-plugin ./plugin`) and the exporter's copy scripts look for the template there.
+3つのリポジトリは兄弟リポジトリとしてクローンされます。これは、packerの `lua/plugin` がシンボリックリンク（`ln -s ../../kwik5-plugin ./plugin`）であり、exporterのコピー用スクリプトがその場所にあるテンプレートを探すためです。
 
 ```bash
 git clone https://github.com/Kwik-Dev/kwik5-CLI
@@ -54,33 +50,24 @@ cd mybook && ../kwik5-CLI/kwik install --plugin ../kwik5-plugin_build/kwik5-plug
 kwik5-CLI/kwik run .          # Solar2D Simulator
 ```
 
-Four things to know about that sequence:
+そのシーケンスに関する4つのポイント：
 
-- **`--plugin` installs the plugin tree alone.** A local tarball has no release behind it, so the
-  third-party `lua_modules` and the Simulator skins are both skipped (`lib/install.lua` sets
-  `modules, skins = false, false` for that path). If a book needs a module, copy it into
-  `Solar2D/lua_modules/` yourself; if the editor needs a skin, `kwik` carries all eight (a `_mac` and a
-  `_win` variant of each) in `share/scripts/`, and `kwik install` writes these four into the Simulator's
-  `Skins/` directory:
+- **`--plugin` はプラグインツリーのみをインストールします。** ローカルの tarball にはリリース情報が含まれていないため、サードパーティの `lua_modules` と Simulator スキンはどちらもスキップされます（`lib/install.lua` がそのパスの `modules, skins = false, false` を設定します）。ブックにモジュールが必要な場合は、手動で `Solar2D/lua_modules/` にコピーしてください。エディタにスキンが必要な場合は、`kwik` が `share/scripts/` 内に全8種類（各 `_mac` および `_win` バリアント）を格納しており、`kwik install` がこれら4つを Simulator の `Skins/` ディレクトリに書き込みます。
 
-  | source (`share/scripts/`) | destination (`Skins/`) |
-  |---|---|
-  | `kwikEditorLandscape_mac.lua` | `kwikEditorLandscape.lua` |
-  | `kwikEditorLandscape2x_mac.lua` | `kwikEditorLandscape2x.lua` |
-  | `kwikEditorPortrait_mac.lua` | `kwikEditorPortrait.lua` |
-  | `kwikEditorPortrait2x_mac.lua` | `kwikEditorPortrait2x.lua` |
+| ソース (`share/scripts/`) | 出力先 (`Skins/`) |
+|---|---|
+| `kwikEditorLandscape_mac.lua` | `kwikEditorLandscape.lua` |
+| `kwikEditorLandscape2x_mac.lua` | `kwikEditorLandscape2x.lua` |
+| `kwikEditorPortrait_mac.lua` | `kwikEditorPortrait.lua` |
+| `kwikEditorPortrait2x_mac.lua` | `kwikEditorPortrait2x.lua` |
 
-- **`--template` takes a path.** `git clone` accepts a local directory as happily as a URL, and
-  `--branch` pins the ref it clones.
-- **The panel is optional offline.** `--no-exporter` skips the ~25 MB `.ccx` download. Build it yourself
-  with `./copy_photoshop.sh && ./copy_solar2d.sh && bun run prod`, then load `dist/` in the UXP
-  Developer Tool or package it there — `kwik update --exporter` is only the convenience path.
-- **Nothing here needs a key.** `kwik cloud` is the only command that asks for one, and it is not in
-  that sequence.
+- **`--template` はパスを受け取ります。`git clone` は URL と同様にローカルディレクトリも受け入れ、`--branch` はクローンしたリファレンスを固定します。**
+- このパネルはオフラインでも使用可能です。`--no-exporter`を使用すると、約25 MBの`.ccx`のダウンロードをスキップできます。`./copy_photoshop.sh && ./copy_solar2d.sh && bun run prod`を使用して自身でビルドし、その後UXP Developer Toolで`dist/`をロードするか、そこでパッケージ化してください。`kwik update --exporter`はあくまで利便性を重視した方法です。
+- **ライセンスキーの入力は一切不要です。** `kwik cloud` は唯一キーを要求するコマンドですが、そのシーケンスには含まれていません。
 
-## The Kwik Cloud endpoint
+## Kwik Cloud エンドポイント
 
-`kwik cloud login` stores a key and an endpoint in `cloud.json`, mode `0600`:
+`kwik cloud login`は、`0600`モードの`cloud.json`にキーとエンドポイントを保存します。
 
 ```text
 $KWIK_HOME/cloud.json                       # when KWIK_HOME is set
@@ -88,9 +75,7 @@ $KWIK_HOME/cloud.json                       # when KWIK_HOME is set
 $XDG_CONFIG_HOME/kwik/cloud.json            # elsewhere (default ~/.config/kwik/cloud.json)
 ```
 
-The endpoint resolves in this order: `KWIK_CLOUD_URL`, then the stored `endpoint`, then the hardcoded
-Worker hostname in `lua/lib/cloud.lua`. So pointing a machine at a local server is one environment
-variable:
+エンドポイントは、まず `KWIK_CLOUD_URL`、次に保存された `endpoint`、最後に `lua/lib/cloud.lua` にハードコードされた Worker のホスト名という順序で解決されます。そのため、マシンをローカルサーバーに向けるには、一つの環境変数を使用します：
 
 ```bash
 export KWIK_CLOUD_URL=http://127.0.0.1:8080
@@ -98,56 +83,47 @@ kwik cloud login --endpoint http://127.0.0.1:8080     # also persists it
 kwik cloud status                                     # endpoint, key fingerprint, balance
 ```
 
-A server that satisfies the contract is enough — the CLI sends `authorization: Bearer <key>` and reads
-JSON:
+契約を満たしているサーバーがあれば十分です。kwik-CLIは `authorization: Bearer <key>` を送信し、JSONを読み取ります。
 
-| request | answer |
+| リクエスト | 回答 |
 |---|---|
 | `GET /v1/credits` | `{ credits_available, credit_usd, top_up_url, tools[] }` |
-| `POST /v1/jobs` | `202 { job_id, state, credits_estimated, credits_available }` or `402 { error="insufficient_credits", estimated_cost, top_up_url }` |
+| `POST /v1/jobs` | `202 { job_id, state, credits_estimated, credits_available }` または `402 { error="insufficient_credits", estimated_cost, top_up_url }` |
 | `GET /v1/jobs/<id>` | `{ job_id, state, credits_charged, output_url }` |
 
-`top_up_url` comes from the server, not from the CLI, so a local one decides where a user is sent —
-nothing is hardcoded to `kwiksher.com/credits`. The status-code mapping (ok / unauthorized / refused /
-offline / failed, and exit codes 0–8) lives in `lua/lib/cloud.lua` and `lua/commands/cloud.lua`.
+`top_up_url`はCLIからではなくサーバーから取得されるため、ローカル環境がユーザーの遷移先を決定します。`kwiksher.com/credits`がハードコードされているわけではありません。ステータスコードのマッピング（ok / unauthorized / refused / offline / failed、および終了コード0–8）は、`lua/lib/cloud.lua`と`lua/commands/cloud.lua`に定義されています。
 
-What no local server replaces: **the GPUs.** `kwik cloud render` queues work on the production Worker,
-which spends credits on Runpod. The self-hosted equivalent is the next section.
+ローカルサーバーでは代替できないもの、それは**GPUです。** `kwik cloud render` キューはプロダクション環境のWorkerで処理され、Runpodのクレジットを消費します。セルフホストによる同等の環境については、次のセクションで説明します。
 
-## Guaardvark, locally
+## Guaardvarkをローカルで使用する
 
-[Guaardvark](https://github.com/Kwik-Dev/guaardvark) is the local generation box: ComfyUI, LLMs, audio and
-the art pipeline behind `biscuit-comes-home`. It is a separate project with its own install, and it is
-what the CLI's script set talks to when you ask for a render. Its own page is
-[Guaardvark]({{% relref "/oss/guaardvark" %}}) — the fork, its branch, and where the documentation lives.
+[Guaardvark](https://github.com/Kwik-Dev/guaardvark) は、ComfyUI、LLM、オーディオ、そして `biscuit-comes-home` の背後にあるアートパイプラインを担うローカル生成エンジンです。これは独自のインストール環境を持つ独立したプロジェクトであり、レンダリングを指示した際に CLI のスクリプトセットが通信を行う対象となります。詳細については、フォークやブランチ、ドキュメントが公開されている [Guaardvark]({{% relref "/oss/guaardvark" %}}) の専用ページをご覧ください。
 
 ```bash
 # in a guaardvark checkout
 ./start.sh          # first run installs; UI → http://localhost:5173
 ```
 
-| what | where |
+| 何でしょうか？ | どこで |
 |---|---|
-| API | `http://localhost:5000`, and **`5055` on macOS** (`start.sh` writes `FLASK_PORT=5055`) |
-| health | `/api/health` |
+| API | `http://localhost:5000`、および **macOS 上での `5055`**（`start.sh` が `FLASK_PORT=5055` を書き込みます） |
+| ヘルス | `/api/health` |
 | Web UI | `http://localhost:5173` |
-| MCP (agents) | `python -m backend.mcp http` → `127.0.0.1:8788/mcp`, loopback by default |
-| auth | `X-API-Key` header; `GUAARDVARK_API_KEY` in clients |
+| MCP (エージェント) | `python -m backend.mcp http` から `127.0.0.1:8788/mcp` へ。デフォルトではループバック設定になっています。 |
+| 認証 | `X-API-Key` ヘッダー; `GUAARDVARK_API_KEY` クライアント内 |
 
-Its own client resolves the server from `GUAARDVARK_SERVER` / `LLX_SERVER`, then
-`~/.guaardvark/runtime.json` (written by `start.sh`), then `FLASK_PORT` in the repo `.env`, then
-`~/.guaardvark/cli.json`. The console script is named `guaardvark`.
+専用のクライアントが、`GUAARDVARK_SERVER` / `LLX_SERVER`、次に `start.sh` が作成した `~/.guaardvark/runtime.json`、続いて `.env` リポジトリ内の `FLASK_PORT`、そして `~/.guaardvark/cli.json` の順でサーバーを解決します。コンソールスクリプトの名前は `guaardvark` です。
 
-The CLI's embedded scripts do **not** share one variable name, which is the trap to know about:
+CLIに組み込まれたスクリプトは、単一の変数名を共有して**いない**点に注意してください。これがよくある落とし穴です。
 
-| script | variable | default |
+| スクリプト | 変数 | デフォルト |
 |---|---|---|
 | `share/scripts/render_pages.py` | `GUAARDVARK_SERVER` | `http://127.0.0.1:5055` |
 | `share/scripts/render_local.py` | `GUAARDVARK_URL` | `http://localhost:5055` |
-| `share/scripts/upscale_plates.py` | `GUAARDVARK_CLI` | the `guaardvark` binary on `PATH` |
-| `share/scripts/render_local.py` | `GUAARDVARK_VIDEO_DIR` | a developer path — **set this** |
+| `share/scripts/upscale_plates.py` | `GUAARDVARK_CLI` | `PATH`上の`guaardvark`バイナリ |
+| `share/scripts/render_local.py` | `GUAARDVARK_VIDEO_DIR` | 開発者のためのパス — **こちらを設定** |
 
-So on anything that is not a Mac with Guaardvark on 5055, set the whole set explicitly:
+5055ポートでGuaardvarkが動作しているMac以外の環境では、セット全体を明示的に設定してください。
 
 ```bash
 export GUAARDVARK_SERVER=http://127.0.0.1:5000      # render_pages.py
@@ -160,28 +136,21 @@ kwik script run render_pages p1 --dry-run          # positional pages; also --al
 kwik script run render_local --page p1 --list      # what is pending
 ```
 
-Both `render_pages.py` and `render_local.py` also take a `--server <url>`, which wins over the
-environment variable for that one run.
+`render_pages.py`と`render_local.py`は`--server <url>`も受け付けることができ、これを使用するとその実行時における環境変数の設定よりも優先されます。
 
-`GUAARDVARK_VIDEO_DIR` is the one with no sane default: it points at the directory the server writes
-finished videos into, and the CLI reads them from the filesystem rather than downloading them. Leave it
-unset and `render_local` looks in a path from the developer's machine that does not exist on yours.
+`GUAARDVARK_VIDEO_DIR`には適切なデフォルト値がありません。これはサーバーが書き出した動画が保存されるディレクトリを指しており、CLIは動画をダウンロードするのではなく、ファイルシステムから直接読み取ります。この設定を未設定のままにしておくと、`render_local`は開発者のローカル環境にある、あなたの環境には存在しないパスを探しに行ってしまいます。
 
-A book that needs no generation — the whole of `kwik new`, `kwik run`, the editor, pages, layers,
-commands, assets, `psd`, `icon`, `ogv`, `record` — never calls Guaardvark at all.
+生成プロセスを必要としないブック — `kwik new`、`kwik run`、エディタ、ページ、レイヤー、コマンド、アセット、`psd`、`icon`、`ogv`、`record`のすべてにおいて、Guaardvarkを一切呼び出すことはありません。
 
-## For a fork: the hardcoded coordinates
+## フォークの場合：ハードコードされた座標
 
-A handful of strings are not configurable by design, because there is exactly one of each. They are the
-complete list a fork has to edit:
+いくつかの文字列は、それぞれが唯一無二の存在であるため、設計上設定を変更できないようになっています。以下は、フォークで編集が必要な項目の全リストです。
 
-| file | what |
+| ファイル | 何でしょうか？ |
 |---|---|
-| `kwik5-CLI/lua/lib/release.lua` | `M.OWNER = "Kwik-Dev"` — the account every release channel lives under; `M.API` if you mirror GitHub itself |
-| `kwik5-CLI/lua/lib/cloud.lua` | `M.DEFAULT_ENDPOINT` — the one line that moves the cloud host |
-| `kwik5-document/hugo.toml` | `baseURL` (localhost already) and `params.editURL`, which points "edit this page" at `Kwik-Dev/kwik5-document` |
-| `kwik5-guides/guides/` | its own `baseURL`, passed on the command line by the deploy lane |
+| `kwik5-CLI/lua/lib/release.lua` | `M.OWNER = "Kwik-Dev"` — すべてのリリースの配信チャネルが属するアカウントです。`M.API` は GitHub 自体をミラーリングしている場合に使用します。 |
+| `kwik5-CLI/lua/lib/cloud.lua` | `M.DEFAULT_ENDPOINT` — クラウドホストを動かす、たった一行のコード |
+| `kwik5-document/hugo.toml` | `baseURL` (localhostですでに起動中) と、`Kwik-Dev/kwik5-document`の「このページを編集」へリンクしている`params.editURL` |
+| `kwik5-guides/guides/` | deploy laneによってコマンドライン経由で渡される独自の`baseURL` |
 
-`KWIK_TEST_RELEASE_API` also replaces `api.github.com` for release lookups, but it is a **test seam** —
-unset by default, mentioned nowhere in help or the README, and a fork should change `M.API` instead of
-depending on it.
+`KWIK_TEST_RELEASE_API` はリリース情報の検索において `api.github.com` の代わりとしても機能しますが、これは**テスト用のシーム（test seam）**です。デフォルトでは設定されておらず、ヘルプや README にも記載されていません。フォークを作成する場合は、これに依存するのではなく `M.API` を変更するようにしてください。

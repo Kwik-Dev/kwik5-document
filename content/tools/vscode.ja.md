@@ -4,21 +4,23 @@ chapter: true
 weight: 10
 aliases:
   - "/introduction/vscode/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 37f23158f5a08cc3
+translated_at: "2026-12-16"
 ---
 
 ## VS Code
 
 
-### for mac
+### macOS用
 
 https://code.visualstudio.com/docs/setup/mac
 
-- Open the Command Palette (Cmd+Shift+P) and type 'shell
-- command' to find the Shell Command: Install 'code' command in PATH command.
+- コマンドパレット（Cmd+Shift+P）を開き、「shell」と入力してください
+- Shell Command: 'code' コマンドを PATH に追加するには、Install 'code' command を実行してください。
 
-URLs
+URL
 
 - https://code.visualstudio.com/docs/editor/command-line#_opening-vs-code-with-urls
 
@@ -26,12 +28,12 @@ URLs
   vscode://file/{full path to file}
   ```
 
-### extensions
-the following extensions help your coding with Solar2D simulator.
+### 拡張機能
+以下の拡張機能は、Solar2D シミュレーターでのコーディングをサポートします。
 
-- Solar2D Autocomplete
-- Solar2d Companion for Visual Studio Code
-- Solar2D hex to normalized color
+- Solar2D オートコンプリート
+- Visual Studio Code 用 Solar2D Companion
+- Solar2Dの16進数カラーから正規化カラーへの変換
 
   ```lua
   color = #fff          -- becomes color = { 1.00, 1.00, 1.00 }
@@ -39,30 +41,30 @@ the following extensions help your coding with Solar2D simulator.
   color = #ff80a040      -- becomes color = { 1.00, 0.50, 0.63, 0.25
   ```
 
-- Local Lua Debugger
-- Run Terminal Command
+- ローカル Lua デバッガー
+- ターミナルコマンドを実行
 - Lua Language Server
 
-  https://github.com/elMuso/solar2d-definitions
+https://github.com/elMuso/solar2d-definitions
 
 
 ---
-## Run Terminal Command
+## ターミナルコマンドを実行
 
-this is a utility to run terminal commands. You can select a folder and right click opens a dialog to select a terminal command
+これはターミナルコマンドを実行するためのユーティリティです。フォルダを選択して右クリックすると、ダイアログが表示され、実行するターミナルコマンドを選択できます。
 
 
 {{<img src="./img/2022-12-26-13-58-22.png" width="300" class="popup-image">}}
 
 {{<img src="./img/2022-12-26-13-58-56.png" width="600" class="popup-image">}}
 
-You can add a terminal command to settings.json
+settings.json にターミナルコマンドを追加できます。
 
 {{<img src="./img/2022-12-26-13-59-41.png" width="500" class="popup-image">}}
 
 {{<img src="./img/2022-12-26-14-00-39.png" width="500" class="popup-image">}}
 
-for Mac
+macOS用
 
 ```json
 {
@@ -73,19 +75,19 @@ for Mac
 ```
 
 ---
-## Misc
+## その他
 
-- batch rename
+- 一括リネーム
 
-  https://marketplace.visualstudio.com/items?itemName=JannisX11.batch-rename-extension
+https://marketplace.visualstudio.com/items?itemName=JannisX11.batch-rename-extension
 
-## Terminal Color
+## ターミナルカラー
 
-User or Workspace settings > workbench.colorCustomizations, then edit in settings.json
+ユーザーまたはワークスペースの設定 > workbench.colorCustomizations を開き、settings.json で編集してください
 
 - https://glitchbone.github.io/vscode-base16-term/#/google-light
 
-  {{<img src="./img/2025-02-28-14-21-26.png" width="600" class="popup-image">}}
+{{<img src="./img/2025-02-28-14-21-26.png" width="600" class="popup-image">}}
 
 
   ```json

@@ -1,11 +1,13 @@
 ---
-title: Fountain to  Model
+title: Fountainからモデルへ
 weight: 2
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: a2e89331b80aebfd
+translated_at: "2026-12-16"
 ---
 
-Fountain Script to Technical Model Generator
+Fountain スクリプトからテクニカルモデルへのジェネレーター
 
 - kwik5-sample-books/Solar2D/App/TheLastSpark/model.prompt.md
 
@@ -17,7 +19,7 @@ Fountain Script to Technical Model Generator
   ```
 
 
-Output
+出力
 
 - kwik5-sample-books/Solar2D/App/TheLastSpark/spec/forest_scene.model.md
 

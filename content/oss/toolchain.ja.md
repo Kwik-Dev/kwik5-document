@@ -1,52 +1,40 @@
 ---
-title: "The toolchain kwik setup asks about"
+title: "ツールチェーンの Kwik setup では、以下の項目について設定を行います。"
 weight: 17
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 0fc529c470ba4b74
+translated_at: "2026-12-16"
 ---
 
-`kwik setup` is often read as "install the backend". It is not, yet: what it asks about today is
-**four external tools** that no book build needs but three commands reach for. This page is the long
-form of that — what is probed, what each answer may do, and where ComfyUI fits (it does not, and that
-is the point of the last two sections).
+`kwik setup` は、よく「バックエンドをインストールする」と解釈されがちですが、実際には異なります。ここで説明するのは、ブックのビルドには不要なものの、3つのコマンドが利用しようとする**4つの外部ツール**についてです。このページでは、その詳細について解説します。具体的に何を調査するのか、それぞれの回答によって何が起こるのか、そして ComfyUI がどのように関わるのか（実際には関わりませんが、その理由については後半の2つのセクションで説明します）について詳しく述べています。
 
-The contract is `SPEC.md` §30 and `media-requirements.md` REX.3; the implementation is
-`lua/lib/toolchain.lua` (probe and plans) and `lua/commands/setup.lua` (the questions).
+契約は `SPEC.md` §30 および `media-requirements.md` REX.3 であり、実装は `lua/lib/toolchain.lua`（調査および計画）と `lua/commands/setup.lua`（質問事項）です。
 
-## The four tools
+## 4つのツール
 
-None of them is a prerequisite. Each one gates a command, and `skip` is always a complete answer.
+これらはどれも必須条件ではありません。それぞれが特定のコマンドへのアクセスを制御しており、`skip` は常に完全な回答となります。
 
-| tool | what it gates | probe | without it |
+| ツール | ゲートとは何ですか？ | 調査 | それを使用せずに |
 |---|---|---|---|
-| **ffmpeg** | `kwik record`, `ogv` output | `which ffmpeg`, `ffmpeg -version`, **`ffmpeg -encoders` for `theora`** | `record` exits 3 with the frames kept; `ogv` refuses |
-| **ffprobe** | durations in the `kwik asset` HTML report | `which ffprobe`, `ffprobe -version` | the report omits durations, with a warning |
-| **python3** + `psd-tools pillow pyyaml numpy` | `kwik psd new`, `kwik icon` | `~/.kwik/venv/bin/python3` **preferred**, else `python3`/`python` on `PATH`; `<interp> --version`; one `-c "import <module>"` per package | both exit 8 with the pip line to run |
-| **iconutil** (macOS only) | the `.icns` half of `kwik icon` | `which iconutil` | the iconset is kept and the `.icns` is skipped |
+| **ffmpeg** | `kwik record`、`ogv` 出力 | `which ffmpeg`、`ffmpeg -version`、**`theora`向けの`ffmpeg -encoders`** | `record` はフレームを保持したまま終了コード 3 で終了します。`ogv` は拒否されます。 |
+| **ffprobe** | `kwik asset` HTMLレポート内の再生時間 | `which ffprobe`, `ffprobe -version` | レポートには警告が表示されますが、再生時間は含まれません。 |
+| **python3** + `psd-tools pillow pyyaml numpy` | `kwik psd new`, `kwik icon` | `~/.kwik/venv/bin/python3` が**推奨**されます。それ以外の場合は `PATH` 上で `python3`/`python` を使用してください。`<interp> --version`。1パッケージにつき `-c "import <module>"` が1つ含まれます。 | どちらも pip で実行可能です。 |
+| **iconutil** (macOSのみ) | `kwik icon` の `.icns` ファイル部分 | `which iconutil` | アイコンセットは保持され、`.icns` はスキップされます |
 
-`ffprobe` ships with `ffmpeg`, so one install covers both rows — and setup asks about that install
-**once**, reporting the other tool `covered`.
+`ffprobe` には `ffmpeg` が同梱されているため、一度のインストールですべての行がカバーされます。セットアップ時にそのインストールに関する確認が**一度だけ**行われ、もう一方のツール `covered` について報告されます。
 
-## What a probe actually checks
+## プローブの実際のチェック内容
 
-A probe is `{id, status, reason, path, version, source, theora, missing_packages, gates}` with
-`status` ∈ `ok` / `missing` / `wrong`. `wrong` is the interesting one, because "on PATH" is not
-"usable":
+プローブは `{id, status, reason, path, version, source, theora, missing_packages, gates}` で、`status` ∈ `ok` / `missing` / `wrong` です。`wrong` は「on PATH」が「usable」ではないため、興味深い点です。
 
-- **ffmpeg has to have the encoder, not just the binary.** Stock Homebrew `ffmpeg` stopped shipping
-  libtheora, so `ogv` is unavailable while `ffmpeg -version` answers happily. The probe therefore runs
-  `ffmpeg -encoders` and reports `reason = "no-theora"`; the install it offers is `ffmpeg-full`, not
-  `ffmpeg`.
-- **python3 reports which interpreter it used.** The venv at `~/.kwik/venv` wins over `PATH`, and
-  `source = "venv" | "path"` is carried into `kwik doctor --json` — the whole point being that two
-  machines can be compared instead of guessed at. A machine with an interpreter that cannot import one
-  of the four packages is `wrong` / `no-packages`, with the missing names listed.
-- **`no-run`** means the binary is on PATH and did not execute — a broken symlink, a quarantine flag,
-  a wrapper that exits.
+- ffmpegにはバイナリだけでなく、エンコーダーも含まれている必要があります。標準のHomebrew `ffmpeg`ではlibtheoraの提供が停止されたため、`ogv`は利用できなくなりましたが、`ffmpeg -version`では問題なく動作します。そのため、プローブは`ffmpeg -encoders`を実行して`reason = "no-theora"`を報告しますが、提示されるインストール内容は`ffmpeg`ではなく`ffmpeg-full`となります。
+- **python3 は使用されたインタプリタを報告します。** `~/.kwik/venv` の venv は `PATH` よりも優先され、`source = "venv" | "path"` は `kwik doctor --json` へと引き継がれます。これにより、推測するのではなく、2台のマシンを正確に比較できるようになります。4つのパッケージのいずれかをインポートできないインタプリタを使用しているマシンの場合、不足しているパッケージ名とともに `wrong` / `no-packages` と表示されます。
+- **`no-run`** は、バイナリが PATH に存在しているものの実行されなかったことを意味します。原因としては、シンボリックリンクの破損、クアランティン（隔離）フラグの設定、あるいは終了してしまうラッパーなどが考えられます。
 
-## The three answers, and the one that is not there
+## 3つの答えと、そこに存在しない1つの答え
 
-Setup prints what is fine, then asks one question per missing install:
+セットアップでは、正常に完了した項目を表示した後、インストールされていない項目ごとに1つずつ質問を行います。
 
 ```
   ffmpeg is installed but has no theora encoder, so `ogv` output is unavailable.
@@ -56,10 +44,7 @@ Setup prints what is fine, then asks one question per missing install:
     3  skip — record and ogv stay unavailable; everything else works
 ```
 
-**"install it now" exists only where the install needs no privileges.** The plan is either
-`kind = "exec"` (brew, `winget`, a venv) or `kind = "print"` (`apt`/`dnf`/`pacman`, or nothing
-installable at all) — and a print plan has no `1` in its menu at all, so there is no way to make `kwik`
-run a root-needing command:
+**「今すぐインストール」は、インストールに権限が不要な場合にのみ表示されます。** プランは `kind = "exec"`（brew、`winget`、venv）か、`kind = "print"`（`apt`/`dnf`/`pacman`、またはインストール可能なものが一切ない状態）のいずれかです。また、プリントプランのメニューには `1` が一切含まれていないため、`kwik` を実行してルート権限が必要なコマンドを実行させることはできません。
 
 ```
   ffmpeg is not installed, and installing it here needs root.
@@ -68,78 +53,55 @@ run a root-needing command:
       sudo apt install ffmpeg
 ```
 
-That text is generated by `toolchain.block()` and pinned byte for byte in
-`test/go/toolchain_test.go`: the block you paste is the block we test.
+このテキストは `toolchain.block()` によって生成され、`test/go/toolchain_test.go` にバイト単位で固定されています。貼り付けたブロックが、そのままテスト対象のブロックとなります。
 
-The per-platform plans, in full:
+各プラットフォームのプランの詳細は以下の通りです：
 
-| tool | darwin | windows | linux |
+| ツール | darwin | Windows | Linux |
 |---|---|---|---|
-| ffmpeg / ffprobe | `brew install ffmpeg-full` (exec if brew, else print) | `winget install Gyan.FFmpeg` — Gyan's build is the one with libtheora (exec if winget, else print) | `sudo apt install ffmpeg` / `sudo dnf install ffmpeg` / `sudo pacman -S ffmpeg` — **print only**, whichever manager is on PATH |
-| python3 | `xcode-select --install` (print) when no interpreter; venv otherwise | `winget install Python.Python.3.12` when none; venv otherwise | `sudo apt install python3 python3-venv` when none; venv otherwise |
+| ffmpeg / ffprobe | `brew install ffmpeg-full` (brew がある場合は実行、ない場合は表示) | `winget install Gyan.FFmpeg` — Gyanのビルドにはlibtheoraが含まれています（wingetを使用している場合は実行、そうでない場合は表示） | `sudo apt install ffmpeg` / `sudo dnf install ffmpeg` / `sudo pacman -S ffmpeg` — **プリントのみ**：PATHが通っているマネージャーを使用します |
+| python3 | インタープリタがない場合は `xcode-select --install` (print) を、それ以外の場合は venv を使用します | `winget install Python.Python.3.12` 指定がない場合は none、それ以外は venv を使用します | `sudo apt install python3 python3-venv` 指定がない場合は none、それ以外は venv を使用します |
 | iconutil | `xcode-select --install` (print) | — | — |
 
-**Python is only ever installed into `~/.kwik/venv`** (`Scripts/` on Windows), never the system
-interpreter — so accepting the offer cannot break a distro's Python, and `kwik doctor` prefers the venv
-even after the fact.
+Pythonは常に`~/.kwik/venv`（Windowsでは`Scripts/`）にインストールされるだけで、システム側のインタープリタにはインストールされません。そのため、インストールを承諾してもディストリビューションのPythonを壊すことはありません。また、`kwik doctor`は後からであってもvenvの使用を推奨しています。
 
-## Non-interactive, for CI and locked-down machines
+## CIや制限された環境向けの、非対話型モード
 
-| flag or variable | what it does |
+| フラグまたは変数 | 機能について |
 |---|---|
-| `--tools=ask` (default) | probe, then ask about each missing tool |
-| `--tools=install` | accept every offer that may be executed; a print-only plan is still printed, not run (that case exits **1**) |
-| `--tools=print`, `--print-install` | print every block, run nothing, exit 0. Combining `--print-install` with a different `--tools` value is a usage error (**1**), not a silent preference |
-| `--tools=skip` | install nothing; each tool keeps its documented degradation |
-| `KWIK_NO_DOWNLOADS=1` | means `skip`, whatever the flag said (`--tools=install` is downgraded with a warning) |
-| `--json` | one document on stdout, so the human-readable output does not have to be parsed |
+| `--tools=ask` (デフォルト) | 調査を行い、不足しているツールについて一つずつ確認してください。 |
+| `--tools=install` | 実行される可能性のあるすべてのオファーを受け入れます。プリント専用プランは、実行されるのではなくプリントのみが行われます（その場合、終了ステータスは **1** となります）。 |
+| `--tools=print`, `--print-install` | すべてのブロックを表示し、何も実行せずに終了（exit 0）します。`--print-install` を異なる `--tools` の値と組み合わせることは、使用上のエラー（**1**）であり、サイレントな優先順位の変更ではありません。 |
+| `--tools=skip` | インストールは不要です。各ツールは、ドキュメントに記載されている通りの劣化状態を維持します。 |
+| `KWIK_NO_DOWNLOADS=1` | これは `skip` を意味します。フラグの内容に関わらず、(`--tools=install` は警告付きでダウングレードされます) |
+| `--json` | 標準出力に1つのドキュメントとして出力されるため、人間が読みやすい形式で解析の手間を省けます。 |
 
-Exit codes: **0** done — including "everything was skipped"; **1** usage, or `--tools=install` on a
-machine where every install needs root; **8** when an install step failed, with the failing step and
-its output printed and the tool left missing.
+終了コード：**0** は完了（「すべてスキップされました」の場合を含む）、**1** は使用方法エラー、またはすべてのインストールにルート権限が必要なマシンでの `--tools=install`、**8** はインストールステップの失敗（失敗したステップとその出力が表示され、ツールは未インストール状態となります）。
 
-`--json` returns
-`{mode, platform, venv, present[], tools[], installed, printed, skipped, failed, covered, exit}`, where
-`present` holds the ids that needed no question and each `tools[]` record is
-`{id, status, reason, action, command, kind, path, version, block?}` — `block` being the printed text,
-which is why `--json` keeps stdout to the document alone.
+`--json` は `{mode, platform, venv, present[], tools[], installed, printed, skipped, failed, covered, exit}` を返します。`present` には質問が不要だった ID が格納され、各 `tools[]` レコードは `{id, status, reason, action, command, kind, path, version, block?}` です。`block` が印刷されたテキストであるため、`--json` は stdout をドキュメントのみに保持します。
 
-## What `kwik doctor` does with all this
+## これらすべてを `kwik doctor` がどのように処理するか
 
-Nothing is installed. `doctor` prints the same four probes read-only, each beside the command it gates,
-and a missing tool is a **warn**, never a failure: `ok = false` and the exit code stay reserved for
-things that really break a build (git, the Simulator, the project, the release). `doctor --json`
-carries them twice — `checks[]` in the usual shape, and `tools[]` as the precise probe record above.
+何もインストールされていません。`doctor`は、各コマンドの横に4つのプローブを読み取り専用で表示します。ツールが見つからない場合は**警告**として表示され、エラーにはなりません。`ok = false`と終了コードは、ビルドを実際に中断させる要素（git、Simulator、プロジェクト、リリース）のために予約されています。`doctor --json`は、それらを2回保持します。一つは`checks[]`の通常の形式、もう一つは上記の正確なプローブ記録としての`tools[]`です。
 
-## ComfyUI is not in this list
+## ComfyUI がこのリストに含まれていません
 
-ComfyUI is not a toolchain tool, is not probed, and has no row in the catalog. It belongs to the
-**backend**, and the backend belongs to Guaardvark: Guaardvark starts ComfyUI as a plugin when a render
-needs it, owns its `models/` directory, and is the only thing that knows which workflow to run. Kwik
-talks to Guaardvark over HTTP and never starts ComfyUI itself.
+ComfyUIはツールチェーンのツールではなく、スキャン対象でもなく、カタログにも登録されていません。これは**バックエンド**に属しており、そのバックエンドはGuaardvarkが管理しています。Guaardvarkはレンダリングが必要な際にプラグインとしてComfyUIを起動し、その `models/` ディレクトリを所有し、どのワークフローを実行すべきかを唯一把握している存在です。KwikはHTTP経由でGuaardvarkと通信するため、Kwik自身がComfyUIを起動することはありません。
 
-That is why an existing ComfyUI is a supported answer rather than a conflict: the rule written down for
-this is *use, never adopt* — no second copy, no model migration, no custom nodes installed into yours,
-no restart you did not ask for.
+既存の ComfyUI が競合ではなくサポート対象となる理由は、そこに「採用するのではなく、利用する」というルールがあるからです。つまり、複製を作ったり、モデルを移行したり、自身の環境にカスタムノードをインストールしたり、意図しない再起動を行ったりする必要はありません。
 
-## What is specified and not built
+## 指定されているが、ビルドは行われないもの
 
-The backend half of `setup` is designed and unimplemented (`SPEC.md` §30.4,
-`media-requirements.md` REX.3–REX.6). It is worth knowing what it will be, because the flags do not
-exist yet:
+`setup`のバックエンド部分は設計段階にあり、まだ実装されていません（`SPEC.md` §30.4、`media-requirements.md` REX.3–REX.6）。現時点ではフラグが存在しないため、将来どのような仕様になるのかを知っておく価値があります。
 
-| planned | what it would do |
+| 計画済み | その動作について |
 |---|---|
-| `kwik setup --native` | a venv, Guaardvark (the `cloud-plus` fork, pinned to a commit), and ComfyUI as Guaardvark's own plugin, bound to `127.0.0.1` |
-| `kwik setup --docker` | the fork's own `docker-compose.yml` + `docker-compose.gpu.yml` at a pinned commit — no third stack of ours to drift from it |
-| the weight menu | one question, model sizes printed before anything downloads, weights into a cache (`KWIK_MODEL_DIR`, `HF_HOME`, ComfyUI's `models/`) |
-| `--cloud-only` | no local models; generation goes to the cloud and costs credits |
-| `--remove` | take the backend out again |
+| `kwik setup --native` | venv、特定のコミットに固定された Guaardvark（`cloud-plus` フォーク）、そして `127.0.0.1` に紐付けられた Guaardvark 専用プラグインとしての ComfyUI |
+| `kwik setup --docker` | ピン留めされたコミットにおけるフォーク独自の `docker-compose.yml` + `docker-compose.gpu.yml`。私たちのスタックがそこから乖離することはありません。 |
+| ウェイトメニュー | 質問が1つあります。ダウンロードが始まる前にモデルのサイズが表示される仕様でしょうか？また、ウェイトはキャッシュ（`KWIK_MODEL_DIR`、`HF_HOME`、ComfyUIの`models/`）に保存されますか？ |
+| `--cloud-only` | ローカルモデルは使用しません。生成はクラウドで行われ、クレジットを消費します。 |
+| `--remove` | バックエンドを再度取り出してください |
 
-**Today `kwik setup` takes `--tools` and `--print-install` only.** `--native` is not rejected; it is
-ignored, and setup does the four tools above as if the flag were absent — which is exactly why
-Guaardvark has its own install instructions on the [Guaardvark page]({{% relref "/oss/guaardvark" %}}).
+**本日は `kwik setup` は `--tools` と `--print-install` のみを受け付けます。** `--native` は拒否されるのではなく無視されます。セットアップは、そのフラグが存在しないものとして上記の4つのツールを実行します。これこそが、[Guaardvark page]({{% relref "/oss/guaardvark" %}}) に Guaardvark 専用のインストール手順が記載されている理由です。
 
-A missing *model weight* will be the one thing that fails a locked-down setup, unlike a missing tool
-here: a rendering job that silently produces nothing is worse than one that refuses. That asymmetry is
-deliberate, and it is the difference between this page and the backend's.
+ツールが不足している場合とは異なり、ロックダウンされた環境において唯一失敗の原因となるのが、*モデルのウェイト*の欠落です。レンダリングジョブがエラーを出さずに何も生成しない状態は、エラーを出して停止する状態よりも深刻です。この非対称性は意図的なものであり、このページとバックエンドとの違いでもあります。

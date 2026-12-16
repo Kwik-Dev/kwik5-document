@@ -1,18 +1,20 @@
 ---
-title: "Custom Class"
+title: "カスタムクラス"
 chapter: true
 weight: 12
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 23680328584fbb7a
+translated_at: "2026-12-16"
 ---
 
-> Custom class
+> カスタムクラス
 
-Put a lua file of your own class in commompinets/custom folder
+独自のクラスの Lua ファイルを commoncomponents/custom フォルダに配置してください
 
 {{<img src="./img/2023-06-03-13-41-23.png" width="200" class="popup-image">}}
 
-Set your classname to a layer in App/bookX/pageX/index.lua
+App/bookX/pageX/index.lua 内のレイヤーに対して、classname を設定してください
 
   ```lua
   local sceneName = ...
@@ -38,7 +40,7 @@ Set your classname to a layer in App/bookX/pageX/index.lua
   return scene
   ```
 
-myClass.lua will be called with a display image object of a layer associated with
+myClass.lua は、特定のレイヤーに関連付けられたディスプレイ画像オブジェクトとともに呼び出されます。
 
 ```lua
   local yourLibrary = require("lib.yourLibrary")
@@ -71,7 +73,7 @@ myClass.lua will be called with a display image object of a layer associated wit
 
 ```
 
-properties can be defined in App/bookX/pageX/components/layers/layerX_myClass.lua
+プロパティは App/bookX/pageX/components/layers/layerX_myClass.lua で定義できます。
 
 {{<img src="./img/2023-06-03-13-23-36.png" width="300" class="popup-image">}}
 
@@ -85,17 +87,17 @@ return M
 ```
 
 ---
-## class  as a name space
+## 名前空間としてのclass
 
-you can use a classname as name space
+クラス名を名前空間として使用できます
 
-For instance, transition2.lua is a custom class and it has functions like "to", "from", "moveBy" etc.
+例えば、transition2.lua はカスタムクラスであり、"to"、"from"、"moveBy" といった関数を持っています。
 
 {{<img src="./img/2023-06-03-13-42-21.png" width="200" class="popup-image">}}
 
-you can specify a function name as classoption with "." in App/bookX/components/pageX/index.lua
+App/bookX/components/pageX/index.lua 内で、classoption として "." を含む関数名を指定できます。
 
-- syntax is className.classOption
+- 構文は className.classOption です
 
   ```lua
   local sceneName = ...
@@ -113,11 +115,11 @@ you can specify a function name as classoption with "." in App/bookX/components/
   return scene
   ```
 
-- title layer now uses transition2 class, you can create your own class and write codes in components/common folder. For instance,
+- title レイヤーは現在 transition2 クラスを使用しています。独自のクラスを作成して components/common フォルダ内にコードを記述することも可能です。例えば、
 
   - components/custom/transition2.lua
 
-    > classOption contains "to"
+> classOption に "to" が含まれています
 
     ```lua
     local parent,root, M = newModule(...)
@@ -157,9 +159,9 @@ you can specify a function name as classoption with "." in App/bookX/components/
     return M
     ```
 
--  self.params for transition2.lua should be defined in App/bookX/pageX/layers/title_transiton2.lua
+-  transition2.lua の self.params は、App/bookX/pageX/layers/title_transiton2.lua 内で定義する必要があります。
 
-  {{<img src="./img/2023-06-03-12-47-20.png" width="300" class="popup-image">}}
+{{<img src="./img/2023-06-03-12-47-20.png" width="300" class="popup-image">}}
 
  ```lua
   M.params ={
@@ -175,9 +177,9 @@ you can specify a function name as classoption with "." in App/bookX/components/
   }
 ```
 
-### for imported class
+### インポートされたクラス用
 
-use classOption with an option value for instance "to" for transition2 in M.props
+M.props 内の transition2 に対して、"to" などのオプション値を指定して classOption を使用します。
 
 ```lua
 local M={
@@ -191,13 +193,11 @@ return require("components.kwik.importer").new(M)
 ```
 
 ---
-## Generic Editor
+## 汎用エディタ
 
 ToDo
-- Add custom class button to the toolbar
-  - show a list of available custom classes from lfs in components/custom folder
-- selectLayer to list custom classes as well
-   - select a custom class name to show popsTable for editing
+- ツールバーにカスタムクラス追加ボタンを追加 - components/custom フォルダ内の lfs から利用可能なカスタムクラスの一覧を表示します
+- selectLayer でカスタムクラスもリストに表示します。カスタムクラス名を選択すると、編集用の popsTable が表示されます。
 
 {{<img src="./img/2023-06-03-13-52-35.png" width="400" class="popup-image">}}
 

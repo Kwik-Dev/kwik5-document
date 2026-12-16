@@ -1,12 +1,14 @@
 ---
-title: "Internals"
+title: "内部構造"
 chapter: true
 weight: 20
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 3329cfd0be112405
+translated_at: "2026-12-16"
 ---
 
-## Architecture
+## アーキテクチャ
 
 ```text
 kwik5-CLI/
@@ -22,38 +24,33 @@ kwik5-CLI/
 └── ISSUES.md               known defects
 ```
 
-The Go side is deliberately dumb: it owns the VM, the embed, and OS primitives.
-Subcommand behavior, option parsing, messages, prompts and exit codes are Lua.
-Adding a command means adding a `.lua` file.
+Go側の設計は、あえて機能を最小限に抑えています。VM、埋め込み機能、およびOSのプリミティブのみを管理します。サブコマンドの動作、オプションの解析、メッセージ、プロンプト、および終了コードはすべてLuaによって制御されます。コマンドを追加するには、`.lua` ファイルを追加するだけです。
 
 ## Host API (Go → Lua)
 
-| Lua | Behavior |
+| Lua | 動作 |
 |---|---|
 | `kwik.platform()` | `{os="darwin"\|"windows"\|"linux", arch=...}` |
-| `kwik.exec(cmd, opts)` | `{code, stdout, stderr}` — non-streaming; `opts.cwd`, `opts.env` |
-| `kwik.exec_stream(cmd, opts)` | streams child output to the terminal (used for installers and `run --follow`); `opts.log` tees it into a file; returns `code` |
-| `kwik.spawn(cmd, opts)` | starts a detached process, does not wait; `opts.log` redirects its stdout+stderr into a file |
-| `kwik.fs.exists/read/write/mkdir/rm_rf/copy_tree/list` | cross-platform filesystem primitives |
-| `kwik.fs.stat(path)` | `{bytes, dir, mtime}` — size a tree without reading it (`list` gives names, not sizes) |
-| `kwik.image.info(path, opts)` | `{width, height, format, colours}` or nil, err — Go's decoders; `opts.colours=false` skips the slow pass. Lua 5.1 cannot decode a multi-megapixel PNG |
-| `kwik.http.download(url, dest, opts)` | progress, optional `sha256` verify |
-| `kwik.http.request(method, url, opts)` | one request; returns `{status, ok, headers, body}`; a table body is JSON-encoded (`Content-Type: application/json`); a non-2xx status is a result, not an error |
-| `kwik.simulator_path()` | resolved Simulator path, or `nil` |
+| `kwik.exec(cmd, opts)` | `{code, stdout, stderr}` — 非ストリーミング; `opts.cwd`, `opts.env` |
+| `kwik.exec_stream(cmd, opts)` | 子プロセスの出力をターミナルにストリームします（インストーラーや `run --follow` 用）。`opts.log` はファイルに書き出し、`code` を返します。 |
+| `kwik.spawn(cmd, opts)` | デタッチされたプロセスを開始し、終了を待ちません。`opts.log` は stdout と stderr をファイルにリダイレクトします。 |
+| `kwik.fs.exists/read/write/mkdir/rm_rf/copy_tree/list` | クロスプラットフォーム対応のファイルシステム・プリミティブ |
+| `kwik.fs.stat(path)` | `{bytes, dir, mtime}` — ツリーの内容を読み取ることなくサイズを取得します（`list`は名前を取得するもので、サイズは取得できません） |
+| `kwik.image.info(path, opts)` | `{width, height, format, colours}` または nil, err — Goのデコーダーを使用します。`opts.colours=false`を使用すると、低速なパスをスキップできます。Lua 5.1では、数メガピクセルのPNGをデコードできません。 |
+| `kwik.http.download(url, dest, opts)` | 進捗、オプション `sha256` 検証 |
+| `kwik.http.request(method, url, opts)` | 1つのリクエストに対して `{status, ok, headers, body}` が返されます。テーブルのボディは JSON エンコードされており (`Content-Type: application/json`)、2xx 以外のステータスコードもエラーではなく結果として返されます。 |
+| `kwik.simulator_path()` | 解決済みのSimulatorパス、または `nil` |
 | `kwik.skins_dir()` | `~/Library/Application Support/Corona/Simulator/Skins` |
-| `kwik.env(name)` / `kwik.host_version()` / `kwik.asset(name)` | env, version, embedded file access |
-| `kwik.json_encode/decode` | used for the manifest and release metadata |
+| `kwik.env(name)` / `kwik.host_version()` / `kwik.asset(name)` | 環境、バージョン、埋め込みファイルへのアクセス |
+| `kwik.json_encode/decode` | マニフェストおよびリリース用メタデータに使用されます |
 
-`gopher-lua`'s `os`, `io`, `string`, `table`, `math` libs stay open. Commands
-should prefer `kwik.fs.*` over shelling out to `cp`/`rm` so Windows keeps working.
+`gopher-lua`の`os`、`io`、`string`、`table`、`math`ライブラリはオープンソースのままです。Windowsでの動作を維持するため、コマンドは`cp`/`rm`を直接呼び出すのではなく、`kwik.fs.*`を使用することを推奨します。
 
-Probing an external tool is `lib.shell.which(name)` (Lua), **not** `shell.available`:
-the latter runs `<name> --version`, which `ffmpeg`/`ffprobe` reject, so it reports a
-false negative — that bug is why `kwik asset html` once dropped every duration.
+外部ツールの調査は `lib.shell.which(name)` (Lua) で行うべきであり、`shell.available` ではありません。後者は `<name> --version` を実行しますが、それは `ffmpeg`/`ffprobe` によって拒否されるため、誤ったネガティブ結果を報告してしまいます。かつて `kwik asset html` がすべての期間を破棄してしまったのは、このバグが原因です。
 
-## Development
+## 開発
 
-The Lua scripts are embedded in the binary, so iterate on them without rebuilding:
+Luaスクリプトはバイナリに組み込まれているため、再ビルドすることなく繰り返し修正を行うことができます。
 
 ```bash
 $K --lua-dir lua version      # runs lua/ from disk instead of the embedded copy
@@ -64,10 +61,9 @@ $K --lua-dir lua version
 git checkout lua/commands/version.lua
 ```
 
-Go changes still need `go build ./cmd/kwik`. `--lua-dir` validates its argument:
-`--lua-dir /nope` fails with a clear message and exit 10.
+Goの変更にはまだ `go build ./cmd/kwik` が必要です。`--lua-dir` は引数を検証します。`--lua-dir /nope` は明確なメッセージを表示して終了コード10で終了します。
 
-## Automated tests
+## 自動テスト
 
 ```bash
 go test ./...                           # the Go unit/contract tests
@@ -76,56 +72,45 @@ go test -run TestCopyTree -v ./host     # a single group
 go vet ./...
 ```
 
-The Go tests live in `test/go/` (embed, scaffold, interact, screenshot, image)
-alongside the `host/` package tests. They cover the host syscall surface
-(`fs.copy_tree` merge semantics, `exec` exit codes, `cwd`, env-override
-precedence, `spawn`, JSON encoding rules, Simulator/skins discovery,
-`http.request`), and the Lua contracts (`lib/args` parsing, the manifest round
-trip, the exit-9 structured failure, `cli.main` dispatch and exit codes,
-`PreloadLua` from `--lua-dir`, `lib/scaffold`: index parsing/merging, scene
-rendering, the class-sibling rule, the no-overwrite and dry-run rules).
+Goのテストは、`host/`パッケージのテストと共に`test/go/`（embed, scaffold, interact, screenshot, image）に格納されています。これらのテストは、ホストのシステムコール・サーフェス（`fs.copy_tree`の結合セマンティクス、`exec`の終了コード、`cwd`、環境変数オーバーライドの優先順位、`spawn`、JSONエンコード規則、Simulator/skinsの検出、`http.request`）および、Luaのコントラクト（`lib/args`のパース、マニフェストのラウンドトリップ、exit-9の構造化された失敗、`cli.main`のディスパッチと終了コード、`--lua-dir`からの`PreloadLua`、`lib/scaffold`：インデックスのパース/結合、シーンのレンダリング、class-siblingルール、no-overwriteおよびdry-runルール）をカバーしています。
 
-The Lua specs are a separate three-layer set — recipes (`test/specs/`), internal
-contracts (`test/internal/`) and the Simulator e2e suite (`test/e2e/`) — run by
-`kwik test`, which is documented under [Running a project]({{% relref "/kwik_CLI/run" %}}).
+Luaの仕様は、レシピ (`test/specs/`)、内部契約 (`test/internal/`)、およびSimulator e2eスイート (`test/e2e/`) からなる独立した3層のセットで構成されており、[Running a project]({{% relref "/kwik_CLI/run" %}}) に記載されている `kwik test` によって実行されます。
 
-## Implementation status
+## 実装状況
 
-| Area | State |
+| エリア | 状態 |
 |---|---|
-| Go host (`host/`): `exec`, `spawn`, `fs.*`, `http.download`, simulator/skins discovery, `json`, args | done |
-| Embedded Lua loading (`embed.go`, `cmd/kwik/main.go`) + `--lua-dir` | done |
-| `cli.lua` dispatch, aliases, exit-code contract | done |
-| `kwik version` (+ `--json`), `kwik help` | done |
-| `kwik doctor` (environment, project, release channel; `--offline`) | done |
-| `kwik run` (pre-flight + detached launch, `--console`, `--follow`, output log) | done — launch verified with a stand-in command |
-| `kwik run --editor` (scale, skin, singleton, refresh, activate, open-log) | done |
-| `kwik new` (clone → strip → modules → exporter → manifest → git) | done, verified end-to-end |
-| `kwik update` (installer, `--exporter`, manifest, `--dry-run`) | done |
-| `kwik book` / `kwik page`: bare nouns list, `new` / `add` create | done |
-| Modify / remove: `layer set`, `page` / `layer` / `book remove` | spec'd, not implemented |
-| Rename: `book` / `page` / `layer rename` | spec'd, not implemented |
-| B1/B2 failure diagnosis (`release.diagnose_install_failure`) | done |
-| `--json` for `doctor` / `update` | not yet (only `version`, `new`) |
-| `--yes` | parsed, no prompts exist yet |
-| `kwik update --no-skins` | not implemented; needs script support |
-| Windows / Linux paths | not exercised |
+| Go host (`host/`): `exec`, `spawn`, `fs.*`, `http.download`, simulator/skins discovery, `json`, args | 完了しました |
+| Luaの埋め込みロード (`embed.go`, `cmd/kwik/main.go`) + `--lua-dir` | 完了しました |
+| `cli.lua` ディスパッチ、エイリアス、終了コードの規約 | 完了しました |
+| `kwik version` (+ `--json`), `kwik help` | 完了しました |
+| `kwik doctor` (環境、プロジェクト、リリースチャネル; `--offline`) | 完了しました |
+| `kwik run` (プリフライト + デタッチド起動、`--console`、`--follow`、出力ログ) | 完了 — 代替コマンドによる起動確認済み |
+| `kwik run --editor` (scale, skin, singleton, refresh, activate, open-log) | 完了しました |
+| `kwik new` (clone → strip → modules → exporter → manifest → git) | 完了しました。エンドツーエンドでの検証済みです。 |
+| `kwik update` (インストーラー, `--exporter`, マニフェスト, `--dry-run`) | 完了しました |
+| `kwik book` / `kwik page`: 名詞リスト、`new` / `add` 作成 | 完了しました |
+| 変更 / 削除: `layer set`, `page` / `layer` / `book remove` | 仕様には含まれていますが、未実装です |
+| 名前の変更: `book` / `page` / `layer rename` | 仕様には含まれていますが、未実装です |
+| B1/B2の診断エラー (`release.diagnose_install_failure`) | 完了しました |
+| `doctor` / `update` 用の `--json` | まだ完了していません（`version`、`new`のみ） |
+| `--yes` | 解析済み。プロンプトはまだ存在しません。 |
+| `kwik update --no-skins` | 未実装です。スクリプトによるサポートが必要です。 |
+| Windows / Linux のパス | 使用されていません |
 
-## Verification runs
+## 検証の実行
 
-| Command | Result |
+| コマンド | 結果 |
 |---|---|
-| `kwik new TestBook4 --template <local clone with B1 fixed>` | exit 0 — modules installed (plugin `20260518-1743`), exporter 26,416,585 B, `.kwik/project.json` written, `git status` clean, one initial commit |
-| `kwik doctor TestBook4` | exit 0, every check `ok` |
-| `kwik new TestBook4` (again) | exit 3 (target not empty) |
-| `kwik update TestBook4 --dry-run` | exit 0 |
-| `kwik run <dir with no manifest>` | exit 9 |
-| `kwik bogus` / `kwik new` (no name) | exit 1 |
+| `kwik new TestBook4 --template <local clone with B1 fixed>` | exit 0 — モジュールインストール完了 (plugin `20260518-1743`)、エクスポート量 26,416,585 B、`.kwik/project.json` 書き込み済み、`git status` クリーン、初回コミット 1件 |
+| `kwik doctor TestBook4` | 終了コード 0：すべてのチェックが `ok` です |
+| `kwik new TestBook4` （再送） | 終了コード 3 (ターゲットが空ではありません) |
+| `kwik update TestBook4 --dry-run` | 終了 0 |
+| `kwik run <dir with no manifest>` | 終了 9 |
+| `kwik bogus` / `kwik new` (名称なし) | 終了コード 1 |
 
-## Distribution
+## 配布
 
-Single static binary `kwik`; `go install github.com/Kwik-Dev/kwik5-CLI/cmd/kwik@latest`;
-GoReleaser on tag → GitHub Releases (macOS first); Homebrew tap; `install.sh`.
+単一の静的バイナリ `kwik`; `go install github.com/Kwik-Dev/kwik5-CLI/cmd/kwik@latest`; GoReleaser を使用してタグから GitHub Releases へリリース（macOS を優先）; Homebrew tap; `install.sh`.
 
-> The repository `Kwik-Dev/kwik5-CLI` is **public** — the whole CLI is OSS (siteground D2), so
-> `go install` and the `install.sh` one-liner work without an account.
+> リポジトリ `Kwik-Dev/kwik5-CLI` は**公開**されています。CLI全体がオープンソース（siteground D2）であるため、アカウントなしで `go install` や `install.sh` のワンライナーを実行できます。

@@ -1,19 +1,16 @@
 ---
-title: "Adding a layer"
+title: "レイヤーの追加"
 chapter: true
 weight: 7
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 9aca8c25245685b0
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik layer list`, `add`, `set` and `remove` are done
-> (`lua/commands/layer.lua`, `test/specs/layer/`). Editing a layer's properties
-> afterwards is covered in [Layer properties]({{% relref "/kwik_CLI/props" %}});
-> deleting is in [Removing things]({{% relref "/kwik_CLI/remove" %}}).
+> **ステータス：実装済み。** `kwik layer list`、`add`、`set`、および `remove` は完了しています（`lua/commands/layer.lua`、`test/specs/layer/`）。その後のレイヤーのプロパティ編集については [Layer properties]({{% relref "/kwik_CLI/props" %}}) を、削除については [Removing things]({{% relref "/kwik_CLI/remove" %}}) をご覧ください。
 
-`kwik layer add` adds a layer to pages that already exist, with the same
-layer/class semantics [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) uses
-for creation. `kwik layer` with no verb lists a page's layers in scene order.
+`kwik layer add`は、[Books and pages]({{% relref "/kwik_CLI/book_page" %}})の作成時と同じレイヤー/クラスのセマンティクスを使用して、既存のページにレイヤーを追加します。動詞を指定せずに`kwik layer`を使用すると、シーンの順序に従ってページのレイヤーがリストアップされます。
 
 ```text
 kwik layer [<book>] [flags]         list a page's layers
@@ -33,186 +30,118 @@ kwik layer add <layer> --book <book> --pages <pages>…
         [--force] [--dry-run] [--json] [--project <path>]
 ```
 
-Adding a layer whose name already exists on the page is exit 3 unless `--force`.
-`add` defaults to every page when `--pages` is omitted.
+ページ内に既に存在する名前のレイヤーを追加すると、`--force` の場合は例外として終了します。`--pages` が省略された場合、`add` はすべてのページがデフォルトとなります。
 
-`--size` is the size the layer is created at; `--dummy-size` is only the size of the
-placeholder image written for an `--image` layer. They share the same presets.
+`--size`はレイヤーが作成される際のサイズであり、`--dummy-size`は`--image`レイヤーに書き込まれたプレースホルダー画像のサイズのみを指します。これらは同じプリセットを共有しています。
 
-**`--parent <parent>`** adds a **nested** layer: the child lives under its parent
-in the scene and on disk, and is addressed as `parent/child`. The parent must
-already exist. See [Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}).
+**`--parent <parent>`** は**ネストされた**レイヤーを追加します。子レイヤーはシーン内およびディスク上で親レイヤーの下に配置され、`parent/child` として指定されます。親レイヤーが既に存在している必要があります。詳細は [Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}) を参照してください。
 
-## From scratch, or importing an exporter's file
+## 新規作成、またはエクスポートされたファイルのインポート
 
-A layer can come into being in two ways, and they must not be confused. **The CLI
-never reads the exporter's output on its own initiative.**
+レイヤーが生成される方法は2通りあり、これらを混同しないように注意してください。**Kwik-CLI が自律的にエクスポート結果を読み取ることはありません。**
 
-| | **from scratch** — the default | **exporter import** — opt-in |
+|  | **新規作成** — デフォルト | **エクスポートとインポート** — オプション設定 |
 |---|---|---|
-| how | `kwik layer add <layer>`; `page add` without `--layer` uses the plugin's `bg.lua` | `kwik layer add <layer> --layer <file>[@<class>]`, or `page add --layer <file>` |
-| what the CLI does | renders the plugin's own template (`shape/new_rectangle.lua`, `new_ellipse.lua`, `new_text.lua`, `new_image.lua`) with defaults, and generates the dummy image when the layer is an image | copies the file — and its `--class` siblings — verbatim, applying only the `emitter_gemini.lua → <page>.json` substitution |
-| whose file is it afterwards | the CLI's: `layer set` owns its `_properties.lua`, `add --force` replaces it | the exporter's: the first line is `-- $weight=…`, it is unsafe to edit, and **the next export rewrites it** |
+| 使い方 | `--layer`を使用せずに`kwik layer add <layer>`および`page add`を利用するには、プラグインの`bg.lua`を使用します。 | `kwik layer add <layer> --layer <file>[@<class>]`、または`page add --layer <file>` |
+| Kwik-CLIの機能 | プラグイン独自のテンプレート（`shape/new_rectangle.lua`, `new_ellipse.lua`, `new_text.lua`, `new_image.lua`）をデフォルト設定でレンダリングし、レイヤーが画像の場合はダミー画像を生成します | ファイルをそのままコピーし、`--class`とその兄弟要素を`emitter_gemini.lua → <page>.json`の置換のみ適用してコピーします |
+| その後のファイルの所有権は誰にあるのでしょうか？ | CLI：`layer set`は`_properties.lua`を所有し、`add --force`がそれを置き換えます | エクスポートされたファイルの1行目は `-- $weight=…` です。この部分は編集しないでください。**次にエクスポートを行うと、この行は上書きされます。** |
 
-The import path exists because an exporter-generated layer carries geometry — the
-PSD's bounds, x/y, color, sprite type — that the CLI has no way to invent. It is
-**always an explicit request**: the CLI does not scan `components/<page>/layers/`
-looking for files to adopt, and it never opens the exporter's output unless a
-`--layer` argument points at it.
+インポートパスが必要な理由は、エクスポートされたレイヤーがジオメトリ（PSDの境界、x/y座標、カラー、スプライトタイプなど）を保持しており、CLI側でそれらを自動生成することができないためです。これは**常に明示的なリクエスト**として扱われます。CLIは `components/<page>/layers/` をスキャンして取り込むファイルを探すことはありません。また、`--layer` 引数がエクスポート先を指し示さない限り、エクスポートされた出力ファイルを開くこともありません。
 
-`layer add` says which path it took: `"source": "generated" | "exporter" | "file"`
-in `--json`, and a `warn` line naming the layer when the imported file is
-exporter-owned. `--layer` is mutually exclusive with `--image` / `--shape`.
+インポートされたファイルがエクスポートされたものである場合、`layer add` は、`--json` 内の `"source": "generated" | "exporter" | "file"` というパスを通ったことを示し、さらに対象のレイヤー名を記した `warn` 行を表示します。なお、`--layer` は `--image` または `--shape` と併用することはできません。
 
 
-## Two kinds of layer
+## 2種類のレイヤー
 
-A layer draws one of two things, and the CLI has to know which before it can
-create or change one. This is the contract `layer add`, `layer set`, `layer
-remove` and `layer rename` all have to agree on.
+レイヤーは2種類の要素のいずれかを描画するため、CLIは作成または変更を行う前に、どちらであるかを把握しておく必要があります。これは、`layer add`、`layer set`、`layer remove`、`layer rename`のすべてが合意しておくべき規約です。
 
-| Kind | Runtime | Needs a pixel asset? | Generated from |
+| 種類 | ランタイム | ピクセルアセットが必要ですか？ | ～から生成されました |
 |---|---|---|---|
-| **image** | `components.kwik.layer_image` | **yes** — `assets/images/<page>/<layer>.png` (or `.jpg`), with optional `@2x`/`@4x` | `resources/template/components/pageX/shape/new_image.lua`, `layer/layer_image.lua` |
-| **shape** (default) | `components.kwik.layer_shape` — `createRectangle` / `createCircle`, or `display.newText` for text | **no** — drawn as a vector | `shape/new_rectangle.lua`, `new_ellipse.lua`, `new_text.lua`, `layer/layer_shape.lua`, `layer_text.lua` |
+| **画像** | `components.kwik.layer_image` | **はい** — `assets/images/<page>/<layer>.png` (または `.jpg`)、オプションで `@2x`/`@4x` を使用 | `resources/template/components/pageX/shape/new_image.lua`, `layer/layer_image.lua` |
+| **shape** (デフォルト) | `components.kwik.layer_shape` — `createRectangle` / `createCircle`、またはテキストには`display.newText`を使用してください | **いいえ** — ベクターとして描画されています | `shape/new_rectangle.lua`, `new_ellipse.lua`, `new_text.lua`, `layer/layer_shape.lua`, `layer_text.lua` |
 
-The discriminator is the template the layer file came from, and it is visible in
-the file itself:
+ディスクリミネーターは、そのレイヤーファイルが元となったテンプレートであり、ファイル自体から確認できます。
 
-- **image** — `kind = "pixel"`, `type = "png" | "jpg"`,
-  `require("components.kwik.layer_image")`, and `imagePath = "<page>/<name>.<type>"`;
-  no `shapedWith`.
-- **shape / text** — `shapedWith = "new_rectangle" | "new_ellipse" | "new_text"`
-  and no `type`; the plugin's `layer_shape.createRectangle` / `createCircle`
-  builds it, or `new_text.lua` calls `display.newText` directly.
+- **image** — `kind = "pixel"`、`type = "png" | "jpg"`、`require("components.kwik.layer_image")`、および`imagePath = "<page>/<name>.<type>"`。`shapedWith`は含まれません。
+- **shape / text** — `shapedWith = "new_rectangle" | "new_ellipse" | "new_text"`のみ対応し、`type`には対応していません。プラグインの`layer_shape.createRectangle` / `createCircle`によって生成されるか、あるいは`new_text.lua`が直接`display.newText`を呼び出します。
 
-Real examples: `App/BTree_test/components/animation/layers/background.lua` is an
-image layer (`kind = "pixel"`, `type = "png"`), and
-`App/animation/components/blink/layers/rect_0.lua` is
-`shapedWith = "new_rectangle"`.
+実際の例：`App/BTree_test/components/animation/layers/background.lua`は画像レイヤー（`kind = "pixel"`、`type = "png"`）であり、`App/animation/components/blink/layers/rect_0.lua`は`shapedWith = "new_rectangle"`です。
 
-## A shape is the default
+## デフォルトは図形です
 
-**`kwik layer add` creates a shape by default.** A shape needs no asset, so it can
-always succeed, and it leaves a visible, editable object; an image layer cannot
-exist without pixels.
+**デフォルトでは、`kwik layer add`はシェイプを作成します。** シェイプはアセットを必要としないため、常に作成に成功し、目に見える編集可能なオブジェクトとして残ります。一方、イメージレイヤーはピクセルがなければ存在できません。
 
-`--image` asks for an image layer instead, and
-`--shape <new_rectangle|new_ellipse|new_text>` picks the shape.
+`--image`は代わりに画像のレイヤーを要求し、`--shape <new_rectangle|new_ellipse|new_text>`がそのシェイプを選択します。
 
-## Asset resolution for an image layer
+## 画像レイヤーのアセット解像度
 
-In order:
+順序に従って：
 
-1. **`<book>/assets/images/<page>/<layer>.png`, then `.jpg`, then `.jpeg`** — use
-   it as it is. The `@2x` / `@4x` files are optional Solar2D suffixes; a suffixed
-   file alone is still the image, and none of them is touched.
-2. Otherwise **generate a dummy**, so the layer renders immediately and can be
-   replaced later by dropping a real file of the same name. It is a flat image,
-   sized and colored by flag:
+1. **`<book>/assets/images/<page>/<layer>.png`、次に`.jpg`、そして`.jpeg`** — この順序でそのまま使用してください。`@2x` / `@4x` ファイルは、Solar2Dにおけるオプションのサフィックスです。サフィックス付きのファイル単体でも画像として扱われ、これらのファイルが変更されることはありません。
+2. そうでない場合は、**ダミーを生成**します。これにより、レイヤーが即座にレンダリングされるため、後で同名の実際のファイルをドラッグ＆ドロップするだけで置き換えが可能になります。これは、フラグによってサイズと色が指定されたフラットな画像です。
 
-   | Flag | Values | Default |
-   |---|---|---|
-   | `--dummy-size` | `ss` (a fixed 64 × 64), `s` (¼ of the canvas), `m` (½), `l` (¾), `ll` (the whole canvas), or an explicit `<WxH>` | `m` |
-   | `--dummy-color` | `magenta`, `gray`, `white`, `black`, `red`, `green`, `blue`, `yellow`, `cyan`, `#rrggbb` | `magenta` |
-   | `--type` | `png` \| `jpg` | `png` |
+| フラグ | 値 | デフォルト |
+|---|---|---|
+| `--dummy-size` | `ss` (固定の64 × 64)、`s` (キャンバスの1/4)、`m` (1/2)、`l` (3/4)、`ll` (キャンバス全体)、または明示的な`<WxH>` | `m` |
+| `--dummy-color` | `magenta`, `gray`, `white`, `black`, `red`, `green`, `blue`, `yellow`, `cyan`, `#rrggbb` | `magenta` |
+| `--type` | `png` \| `jpg` | `png` |
 
-The canvas is the Kwik/PSD coordinate space the layer's `x`/`y`/`width`/`height`
-already live in: **1920 × 1280** for the template's landscape default
-(`build.settings` `orientation.default = "landscapeRight"`), **1280 × 1920** for
-portrait. It is 4 × Solar2D's `config.lua` content size (`320 × 480`) — exactly
-what `app.getPosition`'s `x * 0.25` maps onto, and what the `background` layer template
-hard-codes as `1920/4, 1280/4` (that template is embedded in `kwik`: `kwik script which background`).
+キャンバスは、レイヤーの `x`/`y`/`width`/`height` がすでに存在する Kwik/PSD の座標空間です。テンプレートのデフォルトの横向き設定（`build.settings` `orientation.default = "landscapeRight"`）では **1920 × 1280**、縦向きでは **1280 × 1920** となります。これは Solar2D の `config.lua` コンテンツサイズ（`320 × 480`）の4倍の大きさであり、`app.getPosition` の `x * 0.25` がマッピングされるサイズ、および `background` レイヤーテンプレートで `1920/4, 1280/4` としてハードコードされているサイズと一致します（このテンプレートは `kwik` に埋め込まれています: `kwik script which background`）。
 
-Each preset is a fraction of that canvas, keeping its aspect ratio — except `ss`,
-which is a fixed small swatch (the reference's own `rect_0` / `ellipse_0` are
-62 × 59 and 67 × 67, so a canvas fraction would dwarf them). Landscape sizes
-shown:
+各プリセットは、アスペクト比を維持したままキャンバスの一定割合のサイズになります。ただし、`ss`のみは固定された小さなスウォッチです（リファレンスの`rect_0` / `ellipse_0` はそれぞれ 62 × 59 および 67 × 67 であるため、キャンバスの割合で指定するとそれらよりも大幅に大きくなってしまいます）。表示されているランドスケープサイズ：
 
-| Preset | Basis | 1x (landscape) | `@2x` | `@4x` |
+| プリセット | ベース | 1x (横向き) | `@2x` | `@4x` |
 |---|---|---|---|---|
-| `ss` | fixed | 64 × 64 | 128 × 128 | 256 × 256 |
+| `ss` | 修正済み | 64 × 64 | 128 × 128 | 256 × 256 |
 | `s` | ¼ | 480 × 320 | 960 × 640 | 1920 × 1280 |
 | `m` | ½ | 960 × 640 | 1920 × 1280 | 3840 × 2560 |
-| `l` | ¾ | 1440 × 960 | 2880 × 1920 | capped (long edge 4096) |
-| `ll` | 1 (the canvas) | 1920 × 1280 | 3840 × 2560 | capped (long edge 4096) |
+| `l` | ¾ | 1440 × 960 | 2880 × 1920 | 上限あり（長辺4096） |
+| `ll` | 1 (キャンバス) | 1920 × 1280 | 3840 × 2560 | 上限あり（長辺4096） |
 
-The chosen size is also written into the new layer's `width`/`height` (design
-units), so the dummy is not stretched, and `--dummy-size 800x600` overrides the
-presets — the presets are a shorthand, not a constraint. `magenta` is the default
-color because a dummy that has not been replaced yet should be impossible to
-miss.
+選択されたサイズは新しいレイヤーの `width`/`height` (デザインユニット) にも書き込まれるため、ダミーが引き伸ばされることはありません。また、`--dummy-size 800x600` はプリセットを上書きします。プリセットはあくまでショートカットであり、制約ではありません。まだ置き換えられていないダミーがすぐに見つけられるよう、デフォルトの色は `magenta` に設定されています。
 
-The dummy is written at the chosen size **and at 2× and 4×**, as
-`<layer>@2x.png` / `<layer>@4x.png`, matching the `imageSuffix` the project's
-`config.lua` declares (`{["@2x"]=2.0, ["@4x"]=4.0}`), so it is scale-correct. Past
-a 4096 px long edge the `@4x` file is written at the cap instead — for a flat
-color that is visually identical, and it keeps an `ll` dummy from being a
-7680 × 5120 allocation.
+ダミーは指定されたサイズに加え、**2倍および4倍のサイズ**でも、プロジェクトの `config.lua` が宣言する `imageSuffix`（`{["@2x"]=2.0, ["@4x"]=4.0}`）と一致するように `<layer>@2x.png` / `<layer>@4x.png` として書き出されるため、スケールが正確に保たれます。長辺が 4096 px を超える場合、`@4x` ファイルは上限値で書き出されます。これにより、見た目が全く同じ単色で出力され、`ll` ダミーが 7680 × 5120 のアロケーションになるのを防ぎます。
 
-`--no-dummy` refuses instead (exit 3), for a caller that would rather be told than
-get a placeholder.
+プレースホルダーを受け取るよりもエラーを知りたい呼び出し手に対しては、`--no-dummy` は代わりに拒否（exit 3）を返します。
 
-A shape needs no dummy: it is created at the `m` preset with a `gray` fill, and its
-geometry is then `kwik layer set`'s job. The same presets are what the shape uses,
-so a layer's size means the same thing whichever kind it is.
+シェイプにダミーは必要ありません。まず `m` のプリセットと `gray` の塗りで作成され、その後の形状の調整は `kwik layer set` が担当します。シェイプには同じプリセットが使用されるため、レイヤーの種類に関わらず、レイヤーのサイズは常に同じ意味を持ちます。
 
-### A `path` class gets a generated curve
+### A `path` クラスによって生成されたカーブが取得されます
 
-The runtime reads `path.filename` at `create` time and returns without `buildAnim`
-when the file is missing. So `kwik layer add --class path` writes
-`<book>/assets/images/<page>/<layer>_Path_open.json` — a four-point curve around
-the layer — when the exporter's own curve is not present, and fills
-`path.filename` with it.
+ランタイムは `create` の時点で `path.filename` を読み取ります。ファイルが存在しない場合は `buildAnim` を返さずに終了します。そのため、エクスポーター独自のカーブが存在しない場合、`kwik layer add --class path` はレイヤーの周囲に4つのポイントを持つカーブである `<book>/assets/images/<page>/<layer>_Path_open.json` を書き込み、`path.filename` をそれで埋めます。
 
-An existing file is left alone, and `--dry-run` plans both files.
+既存のファイルはそのまま保持され、`--dry-run` が両方のファイルを計画します。
 
-## Placement tiles the page
+## ページ上にタイル状に配置します
 
-A generated layer is **centered in the next cell** of the largest grid of
-`<width> × <height>` cells that fits the canvas (2 × 2 for the default `m`), in
-scene order, so a page built one `layer add` at a time does not stack every layer
-on the center.
+A generated layer is **centered in the next cell** of the largest grid of `<width> × <height>` cells that fits the canvas (2 × 2 for the default `m`), in scene order, so a page built one `layer add` at a time does not stack every layer on the center.
 
-- `--force` replacing a layer **keeps its slot**.
-- Once the grid is full the next pass **cascades** by a small step, so no two
-  layers ever sit on exactly the same point.
-- `--x` / `--y` (and `--rotation`) override the tiled position at creation.
-  Afterwards, a specific position is `kwik layer set`'s job.
-- `--layer` imports bring their own geometry and ignore both.
+- `--force` でレイヤーを置き換えても、**そのスロットは維持されます**。
+- グリッドが一杯になると、次のパスはわずかなステップで**カスケード（段階的にずらす）**されるため、2つのレイヤーが全く同じ位置に重なることはありません。
+- `--x` / `--y` (および `--rotation`) は、作成時のタイル状の配置を上書きします。その後、特定の配置を行うのは `kwik layer set` の役割です。
+- `--layer`をインポートすると、独自のジオメトリが適用され、両方の設定は無視されます。
 
-> Generating the dummy, rather than copying a shipped file, is deliberate: the
-> plugin's own `resources/template/assets/images/pageX/bg.png` is 1000 × 520, its
-> `@2x`/`@4x` are byte-identical to the 1x (so not scale-correct), and it can be
-> neither sized nor colored per layer.
+> 出荷済みのファイルをコピーするのではなく、ダミーを生成するのは意図的な仕様です。これは、Kwik Plugin 自体の `resources/template/assets/images/pageX/bg.png` が 1000 × 520 であり、`@2x`/`@4x` は 1x とバイト単位で同一（そのためスケールが正しくありません）であること、また、レイヤーごとにサイズや色を指定できないためです。
 
-The dummy is only ever written for a layer that has no image, and an existing
-asset is never overwritten.
+ダミーは画像のないレイヤーに対してのみ書き込まれ、既存のアセットが上書きされることはありません。
 
-This does not change `page add`'s default layer (the plugin's `layer/bg.lua`),
-which is a plain `newModule` layer rather than one of the `shape/new_*` templates.
-This section governs the layers the CLI creates itself with `layer add`.
+これは `page add` のデフォルトのレイヤー（プラグインの `layer/bg.lua`）を変更するものではありません。このデフォルトレイヤーは、`shape/new_*` テンプレートではなく、プレーンな `newModule` レイヤーです。このセクションでは、`layer add` を使用して CLI 自体が作成するレイヤーについて説明します。
 
-## What each verb does to code and assets
+## 各動詞がコードとアセットにどのような操作を行うかの解説
 
-| Verb | Code | Asset |
+| 動詞 | コード | アセット |
 |---|---|---|
-| `layer add` (shape, **default**) | write `layers/<layer>.lua` from `new_rectangle.lua`, add the scene entry | none |
-| `layer add --image` | write `layers/<layer>.lua` from `new_image.lua`, add the scene entry | resolve from `assets/images/`, else generate a dummy (`--dummy-size`, `--dummy-color`, `--type`) |
-| `layer set` | properties only — `<layer>_properties.lua`, or the class file | never touched |
-| `layer rename` | rename the layer file(s), the `_properties`/class siblings and the scene key | rename `<old>.png\|jpg` and its `@2x`/`@4x` to `<new>…`, and rewrite `imagePath` |
-| `layer remove` | delete the generated layer, `_properties`, every class file, and the scene entry | **kept** by default — an asset may be shared, or expensive to regenerate; `--images` deletes it |
+| `layer add` (shape, **default**) | `new_rectangle.lua`から`layers/<layer>.lua`を書き出し、シーンのエントリを追加します | 翻訳対象のテキストを入力してください。 |
+| `layer add --image` | `new_image.lua`から`layers/<layer>.lua`を書き出し、シーンのエントリを追加します | `assets/images/` から解決するか、そうでなければダミーを生成します (`--dummy-size`, `--dummy-color`, `--type`) |
+| `layer set` | プロパティのみ — `<layer>_properties.lua`、またはクラスファイル | 一度も触れたことがない |
+| `layer rename` | レイヤーファイル、`_properties`/classの兄弟要素、およびシーンキーの名前を変更します | `<old>.png\|jpg`およびその`@2x`/`@4x`を`<new>…`に変更し、`imagePath`を書き換えてください。 |
+| `layer remove` | 生成されたレイヤー、`_properties`、すべてのクラスファイル、およびシーンのエントリを削除します。 | デフォルトでは**保持**されます。アセットを共有したり、再生成にコストがかかったりする場合に便利です。`--images` を入力すると削除されます。 |
 
-`layer set` never changes the kind. Turning a shape into an image (or the reverse)
-means replacing the *generated* layer file, which belongs to the exporter — so it
-is `layer remove` + `layer add --image`, or a future `--kind`, not `set`.
+`layer set` は種類を変更しません。シェイプを画像に変換する（またはその逆を行う）場合は、エクスポート機能に属する「生成された」レイヤーファイルを置き換えることになります。したがって、それは `set` ではなく、`layer remove` + `layer add --image`、あるいは将来の `--kind` となります。
 
-## Classes
+## クラス
 
-`--class c1,c2` attaches classes to the new layer: each `<name>_<c>.lua` is
-**generated** from the plugin's `<group>/defaults/<c>.lua` plus the class
-template. An unknown class name is exit 3 listing what the plugin provides. Valid
-names are the plugin's layer implementations:
+`--class c1,c2`は新しいレイヤーにクラスを付加します。各`<name>_<c>.lua`は、プラグインの`<group>/defaults/<c>.lua`とクラステンプレートから**生成**されます。不明なクラス名が表示された場合は、プラグインが提供する機能のリストであるexit 3を確認してください。有効な名前は、プラグインのレイヤー実装です：
 
 ```text
 animation base button canvas counter drag dynamictext filter image image_comic
@@ -221,88 +150,56 @@ physicsForce pinch scroll shake shape spin spritesheet swipe sync text textinput
 vector video video_png web
 ```
 
-On the import path, `--layer <file>[@<class>]` copies the file and its class
-siblings verbatim instead, applying only the substitution rules below.
+インポートパスにおいて、`--layer <file>[@<class>]` はファイルとそのクラスの兄弟要素をそのままコピーし、以下の置換ルールのみを適用します。
 
-### `--action <key>=<value>` binds the class's `M.actions`
+### `--action <key>=<value>` は、そのクラスの `M.actions` をバインドします
 
-Repeatable (a leading `actions.` is accepted). The defaults carry placeholders —
-the plugin's `interaction/defaults/button.lua` leaves `onTap = ""` — so without it
-a generated button has **no action name to relay**, and its tap reaches
-`UI.scene` as a nameless event.
+繰り返し使用可能です（先頭に `actions.` があっても問題ありません）。デフォルトではプレースホルダーが含まれています。このプラグインの `interaction/defaults/button.lua` は `onTap = ""` を残すため、これがないと生成されたボタンには**伝えるべきアクション名が存在せず**、タップしても `UI.scene` に名前のないイベントとして届いてしまいます。
 
-The exporter writes the real name from the editor (`onTap = "actWitch"`);
-`kwik layer add … --class button --action onTap=actWitch` does the same.
+エクスポート時にエディタ上の実際の名前 (`onTap = "actWitch"`) が書き込まれます。`kwik layer add … --class button --action onTap=actWitch` も同様です。
 
-`layer set --class` can still edit `M.properties` afterwards (`eventType`, `mask`,
-`over`), but the action binding is **generation-time**.
+`layer set --class` は後から `M.properties`（`eventType`、`mask`、`over`）を編集することも可能ですが、アクションのバインディングは**生成時**に行われます。
 
 ### `--color` / `--dummy-color`
 
-`--color` sets the fill of a generated **shape**; `--dummy-color` sets the fill of
-the **placeholder image** written for an `--image` layer. Both accept a named
-color (`magenta`, `gray`, `white`, `black`, `red`, `green`, `blue`, `yellow`,
-`cyan`) or `#rrggbb` / `#rrggbbaa`.
+`--color`は生成された**shape**の塗りつぶしを設定します。`--dummy-color`は`--image`レイヤーに書き込まれた**placeholder image**の塗りつぶしを設定します。どちらも名前付きカラー（`magenta`、`gray`、`white`、`black`、`red`、`green`、`blue`、`yellow`、`cyan`）または`#rrggbb` / `#rrggbbaa`を受け付けます。
 
-### A class file must be runnable, not just parseable
+### クラスファイルは、単に解析可能なだけでなく、実行可能である必要があります。
 
-A class is rendered from the plugin's `<group>/defaults/<class>.lua` plus a
-`<group>/layer_*.lua` template, and the result has to give the runtime what it
-asks for:
+クラスは、プラグインの `<group>/defaults/<class>.lua` と `<group>/layer_*.lua` テンプレートからレンダリングされ、その結果がランタイムの要求を満たす必要があります。
 
-- the module returns itself through its `components.kwik.layer_<x>` mixin — the
-  template usually ends with that, and the CLI appends it when a template omits it
-  (as `animation/layer_filter.lua` does), and
-- an effect class (`filter` / `composite` / `generator`) carries a populated
-  `filterTable` entry for its effect; the plugin's own `defaults/filters.json`
-  supplies the parameters.
+- このモジュールは、その `components.kwik.layer_<x>` mixin を通じて自身を返します。通常、テンプレートはその mixin で終了しますが、テンプレートにそれが含まれていない場合（`animation/layer_filter.lua` のように）、CLI がそれを追加します。
+- エフェクトクラス（`filter` / `composite` / `generator`）は、そのエフェクトに対応するデータが入力された`filterTable`エントリを保持しており、プラグイン独自の`defaults/filters.json`がパラメータを提供します。
 
-A class that merely compiles can still fail the moment the Simulator loads the
-page, so this contract is asserted against the reference's own class file in the
-animation specs — and it is why [`kwik layer get` / `diff`](#inspecting-a-layer)
-exist, since `kwik layer list` reads only the scene and cannot show file contents.
+コンパイルが通るだけであっても、Simulatorがページを読み込んだ瞬間にエラーが発生する可能性があるため、この契約はアニメーション仕様内のリファレンス自身のクラスファイルに対してアサートされます。これが [`kwik layer get` / `diff`](#inspecting-a-layer) が存在する理由です。`kwik layer list` はシーンのみを読み取るため、ファイルの内容を表示することができないからです。
 
-**Substitutions inside class files.** The scripts hardcode one project-specific
-rewrite; it becomes a small explicit table:
+**クラスファイル内の置換**。スクリプトにはプロジェクト固有の書き換え処理がハードコードされており、以下のような簡潔な明示的テーブルとして定義されています。
 
-- default: `emitter_gemini.lua` → `<page>.json` (parity with both scripts),
-  applied only when that text is present, and named in the output;
-- `--replace <from>=<to>` adds or overrides entries, and `{page}` in `<to>`
-  expands to the page name — so the default is equivalent to
-  `--replace emitter_gemini.lua={page}.json`;
-- `--no-replace` disables substitution entirely, for layers that need none.
+- デフォルト: `emitter_gemini.lua` → `<page>.json` (両方のスクリプトとのパリティ)。そのテキストが存在する場合にのみ適用され、出力時に名前が指定されます。
+- `--replace <from>=<to>`はエントリの追加または上書きを行い、`<to>`内の`{page}`はページ名へと展開されます。そのため、デフォルトでは`--replace emitter_gemini.lua={page}.json`と同等になります。
+- レイヤーに置換が一切不要な場合は、`--no-replace`を有効にすることで置換機能を完全に無効化できます。
 
-## Inspecting a layer
+## レイヤーの検査
 
-`kwik layer list` reads only the **scene**, so it reports which layers and classes
-a page *names* — not what their files contain. Two more verbs answer the other
-half:
+`kwik layer list`は**シーン**のみを読み取るため、ページが「指定している」レイヤーやクラスを報告します。ファイルの内容そのものを報告するわけではありません。残りの機能については、以下の2つの動詞が対応しています。
 
 ```text
 kwik layer get <layer> [<book>]   --pages <pages>   --class <name>   --summary   --content
 kwik layer diff <layer> [<book>]  --pages <pages>   --against <project>   --summary
 ```
 
-- **`kwik layer get <layer>`** prints each of the layer's own files with its path,
-  size and digest. The digest is a DJB2 hash, not a cryptographic one, so
-  `get`/`diff` can say "this file is this revision" without a crypto dependency.
-  `--class` narrows to one class file; `--content` (alias `--src`) prints the
-  file's text; **`--summary`** reads the class's `M.properties` / `M.actions`
-  semantically instead of the raw text; `--json` reports the same.
-- **`kwik layer diff <layer> --against <project>`** prints a unified line diff for
-  every code / `_properties` / class file that differs between two projects. It
-  reports each file as `identical`, `different`, `only here` or `only against`.
+- **`kwik layer get <layer>`** は、各レイヤーのファイルをパス、サイズ、およびダイジェストと共にプリントします。ダイジェストは DJB2 ハッシュであり、暗号学的なものではないため、`get`/`diff` は暗号化への依存なしに「このファイルはこのリビジョンである」と示すことができます。`--class` は単一のクラスファイルに絞り込み、`--content`（`--src` のエイリアス）はファイルのテキストをプリントします。**`--summary`** は、生のテキストの代わりにクラスの `M.properties` / `M.actions` を意味的に読み取り、`--json` も同様の結果を報告します。
+- **`kwik layer diff <layer> --against <project>`** は、2つのプロジェクト間で異なるすべてのコード、`_properties`、または class ファイルについて、統合された行単位の差分を出力します。各ファイルは `identical`、`different`、`only here`、または `only against` として報告されます。
 
 ```bash
 $K layer get rect_0 --book animation --pages blink --content
 $K layer diff rect_0 --book animation --pages blink --against ~/kwik5-sample-books
 ```
 
-This is the check to reach for when a page boots in the Simulator but a layer
-behaves differently from the reference book.
+Simulatorでページが起動した際、レイヤーの挙動がリファレンスブックと異なる場合に確認すべき項目です。
 
-## Next
+## 次へ
 
-- [Layer properties]({{% relref "/kwik_CLI/props" %}}) — `kwik layer set`, `--props-file`, `--unset`
-- [Removing things]({{% relref "/kwik_CLI/remove" %}}) — `layer remove`, `page remove`, `book remove`
-- [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — the same layer/class semantics at creation time
+- [レイヤーのプロパティ]({{% relref "/kwik_CLI/props" %}}) — `kwik layer set`, `--props-file`, `--unset`
+- [削除]({{% relref "/kwik_CLI/remove" %}}) — `layer remove`, `page remove`, `book remove`
+- [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) — 作成時も同様のレイヤー/クラスのセマンティクスを維持

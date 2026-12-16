@@ -1,8 +1,10 @@
 ---
-title: SVG viewer
+title: SVGビューア
 weight: 30
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 48f8a15f34a50422
+translated_at: "2026-12-16"
 ---
 
 

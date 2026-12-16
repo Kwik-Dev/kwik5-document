@@ -1,46 +1,46 @@
 ---
-title: Rive State Machines
+title: Rive ステートマシン
 weight: 30
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: bbd22b6fd7dbc23c
+translated_at: "2026-12-16"
 ---
 
-- rive listner's action > input change
+- Rive リスナーのアクション > 入力の変更
 
 
-In **Rive**, you can switch between different **State Machines** without using JavaScript by utilizing **Events** and **Inputs** within the Rive Editor itself. However, note that **fully dynamic switching between State Machines at runtime typically requires code (JS/Flutter/etc.)**.
+**Rive**では、Riveエディタ内の**Events**と**Inputs**を活用することで、JavaScriptを使用せずに異なる**State Machines**を切り替えることができます。ただし、**実行時にState Machinesを完全に動的に切り替えるには、通常コード（JS/Flutterなど）が必要になる**点にご注意ください。
 
-That said, here are ways to **simulate State Machine switching inside Rive Editor** without external code:
-
----
-
-### **Method 1: Use a "Master State Machine" to Control Others**
-If you have multiple State Machines (e.g., `Movement` and `Combat`), you can create a **"Controller" State Machine** that toggles between them using **Boolean Inputs**.
-
-#### **Steps:**
-1. **Create a new State Machine** (e.g., `Controller`).
-2. **Add Boolean Inputs** (e.g., `isInCombat`).
-3. **Use Conditions** to enable/disable animations from other State Machines.
-
-#### **Example Flow:**
-- If `isInCombat = false` → Play `Movement` animations.
-- If `isInCombat = true` → Play `Combat` animations.
-
-*Limitation*: This doesn’t truly "unload" a State Machine but rather **mutes one while activating another**.
+外部コードを使用せずに、**Rive Editor内でステートマシンの切り替えをシミュレートする方法**は以下の通りです。
 
 ---
 
-### **Method 2: Use a Single State Machine with Sub-States**
-Instead of multiple State Machines, **combine them into one** using nested logic.
+### **方法 1: 「マスター・ステートマシン」を使用して他のステートマシンを制御する**
+複数のステートマシン（例：`Movement`や`Combat`）がある場合、**Boolean Input**を使用してそれらを切り替える**「コントローラー」ステートマシン**を作成できます。
 
-#### **Steps:**
-1. Create **"Mode" Boolean Inputs** (e.g., `isWalkingMode`, `isFightingMode`).
-2. Inside a single State Machine:
-   - Group `Walk`, `Idle`, `Run` under `isWalkingMode = true`.
-   - Group `Attack`, `Block` under `isFightingMode = true`.
-3. Use **Transitions** to switch modes.
+#### **手順:**
+1. **新しいステートマシンを作成** (例: `Controller`)
+2. **Boolean入力を追加** (例: `isInCombat`)
+3. 他のステートマシンからのアニメーションを有効化または無効化するには、**Use Conditions**を使用します。
 
-#### **Example:**
+#### **使用例のフロー:**
+- `isInCombat = false` から `Movement` アニメーションを再生します。
+- `isInCombat = true` から `Combat` アニメーションを再生します。
+
+*制限事項*: これはステートマシンを完全に「アンロード」するのではなく、**一方をミュートして別のステートマシンを有効化する**動作になります。
+
+---
+
+### **方法 2: サブステートを持つ単一のステートマシンを使用する**
+複数のステートマシンを使用する代わりに、ネストされたロジックを使用して**1つに統合**します。
+
+#### **手順:**
+1. **"Mode" ブーリアン入力**（例：`isWalkingMode`、`isFightingMode`）を作成します。
+2. 単一のステートマシン内での構成： - `isWalkingMode = true` の下に `Walk`、`Idle`、`Run` をグループ化 - `isFightingMode = true` の下に `Attack`、`Block` をグループ化
+3. **Transitions** を使用してモードを切り替えます。
+
+#### **例:**
 ```
 Entry → [isWalkingMode?] → Walk
        [isFightingMode?] → Attack
@@ -48,42 +48,42 @@ Entry → [isWalkingMode?] → Walk
 
 ---
 
-### **Method 3: Use Events to Trigger State Changes**
-Rive supports **Events** (timeline markers) that can fire when an animation reaches a certain point.
+### **方法 3: イベントを使用して状態の変化をトリガーする**
+Riveは、アニメーションが特定の地点に到達したときに実行できる**イベント**（タイムラインマーカー）をサポートしています。
 
-#### **Steps:**
-1. Add an **Event** in an animation timeline.
-2. In the State Machine, use the **Event** to trigger a transition.
+#### **手順:**
+1. アニメーションタイムラインに**イベント**を追加します。
+2. ステートマシンでは、**Event**を使用して遷移をトリガーします。
 
-*Example*:
-- An `Attack` animation finishes → Fires `attackEnd` Event → Returns to `Idle`.
+翻訳の例：
+- `Attack` アニメーションが終了 → `attackEnd` イベントを発火 → `Idle` に戻る。
 
-*Limitation*: This only works **within one State Machine**, not across multiple ones.
-
----
-
-### **Method 4: Export and Manually Switch in Host App (No Code Workaround)**
-If you **don’t want to use JavaScript/Flutter**, you can:
-1. **Export multiple .riv files** (each with its own State Machine).
-2. **Use a no-code tool** (like Webflow, Unity, or Unreal Blueprints) to swap Rive files based on UI interactions.
-
-*Example*:
-- Button A → Loads `character_movement.riv`.
-- Button B → Loads `character_combat.riv`.
+*制限事項*: これは**単一のステートマシン内**でのみ動作し、複数のステートマシンをまたいでの動作はできません。
 
 ---
 
-### **Which Method Should You Use?**
-| Method | Pros | Cons | Best For |
+### **方法 4: エクスポートしてホストアプリで手動切り替え（コードを使用しない回避策）**
+**JavaScriptやFlutterを使用しない場合**は、以下の方法があります：
+1. **複数の .riv ファイルをエクスポート**（各ファイルに独自のステートマシンが含まれます）
+2. **ノーコードツール**（Webflow、Unity、Unreal Blueprintsなど）を使用して、UIのインタラクションに基づいてRiveファイルを切り替えます。
+
+翻訳の例：
+- ボタンA → `character_movement.riv` をロードします。
+- ボタン B → `character_combat.riv` をロードします。
+
+---
+
+### **どのメソッドを使用すべきですか？**
+| メソッド | メリット | デメリット | おすすめの用途 |
 |--------|------|------|----------|
-| **Master State Machine** | No code needed | Limited to toggling, not true switching | Simple mode changes |
-| **Single State Machine** | Clean logic | Can get complex | Games/UI with modes |
-| **Events** | Built into Rive | Only works per-State Machine | Animation sequencing |
-| **Multiple .riv Files** | Truly separate logic | Requires external tool | No-code platforms |
+| **ステートマシンをマスターする** | コードの記述は不要です | 切り替えではなく、トグル操作のみに限定されています | シンプルモードの変更 |
+| **単一の状態マシン** | クリーンなロジック | 複雑になる場合があります | モード切り替え機能付きのゲーム/UI |
+| **イベント** | Riveに標準搭載 | ステートマシンごとに動作します | アニメーションのシーケンシング |
+| **複数の .riv ファイル** | ロジックを完全に分離 | 外部ツールの使用が必要です | ノーコードプラットフォーム |
 
 ---
 
-### **Best Solution?**
-If you **absolutely cannot use code**, **Method 1 (Master State Machine)** or **Method 4 (Multiple .riv Files)** are your best options.
+### **最適なソリューション**
+**コードを一切使用できない**場合は、**Method 1 (Master State Machine)** または **Method 4 (Multiple .riv Files)** が最適な選択肢となります。
 
-Would you like a step-by-step Rive Editor guide for any of these? 🎨
+これらの中に、Rive Editorのステップバイステップガイドが必要なものはありますか？ 🎨

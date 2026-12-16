@@ -1,52 +1,30 @@
 ---
-title: Book Versions
+title: ブックのバージョン
 weight: 8
 aliases:
   - "/advanced/bookstore/versions/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: e58369c481ac27b9
+translated_at: "2026-12-16"
 ---
 
-A book can be sold as **two or more language versions**: the reader pays once, then downloads the
-assets for the language they want. The storefront lists one thumbnail per book *and* language, and
-the purchase dialog is where the version is chosen.
+ブックは**2つ以上の言語バージョン**として販売できます。読者は一度の支払いで、希望する言語のアセットをダウンロードできます。ストアフロントにはブックと言語ごとに1つのサムネイルが表示され、購入ダイアログでバージョンを選択する仕組みです。
 
-`kwik5-sample-bookstore-i18n` is the versioned sibling of the store documented on
-[Bookstore](../): the same bookstore, the same books, in English **and** Japanese. It is built the
-same way — `kwik new`, then the draft's `Photoshop/bookshop_I18n` sources — as its own project, so
-the two samples stay comparable: where `kwik5-sample-bookstore` has one library page, one dialog and
-one app per book, this one has a page per language (`libraryEn.psd` / `libraryJP.psd`, `dialogEn.psd`
-/ `dialogJP.psd`) and a book app per book *and* language (`book01en`, `book01jp`, `book02en`,
-`book02jp`).
+`kwik5-sample-bookstore-i18n`は、[Bookstore](../)で紹介されているストアのバージョン違いの兄弟プロジェクトです。同じ本屋、同じ本を、英語**と**日本語の両方で提供しています。このプロジェクトも、比較可能性を保つために、同じ手順（`kwik new`、次にドラフトの`Photoshop/bookshop_I18n`ソース）で独自のプロジェクトとして構築されています。`kwik5-sample-bookstore`では、本ごとに1つのライブラリページ、1つのダイアログ、1つのアプリという構成でしたが、こちらでは言語ごとにページ（`libraryEn.psd` / `libraryJP.psd`、`dialogEn.psd` / `dialogJP.psd`）が用意されており、さらに本と言語の組み合わせごとにアプリ（`book01en`、`book01jp`、`book02en`、`book02jp`）が用意されています。
 
-  * book01en, book01jp — “Book 01”, free
-  * book02en, book02jp — “Book 02”, paid
+  * book01en, book01jp — 「Book 01」、無料 * book02en, book02jp — 「Book 02」、有料
 
 ---
-## Step by step
+## ステップ・バイ・ステップ
 
-Ten steps from an empty folder to a versioned store. Each names the section below that shows the file
-in full.
+空のフォルダからバージョン管理されたストアを作成するまでの10ステップです。各ステップの名称は、その下のセクションでファイルの詳細を表示する項目に対応しています。
 
-1. **Make the project.** `kwik new kwik5-sample-bookstore-i18n` (the template), then `kwik install` so
-   `Solar2D/lua_modules/kwiksher/` matches the CLI's plugin. This is its own project, not a mode of
-   the single-language sample: two library pages, two dialogs, four book apps.
-2. **Decide the books and the languages.** Here: `book01` (free) and `book02` (paid), each in
-   English and Japanese — so four book apps, `book01en`, `book01jp`, `book02en`, `book02jp`, and two
-   languages for the TOC pages. The language is part of the *book app name*, not a setting on one
-   app: `book01en` and `book01jp` are separate books that happen to share a cover.
-3. **Draw the pages.** In `Photoshop/bookTOC/` one PSD per language — `libraryEn.psd`,
-   `libraryJP.psd`, `dialogEn.psd`, `dialogJP.psd` — and in `Photoshop/book01en/page1.psd` … one
-   folder per book app. Every layer the store has to find is named after the book **and** its
-   language: `book01_en`, `book01_jp`, `book02_en`, `book02_jp`, plus a `book01_en_Banner` for the
-   "New" badge the marker draws over.
-4. **Export and check.** Run the UXP exporter on each PSD (or `kwik script run create_layered_psd`
-   for a page authored as a layer list). Confirm with
-   `kwik layer list --book bookTOC` — `libraryEn` must list `book01_en`, `book01_jp`, … and
-   `kwik book list` must show the five books, the TOC with four pages.
-5. **Fill the model.** `Solar2D/App/bookstore.lua` requires `components.bookstore.index` **first**
-   (it writes its own example config onto the shared model), then sets `model.TOC = "bookTOC"`, the
-   per-language lookup tables, and one `model.books` entry per book app:
+1. **プロジェクトを作成します。** `kwik new kwik5-sample-bookstore-i18n`（テンプレート）を作成した後、`kwik install`を実行して`Solar2D/lua_modules/kwiksher/`をCLIのプラグインと一致させます。これは単一言語のサンプルの一部ではなく、独自のプロジェクトです。2つのライブラリページ、2つのダイアログ、そして4つのbookアプリが含まれています。
+2. **ブックと使用言語を決定してください。** ここでは、`book01`（無料）と`book02`（有料）があり、それぞれ英語と日本語に対応しています。つまり、ブックアプリは`book01en`、`book01jp`、`book02en`、`book02jp`の4つで、目次ページの言語が2種類となります。言語はアプリ内の設定ではなく、*ブックアプリの名前*の一部として扱われます。`book01en`と`book01jp`は、カバー画像は共通していますが、それぞれ別のブックです。
+3. **ページを描画します。** `Photoshop/bookTOC/`には言語ごとに1つのPSD（`libraryEn.psd`、`libraryJP.psd`、`dialogEn.psd`、`dialogJP.psd`）を、`Photoshop/book01en/page1.psd`には…ブックアプリごとに1つのフォルダを用意します。ストアが検索する必要があるすべてのレイヤーには、そのブックの名前と言語（`book01_en`、`book01_jp`、`book02_en`、`book02_jp`）が付けられ、さらにマーカーが上に描画する「New」バッジ用の`book01_en_Banner`も用意してください。
+4. **エクスポートと確認**。各PSD（またはレイヤーリストとして作成されたページの場合は `kwik script run create_layered_psd`）に対してUXPエクスポートを実行します。`kwik layer list --book bookTOC` で確認してください。`libraryEn` に `book01_en`、`book01_jp` ... がリストされていること、そして `kwik book list` に5冊のブックと4ページのTOCが表示されていることを確認してください。
+5. **モデルの入力** `Solar2D/App/bookstore.lua` を実行するには、**まず** `components.bookstore.index` が必要です（共有モデルに独自のサンプル設定を書き込みます）。その後、`model.TOC = "bookTOC"`（言語ごとのルックアップテーブル）と、ブックアプリごとに1つの `model.books` エントリを設定します。
 
    ```lua
    model.LIBRARY_PAGES = { en = "components.libraryEn", jp = "components.libraryJP" }
@@ -61,74 +39,54 @@ in full.
    }
    ```
 
-   The key is the language code (`en`, `jp`), not `""` — the single-language sample's `""` key is
-   only there because `env.lang` is empty in that project.
-6. **Point the app at one of them.** `Solar2D/main.lua`: `env.book = "bookTOC"`,
-   `env.page = "libraryEn"`, `env.lang = "en"`. Under `env.mode == "development"` set
-   `env.props.scale = 2` and `httpServer = true`; the pages compose into 1920×1280 PSD pixels, so a
-   scale of 1 draws the whole page at half size in the middle of the editor window — which reads as a
-   blank page, and is the single most confusing thing in this project.
-7. **Give each language a page adapter.** The page model names the module: `page = { "bookstore" }`
-   means `components/libraryEn/page/bookstore.lua`. Two languages, two adapters — they are identical
-   apart from the `lang` they pass on.
-8. **Pack the bookshop.** `kwik bookserver pack book01en book01jp book02en book02jp` (no
-   names packs every app with an `assets/` folder), then serve it:
-   `python3 -m http.server 8080 --directory BookServer`. `model.URL` must end in
-   `/bookshop/`, and every archive inside the zips must be rooted at its page
-   (`page1/bg.png`, not `bg.png`) or the runtime cannot move the assets into
-   `Application Support/<book>/`.
-9. **Run it.** `kwik run` → `libraryEn` shows one thumbnail per book and language; tapping one opens
-   the purchase dialog where the version is chosen; `env.lang = "jp"` flips the TOC to `libraryJP`
-   (`復元` / `購入` / `ダウンロード`).
-10. **Verify before shipping.** `kwik book list`, `kwik asset check bookTOC` (and each book),
+キーは言語コード（`en`、`jp`）であり、`""`ではありません。単一言語のサンプルにおける`""`キーが存在するのは、そのプロジェクトの`env.lang`が空であるためです。
+6. アプリをそのうちの1つに向けてください。`Solar2D/main.lua`: `env.book = "bookTOC"`, `env.page = "libraryEn"`, `env.lang = "en"`. `env.mode == "development"`で`env.props.scale = 2`と`httpServer = true`を設定します。各ページは1920×1280 PSDピクセルとして構成されるため、スケールを1に設定すると、ページ全体がエディタウィンドウの中央に半分のサイズで描画されます。これは空白のページとして表示されるため、このプロジェクトにおいて最も混乱を招く箇所となります。
+7. **各言語にページアダプターを割り当てます。** ページモデルがモジュール名を指定します。`page = { "bookstore" }`は`components/libraryEn/page/bookstore.lua`を意味します。2つの言語には2つのアダプターがありますが、これらが渡す`lang`以外の仕様は同一です。
+8. **ブックショップをパックします。** `kwik bookserver pack book01en book01jp book02en book02jp`（すべてのアプリには `assets/` フォルダが含まれます）を作成し、次に `python3 -m http.server 8080 --directory BookServer` で配信します。`model.URL` は `/bookshop/` で終わる必要があり、zip 内のすべてのアーカイブは、ランタイムがアセットを `Application Support/<book>/` に移動できるように、そのページ（`bg.png` ではなく `page1/bg.png`）をルートにする必要があります。
+9. **実行してみましょう。** `kwik run` → `libraryEn` では、ブックと言語ごとに1つのサムネイルが表示されます。サムネイルをタップすると購入ダイアログが開き、バージョンを選択できます。`env.lang = "jp"` をタップすると、目次が `libraryJP`（`復元` / `購入` / `ダウンロード`）に切り替わります。
+10. **出荷前に必ず確認してください。** `kwik book list`, `kwik asset check bookTOC` (および各ブック)
     `kwik run` with no Lua error, one download through the dialog, and `curl -s
     http://localhost:8080/bookshop/book01en/assets.json`.
 
 ---
-## In the Simulator
+## シミュレーター内での操作
 
-The pages above are PSD composites. These are the same screens, running (`kwik run`, development
-mode, 960×640 editor window):
+上記のページはPSDのコンポジットです。これらは、以下の条件（`kwik run`、開発モード、960×640のエディタウィンドウ）で実行されているものと同じ画面です。
 
-English library — `env.lang = "en"`, one thumbnail per book **and** language:
+英語ライブラリ — `env.lang = "en"`、ブック**および**言語ごとに1つのサムネイル：
 
 {{<img src="./img/kwik5-i18n-library-en-running.png" width="900" class="popup-image">}}
 
-Japanese library — `env.lang = "jp"`; the plates come from `libraryJP.psd` (`復元`, `購入`,
-`ダウンロード`, `取得中…`, `保存済`):
+日本語のライブラリ — `env.lang = "jp"`; 図版は `libraryJP.psd` (`復元`, `購入`, `ダウンロード`, `取得中…`, `保存済`) に由来します：
 
 {{<img src="./img/kwik5-i18n-library-jp-running.png" width="900" class="popup-image">}}
 
-The purchase dialog, English and Japanese — `Purchase` plus the version list (`English` /
-`Japanese`); the same page module draws both, the plate set decides the language:
+購入ダイアログ（英語および日本語）— `Purchase` と、バージョンリスト（`English` / `Japanese`）。同一のページモジュールが両方を描画し、プレートセットによって言語が決定されます。
 
-{{<img src="./img/kwik5-i18n-dialog-en-running.png" width="450" class="popup-image">}}
-{{<img src="./img/kwik5-i18n-dialog-jp-running.png" width="450" class="popup-image">}}
+{{<img src="./img/kwik5-i18n-dialog-en-running.png" width="450" class="popup-image">}} {{<img src="./img/kwik5-i18n-dialog-jp-running.png" width="450" class="popup-image">}}
 
-A book app of its own — `book01en`, `page1` (the placeholder page of this sample):
+独自のブックアプリとして — `book01en`, `page1` (このサンプルのプレースホルダーページ):
 
 {{<img src="./img/kwik5-i18n-book01en-page1.png" width="900" class="popup-image">}}
 
 ---
-## Not in this sample yet
+## このサンプルにはまだ含まれていません
 
-It runs, and it is deliberately **not** feature-complete against
-[single-language sample](../). What is missing, all of it glue that the other project carries:
+動作はしますが、[single-language sample](../)と比較して、あえて機能が完全には揃っていない状態にしています。不足しているのは、もう一方のプロジェクトが備えている以下のような「つなぎ」の機能すべてです。
 
-| feature | what is absent here |
+| 機能 | 何が不足していますか？ |
 | --- | --- |
-| **Library status line** | `libraryEn.psd` / `libraryJP.psd` have no `statusTxt` layer, so `bookstoreStatus.statusLine()` — present in `App/bookstoreStatus.lua` — has nothing to fill. |
-| **`booleans()`, `downloadAll()`, `reconcile()`** | absent from `bookstoreStatus.lua`. Downloads go through the purchase dialog only: there is no "fetch everything paid for", and no repair of the asset record a download leaves behind (which reads as `update` for ever and is skipped by `pending()`). |
-| **Table view** | no `table.lua` page model, no `components/table/*` adapter, no `assets/images/table/*` plates. |
-| **Cut scene** | no `cutscene.lua`, no `components/cutscene/*`, no `page_custscene.psd` — and no `App/bookstoreNav.lua`, so a book is only opened by the store's own `changeThisMug` path, without the `gotoPage` the switch needs. |
-| **Library filter** | All / Downloaded / Not purchased is not implemented: neither library PSD has a filter bar and there is no `App/bookstoreFilter.lua`. The store's own `filter` argument is carried but never read. |
-| **Scroll view** | no `App/bookstoreScroll.lua`; with four covers the grid fits, so nothing scrolls. |
-| **Editor window** | no `Scripts/editor_skin.py`, so it opens in whichever Kwik skin is selected — and both installed Kwik skins are mislabelled (see [Simulator]({{% relref "simulator.md" %}})). |
-| **Plate tooling** | no `Scripts/cut_plates.py` (a PSD build cut into `assets/images/<page>/` at @1x/@2x/@4x) and no `Scripts/library_filter_layers.py`. |
-| **Architecture notes** | no `docs/BOOKSTORE.md` — the page that says which half of the store is project source and which is plugin bytecode. `ISSUES.md` in the project covers the defects instead. |
+| **ライブラリのステータスライン** | `libraryEn.psd` / `libraryJP.psd` には `statusTxt` レイヤーが存在しないため、`App/bookstoreStatus.lua` に含まれる `bookstoreStatus.statusLine()` を埋めるための要素がありません。 |
+| **`booleans()`, `downloadAll()`, `reconcile()`** | `bookstoreStatus.lua`には含まれていません。ダウンロードは購入ダイアログからのみ行われます。「購入済みのすべてを取得」という機能はなく、ダウンロード後に残るアセットレコードの修復も行われません（レコードは永続的に`update`と読み取られ、`pending()`によってスキップされます）。 |
+| **テーブルビュー** | `table.lua` ページモデルなし、`components/table/*` アダプターなし、`assets/images/table/*` プレートなし。 |
+| カットシーン | `cutscene.lua`、`components/cutscene/*`、`page_custscene.psd`はもちろん、`App/bookstoreNav.lua`もありません。そのため、ブックはストア独自の`changeThisMug`パスによってのみ開かれ、スイッチに必要な`gotoPage`は含まれていません。 |
+| **ライブラリフィルター** | 「すべて / ダウンロード済み / 未購入」の機能は実装されていません。どちらのライブラリの PSD にもフィルターバーがなく、`App/bookstoreFilter.lua` も存在しません。ストア独自の `filter` 引数は引き継がれていますが、一度も読み込まれていません。 |
+| **スクロールビュー** | `App/bookstoreScroll.lua`がない場合、4枚のカバーがあればグリッドがぴったり収まり、スクロールが発生することはありません。 |
+| **エディタウィンドウ** | no `Scripts/editor_skin.py` なので、選択されている Kwik skin で開かれます。なお、インストールされている両方の Kwik skin はラベルが誤っています（[Simulator]({{% relref "simulator.md" %}}) を参照してください）。 |
+| プレートのツール設定 | `Scripts/cut_plates.py`（@1x/@2x/@4xで`assets/images/<page>/`に分割されたPSDビルド）および`Scripts/library_filter_layers.py`は含まれません。 |
+| **アーキテクチャに関する注記** | no `docs/BOOKSTORE.md` — ストアのどちら半分がプロジェクトのソースで、どちらがプラグインのバイトコードであるかを示すページです。`ISSUES.md` では、代わりに欠陥をカバーします。 |
 
-The same list is at the top of the project's `README.md`, so it is visible to anyone who opens the
-repository rather than the manual.
+同じリストがプロジェクトの `README.md` の上部にもあるため、マニュアルを開かなくても、リポジトリを開いた人なら誰でも確認できます。
 
 ---
 ## Photoshop
@@ -148,29 +106,24 @@ Photoshop
  └── book02jp  page1.psd  page2.psd
 ```
 
-English library — one thumbnail per book per language (`book01_en`, `book01_jp`, **New** badges),
-with the same `restoreBtn` / `purchaseBtn` / `savedBtn` / `savingTxt` / `downloadBtn` plates:
+英語ライブラリ — 言語ごとにブックのサムネイルを1つ表示（`book01_en`、`book01_jp`、**New** バッジ付き）。使用されるプレートはすべて共通の `restoreBtn` / `purchaseBtn` / `savedBtn` / `savingTxt` / `downloadBtn` です。
 
 {{<img src="./img/kwik5-i18n-library-en.png" width="900" class="popup-image">}}
 
-Japanese library — the same page for `env.lang = "jp"` (`復元` = restore, `購入` = purchase,
-`ダウンロード` = download, `取得中…` = downloading, `保存済` = saved):
+日本語ライブラリ — `env.lang = "jp"`（`復元` = 復元、`購入` = 購入、`ダウンロード` = ダウンロード、`取得中…` = ダウンロード中、`保存済` = 保存済み）の同一ページ:
 
 {{<img src="./img/kwik5-i18n-library-jp.png" width="900" class="popup-image">}}
 
-Purchase dialog, English and Japanese — the version list (`英語` / `日本語`) is what the library's
-two thumbnails lead to:
+購入ダイアログ（英語および日本語）— バージョンリスト（`英語` / `日本語`）は、ライブラリ内の2つのサムネイルのリンク先です：
 
-{{<img src="./img/kwik5-i18n-dialog-en.png" width="450" class="popup-image">}}
-{{<img src="./img/kwik5-i18n-dialog-jp.png" width="450" class="popup-image">}}
+{{<img src="./img/kwik5-i18n-dialog-en.png" width="450" class="popup-image">}} {{<img src="./img/kwik5-i18n-dialog-jp.png" width="450" class="popup-image">}}
 
 ---
 ## Solar2D
 
-The page model is unchanged; what changes is *which* page module each language names, and that the
-books declare their versions.
+ページモデルに変更はありません。変更されるのは、各言語が指定するページモジュールと、各ブックがバージョンを宣言する点のみです。
 
-- `Solar2D/main.lua` — start on the English library, and make `en` the language the store reads
+- `Solar2D/main.lua` — 英語版のライブラリから開始し、`en`をストアの言語として設定します
 
   ```lua
   env.book = "bookTOC"
@@ -178,7 +131,7 @@ books declare their versions.
   env.lang = "en"
   ```
 
-- `Solar2D/App/bookTOC/index.lua` — one scene per language page
+- `Solar2D/App/bookTOC/index.lua` — 言語ページごとに1シーン
 
   ```lua
   local scenes = {
@@ -190,7 +143,7 @@ books declare their versions.
   return scenes
   ```
 
-- `Solar2D/App/bookstore.lua` — `versions` on each book, one page module per language
+- `Solar2D/App/bookstore.lua` — 各ブックに `versions`、言語ごとに1ページずつのモジュール
 
   ```lua
   model.TOC = "bookTOC"
@@ -213,14 +166,12 @@ books declare their versions.
   }
   ```
 
-  With `versions` set, the store looks up `sceneGroup[<book>_<lang>]` (the `book01_en` layers above)
-  instead of `<book>Icon`, and requests `<URL><book><lang>/assets.json` — `bookshop/book01en/`.
+`versions`を設定すると、ストアは`<book>Icon`ではなく`sceneGroup[<book>_<lang>]`（その上の`book01_en`個のレイヤー）を参照し、`<URL><book><lang>/assets.json` — `bookshop/book01en/`をリクエストします。
 
 ---
 ## BookServer
 
-One folder per book **and** language, because the language is part of the URL the store fetches.
-The CLI packs it, and the zips it writes are what the store fetches:
+言語はストアが取得するURLの一部となるため、ブックと言語ごとにフォルダを作成する必要があります。kwik-CLIがパックを行い、生成されたzipファイルがストアによって取得されます。
 
 ```lua
 command.setServerFolder("bookshop", "BookServer")
@@ -240,11 +191,9 @@ local onLineImages = {
 }
 ```
 
-`command.setOnlineImage(...)` is what copies the book's `page1/bg@4x.png` to
-`bookshop/<serverFolder>/bg.png` — the thumbnail the storefront requests. It is enabled in this
-project's `main.lua` (the shipped draft had the loop commented out).
+`command.setOnlineImage(...)`は、ブックの`page1/bg@4x.png`を、ストアフロントが要求するサムネイルである`bookshop/<serverFolder>/bg.png`にコピーする機能です。これは、このプロジェクトの`main.lua`で有効になっています（出荷されたドラフトでは、ループがコメントアウトされていました）。
 
-The CLI writes that tree, without the Simulator:
+Simulatorを使用せずに、CLIでそのツリーを書き出します：
 
 ```bash
 kwik bookserver pack book01en book01jp book02en book02jp
@@ -252,11 +201,10 @@ python3 -m http.server 8080 --directory BookServer
 curl -s http://localhost:8080/bookshop/book01en/assets.json
 ```
 
-  - bookshop/book01en/assets.json, `images/page1.zip`, `page2.zip`, `audios/*.zip`, `bg.png`
-  - bookshop/book01jp/, bookshop/book02en/, bookshop/book02jp/ — the same shape
+  - bookshop/book01en/assets.json, `images/page1.zip`, `page2.zip`, `audios/*.zip`, `bg.png` - bookshop/book01jp/, bookshop/book02en/, bookshop/book02jp/ — 同一の形状
 
 ---
-## Verified
+## 認証済み
 
 ```bash
 kwik book list                 # bookTOC: libraryEn, libraryJP, dialogEn, dialogJP
@@ -266,14 +214,11 @@ kwik run                       # libraryEn, bookstore init, MainMap.ThumbnailDis
 kwik interact send book02_en   # MainMap.DisplayingDialog → the version dialog
 ```
 
-With `BookServer` served on :8080 the run log shows no failed requests and no Lua errors.
+:8080 で `BookServer` が配信されている間、実行ログには失敗したリクエストや Lua エラーは表示されていません。
 
 ---
-## Use case memo
+## ユースケース・メモ
 
-* the reader cannot open a book straight from a thumbnail: tapping the icon opens the dialog, and
-  the version is chosen there
-* when the purchase completes, the reader clicks the version's download button to fetch that
-  language's asset zip from the Book server
-* `kwik5-sample-bookstore` (the single-language sample) keeps one `purchaseBtn` in the library;
-  a versioned store like this one uses the dialog's version buttons instead
+* サムネイルから直接ブックを開くことはできません。アイコンをタップするとダイアログが開き、そこでバージョンを選択してください。
+* 購入が完了すると、読者はそのバージョンのダウンロードボタンをクリックして、Bookサーバーから該当する言語のアセットzipを取得します。
+* `kwik5-sample-bookstore` (単一言語のサンプル) はライブラリ内に1つの `purchaseBtn` を保持しますが、このようなバージョン管理されたストアでは、代わりにダイアログのバージョンボタンを使用します。

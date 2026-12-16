@@ -1,9 +1,11 @@
 ---
-title: "Commands"
+title: "コマンド"
 chapter: true
 weight: 3
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: a9a36b97b9f5cf80
+translated_at: "2026-12-16"
 ---
 
 ```text
@@ -49,22 +51,13 @@ kwik doctor [path] [flags]          Diagnose environment and project health
 kwik help [command]
 ```
 
-Aliases: `init` → `new`, `sim`/`open` → `run`, `book create` → `book new`,
-`page list` → `page`, `delete` → `remove`, `dispatch`/`mouse` → `interact`,
-`shot` → `screenshot`, `rec` → `record`, `asset ls`/`use`/`doctor`,
-`asset page`/`report` → `asset html`.
+エイリアス: `init` → `new`, `sim`/`open` → `run`, `book create` → `book new`, `page list` → `page`, `delete` → `remove`, `dispatch`/`mouse` → `interact`, `shot` → `screenshot`, `rec` → `record`, `asset ls`/`use`/`doctor`, `asset page`/`report` → `asset html`.
 
-`kwik asset`, the syntax-help topics and the utilities (`kwik install` / `font` /
-`psd`) are all **implemented** — see [Utilities]({{% relref "/kwik_CLI/utilities" %}}).
-The `update_kwik.sh` / `.bat` scripts they replace are **retired**: passing
-`--installer` is a usage error.
+`kwik asset`、構文ヘルプのトピック、およびユーティリティ（`kwik install` / `font` / `psd`）はすべて**実装済み**です。詳細は[Utilities]({{% relref "/kwik_CLI/utilities" %}})をご参照ください。これらが置き換える`update_kwik.sh` / `.bat`スクリプトは**廃止**されました。`--installer`を渡すと使用エラーとなります。
 
-`[path]` defaults to the current directory and must be a `kwik` project. Most
-commands require a project created by `kwik new` (a directory containing
-`.kwik/project.json`), otherwise they exit 9; the exceptions are **`new`,
-`doctor`, `help`, `request`, `test` and `version`**.
+`[path]`はデフォルトでカレントディレクトリを使用します。また、`kwik`プロジェクトである必要があります。ほとんどのコマンドは`kwik new`（`.kwik/project.json`を含むディレクトリ）によって作成されたプロジェクトを必要とし、それ以外の場合はエラーコード9で終了します。ただし、**`new`、`doctor`、`help`、`request`、`test`、`version`**は例外です。
 
-## Flags
+## フラグ
 
 ```text
 new     --dir <path>   --branch <ref>   --template <url>   --git <reinit|keep|none>
@@ -163,58 +156,48 @@ help      `commands`, `command <class.verb>`, `classes`, `class <name>` (bare = 
 version --json
 ```
 
-## Locating the Simulator
+## シミュレーターの場所を確認する
 
-In order:
+順序に従って：
 
 1. `--solar2d <path>`
 2. `KWIK_SOLAR2D_PATH`
-3. the path remembered in the manifest
-4. the platform default
-   (`/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator` on
-   macOS; on Windows the CLI runs in WSL and must be pointed at
-   `Corona Simulator.exe` — see [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}))
+3. マニフェストに記録されたパス
+4. プラットフォームのデフォルト設定（macOSでは `/Applications/Corona/Corona Simulator.app/Contents/MacOS/Corona Simulator`、Windowsでは CLI が WSL 上で動作するため `Corona Simulator.exe` を指定する必要があります — [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) を参照）
 
-`doctor` prints every candidate it looked for when it finds nothing.
+検索対象が見つからなかった場合、`doctor` は検索したすべての候補を出力します。
 
-Only a path found by **default discovery** is remembered in the manifest:
-`--solar2d` and the environment variable are per-invocation choices and must not
-become the project's default.
+マニフェストに記録されるのは、**デフォルトの探索**によって見つかったパスのみです。`--solar2d` および環境変数は実行ごとの選択事項であり、プロジェクトのデフォルトとして設定すべきではありません。
 
-## Not implemented yet
+## まだ実装されていません
 
-| Command | State |
+| コマンド | 状態 |
 |---|---|
-| `kwik page remove <page>…` — remove pages | spec'd, not implemented |
-| `kwik book remove <book>` — remove a whole book | spec'd, not implemented |
-| `kwik book\|page\|layer rename` — rename and update referrers | spec'd, not implemented |
+| `kwik page remove <page>…` — ページを削除 | 仕様には含まれていますが、未実装です |
+| `kwik book remove <book>` — ブック全体を削除 | 仕様には含まれていますが、未実装です |
+| `kwik book\|page\|layer rename` — リネームおよびリファラーの更新 | 仕様には含まれていますが、未実装です |
 
-`kwik layer` (`list`, `add`, `set`, `remove`) is **implemented** — see
-[Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}),
-[Layer properties]({{% relref "/kwik_CLI/props" %}}) and
-[Removing things]({{% relref "/kwik_CLI/remove" %}}).
+`kwik layer` (`list`, `add`, `set`, `remove`) が**実装されました** — 詳細は [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}})、[Layer properties]({{% relref "/kwik_CLI/props" %}})、[Removing things]({{% relref "/kwik_CLI/remove" %}}) をご覧ください。
 
-Also missing: `--json` for `doctor` / `update`, `--yes` (no prompts exist yet),
-`--force` / `--no-skins` for `update`, and WSL path translation so a Windows run
-needs no workaround ([Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})).
+また、以下の項目も不足しています：`doctor` / `update` 用の `--json`、`--yes`（プロンプトはまだ存在しません）、`update` 用の `--force` / `--no-skins`、および Windows での実行時に回避策が不要となる WSL パス変換（[Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})）です。
 
-## Next
+## 次へ
 
-- [Creating a project]({{% relref "/kwik_CLI/new" %}})
-- [Books and pages]({{% relref "/kwik_CLI/book_page" %}})
-- [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) — kinds, templates, placement, `get`/`diff`
-- [Layer properties]({{% relref "/kwik_CLI/props" %}})
-- [Removing things]({{% relref "/kwik_CLI/remove" %}})
-- [Command actions]({{% relref "/kwik_CLI/command_actions" %}})
-- [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}})
-- [HTTP requests]({{% relref "/kwik_CLI/request" %}})
-- [Screenshots]({{% relref "/kwik_CLI/screenshot" %}})
-- [Installing kwik]({{% relref "/kwik_CLI/install" %}})
-- [Asset library]({{% relref "/kwik_CLI/asset" %}}) — bind assets, `model.lua`, `check`/`sync`
-- [Syntax help]({{% relref "/kwik_CLI/help" %}}) — `kwik help commands` / `classes`
-- [Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}) — `parent/child` addressing
-- [Recording]({{% relref "/kwik_CLI/record" %}}) — capture the Simulator to a video
-- [Utilities]({{% relref "/kwik_CLI/utilities" %}}) — `kwik install` / `font` / `psd`
-- [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}) — `kwik exporter`, the mailbox to the panel
-- [Agent skill]({{% relref "/kwik_CLI/skill" %}}) — the bundled skill for coding agents
-- [Running a project]({{% relref "/kwik_CLI/run" %}})
+- [プロジェクトの作成]({{% relref "/kwik_CLI/new" %}})
+- [ブックとページ]({{% relref "/kwik_CLI/book_page" %}})
+- [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}}) — レイヤーの種類、テンプレート、配置、`get`/`diff`
+- [レイヤーのプロパティ]({{% relref "/kwik_CLI/props" %}})
+- [削除]({{% relref "/kwik_CLI/remove" %}})
+- [コマンドアクション]({{% relref "/kwik_CLI/command_actions" %}})
+- [インタラクションのディスパッチ]({{% relref "/kwik_CLI/interact" %}})
+- [HTTPリクエスト]({{% relref "/kwik_CLI/request" %}})
+- [スクリーンショット]({{% relref "/kwik_CLI/screenshot" %}})
+- [kwikをインストール中]({{% relref "/kwik_CLI/install" %}})
+- [アセットライブラリ]({{% relref "/kwik_CLI/asset" %}}) — アセットのバインド、`model.lua`、`check`/`sync`
+- [構文ヘルプ]({{% relref "/kwik_CLI/help" %}}) — `kwik help commands` / `classes`
+- [入れ子になったレイヤー]({{% relref "/kwik_CLI/nested_layers" %}}) — `parent/child` アドレス指定
+- [Recording]({{% relref "/kwik_CLI/record" %}}) — シミュレーターの画面をビデオとしてキャプチャします
+- [ユーティリティ]({{% relref "/kwik_CLI/utilities" %}}) — `kwik install` / `font` / `psd`
+- [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}) — `kwik exporter`、パネルへのメールボックス
+- [Agent skill]({{% relref "/kwik_CLI/skill" %}}) — コーディングエージェント向けのバンドルスキル
+- [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}})

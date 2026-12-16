@@ -1,35 +1,32 @@
 ---
-title: Store Purchases, Setup
+title: ストアでの購入、セットアップ
 weight: 5
 aliases:
   - "/advanced/bookstore/paid_iap_setup/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 925dd59b3a927656
+translated_at: "2026-12-16"
 ---
 
-[Store Purchases, Verified]({{% relref "paid_iap.md" %}}) is the design. This page is the work: two
-Workers, two environment pairs, one shared secret, and the operations you run once it is live.
+[Store Purchases, Verified]({{% relref "paid_iap.md" %}}) がデザインです。このページは、2つの Workers、2つの環境ペア、1つの共有シークレット、そして公開後に実行するオペレーションで構成されるワークフローです。
 
-Everything below runs against the sample's `cloudflare/` directory unless it says otherwise. The
-commands are `npx wrangler` because a reader needs no vendored toolchain; if you have a `wrangler` on
-`PATH`, drop the `npx`.
+特に断りのない限り、以下の操作はすべてサンプル内の `cloudflare/` ディレクトリに対して実行されます。コマンドは `npx wrangler` です。これは、読者がベンダー提供のツールチェーンを必要としないためです。もし `PATH` に `wrangler` がある場合は、`npx` を削除してください。
 
-## What gets deployed
+## デプロイされるもの
 
-| Piece | Directory | Binds / secrets | Its job |
+| 作品 | ディレクトリ | バインド / シークレット | その役割 |
 | --- | --- | --- | --- |
-| gate | `cloudflare/` | R2 `BOOKS`, secret `AUTH_SECRET`, var `GATE_MODE` | verify a token, stream an object, answer 401/403/404/200 |
-| entitlement service | `cloudflare/entitlement/` | KV `GRANTS`, secret `AUTH_SECRET`, secrets for Apple/Google, vars `VERIFY_MODE`, `TOKEN_TTL`, `PRODUCTS` | verify a store transaction once, keep the grant, mint tokens |
-| buckets | Cloudflare R2 | `bookshop` (production), `bookshop-sandbox` (staging) | the packed bookshop, private, no lifecycle rule |
-| app glue | `Solar2D/App/entitlement.lua` | `model.entitlementURL` | sign in, fetch and cache the token, hand it to `auth()` |
+| ゲート | `cloudflare/` | R2 `BOOKS`, secret `AUTH_SECRET`, var `GATE_MODE` | トークンの検証、オブジェクトのストリーム送信、および401/403/404/200エラーへの対応 |
+| エンタイトルメントサービス | `cloudflare/entitlement/` | KV `GRANTS`、シークレット `AUTH_SECRET`、Apple/Google 用のシークレット、変数 `VERIFY_MODE`、`TOKEN_TTL`、`PRODUCTS` | ストアのトランザクションを一度検証し、権限を保持したままトークンをミントします |
+| バケット | Cloudflare R2 | `bookshop` (本番環境), `bookshop-sandbox` (ステージング環境) | 混み合った本屋、プライベート、ライフサイクルルールなし |
+| アプリの連携ツール | `Solar2D/App/entitlement.lua` | `model.entitlementURL` | サインインしてトークンを取得・キャッシュし、それを `auth()` に渡します |
 
-The two Workers **share one value**: `AUTH_SECRET`. The entitlement service signs with it; the gate
-verifies with it. Different values is the single most common setup failure, and it looks like every
-download answering `401` while the purchase clearly succeeded.
+2つのWorkerは**単一の値を共有しています**：`AUTH_SECRET`。エンタイトルメントサービスはこの値で署名を行い、ゲートはこの値で検証を行います。値が異なっていることは、セットアップにおける最も一般的な失敗原因です。購入は明らかに成功しているにもかかわらず、すべてのダウンロードが`401`と回答しているような状況は、これが原因である可能性が高いです。
 
-## Local, debug, no store account
+## ローカル、デバッグ、ストアアカウントなし
 
-Two terminals and one command. Nothing here needs Apple, Google, or a paid developer account.
+2つのターミナルと1つのコマンドだけ。AppleやGoogle、あるいは有料の開発者アカウントも一切必要ありません。
 
 ```bash
 cd cloudflare
@@ -62,28 +59,25 @@ PASS  refund notification -> 204 · refresh -> 403 not_entitled · gate -> 401
 PASS  the token issued before the refund still works (by design until exp)
 ```
 
-Then point the app at it and watch the shop work with a real token:
+次に、アプリの参照先をそこに設定して、実際のトークンを使用してショップが動作することを確認してください。
 
 ```lua
 -- Solar2D/App/bookstore.lua
 model.entitlementURL = "http://127.0.0.1:8788"
 ```
 
-`kwik run` → tap bookOne → buying completes instantly because `iap_badger` is in debug mode on the
-Simulator → `App/entitlement.lua` posts the synthetic transaction → the gate logs `200` for the
-manifest, the thumbnail and every zip.
+`kwik run` → bookOneをタップ → シミュレーター上の`iap_badger`がデバッグモードであるため、購入が即座に完了します → `App/entitlement.lua`が合成トランザクションを投稿します → ゲートがマニフェスト、サムネイル、およびすべてのzipについて`200`をログに記録します
 
-| knob | where | meaning |
+| ノブ | どこで | 意味 |
 | --- | --- | --- |
-| `VERIFY_MODE=debug` | entitlement `.dev.vars` | accept `debug`-prefixed receipts, **refuse** anything that looks real |
-| `DEBUG_RECEIPT_PREFIX` | entitlement var | what "synthetic" means, default `debug` |
-| `GATE_MODE=strict` | gate `.dev.vars` | normal verification; `forbid-once` and `reject-all` exist to observe the 403 and 401 paths |
-| `.dev.vars` | both | git-ignored; `wrangler dev` says "Using secrets defined in .dev.vars" when it picks one up |
+| `VERIFY_MODE=debug` | 権限 `.dev.vars` | `debug`で始まるレシートは受け付けますが、本物と思われるものはすべて**拒否**してください |
+| `DEBUG_RECEIPT_PREFIX` | 権限変数 | 「synthetic」とはどういう意味ですか？ デフォルト `debug` |
+| `GATE_MODE=strict` | ゲート `.dev.vars` | 通常の検証：403および401パスを監視するために `forbid-once` と `reject-all` が存在します |
+| `.dev.vars` | 両方 | git-ignored; `wrangler dev` は、.dev.vars で定義されたシークレットを読み取った際に "Using secrets defined in .dev.vars" と表示します |
 
-## Staging on Cloudflare
+## Cloudflareでのステージング
 
-The default environment (`wrangler deploy` with no `--env`) *is* staging: it binds
-`bookshop-sandbox` and the entitlement service starts in `VERIFY_MODE=debug`.
+デフォルトの環境（`--env`なしの`wrangler deploy`）はステージング環境です。`bookshop-sandbox`がバインドされ、エンタイトルメントサービスは`VERIFY_MODE=debug`で起動します。
 
 ```bash
 # 1. the bucket and the books
@@ -109,13 +103,11 @@ node entitlement/scripts/proof.mjs \
   --ent  https://bookshop-entitlement.<account>.workers.dev
 ```
 
-A staging service in `debug` mode **cannot** grant a real purchase — by design. Staging proves
-plumbing: token minting, the gate's verification, idempotency, revocation. It cannot prove that Apple
-or Google will say "yes" to a live transaction; that is what production credentials are for.
+`debug` モードのステージングサービスでは、設計上の仕様により、実際の購入を承認することは**できません**。ステージングの目的は、トークンの発行、ゲートの検証、べき等性、および失効といった一連の仕組み（plumbing）を検証することにあります。AppleやGoogleが本番環境のトランザクションを承認するかどうかを証明することはできません。それについては、本番環境の認証情報を使用する必要があります。
 
-## Production
+## プロダクション
 
-Same Workers, second environment, second bucket, second secret store, **separate KV**.
+同じWorkers、2つ目の環境、2つ目のバケット、2つ目のシークレットストア、そして**個別のKV**。
 
 ```bash
 cd cloudflare
@@ -125,59 +117,43 @@ printf '%s' "$(openssl rand -hex 32)" > /tmp/prod-secret
 printf '%s' "$(cat /tmp/prod-secret)" | npx wrangler secret put AUTH_SECRET --env production
 ```
 
-The entitlement service needs four things beyond the staging setup, and the first two are the ones
-that quietly go wrong:
+エンタイトルメントサービスには、ステージング設定に加えて4つの要素が必要ですが、最初の2つは問題が起きても気づきにくいものです。
 
-| Step | Command | Why |
+| ステップ | コマンド | なぜ |
 | --- | --- | --- |
-| its own KV | `npx wrangler kv namespace create GRANTS_PROD`, then replace the placeholder in `[[env.production.kv_namespaces]]` | wrangler does **not** inherit bindings into an environment. Miss it and production writes grants into the staging namespace, where a staging wipe deletes them |
-| the six vars | state `VERIFY_MODE`, `TOKEN_TTL`, `PRODUCTS`, `APPLE_BUNDLE_ID`, `APPLE_ENV`, `GOOGLE_PACKAGE_NAME` under `[env.production.vars]` | `vars` are not inherited either. `wrangler deploy --env production --dry-run` warns when one is missing, and the service refuses rather than guesses — see below |
-| the shared secret | `printf '%s' "$(cat /tmp/prod-secret)" \| npx wrangler secret put AUTH_SECRET --env production` | must equal the production gate's `AUTH_SECRET`, and must not be the staging one |
-| Apple | `npx wrangler secret put APPLE_PRIVATE_KEY --env production` (the `.p8`, with literal `\n`), `APPLE_KEY_ID`, `APPLE_ISSUER_ID` | App Store Server API client JWT, ES256 |
-| Google | `npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON --env production` | `purchases.products.get`, `androidpublisher` scope |
+| 独自のKV | `npx wrangler kv namespace create GRANTS_PROD`を取得し、次に`[[env.production.kv_namespaces]]`内のプレースホルダーを置換してください | wrangler は環境間でバインディングを継承**しません**。これを見落とすと、本番環境の書き込みが staging ネームスペースに行われ、staging のワイプによってそれらが削除されてしまう可能性があります。 |
+| 6つの変数 | `[env.production.vars]`における状態 `VERIFY_MODE`、`TOKEN_TTL`、`PRODUCTS`、`APPLE_BUNDLE_ID`、`APPLE_ENV`、`GOOGLE_PACKAGE_NAME` | `vars`も継承されません。`wrangler deploy --env production --dry-run`が欠けている場合は警告が表示され、サービスは推測による動作を行わず、処理を拒否します。詳細は以下をご確認ください。 |
+| 共有シークレット | `printf '%s' "$(cat /tmp/prod-secret)" \| npx wrangler secret put AUTH_SECRET --env production` | 本番環境のゲートの `AUTH_SECRET` と一致している必要があります。ステージング環境のものであってはなりません。 |
+| Apple | `npx wrangler secret put APPLE_PRIVATE_KEY --env production` (`.p8`、実際の`\n`を含む)、`APPLE_KEY_ID`、`APPLE_ISSUER_ID` | App Store Server API クライアント JWT、ES256 |
+| Google | `npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON --env production` | `purchases.products.get`、`androidpublisher` スコープ |
 
-A production Worker with an incomplete configuration does not half-work: it **fails closed**. With
-`PRODUCTS` unset it answers `503 products_not_configured` instead of granting whatever a store
-verifies, with a nonsensical `TOKEN_TTL` it answers `503 token_ttl_not_configured`, and `GET /health`
-returns `503` with the reasons spelled out (`PRODUCTS is empty: refusing to grant anything`,
-`AUTH_SECRET is not set: no token can be minted`). Check `/health` before blaming the store.
+設定が不完全な状態のプロダクションWorkerは、中途半端に動作することはありません。それは**フェイルクローズ（安全側に倒れた停止）**となります。`PRODUCTS`が設定されていない場合、ストアが検証した結果を返す代わりに`503 products_not_configured`を返し、意味をなさない`TOKEN_TTL`に対しては`503 token_ttl_not_configured`を返します。また、`GET /health`の場合は理由（`PRODUCTS is empty: refusing to grant anything`、`AUTH_SECRET is not set: no token can be minted`）と共に`503`を返します。ストアに問題があると判断する前に、まず`/health`を確認してください。
 
-Then, in the two consoles:
+次に、2つのコンソールで以下の操作を行います：
 
-- **App Store Connect** → App Information → *App Store Server Notifications* → version 2 → URL
-  `https://bookshop-entitlement.<account>.workers.dev/notifications/apple`.
-- **Play Console** → Monetise → *Real-time developer notifications* → a Pub/Sub topic, with a push
-  subscription to `…/notifications/google`.
+- **App Store Connect** → App Information → *App Store Server Notifications* → version 2 → URL `https://bookshop-entitlement.<account>.workers.dev/notifications/apple`.
+- **Play Console** → 収益化 → *リアルタイム デベロッパー通知* → Pub/Sub トピック（`…/notifications/google` へのプッシュ サブスクリプション付き）
 
-Set `TOKEN_TTL` to the time the largest book takes to download, not to a session. **The token's TTL is
-your revocation latency**: the gate is stateless, so a refunded user keeps working until the token
-they hold expires.
+`TOKEN_TTL` には、セッションではなく、最大のブックのダウンロードにかかる時間を設定してください。**トークンのTTL（有効期限）が、権限失効までのタイムラグとなります**。ゲートはステートレスであるため、返金されたユーザーであっても、保持しているトークンの期限が切れるまではそのまま利用を継続できてしまいます。
 
-## Operations
+## 操作
 
-| Task | Command | Notes |
+| タスク | コマンド | 備考 |
 | --- | --- | --- |
-| repack a book | `kwik bookserver pack bookOne` then `./scripts/upload.sh --remote --bucket bookshop` | no redeploy: the object key is the request path |
-| wipe staging | `./scripts/wipe-bucket.sh --remote bookshop-sandbox` | production refuses without `--i-mean-production` |
-| revoke one user | `npx wrangler kv key delete "user:u_8f21" --namespace-id <id> --remote` | also delete `txn:<platform>:<id>` or a replay re-grants |
-| inspect a grant | `npx wrangler kv key get "user:u_8f21" --namespace-id <id> --remote` | the value is the list of books |
-| rotate the secret | new value → `secret put AUTH_SECRET` on **both** Workers | every live token starts answering 401; the app refreshes on the next `403` or launch. Do it in low traffic |
-| watch the gate | `npx wrangler tail kwik-bookshop` | 401 spike = secret mismatch; 403 spike = clients not refreshing |
-| check the service | `curl -s https://bookshop-entitlement.<account>.workers.dev/health` | returns `{verifyMode, tokenTtl, apple, google, grants}` |
-| a `501` from `/entitlement` | — | `verification_not_configured`: a credential is missing; **fail-closed by design**, never an accept |
+| ブックをリパックする | `kwik bookserver pack bookOne`、次に`./scripts/upload.sh --remote --bucket bookshop` | 再デプロイ不要：オブジェクトキーはリクエストパスを使用します |
+| ステージングを消去 | `./scripts/wipe-bucket.sh --remote bookshop-sandbox` | `--i-mean-production`がないと、書き出しに失敗します |
+| ユーザーを1名削除する | `npx wrangler kv key delete "user:u_8f21" --namespace-id <id> --remote` | また、`txn:<platform>:<id>`の削除、またはリプレイによる再付与も行われます。 |
+| 助成金を調査する | `npx wrangler kv key get "user:u_8f21" --namespace-id <id> --remote` | 値はブックのリストです |
+| シークレットを回転させる | 新しい値 → `secret put AUTH_SECRET` が**両方の**Workerに適用されました | すべてのライブトークンが401エラーを返すようになります。アプリは、次に `403` が行われた際、または再起動した際にリフレッシュされます。トラフィックの少ない時間帯に実施してください。 |
+| ゲートを監視してください | `npx wrangler tail kwik-bookshop` | 401のスパイクは認証エラー（secret mismatch）、403のスパイクはクライアントのリフレッシュ失敗を示しています。 |
+| サービスを確認する | `curl -s https://bookshop-entitlement.<account>.workers.dev/health` | `{verifyMode, tokenTtl, apple, google, grants}` を返します |
+| `/entitlement`からの`501` | — | `verification_not_configured`: クレデンシャルが不足しています。**設計上、アクセスは拒否（fail-closed）される仕様**であり、許可されることはありません。 |
 
-Two things to write down for whoever is on call:
+当番の方へ、以下の2点をお願いします：
 
-1. **Apple refunds do not arrive yet.** `/notifications/apple` answers `501` in `live` mode because the
-   ASSN JWS chain is not validated in this implementation. Until it is, revoke Apple refunds by hand
-   (the `kv key delete` pair above) and treat `TOKEN_TTL` as the exposure window.
-2. **Google refunds do arrive** — the RTDN route parses and revokes; the proof asserts it.
+1. **Appleの返金がまだ届きません。** `/notifications/apple` この実装ではASSN JWSチェーンが検証されないため、`501` 回の回答が `live` モードで行われます。検証が可能になるまでは、Appleの返金を（上記の `kv key delete` ペアを使用して）手動で取り消し、`TOKEN_TTL` をエクスポージャーウィンドウとして扱ってください。
+2. **Googleの返金は実際に発生します** — RTDNルートが解析と取り消しを行い、その証拠がそれを証明します。
 
-## What this page does not claim
+## 本ページが保証しない事項
 
-The live verification paths are written but unexercised here: no Apple `.p8` and no Play service
-account were used, so what is proven is the shape of the requests and the fail-closed behaviour, not
-the stores' answers. The identity in the sample is a per-install id, which bounds the guarantee — a
-deployment with real accounts should use the account id as `user` and keep `storeUser` as the
-cross-check. And the production KV binding is missing from `wrangler.toml` today; the table above is
-the fix.
+ライブ検証のパスは記述されていますが、ここではまだ実行されていません。Appleの `.p8` やPlayのサービスアカウントが使用されていないため、証明されているのはリクエストの形式とフェイルクロース（fail-closed）の動作であり、ストアからの応答ではありません。サンプル内の識別子はインストールごとのIDであるため、保証の範囲が限定されています。実際のカウントを使用するデプロイメントでは、アカウントIDを `user` として使用し、`storeUser` をクロスチェックとして保持する必要があります。また、現在 `wrangler.toml` には本番環境のKVバインディングが不足しています。上記のテーブルがその修正案です。

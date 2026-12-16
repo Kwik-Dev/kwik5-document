@@ -1,42 +1,36 @@
 ---
-title: "Agent skill"
+title: "エージェントのスキル"
 chapter: true
 weight: 21
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 7daaa7d1e12359a5
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** The skill lives in the CLI repo at
-> `.pi/skills/kwik-cli/` — `SKILL.md` plus `install-skill.sh`.
+> **ステータス：実装済み**。このスキルは、CLIリポジトリの `.pi/skills/kwik-cli/` — `SKILL.md` および `install-skill.sh` に含まれています。
 
-`kwik` ships as an **agent skill**, so a coding agent can drive the CLI headlessly
-without reading the whole specification. It teaches the operational workflow —
-setup, project/book/page/layer/command CRUD, the exit-code taxonomy, the global
-flags, interaction/screenshot/record, and the gotchas.
+`kwik`は**エージェントスキル**として提供されるため、コーディングエージェントは仕様書全体を読み込むことなく、ヘッドレスでCLIを操作できます。セットアップ、プロジェクト/ブック/ページ/レイヤー/コマンドのCRUD、終了コードの分類、グローバルフラグ、インタラクション/スクリーンショット/レコーディング、そして注意点といった、一連の操作ワークフローを学習させることが可能です。
 
-It is distinct from the repo's `kwik-spec-authoring` skill, which is about writing
-test recipes.
+これは、テストレシピの作成を目的としたリポジトリの `kwik-spec-authoring` スキルとは異なるものです。
 
-## The two files
+## 2つのファイル
 
 ```text
 .pi/skills/kwik-cli/SKILL.md          the skill (frontmatter + instructions)
 .pi/skills/kwik-cli/install-skill.sh  one-command installer
 ```
 
-A skill is just a **directory containing `SKILL.md`**. Any harness that discovers
-`<skills-dir>/<name>/SKILL.md` can use it.
+スキルとは、単に**`SKILL.md`を含むディレクトリ**のことです。`<skills-dir>/<name>/SKILL.md`を検出できるあらゆるハーネスで利用可能です。
 
-## Installing the skill
+## スキルのインストール
 
-A skill is discovered from a skills directory. Pi loads from:
+スキルディレクトリからスキルが検出されました。Piの読み込み元：
 
-- **Global** — `~/.pi/agent/skills/`, `~/.agents/skills/`
-- **Project** (after trust) — `.pi/skills/`, `.agents/skills/` in cwd or an
-  ancestor
+- **グローバル** — `~/.pi/agent/skills/`, `~/.agents/skills/`
+- **Project** (trustの後に) — カレントディレクトリまたはその親ディレクトリ内の `.pi/skills/`, `.agents/skills/`
 
-So it is already discoverable inside the CLI repo via `.pi/skills/` (a trusted
-project). To make it **global**, run the installer:
+すでに（信頼できるプロジェクトである）`.pi/skills/` を通じて CLI リポジトリ内で検索可能な状態になっています。これを**グローバル**で使用するには、インストーラーを実行してください：
 
 ```bash
 # default: ~/.pi/agent/skills/kwik-cli
@@ -52,46 +46,33 @@ project). To make it **global**, run the installer:
 .pi/skills/kwik-cli/install-skill.sh --targets
 ```
 
-| Directory | Harness |
+| ディレクトリ | 活用する |
 |---|---|
-| `~/.pi/agent/skills/` | pi (global, preferred) |
-| `~/.agents/skills/` | pi / other Agent Skills harnesses (global) |
+| `~/.pi/agent/skills/` | pi (グローバル、推奨) |
+| `~/.agents/skills/` | pi / その他のエージェントスキル（グローバル） |
 | `~/.claude/skills/` | Claude Code |
 | `~/.codex/skills/` | OpenAI Codex |
-| `<project>/.pi/skills/` | pi (project-scoped; committed, trusted projects) |
-| `<project>/.claude/skills/` | Claude Code (project-scoped) |
+| `<project>/.pi/skills/` | pi (プロジェクト限定：コミット済み、信頼済みプロジェクト) |
+| `<project>/.claude/skills/` | Claude Code (プロジェクト限定) |
 
-**Other harnesses:** either drop the directory into their skills dir, or point pi's
-`settings.json` at another harness's folder:
+**その他のハーネス:** ディレクトリをそれぞれの skills ディレクトリにドラッグするか、pi's `settings.json` で別のハーネスのフォルダを指定してください。
 
 ```json
 { "skills": ["~/.claude/skills", "~/.codex/skills"] }
 ```
 
-**In pi, after installing:** restart, or run `/skill:kwik-cli` to force-load it.
+piへのインストール完了後、再起動するか、`/skill:kwik-cli` を実行して強制ロードを行ってください。
 
-## What the skill teaches
+## このスキルで学べること
 
-- **A project is `.kwik/project.json`.** Most commands need one; without it they
-  exit **9**. The exceptions are `new`, `doctor`, `help`, `request`, `test`,
-  `version`, and `font list` / `font fetch --target`.
-- **Everything is scene + files.** `layer list` reports what a scene *names*; the
-  actual layer bodies are files under `components/<page>/layers/`. `layer get`
-  inspects files; `layer diff` compares against another project.
-- **Additive by default.** `index.lua` is *merged*, never replaced. Generated layers
-  **tile the page** (2×2 for the default `m`) unless `--x` / `--y` place one.
-- **Global flags** — `--project <path>`, `--dry-run`, `--json`, `--yes` are
-  cross-cutting; reuse them, never reinvent. `--json` output is deterministic.
-- **Exit codes** — with the warning that **non-zero does not always mean broken**:
-  `asset check` returns 3 to report inconsistencies, and `doctor` returns 2 when it
-  finds a problem.
-- **Gotchas** — `--lua-dir` is development-only; `page add` / `book new` lay down
-  **code only**; a generated dummy image is magenta on purpose; don't run
-  `kwik new` inside an existing project; and this repo has **two** test suites
-  (`go test ./...` for the host/Lua-lib contract, `kwik test` for the headless
-  specs).
+- **プロジェクトは `.kwik/project.json` です。** ほとんどのコマンドには引数が必要であり、指定しない場合は **9** を返して終了します。例外は `new`、`doctor`、`help`、`request`、`test`、`version`、および `font list` / `font fetch --target` です。
+- **すべてはシーンとファイルで構成されています。** `layer list` はシーンの*名称*を報告し、実際のレイヤーの実体は `components/<page>/layers/` 配下のファイルとして存在します。`layer get` はファイルを検査し、`layer diff` は別のプロジェクトとの比較を行います。
+- **デフォルトでは加算方式です。** `index.lua` は*マージ*され、置き換えられることはありません。生成されたレイヤーは、`--x` / `--y` が配置されない限り、**ページにタイル状に配置されます**（デフォルトの `m` では2×2）。
+- **グローバルフラグ** — `--project <path>`、`--dry-run`、`--json`、`--yes`は共通して使用されるものです。これらを再利用し、新たに作成しないでください。`--json`の出力は決定論的です。
+- **終了コード** — **「0以外＝必ずしもエラーではない」**という点にご注意ください。不整合を報告する場合は `asset check` が 3 を返し、問題が見つかった場合は `doctor` が 2 を返します。
+- **注意点** — `--lua-dir` は開発環境専用です。`page add` / `book new` は**コードのみ**を書き込みます。生成されるダミー画像がマゼンタ色なのは仕様です。既存のプロジェクト内で `kwik new` を実行しないでください。また、このリポジトリには**2つ**のテストスイート（ホストとLua-libの契約を確認する `go test ./...` と、ヘッドレス仕様を確認する `kwik test`）が含まれています。
 
-## The skill's own workflow example
+## このスキル独自のワークフロー例
 
 ```bash
 # 1. create a project (run outside the CLI repo, in a scratch dir)
@@ -115,9 +96,9 @@ kwik screenshot shot.png
 kwik record clip.mp4 --seconds 5
 ```
 
-## Installing the CLI itself
+## Kwik-CLIのインストール
 
-Separate from the skill, the binary installs with:
+スキルとは別に、バイナリは以下を使用してインストールします：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh | sh
@@ -125,10 +106,10 @@ curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/kwik5-CLI/main/install.sh 
 # from a checkout: go build -o kwik ./cmd/kwik
 ```
 
-See [Installing kwik]({{% relref "/kwik_CLI/install" %}}).
+[kwikのインストール方法]({{% relref "/kwik_CLI/install" %}})をご覧ください。
 
-## Next
+## 次へ
 
-- [Installing kwik]({{% relref "/kwik_CLI/install" %}}) — the CLI itself
-- [Commands]({{% relref "/kwik_CLI/commands" %}}) — the full surface the skill summarizes
-- [Utilities]({{% relref "/kwik_CLI/utilities" %}}) — `kwik install`, which the skill calls
+- [kwikのインストール]({{% relref "/kwik_CLI/install" %}}) — kwik-CLI 自体のインストール
+- [Commands]({{% relref "/kwik_CLI/commands" %}}) — スキルが要約する全範囲
+- [ユーティリティ]({{% relref "/kwik_CLI/utilities" %}}) — スキルから呼び出される `kwik install`

@@ -1,9 +1,11 @@
 ---
-title: "Removing things"
+title: "要素の削除"
 chapter: true
 weight: 10
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 45aefa0e9567ebfe
+translated_at: "2026-12-16"
 ---
 
 ```text
@@ -12,22 +14,16 @@ kwik page remove <page>…                                                      
 kwik book remove <book>                                                         spec'd
 ```
 
-Aliases: `delete` → `remove`.
+エイリアス: `delete` → `remove`
 
-`layer remove` is implemented. `page remove` and `book remove` are specified but
-have no code yet.
+`layer remove` が実装されています。`page remove` と `book remove` は指定されていますが、まだコードは記述されていません。
 
-## Rules that apply to every removal
+## すべての削除に適用されるルール
 
-- **Report exactly what will be deleted**, per file and per scene entry, and stop
-  there with `--dry-run`.
-- **All-or-nothing across the scene and index.** If `<page>.lua` or `index.lua`
-  cannot be updated, nothing is deleted: a removed page still named in `index.lua`
-  is worse than a refusal.
-- **No `.bak` files.** The editor's own `delete_pages` writes `index.lua.bak` and
-  its page rename leaves `main.lua.bak`; the CLI relies on git for undo and leaves
-  no artifacts.
-- Exit 3 when a target does not exist, naming what does exist instead.
+- ファイルおよびシーンのエントリごとに、削除される内容を正確に報告し、`--dry-run` で終了してください。
+- **シーンとインデックス全体で「全か無か」の処理を行います。** `<page>.lua` または `index.lua` の更新ができない場合は、何も削除されません。削除されたページが `index.lua` に名前として残ってしまうことは、更新を拒否するよりも問題であるためです。
+- **`.bak` ファイルは生成されません。** エディタ独自の `delete_pages` は `index.lua.bak` を書き込み、ページ名の変更によって `main.lua.bak` が残りますが、CLI は Undo（元に戻す）に git を使用するため、不要なアーティファクトは残りません。
+- ターゲットが存在しない場合は、代わりに存在するものを表示して終了コード3で終了します。
 
 ## `kwik layer remove`
 
@@ -38,56 +34,35 @@ $K layer remove star --pages page1 --images          # also delete the asset
 $K layer remove star --pages page1 --dry-run --json
 ```
 
-`layer remove` deletes `<layer>.lua`, `<layer>_properties.lua` and every
-`<layer>_<class>.lua`, then removes the layer's entry from each page's scene.
+`layer remove`を実行すると、`<layer>.lua`、`<layer>_properties.lua`、およびすべての`<layer>_<class>.lua`が削除され、各ページのシーンからそのレイヤーのエントリが削除されます。
 
-- **With `--class <name>`** it narrows to that one class file plus its name in the
-  `class={ … }` list — and removes the `class={ … }` clause entirely when the list
-  becomes empty, so the entry returns to `{ }`. The layer itself stays.
-- **The asset is kept by default**, because an image may be shared or expensive to
-  regenerate. `--images` also deletes `assets/images/<page>/<layer>.{png,jpg}` and
-  its `@2x` / `@4x` variants.
-- An unknown layer is exit 3 naming what does exist.
-- `--dry-run` deletes nothing.
+- **`--class <name>`を使用すると**、対象のクラスファイルとその名前が`class={ … }`リストから絞り込まれます。リストが空になると`class={ … }`の句は完全に削除され、エントリは`{ }`の状態に戻ります。レイヤー自体はそのまま保持されます。
+- 画像を共有したり、再生成にコストがかかったりする場合があるため、**デフォルトではアセットは保持されます**。`--images` は `assets/images/<page>/<layer>.{png,jpg}` およびその `@2x` / `@4x` バリアントも削除します。
+- 不明なレイヤー「exit 3」が存在しています。
+- `--dry-run`によって削除されることはありません。
 
-## `kwik page remove` (not implemented)
+## `kwik page remove` (未実装)
 
-Specced to delete `<page>.lua`, `components/<page>/`, `commands/<page>/`,
-`models/<page>/`, `assets/images/<page>/`, and the page's name from `index.lua`.
+`index.lua`から`<page>.lua`、`components/<page>/`、`commands/<page>/`、`models/<page>/`、`assets/images/<page>/`、およびページの名称を削除するように指定されました。
 
-## `kwik book remove` (not implemented)
+## `kwik book remove` (未実装)
 
-**Conservative, mirroring the editor's own `delete_book`, which deletes
-nothing**: it re-points `Solar2D/main.lua` away from the book and prints the
-directory.
+**エディタ自体の `delete_book` を反映した保守的な動作で、削除は一切行いません**：`Solar2D/main.lua` の参照先をブックから変更し、ディレクトリを表示します。
 
-Without `--force`, nothing is deleted. `--force` deletes `App/<book>`, refusing
-when it is the only book.
+`--force`がなければ、何も削除されません。`--force`は`App/<book>`を削除しますが、それが唯一のブックである場合は削除を拒否します。
 
-## Nested layers
+## 入れ子になったレイヤー
 
-`remove readMe/en` deletes the **child's** files and removes it from the parent's
-list, leaving the parent and its other children. `remove readMe` removes the
-parent entry and **every** file under `layers/readMe/` — the child files, their
-classes and the `index.lua` stub — because the whole subtree is gone. See
-[Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}).
+`remove readMe/en`は**子**のファイルを削除して親のリストから取り除きます。これにより、親とその他の子要素はそのまま残ります。一方、`remove readMe`は親のエントリと`layers/readMe/`の下にある**すべての**ファイル（子ファイル、それらのクラス、および`index.lua`スタブ）を削除します。これは、サブツリー全体が削除されるためです。詳細は[Nested layers]({{% relref "/kwik_CLI/nested_layers" %}})を参照してください。
 
-## The risk removals carry
+## リスクの軽減につながります
 
-Everything the CLI writes here is something the exporter or the Kwik editor also
-writes. The editor's save path renders component files and calls
-`util.saveIndex(book, page, props.layer, props.class, model)`; the exporter owns
-the generated layer geometry.
+ここで kwik-CLI が書き出す内容は、すべてエクスポート機能や Kwik editor も書き出すものと同じです。エディタの保存パスはコンポーネントファイルをレンダリングして `util.saveIndex(book, page, props.layer, props.class, model)` を呼び出し、エクスポート機能は生成されたレイヤーのジオメトリを管理します。
 
-So **a CLI edit to a scene's `class={ … }` list, or to `index.lua`, may be
-overwritten by the next export or editor save.** The verified exception is
-`_properties.lua`, which is exactly why `set` writes it. The durable half of layer
-editing is [`kwik layer set`]({{% relref "/kwik_CLI/props" %}}); the class
-attach/detach and the `remove` commands carry the stated risk, and say so in their
-output rather than pretending otherwise.
+So **a CLI edit to a scene's `class={ … }` list, or to `index.lua`, may be overwritten by the next export or editor save.** The verified exception is `_properties.lua`, which is exactly why `set` writes it. The durable half of layer editing is [`kwik layer set`]({{% relref "/kwik_CLI/props" %}}); the class attach/detach and the `remove` commands carry the stated risk, and say so in their output rather than pretending otherwise.
 
-## Next
+## 次へ
 
-- [Layer properties]({{% relref "/kwik_CLI/props" %}})
-- [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}})
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}})
+- [レイヤーのプロパティ]({{% relref "/kwik_CLI/props" %}})
+- [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}})
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}})

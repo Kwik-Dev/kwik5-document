@@ -119,9 +119,6 @@ def main() -> int:
         c = counts.setdefault(sec, {"pages": 0, "translated": 0, "pending": 0, "stale": 0,
                                     "missing": 0})
         c["pages"] += 1
-        if sec in NEVER:
-            c["missing"] += 1
-            continue
         raw = open(path, encoding="utf-8").read()
         if not raw.strip():
             # an empty page has nothing to translate; `content/introduction/structure.md` is one

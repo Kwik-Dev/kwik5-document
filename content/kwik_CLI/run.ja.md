@@ -1,9 +1,11 @@
 ---
-title: "Running a project"
+title: "プロジェクトの実行"
 chapter: true
 weight: 17
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 95b0d35d6de8ca3f
+translated_at: "2026-12-16"
 ---
 
 ```bash
@@ -14,48 +16,40 @@ $K update MyBook --exporter              # also refresh the .ccx
 $K run MyBook ; echo "exit=$?"
 ```
 
-## How `run` launches
+## `run` の起動方法
 
 ```text
 "<simulator>" -no-console YES <path>/Solar2D/main.lua
 ```
 
-> On Windows the CLI runs inside WSL and drives the *Windows* Simulator; the
-> launch line, the path form and the flags differ there. Read
-> [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) before debugging a
-> Windows run.
+> Windowsでは、CLIはWSL内で実行され、*Windows* シミュレーターを制御します。そのため、起動コマンド、パスの形式、およびフラグが異なります。Windows環境での実行についてデバッグを行う前に、[Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) を必ずご確認ください。
 
-`-no-console YES` sends `print()` to stdout rather than a GUI window, so the
-output can be captured — which is the point of the log below.
+`-no-console YES`はGUIウィンドウではなくstdoutに`print()`を送信するため、以下のログのように出力をキャプチャすることが可能です。
 
-`kwik run` returns as soon as the Simulator is started, and writes the Simulator's
-output to a fixed path inside the project:
+`kwik run` は、シミュレーターの起動と同時に終了し、シミュレーターの出力をプロジェクト内の固定パスに書き込みます。
 
 ```text
 <project>/.kwik/logs/simulator.log
 ```
 
-Inside the Simulator the Kwik editor should load, and its **Skins** menu should
-list `KwikEditorLandscape`, `KwikEditorLandscape2x`, `KwikEditorPortrait` and
-`KwikEditorPortrait2x`.
+Simulator内でKwikエディタが読み込まれ、**Skins**メニューに`KwikEditorLandscape`、`KwikEditorLandscape2x`、`KwikEditorPortrait`、`KwikEditorPortrait2x`が表示される必要があります。
 
-### Three modes
+### 3つのモード
 
-| Mode | Output goes to | Returns |
+| モード | 出力先 | 戻り値 |
 |---|---|---|
-| default | `.kwik/logs/simulator.log` | immediately |
-| `--follow` | the terminal **and** the same log (tee'd) | when the Simulator exits |
-| `--console` | the Simulator's own GUI console window | immediately |
+| デフォルト | `.kwik/logs/simulator.log` | すぐに |
+| `--follow` | ターミナルへの出力と、同じログの保存（tee）を同時に行います | シミュレーターを終了したとき |
+| `--console` | シミュレーター独自のGUIコンソールウィンドウ | すぐに |
 
-So a coding agent can launch a project and then read the log — the path is fixed,
-so it never has to be discovered or parsed out of output:
+コーディングエージェントがプロジェクトを起動してログを読み取ることが可能です。パスは固定されているため、探索や出力からの解析を行う必要はありません。
 
 ```bash
 $K run MyBook
 cat MyBook/.kwik/logs/simulator.log
 ```
 
-A human can watch it live:
+ライブ視聴が可能です：
 
 ```bash
 $K run MyBook --follow      # streams to the terminal; Ctrl-C detaches
@@ -63,28 +57,20 @@ $K run MyBook --follow      # streams to the terminal; Ctrl-C detaches
 $K run MyBook && tail -f MyBook/.kwik/logs/simulator.log
 ```
 
-`--follow` keeps working after Ctrl-C: only the CLI detaches, the Simulator keeps
-running. Note that `--console` sends output to the Simulator's window, so the log
-stays nearly empty in that mode. The log is rewritten on every run (not appended),
-and `.kwik/logs/` is added to the project's `.gitignore` so a run never dirties
-`git status`.
+Ctrl-C を押しても `--follow` は動作を継続します。CLI がデタッチされるだけで、Simulator は実行されたままとなります。`--console` は Simulator のウィンドウに直接出力されるため、このモードではログがほとんど空の状態になる点にご注意ください。ログは実行のたびに上書き（追記ではなく）され、`.kwik/logs/` はプロジェクトの `.gitignore` に追加されるため、実行によって `git status` が汚れることはありません。
 
-> The log file exists the moment `run` returns, but the child's first output lands
-> a moment later — read it after a short pause, or poll for content rather than
-> assume an empty file means failure.
+> `run` が返された瞬間にログファイルは存在していますが、子プロセスの最初の出力は少し後に書き込まれます。そのため、少し待機してから読み込むか、ファイルが空であることを失敗と決めつけずに、コンテンツが出力されるまでポーリングを行ってください。
 
-### Pre-flight
+### プリフライト
 
-Before launching, `run` checks in order:
+起動前に、`run` は以下の順序でチェックを行います：
 
-- project valid (manifest present) → else exit 9
-- `Solar2D/main.lua` exists
-- `Solar2D/lua_modules/kwiksher/kwik.lua` exists → else refuse and suggest
-  `kwik update` (this is what would otherwise trip `env.lua`'s own installer
-  prompt)
-- Simulator found → else exit 7 with the discovery paths tried
+- プロジェクトが有効（manifestが存在する）場合 → それ以外は終了コード9で終了
+- `Solar2D/main.lua`が存在します
+- `Solar2D/lua_modules/kwiksher/kwik.lua`が存在する場合 → それ以外は拒否し、`kwik update`を提案します（これを行わないと、`env.lua`自身のインストーラープロンプトでエラーが発生します）
+- シミュレーターが見つかりました。見つからない場合は、試行した探索パスを表示して終了コード7で終了します。
 
-### `run` flags
+### `run` フラグ
 
 ```text
 --solar2d <path>   --console   --follow   --log-file <path>
@@ -93,12 +79,9 @@ Before launching, `run` checks in order:
 --mode <debug|dev|prod>
 ```
 
-## Editor mode (`--editor`)
+## エディターモード (`--editor`)
 
-The default is deliberately bare — it launches the Simulator on the project's
-`main.lua` and does nothing else. Book development needs more, and
-the sample books' `startSolar2D.command` already encoded that workflow, so
-`--editor` reproduces it instead of inventing a second one:
+デフォルトの状態は、あえて最小限の構成にしています。プロジェクトの `main.lua` でシミュレーターを起動するだけで、それ以外の処理は行いません。ブック開発にはより多くの機能が必要ですが、サンプルブックの `startSolar2D.command` にはすでにそのワークフローが組み込まれています。そのため、`--editor` では新しいワークフローを構築するのではなく、そのワークフローを再現しています。
 
 ```bash
 $K run MyBook --editor --scale 2x      # KwikEditorLandscape2x, main.lua scale set to 2
@@ -108,61 +91,44 @@ $K run MyBook --editor --follow        # the foreground variant, streamed + logg
 $K run MyBook --editor --open-log      # open the log in VS Code when it starts
 ```
 
-| What it does | Flag |
+| 機能について | フラグ |
 |---|---|
-| `defaults write …relaunchSimulatorOptionForResourceChangeNotification -int 1\|2` | `--refresh on` (default) / `--refresh off` |
-| `-scale 1x`/`2x` → skin `KwikEditorLandscape` / `KwikEditorLandscape2x` | `--scale` (default `1x`) |
-| patches the first `scale = N` in `Solar2D/main.lua` | implied by `--scale` |
-| `pgrep` + `kill` running Simulators | `--singleton` |
-| launches with `-skin <skin>` | implied |
-| `osascript` brings the Simulator forward | on by default, `--no-activate` to skip |
-| `code "$LOG"` | `--open-log` (opt-in) |
+| `defaults write …relaunchSimulatorOptionForResourceChangeNotification -int 1\|2` | `--refresh on` (デフォルト) / `--refresh off` |
+| `-scale 1x`/`2x` → skin `KwikEditorLandscape` / `KwikEditorLandscape2x` | `--scale` (デフォルトの`1x`) |
+| `Solar2D/main.lua` 内の最初の `scale = N` を修正します | `--scale`によって示唆されています |
+| `pgrep` + `kill` によるシミュレーターの実行 | `--singleton` |
+| `-skin <skin>`で起動します | 暗黙の |
+| `osascript` をクリックすると、シミュレーターが最前面に表示されます | デフォルトでオンになっています。スキップするには `--no-activate` を押してください。 |
+| `code "$LOG"` | `--open-log` (オプトイン) |
 
-Three things to know before using it:
+ご利用前に知っておきたい3つのポイント：
 
-- **It edits `Solar2D/main.lua`**, a tracked file, whenever the scale differs — so
-  `git status` will show it. It is idempotent: same scale, no write.
-- **`--refresh` writes a machine-wide macOS default**, not a project setting.
-- **`--singleton` kills Simulator processes** on this machine (only ones whose
-  command line matches the Simulator binary).
+- スケールが異なる場合は、追跡対象のファイルである `Solar2D/main.lua` を編集するため、`git status` にその変更が反映されます。この処理は冪等（べきとう）であり、スケールが同じであれば書き込みは行われません。
+- **`--refresh` はプロジェクト設定ではなく、macOS 全体のデフォルト設定を書き込みます。
+- **`--singleton` は、このマシン上の Simulator プロセス（コマンドラインが Simulator バイナリと一致するもののみ）を終了します。**
 
-`--scale` implies `--editor`. `--skin` also works on its own, so a bare run can
-take a skin without the rest of the workflow. The log path stays
-`.kwik/logs/simulator.log` rather than the script's `tmp.log`; pass
-`--log-file tmp.log` if a tool expects that name.
+`--scale`は`--editor`を意味します。`--skin`は単体でも動作するため、ワークフローの他の部分を使わずに、単独の実行でスキンを取り込むことができます。ログのパスはスクリプトの`tmp.log`ではなく`.kwik/logs/simulator.log`になります。ツールがその名前を必要とする場合は、`--log-file tmp.log`を渡してください。
 
 ### `--http-server`
 
-The live commands — [`kwik interact`]({{% relref "/kwik_CLI/interact" %}}),
-[`kwik screenshot`]({{% relref "/kwik_CLI/screenshot" %}}),
-[`kwik record`]({{% relref "/kwik_CLI/record" %}}) and `kwik editor`'s live rows — need
-the Simulator's HTTP server, which the template ships **off**.
+ライブコマンド — [`kwik interact`]({{% relref "/kwik_CLI/interact" %}})、[`kwik screenshot`]({{% relref "/kwik_CLI/screenshot" %}})、[`kwik record`]({{% relref "/kwik_CLI/record" %}}) および `kwik editor` のライブ行 — を使用するには、テンプレートに同梱されている Simulator の HTTP サーバーが必要です。
 
-`--http-server` flips the first `httpServer = <bool>` in `Solar2D/main.lua` to `true`
-before launching:
+`--http-server`は、起動前に`Solar2D/main.lua`内の最初の`httpServer = <bool>`を`true`に反転させます：
 
 ```bash
 $K run MyBook --http-server          # then interact/screenshot work without a hand edit
 $K run MyBook --editor --http-server # composes with the editor workflow
 ```
 
-It is a project edit, so it happens only when asked, is **idempotent** (a second run
-writes nothing), and **refuses** a `main.lua` with no `httpServer = <bool>`
-assignment (exit 3) rather than launching with a silently unreachable endpoint.
+プロジェクトの編集を行うため、実行は要求された時のみ行われます。また、**idempotent**（2回目以降の実行では何も書き込まれません）であり、`main.lua`の状態で`httpServer = <bool>`の割り当てがない場合は、エンドポイントに到達できないまま静かに起動するのではなく、エラーとして終了（exit 3）します。
 
-The template's `Solar2D/main.lua` has exactly one `scale = N`, so the "first
-match" semantics of the script are unambiguous in practice. A project whose
-`main.lua` has none fails with a clear message instead of silently doing nothing.
+このテンプレートの `Solar2D/main.lua` には `scale = N` がちょうど1つ含まれているため、スクリプトの「最初のマッチ」というセマンティクスは、実用上曖昧ではありません。`main.lua` が含まれていないプロジェクトの場合、何も行わずに終了するのではなく、明確なメッセージが表示されてエラーとなります。
 
 ### `--mode`
 
-The template's `Scripts/toggle_mode.command` (mac) and `toogle_mode.bat` (win)
-flipped a book between development and production by editing **two files**, and
-the pair has to move together — a production book at the adaptive content scale
-is not a production layout, and an adaptive one inside the letterbox is not a
-development one. `--mode` is that pair, as one flag:
+このテンプレートの `Scripts/toggle_mode.command` (mac) と `toogle_mode.bat` (win) は、**2つのファイル**を編集することで、開発環境とプロダクション環境の間でブックを反転させます。これら2つは必ずセットで移動させる必要があります。アダプティブ・コンテンツ・スケールにおけるプロダクション・ブックはプロダクション・レイアウトではなく、レターボックス内のアダプティブなものは開発用ではありません。`--mode` は、1つのフラグとしてのそのペアです：
 
-| `--mode` | `env.mode` in `Solar2D/main.lua` | `scale` in `Solar2D/config.lua` |
+| `--mode` | `Solar2D/main.lua`内の`env.mode` | `Solar2D/config.lua`内の`scale` |
 | --- | --- | --- |
 | `debug` | `debug` | `adaptive` |
 | `dev` | `development` | `adaptive` |
@@ -174,28 +140,18 @@ $K run MyBook --mode dev --editor    # back to development, adaptive, in the edi
 $K run MyBook --mode prod --follow   # look at the production build, streamed
 ```
 
-The long names are accepted too (`--mode production`, `--mode development`),
-because those are what `env.mode` actually contains.
+`env.mode` の実際の内容が `--mode production` や `--mode development` であるため、長い名前も受け付けられます。
 
-Four things to know:
+知っておくべき4つのポイント：
 
-- **It is two files, or neither.** Both are read and validated before either is
-  written, so a project whose `config.lua` has no `scale = "…"` keeps the
-  `main.lua` it had (exit 3) rather than landing in half a mode.
-- **It is line-anchored.** Only a line that *begins* with the field changes, so
-  the template's commented-out alternatives (`-- env.mode = "production"`, `--
-  scale = "letterbox"`) are left alone. A file with no such line, or with more
-  than one, is refused — which one is in force would otherwise be a guess.
-- **It is idempotent.** Running the same mode twice writes nothing, so a bare
-  `kwik run --mode dev` in a script does not dirty the tree every time.
-- **It edits tracked files**, so `git status` will show `Solar2D/main.lua` and
-  `Solar2D/config.lua`. That is the point: the mode is a property of the book,
-  committed with it, not a flag the Simulator carries.
+- **2つのファイルが揃っているか、あるいはどちらも存在しないかのどちらかです。** 両方のファイルは、書き込みが行われる前に読み込みと検証が行われます。そのため、`config.lua`に`scale = "…"`が含まれていないプロジェクトであっても、中途半端な状態になるのではなく、既存の`main.lua`が保持されます（exit 3）。
+- **行ベースのアンカー方式を採用しています。** 指定されたフィールドで*始まる*行のみが変更されるため、テンプレート内のコメントアウトされた代替案（`-- env.mode = "production"`, `-- scale = "letterbox"`）はそのまま保持されます。該当する行が存在しないファイル、または2行以上存在するファイルは、どの行が適用されるか判断できないため、エラーとして拒否されます。
+- **この操作は冪等（べきとう）です。** 同じモードを2回実行しても何も書き込まれないため、スクリプト内に `kwik run --mode dev` を記述しても、実行のたびにツリーが汚染されることはありません。
+- **追跡対象のファイルを編集する**ため、`git status`には`Solar2D/main.lua`と`Solar2D/config.lua`が表示されます。ここが重要なポイントです。このモードは、シミュレーターが保持するフラグではなく、ブックと共にコミットされるブック自体のプロパティなのです。
 
-A misspelled mode is a usage error (exit 1) and is rejected before anything is
-written.
+モードのスペルミスは使用エラー（exit 1）として扱われ、書き込み処理が開始される前に拒否されます。
 
-## Running the specs
+## スペックを実行中
 
 ```bash
 $K test                      # the recipes in test/specs/ and the internal specs
@@ -206,25 +162,19 @@ $K test --json               # machine-readable results
 $K test --lunatest <path>    # an explicit lunatest library
 ```
 
-`kwik test` runs the specs headlessly inside the binary. It discovers `*_spec.lua`
-recursively under the default dirs (`test/specs`, then `test/internal`), or under
-the files / `--dir` you pass, puts each spec's dir on `package.path`, and exits 1
-on failure.
+`kwik test` は、バイナリ内でスペックをヘッドレスで実行します。デフォルトのディレクトリ（`test/specs`、次に `test/internal`）内、または指定されたファイルや `--dir` の下にある `*_spec.lua` を再帰的に探索し、各スペックのディレクトリを `package.path` に配置します。失敗した場合は終了ステータス 1 を返します。
 
-There are three layers of test:
+テストには3つのレイヤーがあります：
 
-| Layer | Where | What it is |
+| レイヤー | どこで | 製品概要 |
 |---|---|---|
-| **recipes** | `test/specs/` | lunatest suites that reproduce the reference sample books (`animation`, `interaction`) end to end |
-| **internal** | `test/internal/` | the CLI's own contracts, with no reference book (args, help, interact `--dry-run`, the asset reader) |
-| **e2e** | `test/e2e/` | the real Simulator. Deliberately **not** in the default scan — run it with `kwik test test/e2e` |
+| レシピ | `test/specs/` | リファレンスサンプルブック（`animation`、`interaction`）をエンドツーエンドで再現するテストスイート |
+| **内部** | `test/internal/` | リファレンスブックを参照することなく、CLI独自のコントラクト（引数、help、interact `--dry-run`、アセットリーダー）を使用できます |
+| **e2e** | `test/e2e/` | 本物のシミュレーターです。デフォルトのスキャンには意図的に**含まれていません**。`kwik test test/e2e` を使用して実行してください。 |
 
-The Go unit/contract tests are separate: `go test ./...` (embed, scaffold,
-interact, screenshot, image). Run the reference recipes that assert against the
-sample books with `KWIK_SAMPLE_BOOKS` set; a suite that needs it skips cleanly
-without it.
+Goのユニットテストおよびコントラクトテストは、`go test ./...`（embed, scaffold, interact, screenshot, image）として分離されています。`KWIK_SAMPLE_BOOKS`を設定した状態で、サンプルブックに対するアサーションを行うリファレンスレシピを実行してください。なお、この設定がない場合でも、テストスイートは問題なくスキップされます。
 
-## Updating a project
+## プロジェクトの更新
 
 ```bash
 $K update MyBook --dry-run               # show the plan, write nothing, exit 0
@@ -232,19 +182,11 @@ $K update MyBook                         # idempotent; rewrites the manifest
 $K update MyBook --exporter              # also re-downloads the .ccx into UXP/
 ```
 
-`kwik update` verifies the project, then runs the **native installer**
-([Utilities]({{% relref "/kwik_CLI/utilities" %}})): it resolves the release,
-verifies the asset's sha256, swaps `Solar2D/lua_modules/kwiksher`, installs the
-Simulator skins, and records `plugin.digest`. `--exporter` also re-downloads the
-`.ccx` into `UXP/`, and the manifest is rewritten with a before/after summary
-(`plugin 20260513-1931 → …`).
+`kwik update` はプロジェクトの検証を行った後、**ネイティブインストーラー** ([Utilities]({{% relref "/kwik_CLI/utilities" %}})) を実行します。これにより、リリースの解決、アセットの sha256 検証、`Solar2D/lua_modules/kwiksher` の入れ替え、Simulator スキンのインストール、および `plugin.digest` の記録が行われます。また、`--exporter` は `.ccx` を `UXP/` へ再ダウンロードし、マニフェストには実行前後のサマリー（`plugin 20260513-1931 → …`）が書き込まれます。
 
-`--tag <tag>`, `--force` and `--no-skins` come from the native installer; the removed
-`--installer` is a **usage error**, not ignored. `--dry-run` writes nothing and
-resolves nothing — `kwik install --dry-run` is the preview that looks the release up
-and shows its digest.
+`--tag <tag>`、`--force`、および`--no-skins`はネイティブのインストーラーに由来します。削除された`--installer`は無視されているのではなく、**使用上の誤り**です。`--dry-run`は何も書き込まず、解決も行いません。`kwik install --dry-run`はリリースを検索してダイジェストを表示するプレビューです。
 
-## Next
+## 次へ
 
-- [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}})
-- [Internals]({{% relref "/kwik_CLI/internals" %}})
+- [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}})
+- [内部構造]({{% relref "/kwik_CLI/internals" %}})

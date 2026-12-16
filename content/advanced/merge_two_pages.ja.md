@@ -1,31 +1,33 @@
 ---
-title: "Merge Two Pages"
+title: "2つのページを結合"
 chapter: true
 weight: 13
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 8e577c9925b3a35d
+translated_at: "2026-12-16"
 ---
 
-- [ ] TBI merge page tool
+- [ ] TBI マージページツール
 
-this is a copy tool to make a new page from existing two pages.
+既存の2つのページから新しいページを作成するためのコピーツールです。
 
-merge is done by reading index table from two pages
+2つのページからインデックステーブルを読み取ることでマージが行われます。
 
 - components/page1/index.lua
 - components/page2/index.lua
 
-then user select which layers, events, audio, groups are merged in a tool.
+次に、ユーザーがツール内でマージするレイヤー、イベント、オーディオ、グループを選択します。
 
-the tool creates a copy.commnad(mac) or .bat(win) to make a new page with new index.lua. All the files and images in asset folders are copied to new folders of the page.
+このツールは、新しい index.lua を含む新しいページを作成するために、command(mac) または .bat(win) のコピーを作成します。アセットフォルダ内のすべてのファイルと画像は、そのページの新しいフォルダへとコピーされます。
 
-> You may manually merge the two index.lua into one
+> 2つのindex.luaを手動で1つに統合することも可能です。
 
-> copied lua files of page1, page2 in components/pageNew/layres are referencing assets/images/page1, page2/*.png
+> components/pageNew/layres にコピーした page1 と page2 の Lua ファイルが、assets/images/page1, page2/*.png を参照しています。
 
 
 
-## collection sample
+## コレクションサンプル
 
 - controller/sceneCollection.lua
 - controller/bookCollection.lua

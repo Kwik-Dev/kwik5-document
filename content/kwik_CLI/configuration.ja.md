@@ -1,27 +1,26 @@
 ---
-title: "Configuration files"
+title: "設定ファイル"
 weight: 23
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: f309af145938536f
+translated_at: "2026-12-16"
 ---
 
-`kwik` has no interactive configuration and no `kwik config` command. Everything it remembers is in
-files, and there are four of them — two that belong to a project, two that belong to the exporter.
+`kwik`にはインタラクティブな設定や `kwik config` コマンドはありません。すべての情報はファイルに保存されており、プロジェクト用が2つ、エキスポーター用が2つの計4つのファイルで構成されています。
 
-| file | lives in | belongs to |
+| ファイル | 居住地 | 〜に属しています |
 | --- | --- | --- |
-| `.kwik/project.json` | the project | `kwik` — the manifest, and the only file that makes a directory a project |
-| `cloud.json`, `jobs.json` | the support directory, outside every project | `kwik cloud` — the licence key, the endpoint, and the jobs this machine submitted |
-| `kwikconfig.json` | a PSD folder | Kwik Exporter — which PSDs, and where the Solar2D project goes ([The exporter]({{% relref "/kwik_CLI/exporter" %}})) |
-| `kwik.json` | the panel's own UXP data folder | Kwik Exporter — which project to open at startup |
+| `.kwik/project.json` | プロジェクト | `kwik` — マニフェストファイルであり、ディレクトリをプロジェクトとして定義する唯一のファイルです |
+| `cloud.json`, `jobs.json` | すべてのプロジェクトの外部にあるサポートディレクトリ | `kwik cloud` — ライセンスキー、エンドポイント、およびこのマシンから送信されたジョブ |
+| `kwikconfig.json` | PSDフォルダ | Kwik Exporter — 対象となるPSDファイルと、Solar2Dプロジェクトの出力先について ([エクスポート機能]({{% relref "/kwik_CLI/exporter" %}})) |
+| `kwik.json` | パネル独自のUXPデータフォルダ | Kwik Exporter — スタートアップ時に開くプロジェクトの選択 |
 
 ## `.kwik/project.json`
 
-The manifest. `kwik new` writes it, `kwik doctor` reads it, and every command that needs to know
-"what is pinned here" goes through it — a directory without it is not a project, and `kwik` says so
-with exit **9** rather than guessing.
+manifest.json がその役割を担います。`kwik new` が書き込み、`kwik doctor` が読み取ります。また、「何がピン留めされているか」を確認する必要があるすべてのコマンドは、このファイルを経由します。manifest.json が存在しないディレクトリはプロジェクトとはみなされず、`kwik` は推測して動作するのではなく、終了コード **9** を返してその旨を伝えます。
 
-A file `kwik new` wrote (version 0.1.0), verbatim apart from the paths:
+`kwik new` ファイルが（バージョン 0.1.0）を書き込みました。パス以外の内容は以下の通りです：
 
 ```json
 {
@@ -50,47 +49,35 @@ A file `kwik new` wrote (version 0.1.0), verbatim apart from the paths:
 }
 ```
 
-| field | means |
+| フィールド | 意味 |
 | --- | --- |
-| `manifestVersion` | the shape. **2** is current; a **1** file is migrated in memory when read, and written back as 2 by the next command that legitimately saves |
-| `project` | the project's name, as `kwik new` was given it |
-| `cli` | the version of `kwik` that last wrote the file |
-| `template` | the commit a `kwik new` cloned, so `kwik update` can move it forward deliberately |
-| `plugin` | the installed Solar2D plugin: repo, tag, the **digest** of the file that was unpacked, and when |
-| `exporter` | the `.ccx` sitting in `UXP/` — a path, not a pin: the panel is installed by double-clicking it |
-| `solar2d` | the Simulator path and where its log goes. The path is *remembered*, not required: resolution is `--solar2d` → `KWIK_SOLAR2D_PATH` → this field → the platform default, and a remembered path that no longer exists falls through instead of failing |
-| `createdAt`, `updatedAt` | UTC, second precision, written on save |
+| `manifestVersion` | 形状について。**2** が現在の状態です。**1** のファイルは読み込み時にメモリ内で移行され、次に保存コマンドが実行された際に **2** として書き戻されます。 |
+| `project` | プロジェクト名は、`kwik new`として付けられました |
+| `cli` | 最後にこのファイルを書き込んだ `kwik` のバージョン |
+| `template` | クローンした `kwik new` のコミットを、`kwik update` が意図的に進められるようにします。 |
+| `plugin` | インストールされた Solar2D plugin の情報：リポジトリ、タグ、展開されたファイルの**ダイジェスト**、およびインストール日時 |
+| `exporter` | `.ccx`が`UXP/`に配置されています。ピンのように固定するのではなく、パネルをダブルクリックすることでインストールできます。 |
+| `solar2d` | シミュレーターのパスとログの出力先について。パスは「記憶」されるものであり、必須ではありません。解決プロセスは `--solar2d` → `KWIK_SOLAR2D_PATH` → このフィールド → プラットフォームのデフォルトという順序で行われ、もし記憶されているパスが存在しない場合は、エラーにならずに次のステップへと進みます。 |
+| `createdAt`, `updatedAt` | UTC、秒単位の精度、保存時に書き込み |
 
-**A newer manifest is refused, not interpreted.** A file with `manifestVersion` higher than the binary
-understands exits **9** with *"upgrade the CLI"* — the alternative is a project that silently loses a
-pin because the wrong version wrote it.
+**新しいマニフェストは解釈されず、拒否されます。** バイナリが理解できない `manifestVersion` よりも高いバージョルのファイルが存在する場合、*"upgrade the CLI"* というメッセージと共に終了コード **9** で終了します。これに対処しない場合、誤ったバージョンによって書き込まれたプロジェクトにおいて、ピン留めが静かに失われる可能性があります。
 
-**Reading never writes.** `kwik run`, `kwik doctor` and `kwik version` must not dirty a tracked file
-just by looking at it, so the v1 → v2 migration happens in memory and is persisted only by the next
-command that saves anyway.
+**読み取り操作によって書き込みが行われることはありません。** `kwik run`、`kwik doctor`、および`kwik version`は、ファイルを参照しただけで追跡対象のファイルを変更（dirty状態に）することはありません。そのため、v1からv2への移行はメモリ上で行われ、次に保存コマンドが実行された際に初めて永続化されます。
 
-Everything else under `.kwik/` is generated and stays out of the tree: `logs/` (the Simulator's output,
-`.kwik/logs/simulator.log`), `exporter/` (the panel's mailbox), `scenes/` (what `kwik cloud` submits),
-and the `UXP/*.ccx` bundle, which is ~25 MB.
+`.kwik/` 以外のすべての要素は生成されますが、ツリーには含まれません。具体的には、`logs/`（シミュレーターの出力である `.kwik/logs/simulator.log`）、`exporter/`（パネルのメールボックス）、`scenes/`（`kwik cloud` が送信するもの）、そして約25 MBの `UXP/*.ccx` バンドルです。
 
-> **Known issue, verified on 0.1.0.** The project template's `.gitignore` contains `.kwik/`, which
-> ignores the manifest along with the generated files — so a fresh `kwik new` does *not* commit
-> `.kwik/project.json`, although the CLI and the guides treat it as part of the project. Until that line
-> is narrowed to the generated subdirectories, `git add -f .kwik/project.json` if you want the pins in
-> your repository.
+> **既知の問題（0.1.0で確認済み）:** プロジェクトテンプレートの `.gitignore` には `.kwik/` が含まれています。これはマニフェストと生成されたファイルを無視するため、新しい `kwik new` を作成しても `.kwik/project.json` はコミットされません。CLIやガイドではプロジェクトの一部として扱われていますが、その対象が生成されたサブディレクトリだけに絞り込まれるまでは、リポジトリにピンを残したい場合は `git add -f .kwik/project.json` を行ってください。
 
-## `cloud.json`, and `jobs.json` beside it
+## `cloud.json`と、その隣にある`jobs.json`
 
-The cloud client's state: the licence key, the endpoint it belongs to, and when it was stored. The file
-is `chmod 600`; the directory is created with the ordinary permissions of a `mkdir -p`, so the key is
-protected by its own mode only.
+クラウドクライアントの状態：ライセンスキー、所属するエンドポイント、および保存日時。ファイルは `chmod 600` です。ディレクトリは通常の `mkdir -p` の権限で作成されるため、キーは自身のモードによってのみ保護されます。
 
-| OS | directory |
+| OS | ディレクトリ |
 | --- | --- |
 | macOS | `~/Library/Application Support/kwik/` |
-| Linux, Windows | `~/.config/kwik/`, or `$XDG_CONFIG_HOME/kwik/` |
+| Linux, Windows | `~/.config/kwik/`、または`$XDG_CONFIG_HOME/kwik/` |
 
-`KWIK_HOME` overrides the directory outright — the one variable a CI job or a second profile needs.
+`KWIK_HOME` はディレクトリを直接上書きします。これは、CIジョブやセカンドプロファイルが必要とする唯一の変数です。
 
 ```json
 {
@@ -100,26 +87,19 @@ protected by its own mode only.
 }
 ```
 
-`kwik cloud login` writes it and prints the path; `kwik cloud logout` empties and removes it;
-`kwik cloud status` prints the endpoint and a fingerprint of the key, never the key. Nothing else on
-the machine reads it, and it deliberately does **not** live inside a project — `.kwik/` is a directory
-people commit.
+`kwik cloud login` はパスを書き込み、表示します。`kwik cloud logout` は中身を空にして削除します。`kwik cloud status` はエンドポイントとキーのフィンガープリントを表示しますが、キーそのものは決して表示しません。マシン上の他のプロセスがこれを読み取ることはなく、また、意図的にプロジェクト内には配置されていません。`.kwik/` は、ユーザーがコミットするディレクトリです。
 
-### Entering the key
+### キーの入力
 
-`kwik cloud login` asks for the key on the terminal with echo off, so it is not in the scrollback and
-not in a screen recording. The prompt belongs to the CLI process itself (`kwik.prompt_secret`, over
-`charmbracelet/x/term`), not to a shell helper, which is why it behaves the same in a terminal, an
-editor's terminal pane and the TUI.
+`kwik cloud login` は、echo off の状態でターミナル上でキーの入力を求めます。これにより、スクロールバックや画面録画に残ることはありません。このプロンプトはシェルヘルパーではなく、CLIプロセス自体（`charmbracelet/x/term` 上の `kwik.prompt_secret`）に属しているため、ターミナル、エディタのターミナルペイン、TUI のいずれにおいても同様の動作となります。
 
-When stdin is **not** a terminal — a pipe, a CI job, an agent — the prompt cannot read anything, and
-says which flag does work instead of returning an empty key:
+stdinがターミナルではない場合（パイプ、CIジョブ、エージェントなど）、プロンプトは入力を読み取ることができません。その際、空のキーを返すのではなく、代わりにどのフラグを使用すべきかを表示します。
 
 ```
 kwik: stdin is not a terminal — pipe the key instead: kwik cloud login --key-stdin
 ```
 
-`--key-stdin` reads one line from stdin:
+`--key-stdin` は標準入力から1行読み込みます：
 
 ```bash
 pbpaste | kwik cloud login --key-stdin             # macOS: from the clipboard, never argv
@@ -127,56 +107,39 @@ printf '%s\n' "$KWIK_KEY" | kwik cloud login --key-stdin
 kwik cloud login --key-stdin < /run/secrets/kwik   # a mounted secret
 ```
 
-There is deliberately **no** `kwik cloud login <key>` form: an argument lands in your shell history
-and in `ps` for every user on the machine — the two places a licence key must not be.
+あえて**意図的に** `kwik cloud login <key>` 形式を排除しています。引数がシェルの履歴や、マシン上の全ユーザーの `ps` に残ってしまうのを防ぐためです。これらはライセンスキーが絶対に記録されてはならない2つの場所です。
 
-`login` validates the key against `GET /v1/credits` **before** it writes anything, so a rejected key
-leaves the old `cloud.json`, and the old key, exactly as they were. When the *service* cannot answer
-rather than the key being refused, `login` says so — see
-[when the licence service is busy]({{% relref "/kwik_CLI/troubleshooting" %}}#when-the-licence-service-is-busy).
+`login`は、書き込みを行う**前**に`GET /v1/credits`に対してキーの検証を行います。そのため、キーが拒否された場合は、以前の`cloud.json`と古いキーがそのままの状態に保持されます。キーが拒否されたのではなく、*サービス*が応答できない場合は、`login`にその旨が表示されます。詳細は[ライセンスサービスが混雑している場合]({{% relref "/kwik_CLI/troubleshooting" %}}#when-the-licence-service-is-busy)を参照してください。
 
-### What `kwik cloud logout` does not do
+### `kwik cloud logout`でできないこと
 
-It is a local `rm`, and nothing more — worth knowing before you treat it as the end of a key.
+これはローカルの `rm` に過ぎません。これをキーの終端として扱う前に、その点をご理解いただく必要があります。
 
-| after `kwik cloud logout` | what happens |
+| `kwik cloud logout`の後 | 動作の仕組み |
 | --- | --- |
-| `cloud.json` | blanked to `{}` first, then unlinked, so the key is not left in a stale file |
-| `jobs.json`, `keys/device.json` | **stay.** The device key is the seal key, not the account |
-| the key itself | **still valid** at Polar and the Worker. Logout is not revocation |
-| `kwik cloud status` | exits **3**, “not signed in” |
+| `cloud.json` | まず最初に `{}` をブランク処理してからリンクを解除しているため、キーが古いファイルに残ることはありません。 |
+| `jobs.json`, `keys/device.json` | **注意：** デバイスキーはシールのキーであり、アカウントのキーではありません。 |
+| ライセンスキーそのもの | PolarおよびWorkerでは**引き続き有効**です。ログアウトは権限の取り消しを意味しません。 |
+| `kwik cloud status` | 終了コード **3**：「サインインされていません」 |
 
-- **A key you logged out of is a key that still spends.** Anyone holding a copy — a backup, a
-  screenshot, another machine — keeps buying credits with it. If it leaked, re-issue it at
-  [the credits page](https://kwiksher.com/cloud/credits/), `kwik cloud login` the new one, and only
-  then look at `kwik cloud credits`. Rotating first is what stops the drain.
-- **`KWIK_HOME` decides which file logout clears.** With it set, logout removes
-  `$KWIK_HOME/cloud.json` and leaves the default profile's key exactly where it was — which is also
-  why a second profile is safe to test against a local server.
-- **One profile can be signed out while the machine is not.** After a logout, `kwik cloud status`
-  failing is proof about *that* directory only; the TUI's cloud pane and any shell with a different
-  `KWIK_HOME` resolve their own `cloud.json`.
-- **`rm` is the same thing.** Delete the file by hand (see the table above for the path) and `status`
-  answers the same way.
+- ログアウトしたキーであっても、その使用を止めることはできません。バックアップやスクリーンショット、あるいは別のデバイスにコピーが残っている限り、そのキーを使ってクレジットの購入が続いてしまいます。もしキーが漏洩した場合は、まず[クレジットのページ](https://kwiksher.com/cloud/credits/)でキーを再発行し、新しいキーを `kwik cloud login` してください。その上で `kwik cloud credits` を確認してください。まず最初にキーを更新（ローテーション）することが、不正な支出を防ぐ唯一の方法です。
+- **`KWIK_HOME` は、ログアウト時にどのファイルをクリアするかを決定します。** これを設定すると、ログアウト時に `$KWIK_HOME/cloud.json` が削除され、デフォルトのプロファイルのキーは元の位置に保持されます。そのため、2つ目のプロファイルを使用してローカルサーバーでのテストを安全に行うことができます。
+- マシンはログイン状態のままでも、特定のプロフィールのみをサインアウトできます。ログアウト後に `kwik cloud status` が失敗したとしても、それは*その*ディレクトリに関する証明に過ぎません。TUIのクラウドペインや、異なる `KWIK_HOME` を持つシェルは、それぞれ独自の `cloud.json` を解決します。
+- **`rm`も同様です。** ファイルを手動で削除してください（パスについては上記の表を参照）。そうすることで`status`も同様に動作します。
 
-## Environment variables `kwik` reads
+## 環境変数 `kwik` の読み込み
 
-| variable | what it changes |
+| 変数 | 変更内容 |
 | --- | --- |
-| `KWIK_HOME` | the support directory above, so a whole second identity fits in one shell |
-| `KWIK_CLOUD_URL` | the cloud endpoint for this shell, overriding the stored one (it is stripped of a trailing slash so the two forms cannot disagree) |
-| `KWIK_SOLAR2D_PATH` | the Simulator, second in the resolution order |
-| `KWIK_NO_DOWNLOADS=1` | `kwik setup` treats as *skip*: nothing is installed, whatever the flag said |
-| `KWIK_FEED_URL` | where the update feed (`versions.json`) is read from — a mirror, or a test server |
-| `KWIK_UXP_PLUGINS_STORAGE` | where Photoshop keeps UXP plugins, when the platform default is wrong |
+| `KWIK_HOME` | 上記のサポートディレクトリにより、シェル一つの中に、もう一つの完全なアイデンティティを収めることができます。 |
+| `KWIK_CLOUD_URL` | 保存されているエンドポイントを上書きして、このシェルのクラウドエンドポイントを設定します（末尾のスラッシュは削除されているため、形式の不一致は発生しません）。 |
+| `KWIK_SOLAR2D_PATH` | 解像度の順序で2番目のシミュレーター |
+| `KWIK_NO_DOWNLOADS=1` | `kwik setup` は *skip* として扱われます：フラグの設定に関わらず、何もインストールされません。 |
+| `KWIK_FEED_URL` | アップデートフィード（`versions.json`）の読み取り先 — ミラー、またはテストサーバー |
+| `KWIK_UXP_PLUGINS_STORAGE` | プラットフォームのデフォルト設定が正しくない場合、PhotoshopがUXPプラグインを保存する場所 |
 
-`KWIK_INSTALL_DIR` is not one of them: `install.sh` reads it, the CLI never does. `KWIK_MODEL_DIR` and
-`HF_HOME` belong to the weight menu `kwik setup` does not have yet — see
-[The toolchain `kwik setup` asks about]({{% relref "/oss/toolchain" %}}).
+`KWIK_INSTALL_DIR` はそのうちの一つではありません。`install.sh` は読み込みますが、CLI が読み込むことはありません。`KWIK_MODEL_DIR` と `HF_HOME` はウェイトメニューに属していますが、`kwik setup` にはまだ含まれていません。詳細は [ツールチェーンに関する `kwik setup` の質問]({{% relref "/oss/toolchain" %}}) を参照してください。
 
-## What is not here
+## ここには含まれていません
 
-`book.yaml` is the *template's* file — canvas, cast, placement, art direction — not the CLI's; the
-project template documents it, and [Assets](https://kwiksher.com/cloud-sandbox/guides/11-assets/) shows
-how the pipeline consumes it. `build.settings` and `config.lua` are Solar2D's, documented under
-[Install & Setup]({{% relref "/introduction" %}}).
+`book.yaml`は、CLIではなく*テンプレート*のファイル（キャンバス、キャスト、配置、アートディレクション）です。プロジェクトテンプレートにその詳細が記載されており、[Assets](https://kwiksher.com/cloud-sandbox/guides/11-assets/)ではパイプラインがどのようにそれを利用するかが示されています。`build.settings`と`config.lua`はSolar2Dのファイルであり、詳細は[Install & Setup]({{% relref "/introduction" %}})に記載されています。

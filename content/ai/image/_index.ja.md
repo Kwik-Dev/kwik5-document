@@ -1,15 +1,17 @@
 ---
-title: (TODO) Image
+title: (TODO) 画像
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: aeba27c60b1caaee
+translated_at: "2026-12-16"
 ---
 
-how to get an image
+画像の取得方法
 
-- background
-- characters
-- items
+- 背景
+- キャラクター
+- アイテム
 
 ```lua
 local url = "https://th.bing.com/th/id/OIG.1AwVedDzsmOL2HECayrn?pid=ImgGn"

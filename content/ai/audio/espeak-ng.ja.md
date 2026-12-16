@@ -1,16 +1,17 @@
 ---
 title: eSpeak NG
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: df1e914af1cfbbb7
+translated_at: "2026-12-16"
 ---
 
 > eSpeak NG
 
-create timecodes from fountain script
+Fountainスクリプトからタイムコードを作成します
 
-- lib/timecodes.lua
-  - editor/tests/suite_lingual_page2.lua
+- lib/timecodes.lua - editor/tests/suite_lingual_page2.lua
 
     ```lua
     local function estimate_duration(text, words_per_minute)
@@ -19,13 +20,13 @@ create timecodes from fountain script
     end
     ```
 
-create a wav and convert with ffmpeg to mp3
+WAVファイルを作成し、ffmpegを使用してMP3に変換します
 
 - develop/Misc/espeak_ng
 
 ## suite_lingual_page2.lua test_timecodes
 
-  fountain text
+フォントテキスト
 
   ```
   NEO
@@ -56,7 +57,7 @@ create a wav and convert with ffmpeg to mp3
   Shitshitshit.
   ```
 
-timecodes by characters
+キャラクターごとのタイムコード
 
   ```
   NEO

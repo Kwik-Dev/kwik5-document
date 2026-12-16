@@ -1,17 +1,16 @@
 ---
-title: "Screenshots"
+title: "スクリーンショット"
 chapter: true
 weight: 13
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 336fd82aac695186
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik screenshot` (`lua/commands/screenshot.lua`), an
-> alias `shot`, with the capture route served by the plugin's
-> `kwik/server/index.lua`.
+> **ステータス：実装済み。** `kwik screenshot` (`lua/commands/screenshot.lua`)、エイリアス `shot`。キャプチャルートはプラグインの `kwik/server/index.lua` によって提供されます。
 
-`kwik screenshot` saves a PNG of what the Simulator is showing, so the CLI — and
-an agent reading the image — can inspect the UI instead of guessing at it.
+`kwik screenshot` は、シミュレーターの表示内容を PNG として保存します。これにより、CLI や画像を読み取るエージェントが、UI を推測することなく直接確認できるようになります。
 
 ```text
 kwik screenshot [path] [--out <file>] [--url <base>]
@@ -26,38 +25,28 @@ $K screenshot test/sample-books --book interaction --page button
 $K screenshot test/sample-books --out /tmp/button.png --json
 ```
 
-The file defaults to `<project>/.kwik/logs/screenshot.png` — the same fixed-path
-convention as `.kwik/logs/simulator.log`, so a caller can find it without being
-told.
+ファイルはデフォルトで `<project>/.kwik/logs/screenshot.png` に設定されます。これは `.kwik/logs/simulator.log` と同じ固定パスの規約に従っているため、呼び出し側は指示を受けなくてもファイルを見つけることができます。
 
-## The capture happens inside the Simulator
+## キャプチャはSimulator内で行われます
 
-The Simulator's server exposes `GET /api/screenshot`, which does
-`display.captureScreen` and returns the bytes.
+シミュレーターのサーバーは `GET /api/screenshot` を公開しており、これは `display.captureScreen` を実行してバイト列を返します。
 
-The OS-level alternative (macOS `screencapture`) needs **Screen Recording
-permission** and a window id — which a CLI often cannot get — and it would include
-the window chrome. This way the CLI needs neither, and gets exactly the stage
-pixels.
+OSレベルの代替手段（macOS `screencapture`）では、**画面収録の許可**とウィンドウIDが必要になりますが、CLIではウィンドウIDを取得できないことが多く、またウィンドウの枠（クローム）まで含まれてしまいます。この方法であれば、CLIはどちらも必要とせず、ステージのピクセルのみを正確に取得できます。
 
-The route lives in the plugin (`kwik/server/index.lua`), next to the other
-`serve*` helpers, so it is available whenever the HTTP server is.
+このルートは、他の `serve*` ヘルパーと同じくプラグイン (`kwik/server/index.lua`) 内に存在するため、HTTPサーバーが稼働しているときはいつでも利用可能です。
 
-## Selecting the page first
+## 先にページを選択します
 
-`--book` / `--page` issue the same `GET /<book>/<page>` selection the other routes
-do **before** the capture, because a cold Simulator shows the previous page.
+シミュレーターを起動した直後は前のページが表示されてしまうため、キャプチャを行う**前**に、他のルートと同じ `GET /<book>/<page>` 選択を `--book` / `--page` で実行してください。
 
-A failed selection is a **warning, not an error** — the command still returns what
-is on screen. `--book` without `--page` is exit 1.
+選択に失敗した場合でも、それは**エラーではなく警告**です。コマンドは画面上の内容をそのまま返します。`--page` が含まれない `--book` は exit 1 となります。
 
-## Exit codes and validation
+## 終了コードとバリデーション
 
-- The command checks the **PNG signature** before writing, so a server that
-  answers with an error body is **exit 3** rather than a corrupt file.
-- An unreachable server is **exit 4**.
-- A non-2xx response is exit 3, naming the status.
-- A write failure is exit 10.
+- このコマンドは書き込み前に**PNG signature**を確認するため、エラーボディを返すサーバーの場合、ファイルが破損するのではなく**exit 3**となります。
+- サーバーに接続できない場合は、**exit 4** となります。
+- 2xx以外のレスポンスが返された場合は、ステータス名を添えて終了コード3で終了します。
+- 書き込みエラーが発生した場合は、終了コード 10 が返されます。
 
 ```bash
 $K screenshot --json
@@ -66,15 +55,12 @@ $K screenshot --json
 
 ## `--url`
 
-`--url <base>` (default `http://127.0.0.1:9090`) points at the running Simulator —
-or at the same address a stub is listening on. `--timeout <seconds>` defaults to
-30.
+`--url <base>` (デフォルトは `http://127.0.0.1:9090`) は、実行中の Simulator、または stub が待機しているアドレスを指定します。`--timeout <seconds>` のデフォルト値は 30 です。
 
-The Simulator's HTTP server has to be on: `env.props.httpServer = true` in
-`Solar2D/main.lua`.
+シミュレーターのHTTPサーバーを `env.props.httpServer = true` の `Solar2D/main.lua` で起動しておく必要があります。
 
-## Next
+## 次へ
 
-- [Running a project]({{% relref "/kwik_CLI/run" %}}) — launching the Simulator this captures
-- [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) — driving the page before you capture it
-- [HTTP requests]({{% relref "/kwik_CLI/request" %}}) — the generic verb behind both
+- [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}}) — シミュレーターの起動
+- [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) — キャプチャする前にページを制御する
+- [HTTP requests]({{% relref "/kwik_CLI/request" %}}) — 両方に共通する汎用的な動詞

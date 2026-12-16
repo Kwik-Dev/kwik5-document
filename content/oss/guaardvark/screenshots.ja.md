@@ -1,220 +1,213 @@
 ---
-title: Feature Guide with Screenshots
+title: スクリーンショット付き機能ガイド
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 4ba074514dd4ff83
+translated_at: "2026-12-16"
 ---
 
-*A visual walkthrough of Guaardvark, a self-hosted, offline-first AI workstation: 31
-screens, ordered as captured.*
+セルフホスト型でオフラインファーストなAIワークステーション、Guaardvarkのビジュアルウォークスルーです。キャプチャされた順に並んだ31枚のスクリーンショットをご覧ください。
 
-> A local copy of
-> [`docs/GUAARDVARK_GUIDE_SCREENSHOTS.md`](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE_SCREENSHOTS.md)
-> from the `Kwik-Dev/guaardvark` fork. The original, and its full-resolution
-> images, always live in the repository.
+> `Kwik-Dev/guaardvark` フォークから取得した [`docs/GUAARDVARK_GUIDE_SCREENSHOTS.md`](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE_SCREENSHOTS.md) のローカルコピーです。オリジナルおよびそのフル解像度の画像は、常にリポジトリ内に保存されます。
 >
-> **31 screens is most of the app, not all of it.** Pages added upstream in
-> 3.4–3.9 have no capture here yet — Image Edit, Image→3D, VarkVid, Voice chat
-> (camera), Upscaling, Infographic, Video→GIF, Training, Upload, Content Library,
-> WordPress sites/pages, Social accounts/posts, and the Agents memory / MCP /
-> self-improvement sub-pages. The same list is missing from the original guide,
-> so regenerating the captures is the fix, not editing this page.
+> 31画面はアプリの大部分ではありますが、すべてではありません。バージョン3.4〜3.9で上流に追加された以下のページは、まだキャプチャに含まれていません：Image Edit、Image→3D、VarkVid、Voice chat (camera)、Upscaling、Infographic、Video→GIF、Training、Upload、Content Library、WordPressのサイト/ページ、ソーシャルアカウント/投稿、およびAgentsのmemory / MCP / self-improvementのサブページです。これらは元のガイドでも同様に不足しているため、このページを編集するのではなく、キャプチャを再生成することが解決策となります。
 
 ---
 
 <div style="page-break-after: always;"></div>
 
-## 1. Dashboard
+## 1. ダッシュボード
 
 ![Dashboard](../img/dashboard.png)
 
-The Guaardvark dashboard is the landing page of the React/Vite web UI. It surfaces system health, active jobs, recent activity, and quick-access entry points to every major surface — chat, agents, media generation, tools, and plugins — in one glance. Multiple themes (Dark Gray, Light, Guaardvark, Fallout, Vader, Elon's Musk) are available from Settings.
+Guaardvark ダッシュボードは、React/Vite で構築された Web UI のランディングページです。システムの稼働状況、実行中のジョブ、最近のアクティビティに加え、チャット、エージェント、メディア生成、ツール、プラグインといった主要な機能へのクイックアクセスを、一目で確認できます。Settings から、複数のテーマ（Dark Gray、Light、Guaardvark、Fallout、Vader、Elon's Musk）を選択可能です。
 
 <div style="page-break-after: always;"></div>
 
-## 2. Chat
+## 2. チャット
 
 ![Chat](../img/chat.png)
 
-The chat surface is Guaardvark's primary conversational interface. Every message enters the three-tier **AgentBrain** router: **Reflex** (pattern-match, <100 ms, zero LLM calls) → **Instinct** (single pre-warmed shot) → **Deliberation** (full ReACT tool-use loop). You can chat with a local Ollama model or route to a cloud provider (Mistral, OpenAI-compatible). A thumbs-up (👍) on any response captures a **Lesson Pearl** for the memory system.
+チャット画面は、guaardvarkの主要な対話インターフェースです。すべてのメッセージは、3段階の**AgentBrain**ルーターを経由します：**Reflex**（パターンマッチング、100ms未満、LLM呼び出しなし）→ **Instinct**（事前準備済みのシングルショット）→ **Deliberation**（完全なReACTツール使用ループ）の順に処理されます。ローカルのOllamaモデルとチャットすることも、クラウドプロバイダー（Mistral、OpenAI互換）へルーティングすることも可能です。回答に対して「👍」を送ることで、メモリシステム用の**Lesson Pearl**が保存されます。
 
 <div style="page-break-after: always;"></div>
 
-## 3. Code Editor
+## 3. コードエディタ
 
 ![Code Editor](../img/code-editor.png)
 
-A built-in **Monaco** code editor for viewing and editing files directly in the browser. It integrates with the agent tool ecosystem so an AI assistant can read, write, and patch files in the workspace. The editor supports syntax highlighting for all major languages and is the surface used by the self-improvement engine to display proposed fixes.
+ブラウザ上で直接ファイルを閲覧・編集できる、**Monaco** ビルトインコードエディタです。エージェントツールのエコシステムと統合されており、AIアシスタントがワークスペース内のファイルを読み取り、書き込み、パッチを適用することを可能にします。エディタは主要なすべての言語の構文ハイライトをサポートしており、セルフインプルーブメントエンジンが提案する修正を表示するためのインターフェースとして使用されます。
 
 <div style="page-break-after: always;"></div>
 
-## 4. Documents (RAG)
+## 4. ドキュメント (RAG)
 
 ![Documents](../img/documents.png)
 
-The **Documents** screen manages the RAG (retrieval-augmented generation) pipeline. Use `/ingest <path>` from the CLI or this UI to index files and directories. Guaardvark builds a hybrid **BM25 + vector** store with AST-aware code chunking and entity extraction. Indexed documents become searchable knowledge the chat agent can ground its answers in — fully offline, via local Ollama embeddings.
+**Documents**画面では、RAG（検索拡張生成）パイプラインを管理します。CLIまたはこのUIから`/ingest <path>`を使用して、ファイルやディレクトリをインデックスできます。Guaardvarkは、ASTを認識したコードチャンク分割とエンティティ抽出を行うことで、ハイブリッドな**BM25 + vector**ストアを構築します。インデックスされたドキュメントは、チャットエージェントが回答の根拠として利用できる検索可能なナレッジとなります。これはローカルのOllamaエンベディングを介して、完全にオフラインで動作します。
 
 <div style="page-break-after: always;"></div>
 
-## 5. Image Generation
+## 5. 画像生成
 
 ![Image Generation](../img/images.png)
 
-Generate images offline using the built-in diffusers pipeline (**Z-Image Turbo**, **SDXL**) or route to **ComfyUI** for FLUX and other engines. Controls include prompt, resolution, batch count, and face/anatomy settings. On Apple Silicon, set `GUAARDVARK_ZIMAGE_USE_COMFYUI=1` to route Z-Image generation through a ComfyUI server instead of the CUDA-only download path.
+内蔵のdiffusersパイプライン（**Z-Image Turbo**、**SDXL**）を使用してオフラインで画像を生成するか、FLUXやその他のエンジンを利用するために**ComfyUI**へルーティングします。プロンプト、解像度、バッチ数、顔や解剖学的設定などのコントロールが可能です。Apple Siliconを使用している場合は、`GUAARDVARK_ZIMAGE_USE_COMFYUI=1`を設定することで、CUDA専用のダウンロードパスではなく、ComfyUIサーバー経由でZ-Image生成を行うようにルーティングできます。
 
 <div style="page-break-after: always;"></div>
 
-## 6. Notes
+## 6. 注意事項
 
 ![Notes](../img/notes.png)
 
-A persistent notes surface for freeform text, knowledge capture, and agent-generated summaries. Notes integrate with the broader memory system — the **AgentMemory** long-term store with importance, confidence, trust-weight, and rank — and can be searched alongside RAG-indexed documents.
+自由なテキスト入力、知識のキャプチャ、そしてエージェントによる要約を保存できる、永続的なノート機能です。ノートは、重要度、信頼度、信頼の重み、ランクを備えた長期保存ストレージである **AgentMemory** という広範なメモリシステムと統合されており、RAGインデックス化されたドキュメントと一緒に検索することも可能です。
 
 <div style="page-break-after: always;"></div>
 
-## 7. Film Crew
+## 7. 制作チーム
 
 ![Film Crew](../img/film-crew.png)
 
-The **Film Crew** is Guaardvark's marquee sequential media pipeline. Five role agents turn a logline into a finished video: **Screenwriter** → **Casting** (LoRA assignment) → **Cinematographer** → **Storyboard** (keyframe generation) → **Editor** (timeline assembly). Renders are resumable — each shot's clip is saved to the database the moment it finishes, so interruptions only lose the in-flight shot, not the whole film. Run via the `/film-crew` UI.
+**Film Crew**は、guaardvarkが誇る主要なシーケンシャル・メディア・パイプラインです。5つのロール・エージェントが、ログラインを完成したビデオへと変換します：**Screenwriter** → **Casting** (LoRAの割り当て) → **Cinematographer** → **Storyboard** (キーフレーム生成) → **Editor** (タイムラインの組み立て)。レンダリングは中断した箇所から再開可能です。各ショットのクリップは完了した瞬間にデータベースに保存されるため、中断が発生しても、進行中のショットのみが失われるだけで、作品全体が失われることはありません。`/film-crew` UIから実行してください。
 
 <div style="page-break-after: always;"></div>
 
-## 8. Cast / LoRA Management
+## 8. キャスト / LoRA 管理
 
 ![Cast](../img/cast.png)
 
-The **Cast** screen manages visual identities — **LoRA** models and stock characters — that the Film Crew's Casting agent assigns to roles. Consistent character faces across every shot of a film are achieved by reusing the same LoRA seed throughout the pipeline. Upload, browse, and organize your character library here.
+**Cast**画面では、Film Crewのキャスティング担当者が各ロールに割り当てる、**LoRA**モデルやストックキャラクターといったビジュアルアイデンティティを管理できます。パイプライン全体を通して同じLoRAシードを再利用することで、映画のすべてのショットにおいてキャラクターの顔の一貫性を保つことが可能です。ここでは、キャラクターライブラリのアップロード、閲覧、整理を行うことができます。
 
 <div style="page-break-after: always;"></div>
 
-## 9. Cast Detail
+## 9. キャストの詳細
 
 ![Cast Detail](../img/cast-1.png)
 
-A detail view for a single cast member / LoRA: preview images, trigger words, associated metadata, and the films/shots where it has been used. This is where you curate and refine the character library that gives Film Crew productions their visual consistency.
+キャスト個別の詳細ビューです。LoRAのプレビュー画像、トリガーワード、関連メタデータ、および使用された映画やショットを確認できます。ここでは、Film Crewの制作物に視覚的な一貫性をもたらすキャラクターライブラリのキュレーションとブラッシュアップを行うことができます。
 
 <div style="page-break-after: always;"></div>
 
-## 10. Music Video
+## 10. ミュージックビデオ
 
 ![Music Video](../img/music-video.png)
 
-The **Music Video** generator pairs a generated or uploaded audio track with a video clip produced by **Wan 2.2 image-to-video**. It handles audio-driven clip selection, beat-aligned cuts, and prompt enhancement. Like Film Crew, it renders via the ComfyUI pipeline and is resumable on interruption.
+**Music Video** ジェネレーターは、生成またはアップロードされたオーディオトラックと、**Wan 2.2 image-to-video** によって制作されたビデオクリップを組み合わせます。オーディオに基づいたクリップの選択、ビートに合わせたカット、プロンプトの強化を自動で行います。Film Crew と同様に ComfyUI パイプラインを介してレンダリングされ、中断しても再開が可能です。
 
 <div style="page-break-after: always;"></div>
 
-## 11. Video Editor
+## 11. ビデオエディター
 
 ![Video Editor](../img/video-editor.png)
 
-A built-in **Shotcut-lite timeline editor** with video, text, and audio lanes. Trim, arrange, layer, and export clips — the final stage of the Film Crew pipeline and a standalone editor for any video project. Supports overlays, transitions, and direct export.
+ビデオ、テキスト、オーディオのレーンを備えた、**Shotcut-liteのタイムラインエディタ**が内蔵されています。クリップのトリミング、配置、レイヤー化、エクスポートが可能で、Film Crewパイプラインの最終工程として、またあらゆるビデオプロジェクト向けのスタンドアロンエディタとして機能します。オーバーレイやトランジション、ダイレクトエクスポートにも対応しています。
 
 <div style="page-break-after: always;"></div>
 
-## 12. Video Generation
+## 12. ビデオ生成
 
 ![Video Generation](../img/video.png)
 
-Generate video offline with **Wan 2.2**, **CogVideoX**, or **LTX**. Controls include resolution tiers, frame count, denoising steps, frame interpolation, and prompt enhancement. On Apple Silicon (MPS), the recommended default is **`wan22-5b`** (~9.5 GB VRAM); the heavier A14B MoE model targets 16 GB CUDA cards.
+**Wan 2.2**、**CogVideoX**、または **LTX** を使用して、オフラインで動画を生成できます。解像度、フレーム数、デノイジングステップ、フレーム補間、プロンプトの強化などのコントロールが可能です。Apple Silicon (MPS) の場合は、推奨されるデフォルト設定は **`wan22-5b`** (~9.5 GB VRAM) です。より負荷の高い A14B MoE モデルは、16 GB の CUDA カードを対象としています。
 
 <div style="page-break-after: always;"></div>
 
-## 13. Batch Image Generation
+## 13. 画像の一括生成
 
 ![Batch Images](../img/batch-images.png)
 
-The batch image screen generates many images in a single job — for cast keyframes, storyboards, or bulk asset creation. Define a prompt matrix, resolution, and batch parameters; the job runs asynchronously via Celery and saves outputs to the media library as each image finishes.
+バッチ画像画面では、キャストのキーフレーム、ストーリーボード、またはアセットの一括作成など、単一のジョブで大量の画像を生成できます。プロンプトマトリックス、解像度、およびバッチパラメータを設定してください。ジョブはCeleryを介して非同期で実行され、画像が生成されるたびにメディアライブラリに保存されます。
 
 <div style="page-break-after: always;"></div>
 
-## 14. Audio / Music Generation
+## 14. オーディオ / 音楽生成
 
 ![Audio](../img/audio.png)
 
-The **Audio Foundry** generates full songs with **ACE-Step**, sound effects with **Stable Audio Open FX**, and neural voice with **Chatterbox**, **Kokoro**, or **Piper**. Voice cloning is supported with a consent gate. Outputs are fully offline and saved to the local media library for use in music videos, films, or standalone playback.
+**Audio Foundry**は、**ACE-Step**による楽曲のフル生成、**Stable Audio Open FX**による効果音の生成、そして**Chatterbox**、**Kokoro**、または**Piper**によるニューラル音声の生成を行います。ボイスクローニングは、同意確認プロセスを経て利用可能です。出力はすべてオフラインで行われ、ローカルのメディアライブラリに保存されるため、ミュージックビデオや映画、あるいは単体での再生に活用できます。
 
 <div style="page-break-after: always;"></div>
 
-## 15. Video Text Overlay
+## 15. ビデオのテキストオーバーレイ
 
 ![Video Text Overlay](../img/video-text-overlay.png)
 
-Add text overlays to video clips — titles, captions, subtitles, or stylized typography. Configure font, size, color, position, and timing. This is the final polish step before export, available both in the Video Editor timeline and as a dedicated overlay tool.
+ビデオクリップにタイトル、キャプション、字幕、またはスタイリッシュなタイポグラフィなどのテキストオーバーレイを追加できます。フォント、サイズ、色、位置、タイミングを自由に設定可能です。これは書き出し前の最終仕上げのステップであり、ビデオエディターのタイムライン、または専用のオーバーレイツールから利用できます。
 
 <div style="page-break-after: always;"></div>
 
-## 16. Clients
+## 16. クライアント
 
 ![Clients](../img/clients.png)
 
-The **Clients** screen manages client entities — organizations or people you do work for. Clients scope projects, rules, and file generation jobs. Each client can have its own set of projects, preferred models, and rule overrides, enabling one Guaardvark instance to serve multiple customers from a single database.
+**Clients**画面では、クライアント（業務委託先となる組織や個人）の管理を行います。クライアントは、プロジェクト、ルール、およびファイル生成ジョブの範囲を定義します。クライアントごとにプロジェクト、推奨モデル、ルールのオーバーライドを設定できるため、単一のデータベースから複数の顧客に対して、1つのGuaardvarkインスタンスで対応することが可能です。
 
 <div style="page-break-after: always;"></div>
 
-## 17. Projects
+## 17. プロジェクト
 
 ![Projects](../img/projects-1.png)
 
-**Projects** group related work under a client. A project owns its own RAG index, file-generation jobs, rules, and agent context. Switching projects re-scopes the agent's knowledge and tool behavior, so conversations and generation stay focused on the current body of work.
+**プロジェクト**では、クライアントに関連する作業をグループ化できます。プロジェクトごとに、独自のRAGインデックス、ファイル生成ジョブ、ルール、およびエージェントのコンテキストが保持されます。プロジェクトを切り替えることで、エージェントの知識とツールの動作の範囲が再定義されるため、会話や生成プロセスを現在の作業内容に集中させることができます。
 
 <div style="page-break-after: always;"></div>
 
-## 18. Websites
+## 18. ウェブサイト
 
 ![Websites](../img/websites.png)
 
-Manage website entities — domains, hosting details, CMS type, and generation templates. The Websites surface feeds the **FileGen** batch content engine, which can generate WordPress-ready pages with SEO targeting, including competitor-URL scraping that extracts keywords and products to aim generated content at the same search space.
+ドメイン、ホスティングの詳細、CMSの種類、および生成テンプレートといったウェブサイトのエンティティを管理します。Websitesのデータは、バッチコンテンツエンジンである**FileGen**に供給されます。FileGenは、SEOを考慮したWordPress対応のページを生成できます。これには、競合他社のURLをスクレイピングしてキーワードや製品を抽出する機能が含まれており、生成されたコンテンツを同じ検索スペースへと誘導することが可能です。
 
 <div style="page-break-after: always;"></div>
 
-## 19. Tasks
+## 19. タスク
 
 ![Tasks](../img/tasks.png)
 
-The **Tasks** screen lists asynchronous jobs across the system — media generation, RAG indexing, file generation, self-improvement runs, and outreach dispatches. Each task shows status, progress, and owner. Tasks are executed by **Celery** workers and can survive backend restarts.
+**Tasks**画面には、メディア生成、RAGインデックス作成、ファイル生成、自己改善実行、アウトリーチ配信など、システム全体の非同期ジョブが一覧表示されます。各タスクには、ステータス、進捗状況、および担当者が表示されます。タスクは**Celery**ワーカーによって実行され、バックエンドを再起動しても継続して実行されます。
 
 <div style="page-break-after: always;"></div>
 
-## 20. Outreach
+## 20. アウトリーチ
 
 ![Outreach](../img/outreach.png)
 
-**Social outreach** is supervised by default — drafts queue in an approval list and nothing posts without explicit human sign-off. Per-platform cadence limits, a JSONL audit trail, persona enforcement, and a global kill switch all apply. Supports multiple platforms with operator identity driven by config (never hardcoded).
+**ソーシャルアウトリーチ**は、デフォルトで監視機能が有効になっています。ドラフトは承認リストにキューとして蓄積され、人間の明示的な承認なしに投稿されることはありません。プラットフォームごとの投稿頻度制限、JSONL形式の監査トレイル、ペルソナの適用、そしてグローバルなキルスイッチがすべて利用可能です。設定によってオペレーターの識別を行うことで、複数のプラットフォームをサポートします（ハードコードは一切行いません）。
 
 <div style="page-break-after: always;"></div>
 
-## 21. Rules & Prompts
+## 21. ルールとプロンプト
 
 ![Rules](../img/rules.png)
 
-Declarative **prompt bundles** that steer what the LLM is told. Rules are scoped by level (`SYSTEM`, `PROJECT`, `CLIENT`, `USER_GLOBAL`, `USER_SPECIFIC`, `PROMPT`, `LEARNED`) and type (command rule, QA template, filter, formatting, system prompt). Command rules with a unique `command_label` become the prompt for a specific task — e.g. `/createfile` or CSV generation — and are injected at runtime.
+LLMへの指示内容を制御する、宣言的な**プロンプトバンドル**です。ルールはレベル（`SYSTEM`, `PROJECT`, `CLIENT`, `USER_GLOBAL`, `USER_SPECIFIC`, `PROMPT`, `LEARNED`）とタイプ（コマンドルール、QAテンプレート、フィルター、フォーマット、システムプロンプト）ごとにスコープ化されています。固有の`command_label`を持つコマンドルールは、`/createfile`やCSV生成といった特定のタスク用のプロンプトとなり、実行時に注入されます。
 
 <div style="page-break-after: always;"></div>
 
-## 22. Tools
+## 22. ツール
 
 ![Tools](../img/tools.png)
 
-The **tool registry** surfaces the ~70 `BaseTool` subclasses Guaardvark registers at startup. Each tool carries a **category** and flags (`is_dangerous`, `requires_approval`) that form the MCP security boundary. The Tools screen shows what's available, which require approval, and which are exposed to external agents via the MCP server.
+**ツールレジストリ**には、起動時に guaardvark が登録する約70個の `BaseTool` サブクラスが表示されます。各ツールには**カテゴリ**と、MCP のセキュリティ境界を形成するフラグ（`is_dangerous`, `requires_approval`）が付与されています。Tools 画面では、利用可能なツール、承認が必要なツール、および MCP サーバーを介して外部エージェントに公開されているツールを確認できます。
 
 <div style="page-break-after: always;"></div>
 
-## 23. Agents (Agent Vision Control)
+## 23. エージェント (Agent Vision Control)
 
 ![Agents](../img/agents.png)
 
-The **Agent screen** (Agent Vision Control) lets an AI agent **see and control a real desktop** via a see-think-act loop: capture screen → analyze with a vision model (emitting `box_2d` click coordinates) → decide → act. The action vocabulary includes click, right_click, double_click, drag, hover, type, hotkey, scroll, move, wait, navigate, and done. A closed-loop **ServoController** aims, verifies, and corrects each click.
+**Agent screen**（Agent Vision Control）を使用すると、AIエージェントが「画面キャプチャ → ビジョンモデルによる分析（`box_2d`のクリック座標を出力） → 判断 → 実行」という「見て、考えて、動く」ループを通じて、**実際のデスクトップを認識し、操作する**ことが可能になります。アクションの語彙には、click、right_click、double_click、drag、hover、type、hotkey、scroll、move、wait、navigate、doneが含まれます。また、クローズドループの**ServoController**が、各クリックの照準合わせ、検証、および補正を行います。
 
-> Note: the marquee screen agents run on a Linux virtual desktop (Xvfb + XFCE); on macOS this path is off by default.
+> 注意：マーキス画面のエージェントは Linux の仮想デスクトップ（Xvfb + XFCE）上で動作します。macOS では、デフォルトでこのパスは無効になっています。
 
 <div style="page-break-after: always;"></div>
 
-## 24. File Generation
+## 24. ファイル生成
 
 ![File Generation](../img/file-generation.png)
 
-The **FileGen** engine generates structured content at scale — CSV, JSON, Markdown, WordPress pages — from templates and prompts. Each job is scoped to a project and client, and can incorporate RAG-sourced knowledge and competitor-URL scraping for SEO targeting. Jobs run asynchronously via Celery.
+**FileGen**エンジンは、テンプレートとプロンプトを使用して、CSV、JSON、Markdown、WordPressのページといった構造化されたコンテンツを大規模に生成します。各ジョブはプロジェクトとクライアントごとに管理され、RAGによる知識の活用や、SEO対策のための競合URLのスクレイピングを組み込むことが可能です。ジョブはCeleryを介して非同期で実行されます。
 
 <div style="page-break-after: always;"></div>
 
@@ -222,63 +215,58 @@ The **FileGen** engine generates structured content at scale — CSV, JSON, Mark
 
 ![Swarm](../img/swarm.png)
 
-The **Swarm Orchestrator** runs up to N coding agents in parallel, each in an isolated **git worktree**, then merges with dependency-aware conflict detection and test validation. Backends: `claude` (Claude Code, cloud) or `cline` (local, `ollama/gemma4:e4b`). Flight Mode auto-detects offline operation and falls back to local. Driven by the `/swarm` UI or the `swarm_cli.py launch` command.
+**Swarm Orchestrator**は、最大N個のコーディングエージェントを個別の**git worktree**内で並列実行し、依存関係を考慮したコンフリクト検知とテスト検証を行ってからマージします。バックエンドは、`claude`（Claude Code、クラウド）または`cline`（ローカル、`ollama/gemma4:e4b`）から選択可能です。Flight Modeはオフライン状態を自動検知し、ローカル環境へとフォールバックします。操作は`/swarm` UIまたは`swarm_cli.py launch`コマンドで行います。
 
 <div style="page-break-after: always;"></div>
 
-## 26. Autoresearch
+## 26. 自動リサーチ
 
 ![Autoresearch](../img/autoresearch.png)
 
-**RAG Autoresearch** schedules background agents that continuously improve the indexed knowledge base — discovering, ingesting, and chunking new documents without manual `/ingest`. It runs as a Celery beat job and keeps the RAG store current as your document corpus grows.
+**RAG Autoresearch**は、バックグラウンドでエージェントを実行し、インデックス化されたナレッジベースを継続的に改善します。手動での `/ingest` を必要とせず、新しいドキュメントの発見、取り込み、チャンク分割を自動で行います。これはCelery beatジョブとして実行され、ドキュメントコーパスの増加に合わせてRAGストアを常に最新の状態に保ちます。
 
 <div style="page-break-after: always;"></div>
 
-## 27. Plugins
+## 27. プラグイン
 
 ![Plugins](../img/plugins.png)
 
-The **Plugin Manager** discovers and controls Guaardvark's GPU-service sidecars. Each plugin (ComfyUI, Swarm, Discord, Audio Foundry, etc.) ships a `plugin.json` manifest with id, port, VRAM estimate, and endpoints. The manager starts, stops, and health-checks each one; the **System Resource Orchestrator** arbitrates VRAM so heavy plugins don't trample each other or Ollama.
+**Plugin Manager**は、guaardvarkのGPUサービス・サイドカーを検出し、制御します。各プラグイン（ComfyUI、Swarm、Discord、Audio Foundryなど）には、id、ポート、VRAM予測値、およびエンドポイントを含む`plugin.json`のマニフェストが含まれています。マネージャーは各プラグインの起動、停止、およびヘルスチェックを行います。また、**System Resource Orchestrator**がVRAMの割り当てを仲裁することで、負荷の高いプラグイン同士やOllamaがリソースを奪い合わないように制御します。
 
 <div style="page-break-after: always;"></div>
 
-## 28. Connections (Interconnector)
+## 28. コネクション (インターコネクター)
 
 ![Connections](../img/connections.png)
 
-The **Interconnector** syncs data across multiple Guaardvark instances: chat history, learnings (self-improvement fixes), images, files, backups, and hardware profiles. It broadcasts entity/file batches with approval gates and pushes safety directives. This is the data-sync + control layer that, combined with per-node HTTP API / MCP, enables a fleet of software robots.
+**Interconnector**は、チャット履歴、学習内容（自己改善による修正）、画像、ファイル、バックアップ、およびハードウェアプロファイルといったデータを、複数のGuaardvarkインスタンス間で同期します。エンティティやファイルのバッチを承認ゲートを介してブロードキャストし、セーフティ・ディレクティブ（安全指令）をプッシュします。これはデータ同期と制御のレイヤーであり、各ノードのHTTP API / MCPと組み合わせることで、ソフトウェアロボットのフリート（群）の運用を可能にします。
 
 <div style="page-break-after: always;"></div>
 
-## 29. Approvals
+## 29. 承認
 
 ![Approvals](../img/approvals.png)
 
-The **Approvals** queue is the human-gate for two safety-critical systems: **outreach drafts** (nothing posts without explicit approval) and **self-improvement fixes** (every proposed code change is staged as a `PendingFix` for review before apply). The queue shows what's pending, what was approved/rejected, and the audit trail.
+**Approvals** キューは、2つのセーフティクリティカルなシステムに対する人間による承認ゲートとして機能します。一つは**outreach drafts**（明示的な承認がない限り投稿されません）、もう一つは**self-improvement fixes**（提案されたすべてのコード変更は、適用前にレビュー用のステージとして `PendingFix` に用意されます）です。このキューでは、保留中の項目、承認または拒否された項目、および監査トレイルを確認できます。
 
 <div style="page-break-after: always;"></div>
 
-## 30. System Map
+## 30. システムマップ
 
 ![System Map](../img/system-map.png)
 
-The **System Map** is Guaardvark's X-ray: a dependency graph, reachability analysis, tool graph, and findings view of the entire codebase. Generated by `backend/services/system_mapper/`, it's the authoritative picture of blast radius — what depends on what, what's reachable, and where the risks live. Useful before any self-improvement or large refactor.
+**System Map**は、コードベース全体を可視化するGuaardvarkの「X線写真」です。依存関係グラフ、到達可能性分析、ツールグラフ、そして検出結果のビューを提供します。`backend/services/system_mapper/`によって生成されるこのマップは、影響範囲（ブラスト半径）を正確に把握するための決定的な手段となります。何が何に依存しているのか、何にアクセス可能なのか、そしてリスクがどこに潜んでいるのかを明らかにします。コードの改善や大規模なリファクタリングを行う前の準備として非常に有用です。
 
 <div style="page-break-after: always;"></div>
 
-## 31. Settings
+## 31. 設定
 
 ![Settings](../img/settings.png)
 
-The **Settings** screen is the control panel for the entire workstation: **Model Management** (master switch, provider selection, model dropdowns for Ollama / Mistral / OpenAI-compatible), **Theme** selection, **MCP** configuration, **Uncle Claude** escalation settings, **self-improvement** toggles (`self_improvement_enabled`, `codebase_locked`, `self_improvement_apply_enabled`), and system-wide defaults. All changes persist to the database and take effect on next restart (or immediately where supported).
+**Settings**画面は、ワークステーション全体のコントロールパネルです。**Model Management**（マスタースイッチ、プロバイダー選択、Ollama / Mistral / OpenAI互換モデルのドロップダウン）、**Theme**の選択、**MCP**の設定、**Uncle Claude**のエスカレーション設定、**self-improvement**のトグル（`self_improvement_enabled`、`codebase_locked`、`self_improvement_apply_enabled`）、およびシステム全体のデフォルト設定を管理できます。すべての変更はデータベースに保存され、次回の再起動時（またはサポートされている場合は即時）に適用されます。
 
 <div style="page-break-after: always;"></div>
 
 ---
 
-*End of feature guide. 31 screens, ordered by capture time — see the note at the
-top for the pages that are not captured yet. See
-[GUAARDVARK_GUIDE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE.md)
-for the full textual reference (kept current in the original repository) and
-[docs/ARCHITECTURE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/ARCHITECTURE.md)
-for system design.*
+*機能ガイドはここまでです。全31画面をキャプチャした時間順に並べています。まだキャプチャされていないページについては、冒頭の注記を確認してください。テキストのリファレンス全文（オリジナルリポジトリで最新の状態に保たれています）については [GUAARDVARK_GUIDE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/GUAARDVARK_GUIDE.md) を、システム設計については [docs/ARCHITECTURE.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/ARCHITECTURE.md) を参照してください。*

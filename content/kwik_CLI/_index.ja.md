@@ -1,91 +1,78 @@
 ---
-title: "Kwik CLI"
+title: "kwik-CLI"
 chapter: true
 weight: 6
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 71dabdded7a07415
+translated_at: "2026-12-16"
 ---
 
-Kwik CLI — details
+Kwik CLI — 詳細
 
-This section is the reference for the `kwik` command-line tool. Start with the
-[short introduction]({{% relref "/get_started/kwik_CLI" %}}) and
-[Install & Setup]({{% relref "/introduction/kwik_CLI" %}}) if you have not built
-the binary yet.
+このセクションは `kwik` コマンドラインツールのリファレンスです。バイナリをまだビルドしていない場合は、まず [short introduction]({{% relref "/get_started/kwik_CLI" %}}) と [Install & Setup]({{% relref "/introduction/kwik_CLI" %}}) をご確認ください。
 
-`kwik` creates and runs Kwik 5 Solar2D projects. It is a small Go binary that
-hosts **gopher-lua** and embeds all command logic as Lua scripts. Go provides
-only a syscall surface (`exec`, `fs`, `http.download`, Simulator discovery,
-JSON); subcommands, options, messages and exit codes are Lua. Adding a command
-means adding a `.lua` file.
+`kwik`は、Kwik 5 Solar2Dプロジェクトの作成および実行を行います。これは**gopher-lua**をホストし、すべてのコマンドロジックをLuaスクリプトとして組み込んだ小さなGoバイナリです。Goはシステムコール（`exec`、`fs`、`http.download`、Simulatorの検出、JSON）のみを提供し、サブコマンド、オプション、メッセージ、終了コードはすべてLuaで制御されます。新しいコマンドを追加するには、`.lua`ファイルを追加するだけです。
 
-**The `update_kwik.sh` / `.bat` scripts are retired.** Module installation is native
-to the CLI — [`kwik install`]({{% relref "/kwik_CLI/utilities" %}}) resolves the
-release, verifies its sha256, swaps `lua_modules/kwiksher` and installs the Simulator
-skins. `kwik new` and `kwik update` call it, and there is no script path: passing
-`--installer` is a usage error.
+**`update_kwik.sh` / `.bat` スクリプトは廃止されました。** モジュールのインストールは CLI でネイティブに行われます — [`kwik install`]({{% relref "/kwik_CLI/utilities" %}}) がリリースを解決して sha256 を検証し、`lua_modules/kwiksher` を入れ替えて Simulator スキンをインストールします。`kwik new` と `kwik update` はこれを呼び出すため、スクリプトのパスは存在しません。`--installer` を渡すと使用エラーとなります。
 
-## Pages
+## ページ
 
-| Page | What it covers |
+| ページ | 主な機能 |
 |---|---|
-| [Installing kwik]({{% relref "/kwik_CLI/install" %}}) | The released binary, `go install`, and a build from a checkout |
-| [Commands]({{% relref "/kwik_CLI/commands" %}}) | The full command surface, aliases, every flag, and how the Simulator is located |
-| [Creating a project]({{% relref "/kwik_CLI/new" %}}) | `kwik new` end to end, its output, and `--force` merges |
-| [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) | `kwik book` / `kwik page`, the skeleton they write, layers and classes |
-| [Adding a layer]({{% relref "/kwik_CLI/layer_add" %}}) | `kwik layer add` — layer kinds, image assets, generated classes, dummy images |
-| [Layer properties]({{% relref "/kwik_CLI/props" %}}) | `kwik layer set` — where properties live, `--props-file`, `--unset`, value typing |
-| [Interaction dispatch]({{% relref "/kwik_CLI/interact" %}}) | `kwik interact` — list a project's layer objects and dispatch a synthetic event |
-| [HTTP requests]({{% relref "/kwik_CLI/request" %}}) | `kwik request` — one HTTP request, and the `kwik.http.request` binding |
-| [Screenshots]({{% relref "/kwik_CLI/screenshot" %}}) | `kwik screenshot` — save a PNG of the running Simulator's screen |
-| [Asset library]({{% relref "/kwik_CLI/asset" %}}) | `kwik asset` — `model.lua` links, `check`/`sync`, the HTML catalog, the `--asset` shortcut |
-| [Syntax help]({{% relref "/kwik_CLI/help" %}}) | `kwik help commands` / `classes`, the syntax sources |
-| [Nested layers]({{% relref "/kwik_CLI/nested_layers" %}}) | `parent/child` addressing, `layer add --parent`, the file layout |
-| [Recording]({{% relref "/kwik_CLI/record" %}}) | `kwik record` — capture the Simulator to a video, via `ffmpeg` |
-| [Utilities]({{% relref "/kwik_CLI/utilities" %}}) | `kwik install` (replaces `update_kwik`) / `font` / `psd` |
-| [Removing things]({{% relref "/kwik_CLI/remove" %}}) | `layer remove` (done), `page remove` / `book remove` (spec'd) |
-| [Command actions]({{% relref "/kwik_CLI/command_actions" %}}) | `kwik command` — the ActionCommand model, `--actions`, `--from`, `--empty` |
-| [Running a project]({{% relref "/kwik_CLI/run" %}}) | `kwik run`, its three output modes, and the `--editor` workflow |
-| [Troubleshooting]({{% relref "/kwik_CLI/troubleshooting" %}}) | Exit codes, the project manifest, rough edges, and the platform matrix |
-| [Internals]({{% relref "/kwik_CLI/internals" %}}) | Architecture, the Go→Lua host API, development loop, tests, and status |
-| [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}) | `kwik exporter` — driving the panel through the mailbox |
-| [Agent skill]({{% relref "/kwik_CLI/skill" %}}) | The bundled `kwik-cli` agent skill, and how to install it |
-| [Agent skill reference]({{% relref "/kwik_CLI/skill_reference" %}}) | The skill's full text, readable here |
+| [kwikをインストール中]({{% relref "/kwik_CLI/install" %}}) | リリース済みのバイナリ、`go install`、およびチェックアウトから作成されたビルド |
+| [コマンド]({{% relref "/kwik_CLI/commands" %}}) | コマンドの全機能、エイリアス、すべてのフラグ、およびシミュレーターの検索方法 |
+| [プロジェクトの作成]({{% relref "/kwik_CLI/new" %}}) | `kwik new`の全工程、その出力、および`--force`の統合 |
+| [ブックとページ]({{% relref "/kwik_CLI/book_page" %}}) | `kwik book` / `kwik page`、彼らが書き上げるスケルトン、レイヤー、そしてクラス |
+| [レイヤーの追加]({{% relref "/kwik_CLI/layer_add" %}}) | `kwik layer add` — レイヤーの種類、画像アセット、生成されたクラス、ダミー画像 |
+| [レイヤーのプロパティ]({{% relref "/kwik_CLI/props" %}}) | `kwik layer set` — プロパティの定義場所、`--props-file`、`--unset`、および値の型指定 |
+| [インタラクションのディスパッチ]({{% relref "/kwik_CLI/interact" %}}) | `kwik interact` — プロジェクト内のレイヤーオブジェクトをリストアップし、合成イベントをディスパッチします |
+| [HTTPリクエスト]({{% relref "/kwik_CLI/request" %}}) | `kwik request` — 1つのHTTPリクエストと、`kwik.http.request`バインディング |
+| [スクリーンショット]({{% relref "/kwik_CLI/screenshot" %}}) | `kwik screenshot` — 実行中のSimulatorの画面をPNGとして保存 |
+| [アセットライブラリ]({{% relref "/kwik_CLI/asset" %}}) | `kwik asset` — `model.lua` リンク、`check`/`sync`、HTMLカタログ、`--asset` ショートカット |
+| [構文ヘルプ]({{% relref "/kwik_CLI/help" %}}) | `kwik help commands` / `classes`、構文ソース |
+| [入れ子になったレイヤー]({{% relref "/kwik_CLI/nested_layers" %}}) | `parent/child` アドレス指定、`layer add --parent`、およびファイルレイアウト |
+| [録画中]({{% relref "/kwik_CLI/record" %}}) | `kwik record` — `ffmpeg` を使用してシミュレーターをビデオとしてキャプチャします |
+| [ユーティリティ]({{% relref "/kwik_CLI/utilities" %}}) | `kwik install` (`update_kwik`の代わり) / `font` / `psd` |
+| [削除]({{% relref "/kwik_CLI/remove" %}}) | `layer remove` (完了), `page remove` / `book remove` (仕様確定済み) |
+| [コマンドアクション]({{% relref "/kwik_CLI/command_actions" %}}) | `kwik command` — ActionCommandモデル、`--actions`、`--from`、`--empty` |
+| [プロジェクトの実行]({{% relref "/kwik_CLI/run" %}}) | `kwik run`、3つの出力モード、そして`--editor`ワークフロー |
+| [トラブルシューティング]({{% relref "/kwik_CLI/troubleshooting" %}}) | 終了コード、プロジェクトのマニフェスト、細部の調整、およびプラットフォームのマトリックス |
+| [内部構造]({{% relref "/kwik_CLI/internals" %}}) | アーキテクチャ、GoからLuaへのホストAPI、開発ループ、テスト、およびステータス |
+| [Photoshop exporter]({{% relref "/kwik_CLI/exporter" %}}) | `kwik exporter` — メールボックス経由でパネルを操作する |
+| [エージェントのスキル]({{% relref "/kwik_CLI/skill" %}}) | 同梱されている `kwik-cli` エージェントスキルと、そのインストール方法 |
+| [エージェントのスキルリファレンス]({{% relref "/kwik_CLI/skill_reference" %}}) | スキルの全文はこちらからご確認いただけます |
 
-## Quick reference
+## クイックリファレンス
 
-| Command | What it does |
+| コマンド | 機能について |
 |---|---|
-| `kwik new <name>` | create a project from the template |
-| `kwik update [path]` | re-install/update modules (and optionally the exporter) |
-| `kwik run [path]` | launch `Solar2D/main.lua` in the Simulator |
-| `kwik book` / `kwik book new` | list the project's books / create one |
-| `kwik page` / `kwik page add` | list a book's pages / add pages |
-| `kwik layer` / `kwik layer add` | list a page's layers / add a layer (shape by default) |
-| `kwik layer get` / `kwik layer diff` | show a layer's files, or diff them against another project |
-| `kwik layer set` | update a layer's or class's properties, from `key=value` or `--props-file` |
-| `kwik layer remove` | remove a layer's code and scene entry (assets kept unless `--images`) |
-| `kwik command` / `add` / `set` / `remove` | list, add, edit and remove a page's action commands |
-| `kwik interact` / `send` / `sequence` | list a project's layer objects / dispatch one event or an ordered list |
-| `kwik request <method> <url>` | send one HTTP request and print the response |
-| `kwik rag` / `search` / `ask` / `status` | search the local Guaardvark knowledge base — [how to set it up]({{% relref "/oss/guaardvark/rag-with-kwik-cli" %}}) |
-| `kwik screenshot [path]` | save a PNG of the running Simulator's screen |
-| `kwik asset` / `show` / `check` | list a book's assets / print `model.lua` / report broken links |
-| `kwik asset link` / `unlink` / `sync` | bind a file to a layer's class, drop it, reconcile `model.lua` |
-| `kwik help [topic]` | usage, or the action/class syntax reference |
-| `kwik exporter <verb>` | drive the Photoshop exporter panel (status, run, export, serve) |
-| `kwik exporter config` | read/write `kwik.json` — the folders the panel opens with |
-| `kwik record [path]` | record the running Simulator to a video file |
-| `kwik command diff` | diff a command's module and model against another project |
-| `kwik layer add --parent` | add a child layer under a parent (nested layers) |
-| `kwik doctor [path]` | check the environment, the project and the release channel |
-| `kwik version` | print CLI/host/project versions |
-| `kwik help` | usage |
+| `kwik new <name>` | テンプレートからプロジェクトを作成 |
+| `kwik update [path]` | モジュールの再インストール/アップデート（およびオプションでエクスポート機能の更新） |
+| `kwik run [path]` | Simulatorで`Solar2D/main.lua`を起動 |
+| `kwik book` / `kwik book new` | プロジェクトのブック一覧を表示、または新規作成します |
+| `kwik page` / `kwik page add` | ブックのページ一覧を表示 / ページを追加 |
+| `kwik layer` / `kwik layer add` | ページのレイヤーを一覧表示 / レイヤーを追加（デフォルトはシェイプ） |
+| `kwik layer get` / `kwik layer diff` | レイヤーのファイルを表示、または別のプロジェクトと比較します |
+| `kwik layer set` | レイヤーまたはクラスのプロパティを `key=value` または `--props-file` から更新します |
+| `kwik layer remove` | レイヤーのコードとシーンのエントリを削除します（アセットは `--images` でない限り保持されます） |
+| `kwik command` / `add` / `set` / `remove` | ページの操作コマンドの表示、追加、編集、および削除 |
+| `kwik interact` / `send` / `sequence` | プロジェクトのレイヤーオブジェクトをリストアップするか、単一のイベントまたは順序付きのリストをディスパッチします |
+| `kwik request <method> <url>` | HTTPリクエストを1回送信し、そのレスポンスを表示します |
+| `kwik rag` / `search` / `ask` / `status` | ローカルの Guaardvark ナレッジベースを検索 — [セットアップ方法]({{% relref "/oss/guaardvark/rag-with-kwik-cli" %}}) |
+| `kwik screenshot [path]` | 実行中のシミュレーターの画面をPNGとして保存します |
+| `kwik asset` / `show` / `check` | ブックのアセットをリスト表示 / `model.lua` を表示 / リンク切れを報告 |
+| `kwik asset link` / `unlink` / `sync` | ファイルをレイヤーのクラスにバインドし、ドロップして、`model.lua` を照合します |
+| `kwik help [topic]` | 使用方法、またはアクション/クラスの構文リファレンス |
+| `kwik exporter <verb>` | Photoshop exporter パネルの操作（ステータス、実行、エクスポート、サーバー） |
+| `kwik exporter config` | `kwik.json` の読み取り/書き込み — パネルが開く際のフォルダ |
+| `kwik record [path]` | 実行中のSimulatorを動画ファイルとして記録します |
+| `kwik command diff` | コマンドのモジュールとモデルを別のプロジェクトと比較します |
+| `kwik layer add --parent` | 親レイヤーの下に子レイヤーを追加する（入れ子構造のレイヤー） |
+| `kwik doctor [path]` | 環境、プロジェクト、およびリリースチャネルを確認してください |
+| `kwik version` | CLI/host/project のバージョンを表示します |
+| `kwik help` | 使い方 |
 
-Aliases: `init` → `new`, `sim`/`open` → `run`, `book create` → `book new`,
-`page list` → `page`.
+エイリアス: `init` → `new`, `sim`/`open` → `run`, `book create` → `book new`, `page list` → `page`.
 
-`[path]` defaults to the current directory and must be a `kwik` project. Most
-commands require a project created by `kwik new` (a directory containing
-`.kwik/project.json`), otherwise they exit 9; the exceptions are **`new`,
-`doctor`, `help`, `request`, `rag`, `test` and `version`**.
+`[path]`は現在のディレクトリをデフォルトとし、`kwik`プロジェクトである必要があります。ほとんどのコマンドは`kwik new`（`.kwik/project.json`を含むディレクトリ）によって作成されたプロジェクトを必要とし、それ以外の場合はエラーコード9で終了します。例外は**`new`、`doctor`、`help`、`request`、`rag`、`test`、および`version`**です。

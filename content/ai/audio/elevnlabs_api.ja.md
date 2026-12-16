@@ -1,21 +1,23 @@
 ---
 title: Elevenlabs API
 weight: 40
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: ff4814d6f13a8c70
+translated_at: "2026-12-16"
 ---
 
 > Elevenlabs API
 
-[Synchronized Text Highlighting with ElevenLabs Speech in Laravel/PHP Brandon Demeria](https://medium.com/@brandon.demeria/synchronized-text-highlighting-with-elevenlabs-speech-in-laravel-php-e387c2797396)
+[Laravel/PHPにおけるElevenLabsの音声とテキストのハイライト同期 - Brandon Demeria](https://medium.com/@brandon.demeria/synchronized-text-highlighting-with-elevenlabs-speech-in-laravel-php-e387c2797396)
 
 - https://github.com/TasikBeyond/Echo
 
   - https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event
 
-    - [requestAnimationFrame video/audio 要素の timeupdate イベントを高頻度にする ](https://lowreal.net/2016/06/04/1)
+    - [requestAnimationFrame を使用して video/audio 要素の timeupdate イベントの頻度を高める](https://lowreal.net/2016/06/04/1)
 
-- wss endpoint
+- wss エンドポイント
 
   ```
   wss://api.elevenlabs.io/v1/text-to-speech/{voice_id}/stream-input?model_id={model_id}
@@ -27,26 +29,26 @@ translation_note: English body; Japanese pending
 
       examples/dmc_websockets/dmc-websockets-pusher/main.lua
 
-    - [ ] [Websocket client and server (ws/wss) for Solar2d](https://github.com/joehinkle11/SolarWebSockets)
+    - [ ] [Solar2D 用の WebSocket クライアントおよびサーバー (ws/wss)](https://github.com/joehinkle11/SolarWebSockets)
 
-        - [ ] Corona Simulator (Windows)	todo
+        - [ ] Corona Simulator (Windows) 未完了
           - https://github.com/joehinkle11/SolarWebSockets/issues/2
 
             - https://discord.com/channels/721785436195782677/724637134115438714/951870823654895627
 
               Specially if you are working with large messages (which was our case). A good alternative would be the websockets plugin from @joe95 which I think works great
 
-          - [ ]  [WebSockets library written in C] (https://github.com/vrtql/websockets)
+          - [ ] [C言語で書かれたWebSocketsライブラリ] (https://github.com/vrtql/websockets)
 
             - https://www.reddit.com/r/C_Programming/comments/14wilir/new_websockets_client_c_library/
 
-          - [ ] [All C++ WebSocket Client Server](https://github.com/GuillaumeBouchetEpitech/all-cpp-websocket-client-server)
+          - [ ] [すべてのC++ WebSocketクライアント・サーバー](https://github.com/GuillaumeBouchetEpitech/all-cpp-websocket-client-server)
 
-            - [About C++ websocket client/server library](https://github.com/zaphoyd/websocketpp)
+            - [C++ WebSocket クライアント/サーバーライブラリについて](https://github.com/zaphoyd/websocketpp)
 
           - https://forums.solar2d.com/t/ann-dmc-websockets-websocket-module-for-corona-sdk/325534/54
 
-          - [Rename plugin.opensslv3, support for OpenSSL 3.0.8](https://github.com/coronalabs/plugins-source-openssl/pull/2)
+          - [plugin.opensslv3 の名称変更、OpenSSL 3.0.8 をサポート](https://github.com/coronalabs/plugins-source-openssl/pull/2)
 
 
 
@@ -54,10 +56,10 @@ translation_note: English body; Japanese pending
       - https://forums.solar2d.com/t/i-created-a-websocket-server-and-client-plug-in/351648/18
 
       - https://roaminggamer.github.io/RGDocs/pages/SSK2/external/#autolan-my-developers
-        - Run Length Encoding/Decoding
-        - AutoLan etc
+        - ランレングス符号化／復号化
+        - AutoLan など
 
-- payload
+- ペイロード
 
   ```json
   "normalizedAlignment": {
@@ -67,9 +69,9 @@ translation_note: English body; Japanese pending
   },
   ```
 
-- php
+- PHP
 
-  https://github.com/Textalk/websocket-php
+https://github.com/Textalk/websocket-php
 
   ```php
   private function setupClient(): Client {
@@ -119,7 +121,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
- parser
+パーサー
 
   ```php
   function textToSpeech(string $text): AudioDataDTO
@@ -189,7 +191,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
-  word timestamps
+単語のタイムスタンプ
 
   ```php
   private function calculateWordTimestamps(array $startTimes, array $startTimeOffsets, array $characters): array {
@@ -226,7 +228,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
-  Data Transfer Object
+データ転送オブジェクト (DTO)
 
   ```php
   class AudioDataDto
@@ -244,7 +246,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
-  save it to S3 with .mp3
+.mp3形式でS3に保存します
 
   ```php
   public function uploadAudioData(AudioDataDto $audioDataDto): Audio
@@ -266,7 +268,7 @@ translation_note: English body; Japanese pending
     }
   ```
 
-  retrieve it
+取得します
 
   ```php
   public function getAudioData(string $audioId): Audio
@@ -291,7 +293,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
-  Audio model (endpoint)
+オーディオモデル（エンドポイント）
 
   ```php
   <?php
@@ -347,7 +349,7 @@ translation_note: English body; Japanese pending
   }
   ```
 
-  Response object
+レスポンスオブジェクト
 
   ```php
   <?php
@@ -405,7 +407,7 @@ translation_note: English body; Japanese pending
 
   ---
 
-  Vue SynchronizedTextBox
+Vue SynchronizedTextBox
 
   ```vue
   <script setup>

@@ -1,134 +1,93 @@
 ---
-title: "Open-source repositories"
+title: "オープンソースのリポジトリ"
 chapter: true
 weight: 7
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: f412de9baaf839cd
+translated_at: "2026-12-16"
 ---
 
-Kwik 5 is fourteen repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
-Thirteen of them are written here; the fourteenth, `guaardvark`, is a fork of somebody else's project
-and is credited as one wherever it is named. Everything a customer runs is in them; the paid product —
-GPU time and the credit ledger — is **Kwik Cloud**, which is not one of them. Nothing here needs an
-account, or `kwiksher.com`: see [Running it all locally]({{% relref "/oss/local" %}}).
+Kwik 5は [`Kwik-Dev`](https://github.com/Kwik-Dev) にある14個のリポジトリで構成されており、すべてMITライセンスの公開リポジトリです。そのうち13個はここに記載されています。14個目の `guaardvark` は他者のプロジェクトのフォークであり、名前が登場する際はすべてそのプロジェクトのクレジットとして記載されています。お客様が実行するすべての機能はこれらのリポジトリに含まれています。有料製品であるGPUの実行時間およびクレジット管理機能は **Kwik Cloud** であり、これはリポジトリには含まれません。ここにある機能を利用するのにアカウントや `kwiksher.com` は必要ありません。詳細は [Running it all locally]({{% relref "/oss/local" %}}) をご覧ください。
 
-Not all thirteen are the same kind of repository, and the difference decides what a change to them can
-break:
+13個すべてが同じ種類のレポジトリというわけではありません。その違いによって、変更を加えた際に何が影響を受けるかが決まります。
 
-| | repositories |
+|  | リポジトリ |
 |---|---|
-| **release channels** — publish an artifact the CLI installs | `kwik5-CLI`, `kwik5-plugin`, `kwik5-exporter`, `kwik5-project-template` |
-| **build tooling** — consumed at a pinned commit, publishes nothing | `kwik5-plugin_build` |
-| **sample books** — content, and the pipeline that makes it | `kwik5-sample-books`, `kwik5-sample-bookstore`, `kwikTheCat`, `biscuit-comes-home` |
-| **native Solar2D plugins** — third-party extensions, not Kwik components | `Solar2D-Graphics-Extensions`, `plugin_movie` |
-| **a fork** — upstream's project, our branch on top of it | `guaardvark` |
-| **the sites** — built by the deploy lane, publish nothing themselves | `kwik5-document`, `kwik5-guides` |
+| **リリースチャネル** — CLIによってインストールされるアーティファクトを公開します | `kwik5-CLI`, `kwik5-plugin`, `kwik5-exporter`, `kwik5-project-template` |
+| **ビルドツール** — 特定のコミットで利用され、公開は行いません | `kwik5-plugin_build` |
+| **サンプルブック** — コンテンツと、それを制作するパイプライン | `kwik5-sample-books`, `kwik5-sample-bookstore`, `kwikTheCat`, `biscuit-comes-home` |
+| **ネイティブ Solar2D プラグイン** — Kwik コンポーネントではなく、サードパーティ製の拡張機能です | `Solar2D-Graphics-Extensions`, `plugin_movie` |
+| **フォーク** — アップストリームのプロジェクトをベースにした、私たちのブランチ | `guaardvark` |
+| **サイト** — デプロイ専用のレーンによって構築されており、それ自体でコンテンツを公開することはありません | `kwik5-document`, `kwik5-guides` |
 
-## The fourteen
+## 14の
 
-| repository | what it owns | publishes | tag |
+| リポジトリ | 所有しているもの | 公開します | タグ |
 |---|---|---|---|
-| `kwik5-CLI` | the `kwik` command: Go host + the Lua that is every subcommand | `kwik_<version>_<os>_<arch>.tar.gz` | `v0.1.0` |
-| `kwik5-plugin` | the Solar2D runtime and editor (`kwik.lua`, `kwik/`, `resources/template`) | `kwik5-plugin.tgz` | `YYYYMMDD-HHMM` |
-| `kwik5-plugin_build` | the packer: `build.sh`, the committed `luac`, the archive layout | nothing | — |
-| `kwik5-exporter` | the Photoshop UXP panel (`src/`, `plugin/manifest.json`) | `com.kwiksher.kwik5.exporter_PS.ccx` + `version.txt` | `v0.1.0` |
-| `kwik5-project-template` | the project skeleton `kwik new` clones | `version.txt` + GitHub's source archive | `YYYYMMDD-HHMM` |
-| `kwik5-sample-books` | the reference sample book: `Photoshop/book`, `Solar2D/App/book`, the scripts around them | nothing | — |
-| `kwik5-sample-bookstore` | the store sample: `Photoshop/bookTOC`, `App/bookTOC`/`bookFree`/`bookOne`, `BookServer/`, and the gated shop that serves it — `cloudflare/` (a Worker over a private R2 bucket) and `cloudflare/entitlement/` (the service that verifies a store transaction and mints the token the Worker checks) | nothing: the Worker and the service are deployed by hand, not resolved by `kwik install` | — |
-| `kwikTheCat` | a published 12-page picture book — Photoshop book + `Solar2D/App/kwikTheCat`, with `dev`/`prod` variants of `main.lua`, `config.lua` and `build.settings` | nothing | — |
-| `biscuit-comes-home` | a book *generated from text*: one Fountain screenplay drives the PSD and the Lua, with `Scripts/build_book.sh` and its gates | nothing | — |
-| `Solar2D-Graphics-Extensions` | `plugin.gfxe`: SVG 1.1/2.0, animated WEBP, QOI, PNG and JPEG decoding for Solar2D | nothing | — |
-| `plugin_movie` | `plugin.movie`: Ogg Theora video rendered to a `CoronaExternalTexture`, with synced audio — a fork of `ANSH3LL/plugin_movie`, plus the CI that builds it for four platforms | `plugin.movie-<version>.zip` on a `v*` tag | `v0.1` |
-| `guaardvark` | the local generation stack — upstream's AI workstation (ComfyUI, LLMs, audio, upscaling) — plus the fork's `cloud-plus` branch, which is what `kwik script run render_*` talks to | nothing: `install.sh` is fetched from the branch, and the tags are upstream's | `v3.3.0` (upstream's) |
-| `kwik5-document` | this manual (Hugo, Relearn) | nothing | — |
-| `kwik5-guides` | the landing page and the `/guides` manual (Hugo, no theme) | nothing | — |
+| `kwik5-CLI` | `kwik` コマンド：ホストへ移動し、すべてのサブコマンドに対応する Lua を実行します | `kwik_<version>_<os>_<arch>.tar.gz` | `v0.1.0` |
+| `kwik5-plugin` | Solar2Dのランタイムおよびエディタ（`kwik.lua`, `kwik/`, `resources/template`） | `kwik5-plugin.tgz` | `YYYYMMDD-HHMM` |
+| `kwik5-plugin_build` | パッカー：`build.sh`、コミット済み：`luac`、アーカイブのレイアウト | なし | — |
+| `kwik5-exporter` | Photoshop UXPパネル (`src/`, `plugin/manifest.json`) | `com.kwiksher.kwik5.exporter_PS.ccx` + `version.txt` | `v0.1.0` |
+| `kwik5-project-template` | プロジェクトのスケルトン `kwik new` クローン | `version.txt` + GitHub のソースアーカイブ | `YYYYMMDD-HHMM` |
+| `kwik5-sample-books` | リファレンスサンプルブック：`Photoshop/book`、`Solar2D/App/book`、およびそれらに関連するスクリプト | なし | — |
+| `kwik5-sample-bookstore` | ストアのサンプル：`Photoshop/bookTOC`、`App/bookTOC`/`bookFree`/`bookOne`、`BookServer/`、およびそれらを提供するゲート付きショップ — `cloudflare/`（プライベートなR2バケット上で動作するWorker）と、ストアのトランザクションを検証し、Workerがチェックするトークンをミントするサービスである`cloudflare/entitlement/` | nothing: Workerとサービスは手動でデプロイされるため、`kwik install`によって解決されるものではありません。 | — |
+| `kwikTheCat` | 出版済みの12ページの絵本 — Photoshopブック + `Solar2D/App/kwikTheCat`、`dev`/`prod` バリエーションの `main.lua`、`config.lua`、`build.settings` を含む | なし | — |
+| `biscuit-comes-home` | テキストから生成されたブック：1つのFountain形式の脚本がPSDとLuaを制御し、`Scripts/build_book.sh`とそのゲートを動かします | なし | — |
+| `Solar2D-Graphics-Extensions` | `plugin.gfxe`: Solar2D 用の SVG 1.1/2.0、アニメーション WEBP、QOI、PNG、JPEG デコーダー | なし | — |
+| `plugin_movie` | `plugin.movie`: 同期されたオーディオを含む、`CoronaExternalTexture`にレンダリングされたOgg Theoraビデオ — `ANSH3LL/plugin_movie`のフォーク版。さらに、4つのプラットフォーム向けにビルドを行うCIも含まれています。 | `v*`タグ上の`plugin.movie-<version>.zip` | `v0.1` |
+| `guaardvark` | ローカルの生成スタック（ComfyUI、LLM、オーディオ、アップスケーリングなどのアップストリームのAIワークステーション）に加え、`kwik script run render_*`が通信を行うフォークの`cloud-plus`ブランチが含まれます。 | nothing: `install.sh` がブランチから取得されました。タグはアップストリームのものです。 | `v3.3.0` (アップストリームの) |
+| `kwik5-document` | このマニュアル (Hugo, Relearn) | なし | — |
+| `kwik5-guides` | ランディングページと、the `/guides` マニュアル（Hugo、テーマなし） | なし | — |
 
-The bookstore sample is walked through in this chapter rather than in *Advanced*: the store's model and
-assets, its server, the paid-book gate and the store-verified purchase — [Bookstore]({{% relref
-"/oss/bookstore" %}}).
+この章では、*Advanced* でではなく、こちらで書店サンプルについて詳しく解説します。店舗のモデルとアセット、サーバー、有料書籍のゲート、そしてストアによる購入確認について説明します — [Bookstore]({{% relref "/oss/bookstore" %}})。
 
-**One row is not our project.** `guaardvark` is Albenze, Inc.'s MIT-licensed AI workstation
-([upstream](https://github.com/guaardvark/guaardvark)); what is ours is the `cloud-plus` branch — the
-cloud chat providers upstream removed, the Runpod LoRA trainer, the Film Crew upgrades — and the
-responsibility for it. Upstream keeps the credit for everything beneath the fork, and this chapter says
-so rather than absorbing the project into a list of Kwik repositories. It is here because it is part of
-what a customer runs, not because it is a Kwik component: no release channel resolves it, and
-`install.sh` is fetched from the branch rather than from a tag.
+**一行目は私たちのプロジェクトではありません。** `guaardvark` は Albenze, Inc. による MIT ライセンスの AI ワークステーション（[upstream](https://github.com/guaardvark/guaardvark)）です。私たちのプロジェクトは `cloud-plus` ブランチであり、クラウドチャットプロバイダーの削除、Runpod LoRA トレーナー、Film Crew のアップグレードなどが含まれ、その管理責任も負っています。フォーク元のすべてのクレジットは upstream に帰属しますが、本章ではプロジェクトを Kwik リポジトリのリストに吸収するのではなく、その事実を明記しています。これがここに記載されているのは、Kwik のコンポーネントだからではなく、お客様が実行する環境の一部だからです。どのリリースチャネルでも解決できないため、`install.sh` はタグからではなく、このブランチから取得されます。
 
-Its documentation is not copied here either — it lives in the repositories and is current there — so
-the page at the end of this chapter is a pointer plus the fork's own delta, not a second manual for a
-project this repository does not own.
+ドキュメントもここにはコピーされていません。ドキュメントはリポジトリ内で常に最新の状態に保たれています。そのため、本章の最後にあるページは、リポジトリが所有していないプロジェクトの「第2のマニュアル」ではなく、参照先とフォークによる差分のみを示すものとなっています。
 
-## One producer per release channel
+## リリースチャネルごとに1つのプロデューサー
 
-The layout that replaced a single release carrying three other repositories' artifacts: a repository
-publishes only what it builds, and the CLI fetches each channel from the repository that made it.
+3つの他のリポジトリのアーティファクトを含む単一のリリースに代わる新しいレイアウトです。リポジトリは自身でビルドしたもののみを公開し、CLIは各チャンネルをその作成元のリポジトリから取得します。
 
-| channel | released by | asset | what a reader does with it |
+| チャンネル | リリース元 | アセット | 読者がそれを使ってできること |
 |---|---|---|---|
-| CLI | `kwik5-CLI` | `kwik_<version>_<os>_<arch>.tar.gz` | `install.sh` unpacks it into `KWIK_INSTALL_DIR` |
-| plugin | `kwik5-plugin` | `kwik5-plugin.tgz` | `kwik install` unpacks it into `Solar2D/lua_modules/` |
-| exporter | `kwik5-exporter` | `com.kwiksher.kwik5.exporter_PS.ccx` | double-click; Photoshop installs it |
-| template | `kwik5-project-template` | source archive + `version.txt` | `kwik new` clones the branch, a pinned build reads the tag |
+| CLI | `kwik5-CLI` | `kwik_<version>_<os>_<arch>.tar.gz` | `install.sh`を解凍して`KWIK_INSTALL_DIR`に展開します |
+| プラグイン | `kwik5-plugin` | `kwik5-plugin.tgz` | `kwik install`を解凍して`Solar2D/lua_modules/`に展開します |
+| エクスポート機能 | `kwik5-exporter` | `com.kwiksher.kwik5.exporter_PS.ccx` | ダブルクリックしてください。Photoshopがインストールします。 |
+| テンプレート | `kwik5-project-template` | ソースアーカイブ + `version.txt` | `kwik new` はブランチをクローンし、ピン留めされたビルドはタグを読み取ります |
 
-Every artifact that is unpacked carries a `version.txt` (`version=`, `requires.cli=`) or a
-`plugin/manifest.json` version, so the CLI can check what it downloaded instead of inferring it from a
-tag name. Nothing else is a channel: the books, the two native plugins, the packer and the two sites
-publish no artifact that `kwik install` resolves — `plugin_movie`'s `plugin.movie-<version>.zip` is a
-Solar2D plugin bundle, installed the way Solar2D installs plugins, not by `kwik` — and
-`kwik5-sample-books`' ten date tags are the retired `base-proj` bucket, not a live channel.
+展開されるすべてのアーティファクトには `version.txt` (`version=`, `requires.cli=`) または `plugin/manifest.json` バージョンが含まれているため、CLI はタグ名から推測するのではなく、ダウンロードした内容を直接確認できます。それ以外にチャンネルはありません。ブック、2つのネイティブプラグイン、パッカー、および2つのサイトは、`kwik install` が解決するアーティファクトを公開していません。`plugin_movie` の `plugin.movie-<version>.zip` は Solar2D プラグインのバンドルであり、`kwik` ではなく Solar2D の標準的な方法でインストールされます。また、`kwik5-sample-books` の10個の日付タグは、ライブチャンネルではなく、廃止された `base-proj` バケットです。
 
-## Stage tags
+## ステージタグ
 
-Every repository in the release set also carries a `20261128-stage` tag, published as a **pre-release**
-on purpose: `kwik install` and `kwik update` skip pre-releases when they resolve "the latest", so a stage
-tag can never be mistaken for the stable channel, while the stage lane pins it by tag — an operator's
-explicit choice.
+リリースセット内のすべてのリポジトリには、意図的に**pre-release**として公開された `20261128-stage` タグが付与されています。これは、`kwik install` および `kwik update` が「最新」を解決する際にpre-releaseをスキップするためです。これにより、ステージタグが安定版（stable）チャネルと誤認されることはありません。一方で、ステージレーンはタグによって固定されるため、オペレーターによる明示的な選択となります。
 
-## Branches
+## ブランチ
 
-Eleven of the twelve default to **`main`** — the branch a reader lands on, and the one releases are
-tagged from. `Solar2D-Graphics-Extensions` keeps its long-standing `dev_apple` (with `master` beside it), which
-is where the extension's working code has always lived.
+12個のうち11個は**`main`**をデフォルトとしています。これは、読者が最初にアクセスするブランチであり、リリース時のタグ付けに使用されるブランチです。`Solar2D-Graphics-Extensions`は、長年使用されている`dev_apple`（その隣には`master`があります）を維持しており、ここがこれまで拡張機能の動作コードが常に格納されてきた場所です。
 
-`guaardvark` is the one repository whose default is not `main`, and it is the fork that explains why:
-there `main` is a fast-forward-only mirror of upstream, so the default is `cloud-plus`, the branch that
-carries everything of ours.
+`guaardvark` は、デフォルトが `main` ではない唯一のリポジトリです。その理由は、このフォークにあります。`main` はアップストリームの fast-forward 専用ミラーであるため、デフォルトは私たちのすべての内容が含まれているブランチである `cloud-plus` に設定されています。
 
-`develop` is the integration line, and it exists where something deploys or resolves a ref: the four
-channel repositories, `kwik5-sample-books`, `kwik5-document` and `kwik5-guides`. It does **not** exist
-in `kwik5-plugin_build`, `kwikTheCat`, `biscuit-comes-home` or `Solar2D-Graphics-Extensions` — creating
-one there would mean a second branch to keep equal for no reader's benefit.
+`develop`は統合ラインであり、リファレンスがデプロイまたは解決される場所、すなわち4つのチャンネルリポジトリである`kwik5-sample-books`、`kwik5-document`、`kwik5-guides`に存在します。`kwik5-plugin_build`、`kwikTheCat`、`biscuit-comes-home`、`Solar2D-Graphics-Extensions`には存在**しません**。そこに統合ラインを作成することは、読者の利益にならない、同期させるべき2つ目のブランチを生み出すことを意味します。
 
-## Governance, and what each repository actually has
+## ガバナンス、および各リポジトリの具体的な内容
 
-The eight that went public together — the five channel/tooling repositories, `kwik5-sample-books`, this
-manual and the site — carry the same set:
+同時に公開された8つの要素 — 5つのチャンネル/ツール用リポジトリ、`kwik5-sample-books`、本マニュアル、そしてこのサイト — は、すべて共通のセットを備えています：
 
-- `LICENSE` (MIT, holder **kwiksher**, each keeping its own year), `README.md`, `SECURITY.md`,
-  `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/`, `PULL_REQUEST_TEMPLATE.md`;
-- secret scanning and push protection, Dependabot alerts and automated security fixes;
-- two rulesets over `refs/heads/main`, `refs/heads/develop` and `refs/tags/*` — `deletion` and
-  `non_fast_forward` — because the tags are what `kwik install` trusts. Some also carry `protect main`
-  or `protect shared branches`.
+- `LICENSE` (MIT, **kwiksher**が権利を保有し、各年ごとに管理), `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/`, `PULL_REQUEST_TEMPLATE.md`;
+- シークレットスキャニングとプッシュ保護、Dependabotによるアラートと自動セキュリティ修正
+- タグが `kwik install` にとっての信頼の基準であるため、`refs/heads/main`、`refs/heads/develop`、`refs/tags/*` に加えて `deletion` と `non_fast_forward` の2つのルールセットが存在します。また、一部には `protect main` や `protect shared branches` が含まれているものもあります。
 
-The two native plugins and the two book repositories outside the release set — `plugin_movie`,
-`Solar2D-Graphics-Extensions`, `kwikTheCat`, `biscuit-comes-home` — carry `LICENSE` and `README.md` only.
-`plugin_movie` adds a `protect main` ruleset (it has a release workflow worth protecting); the other three
-have none. None of them is a channel, so nothing downstream trusts them.
+リリースセットに含まれない2つのネイティブプラグインと2つのブックリポジトリ — `plugin_movie`, `Solar2D-Graphics-Extensions`, `kwikTheCat`, `biscuit-comes-home` — は、`LICENSE` と `README.md` のみを保持しています。`plugin_movie` には `protect main` ルールセットが追加されています（保護する価値のあるリリースワークフローが存在します）。他の3つには含まれていません。これらはどれもチャンネルではないため、ダウンストリームからの信頼は得られていません。
 
-The fork is outside that accounting: its licence, security policy and code of conduct are upstream's,
-and the tag and ruleset machinery described above is not ours to speak for there.
+フォークはそれとは別の管理下にあります。ライセンス、セキュリティポリシー、および行動規範はアップストリームのものが適用されるため、上述のタグやルールセットの仕組みについて、こちらから言及することはできません。
 
-## In this chapter
+## この章では
 
-- [Building a repository by hand]({{% relref "/oss/build" %}}) — what each tree needs, in the order the dependencies run.
-- [Running it all locally]({{% relref "/oss/local" %}}) — no account, no `kwiksher.com`: the CLI against a
-  local endpoint, and the book pipeline against a local Guaardvark.
-- [The toolchain `kwik setup` asks about]({{% relref "/oss/toolchain" %}}) — the four external tools, what a probe
-  actually checks, and why ComfyUI is not one of them.
-- [The CI workflows]({{% relref "/oss/ci" %}}) — every workflow that builds a Kwik artifact, its trigger, its
-  runner, and what it refuses to let through.
-- [Cutting a release]({{% relref "/oss/release" %}}) — the tag shapes, the order, and the version feed.
-- [Guaardvark]({{% relref "/oss/guaardvark" %}}) — the fork in this chapter: who wrote it, what
-  `cloud-plus` adds, and why its documentation stays in its own repositories.
+- [手動でのリポジトリ構築]({{% relref "/oss/build" %}}) — 各ツリーが必要とする要素を、依存関係の実行順に解説します。
+- [すべてをローカルで実行]({{% relref "/oss/local" %}}) — アカウントも`kwiksher.com`も不要です。ローカルのエンドポイントに対してkwik-CLIを実行し、ローカルのGuaardvarkに対してブックパイプラインを実行します。
+- [ツールチェーン `kwik setup` が問いかける内容]({{% relref "/oss/toolchain" %}}) — 4つの外部ツール、プローブが実際にチェックしている内容、そしてなぜ ComfyUI がその対象に含まれないのかについて。
+- [CIワークフロー]({{% relref "/oss/ci" %}}) — Kwikアーティファクトをビルドするすべてのワークフロー、そのトリガー、ランナー、およびビルドを拒否する条件について。
+- [リリースを作成する]({{% relref "/oss/release" %}}) — タグの形式、順序、およびバージョンフィードについて
+- [Guaardvark]({{% relref "/oss/guaardvark" %}}) — 本章におけるフォークについて：作成者は誰か、`cloud-plus`は何を追加するのか、そしてなぜドキュメントが独自のレポジトリに保持されているのかについて解説します。

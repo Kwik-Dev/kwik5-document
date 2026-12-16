@@ -1,62 +1,53 @@
 ---
-title: RAG with kwik CLI
+title: kwik-CLIを使用したRAG
 weight: 38
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 433aefaef25c1f48
+translated_at: "2026-12-16"
 ---
 
-`kwik rag` is the one place where the CLI reads Guaardvark's **knowledge** instead of asking it to
-generate something. It queries the local retrieval index behind the Studio's Library page — your
-documents, this manual, a client's specs — and prints the passages (or an answer) with the file each
-one came from.
+`kwik rag`は、CLIがguaardvarkに何かを生成させるのではなく、その**知識**を読み取る唯一の場所です。StudioのLibraryページ背後にあるローカルのリトリーバル・インデックス（ドキュメント、本マニュアル、クライアントの仕様書など）に対してクエリを実行し、該当する一節（または回答）とその引用元ファイルを表示します。
 
-It is deliberately small: three subcommands, no account, no network beyond `localhost`. Guaardvark
-stays optional — nothing else in `kwik` needs it, `kwik setup` does not install it, and every command
-below fails as a one-line diagnosis when the backend is not running.
+あえて機能を絞り込み、3つのサブコマンドのみで構成されています。アカウント作成や `localhost` を超えるネットワーク接続も必要ありません。また、guaardvark はオプションのままです。`kwik` の他の機能で必要になることはなく、`kwik setup` でもインストールされません。バックエンドが実行されていない場合、以下のすべてのコマンドは、ワンラインの診断としてエラーを返します。
 
-## What the RAG actually is
+## RAGの仕組みについて
 
-Four stages, all on your machine:
+すべてはお使いのマシン上で、4つのステージを経て完了します：
 
-| stage | what runs | default |
+| ステージ | 動作環境 | デフォルト |
 |---|---|---|
-| embed | Ollama, one embedding model per install | `nomic-embed-text`, 768 dimensions |
-| store | Postgres with `pgvector`, one table per (index, dimension) | `data_guaardvark_global_768` |
-| search | hybrid — a vector leg and a BM25 keyword leg, fused | `alpha` 0.3 is the **vector** weight, so BM25 carries 0.7; adapted per query |
-| rerank | a cross-encoder over the fused candidates | `BAAI/bge-reranker-v2-m3` |
+| 埋め込み | Ollama：1つのインストールにつき、1つの埋め込みモデル | `nomic-embed-text`, 768次元 |
+| ストア | Postgresと`pgvector`を使用。 (index, dimension) ごとに1つのテーブルを作成 | `data_guaardvark_global_768` |
+| 検索 | ハイブリッド — ベクトル検索とBM25キーワード検索を融合したもの | `alpha` 0.3は**ベクトル**の重みであるため、残りの0.7はBM25が担います。これはクエリごとに適応されます。 |
+| 再ランク付け | 統合された候補に対するクロスエンコーダー | `BAAI/bge-reranker-v2-m3` |
 
-No cloud API is involved unless you have turned cloud chat on, and that switch does not affect
-retrieval: embeddings and reranking are local either way.
+クラウドチャットをオンにしない限り、クラウドAPIは使用されません。また、その設定はリトリーバル（検索）には影響しません。埋め込み（embeddings）とリランキング（reranking）は、どちらの場合もローカルで行われます。
 
-> **The dimension is baked into the table name and the column type.** Switching to an embedding model
-> with a different vector size does not migrate the old table — it creates a new one. Everything you
-> had indexed is then invisible until you reindex, and nothing in the UI says so. That is the single
-> sharpest edge in this stack; [`kwik rag status`](#is-it-actually-working) exists because of it.
+> **ディメンションはテーブル名とカラムの型に組み込まれています。** ベクトルサイズが異なる埋め込みモデルに切り替えた場合、既存のテーブルが移行されるのではなく、新しいテーブルが作成されます。その結果、再インデックスを行うまでインデックス済みのデータはすべて表示されなくなりますが、UI上にはその旨の表示もありません。これがこのスタックにおける最も注意すべき点であり、[`kwik rag status`](#is-it-actually-working) が存在する理由でもあります。
 
-## Setup
+## セットアップ
 
-### 1. Start the backend
+### 1. バックエンドを起動します
 
-Guaardvark is a Flask backend plus GPU plugin sidecars. From its checkout:
+Guaardvarkは、FlaskバックエンドとGPUプラグインのサイドカーで構成されています。以下はその概要です：
 
 ```bash
 ./start.sh
 ```
 
-It answers on **5055 on macOS** and **5000 elsewhere** — AirPlay owns 5000 on macOS, so the port is not
-a preference. Every `curl` below uses 5055; substitute 5000 off macOS. Check it:
+**macOSでは5055**、**それ以外では5000**で応答します。macOSではAirPlayが5000を使用しているため、このポートは設定によるものではありません。以下のすべての`curl`では5055を使用していますが、macOS以外では5000に置き換えてください。以下の内容を確認してください：
 
 ```bash
 curl -s http://localhost:5055/api/health
 # {"status":"ok","version":"3.10.0","uptime_seconds":...,"index_loaded":true}
 ```
 
-Installation is covered in [Guaardvark]({{% relref "/oss/guaardvark" %}}); nothing here repeats it.
+インストール方法については [Guaardvark]({{% relref "/oss/guaardvark" %}}) で説明しています。本ページでは重複した説明は行いません。
 
-### 2. The embedding model
+### 2. エンベディングモデル
 
-Every install pulls `nomic-embed-text` into Ollama. If retrieval returns nothing at all, confirm it is
-there before suspecting the index:
+インストールを行うたびに、`nomic-embed-text` が Ollama に取り込まれます。検索結果が何も表示されない場合は、インデックスの問題を疑う前に、まずデータが存在することを確認してください。
 
 ```bash
 ollama list | grep nomic-embed-text            # nomic-embed-text:latest   0.27 GB
@@ -64,24 +55,22 @@ curl -s http://localhost:11434/api/embed \
   -d '{"model":"nomic-embed-text:latest","input":"test"}' | head -c 80
 ```
 
-768 numbers coming back means the embedding leg is healthy.
+768個の数値が返される場合は、エンベディングの処理が正常に行われていることを意味します。
 
-### 3. Put documents in
+### 3. ドキュメントを入れます
 
-Three routes, in increasing order of usefulness for a manual:
+マニュアルとしての有用性が高い順に並べた3つのルート：
 
-**Upload one file** — indexes on arrival.
+**ファイルを1つアップロード** — アップロード後すぐにインデックスを作成します。
 
 ```bash
 curl -X POST http://localhost:5055/api/files/upload \
   -F "file=@page.md" -F "folder_path=Kwik5_Docs" -F "auto_index=true"
 ```
 
-The folder must already exist (`POST /api/files/folder`), and a name with a space becomes an
-underscore: `"Kwik5 Docs"` is created and stored as `Kwik5_Docs`. Uploading into a folder name that
-does not exist is a validation error, not an auto-create.
+フォルダはあらかじめ存在している必要があります（`POST /api/files/folder`）。名前にスペースが含まれる場合はアンダースコアに置き換えられます。`"Kwik5 Docs"`が作成され、`Kwik5_Docs`として保存されます。存在しない名前のフォルダへのアップロードはバリデーションエラーとなり、自動作成は行われません。
 
-**Import a directory tree** — one background job, structure preserved.
+**ディレクトリツリーのインポート** — バックグラウンドで実行され、構造もそのまま保持されます。
 
 ```bash
 curl -X POST http://localhost:5055/api/files/bulk-import \
@@ -89,33 +78,28 @@ curl -X POST http://localhost:5055/api/files/bulk-import \
   -d '{"source_path":"/Users/you/docs","target_folder":"Kwik5_Docs","dry_run":true}'
 ```
 
-Run it with `dry_run: true` first: it answers with the exact file count it would import. Then repeat
-with `"dry_run": false`, and poll the job:
+まず `dry_run: true` で実行してください。インポートされる正確なファイル数が返されます。その後、`"dry_run": false` で再度実行し、ジョブの状況を確認してください。
 
 ```bash
 curl -s http://localhost:5055/api/files/bulk-import/<job_id>/status
 # {"status":"complete","stats":{"imported":356,"skipped":0,"errors":0,"queued_for_indexing":356}}
 ```
 
-Two rules apply to `source_path`, both enforced, both surprising the first time:
+`source_path`には2つのルールが適用されます。どちらも強制されるルールですが、初めて触れる際には驚かれるかもしれません。
 
-- it must be **under your home folder** (a dot-named directory is refused as hidden);
-- it is **not filtered by extension** — point it at a directory holding 356 `.md` files and 1,055
-  `.png` files and it imports all 1,411, sending every image through the vision pipeline. Stage the
-  text you want first:
+- 必ず**ホームフォルダ内**に配置してください（ドットで始まるディレクトリは、隠しフォルダとみなされ拒否されます）。
+- 拡張子による**フィルタリングは行われません**。例えば、356個の `.md` ファイルと1,055個の `.png` ファイルが含まれるディレクトリを指定した場合、すべての1,411個のファイルがインポートされ、すべての画像がビジョンパイプラインに送られます。まず、インポートしたいテキストをステージングしてください：
 
 ```bash
 rsync -a --include='*/' --include='*.md' --exclude='*' \
   ~/kwik5-document/content/ ~/kwik5-docs-md/
 ```
 
-**Reindex what is already there** — `POST /api/index/bulk` with `folder_ids` or `document_ids` (it
-rejects an empty body). Use it after an embedding-model change, or to pick up rows left behind.
+**既存のデータの再インデックス** — `folder_ids` または `document_ids` を使用して `POST /api/index/bulk` を実行します（空のボディは拒否されます）。埋め込みモデルを変更した後や、インデックスから漏れた行を取り込む際に使用してください。
 
-### 4. Prove it is actually working {#is-it-actually-working}
+### 4. 実際に動作していることを確認する {#is-it-actually-working}
 
-The report to trust is the **vector row count**, not the health score. A backend can report
-`health_level: excellent`, `health_score: 1.0`, zero issues — and still hold one chunk.
+信頼すべき指標はヘルススコアではなく、**ベクターの行数**です。バックエンドが `health_level: excellent` や `health_score: 1.0`、あるいは「問題なし」と報告していても、実際には1つのチャンクが保持されている可能性があります。
 
 ```bash
 curl -s http://localhost:5055/api/rag-debug/system-health \
@@ -126,19 +110,13 @@ curl -s http://localhost:5055/api/rag-debug/system-health \
 data_guaardvark_global_768 2910 rows 768 dims
 ```
 
-`rows` equal to about one per chunk and hundreds of `documents` means you have a corpus. `rows: 1`
-means you do not, whatever else the response says.
+1チャンクあたり約1つの`rows`があり、数百の`documents`が存在する場合は、コーパスがあることを意味します。一方で、応答の内容がどうであれ、`rows: 1`はコーパスがないことを意味します。
 
-> **`STORED` is not `INDEXED`.** A document's `index_status` reads `STORED` when the file is in the
-> library and was never meant to be searchable — 312 of them can sit there, correctly, outside the
-> index. Only `INDEXED` rows have vectors. Do not "fix" `STORED` by reindexing: check
-> `INDEXED` minus `rows` instead, which is the real inconsistency.
+> **`STORED`は`INDEXED`ではありません。** ドキュメントがライブラリ内にある場合、その`index_status`は`STORED`と読み取られます。これらは検索対象として意図されたものではなく、インデックスの外に312個存在していても問題ありません。ベクトルを持っているのは`INDEXED`行のみです。再インデックスによって`STORED`を「修正」しようとしないでください。代わりに、真の不整合である`INDEXED`から`rows`を差し引いた値を確認してください。
 
-## The worked example: indexing this manual
+## 実践例：このマニュアルのインデックス作成
 
-`kwik5-document` is 356 Markdown files (1.3 MB of text) and 1,055 screenshots. Index the prose only —
-a caption's text is already in the page that embeds it, and the vision pipeline costs GPU-hours for
-nothing retrieval can use.
+`kwik5-document`は、356個のMarkdownファイル（テキスト量1.3 MB）と1,055個のスクリーンショットで構成されています。インデックス作成は文章のみに限定してください。キャプションのテキストは、それを埋め込んでいるページ内に既に存在するため、ビジョンパイプラインを使用して取得しても、GPUの稼働時間を無駄にするだけになります。
 
 ```bash
 # 1. stage the text, keep the tree
@@ -155,23 +133,17 @@ curl -X POST http://localhost:5055/api/files/bulk-import \
   -d '{"source_path":"/Users/you/GitHub/kwik5-docs-md","target_folder":"Kwik5_Docs","dry_run":false}'
 ```
 
-356 documents produced **2,910 chunks** in a few minutes on CPU: roughly eight per page, which is what
-`chunk_size` 1000 / `chunk_overlap` 200 gets you from a page of documentation. The importer keeps the
-directory structure, so the folders mirror the manual — `Kwik5_Docs/kwik_editor`,
-`Kwik5_Docs/kwik_CLI`, and so on.
+CPUを使用しても、わずか数分で356個のドキュメントから**2,910個のチャンク**が生成されました。これは1ページあたり約8個となり、`chunk_size` 1000 / `chunk_overlap` 200 の計算式に基づいたドキュメントのページあたりの数値とほぼ一致します。インポーターはディレクトリ構造を維持するため、フォルダ構成はマニュアルの構成（`Kwik5_Docs/kwik_editor`、`Kwik5_Docs/kwik_CLI`など）をそのまま反映します。
 
-Markdown is chunked **structurally**, not by sentence: each chunk carries
-`parsed_by: markdown_sections` and a section path, which is why a hit reads
-`Section: Classes > --color / --dummy-color` instead of losing its heading. Nothing needs configuring
-for this — the splitter recognises `.md` and does it.
+Markdownは文章単位ではなく、**構造的**にチャンク化されます。各チャンクには`parsed_by: markdown_sections`とセクションパスが含まれているため、ヒットした際に見出しが失われることなく`Section: Classes > --color / --dummy-color`として読み取られます。これに設定は一切不要です。スプリッターが自動的に`.md`を認識して処理します。
 
-Once indexed, the manual is quotable from any repository on the machine, which is the point.
+インデックス作成後は、マシンのどのリポジトリからでもマニュアルを引用できるようになります。これこそが本ツールの目的です。
 
-## Using it from the CLI
+## Kwik-CLIでの使用方法
 
-No project is required: `kwik rag` works in any directory, like `kwik help` or `kwik request`.
+プロジェクトを作成する必要はありません。`kwik rag`は`kwik help`や`kwik request`と同様に、どのディレクトリからでも動作します。
 
-### `kwik rag search` — passages, no model
+### `kwik rag search` — パッセージ、モデルなし
 
 ```bash
 kwik rag search "how do I add a layer with a class" --limit 3
@@ -188,17 +160,15 @@ kwik rag search "how do I add a layer with a class" --limit 3
 3 passage(s) from http://localhost:5055
 ```
 
-This is the retrieval endpoint without a language model in the path: half a second warm, deterministic,
-and the only mode to script against. `--json` gives the same rows plus `node_id`, `chunk` and the
-retrieval time:
+パスに言語モデルを含まないリトリーバル・エンドポイントです。応答速度は0.5秒と高速で、決定論的であり、スクリプトから実行できる唯一のモードです。`--json`は、同じ行に加えて`node_id`、`chunk`、およびリトリーバル時間を返します。
 
 ```bash
 kwik rag search "page navigation" --limit 2 --json | jq -r '.results[] | "\(.score) \(.source)"'
 ```
 
-Both `search "blend mode"` and `search blend mode` are the same question — the words are joined.
+`search "blend mode"`と`search blend mode`はどちらも同じ質問です。単語が連結されています。
 
-### `kwik rag ask` — an answer with sources
+### `kwik rag ask` — 出典付きの回答
 
 ```bash
 kwik rag ask "what does the exporter do with blend modes"
@@ -214,9 +184,9 @@ sources:
   exporter.md  (score 0.653)
 ```
 
-The answer is written by the active chat model (§ *Ask is not search*).
+回答は、アクティブなチャットモデルによって作成されます（§ *Askは検索ではありません*）。
 
-### `kwik rag status` — is the backend up, is the index real
+### `kwik rag status` — バックエンドは稼働していますか？インデックスは実在しますか？
 
 ```bash
 kwik rag status
@@ -228,77 +198,61 @@ kwik rag status
  ok knowledge base has content
 ```
 
-Exit code 5 when the index holds fewer than ten chunks, because "the process is up" and "there is
-something to find" are different questions and only the second one makes `search` useful.
+インデックス内のチャンクが10個未満の場合、終了コード5が返されます。これは「プロセスが実行中であること」と「検索対象が存在すること」は異なる概念であり、`search` が意味を持つのは後者のみであるためです。
 
-### Endpoint
+### エンドポイント
 
-Resolution order, first match wins:
+解決順序：最初に一致したものが適用されます。
 
 1. `--url`
 2. `GUAARDVARK_URL`
-3. a stored `rag.json` under the CLI's support directory
-4. `http://localhost:5055` on macOS, `http://localhost:5000` everywhere else
+3. CLIのサポートディレクトリ内に保存された`rag.json`
+4. macOSでは`http://localhost:5055`、それ以外の環境では`http://localhost:5000`
 
 ```bash
 kwik rag status --url http://192.168.1.20:5055     # a box on the LAN
 GUAARDVARK_URL=http://localhost:5000 kwik rag search "font" --limit 1
 ```
 
-### Exit codes
+### 終了コード
 
-| code | meaning | next step |
+| コード | 意味 | 次のステップ |
 |---|---|---|
-| 0 | the question was asked | — no results is still 0 |
-| 1 | usage — no query, unknown subcommand | read the usage block |
-| 4 | cannot reach the backend | start it, or pass `--url` |
-| 5 | it answered and refused (404/503), or the index is empty | `kwik rag status` |
+| 0 | 質問がありました | — 結果なしの状態でも、依然として0です |
+| 1 | 使用方法 — クエリがありません。不明なサブコマンドです。 | 使用方法のブロックを確認してください |
+| 4 | バックエンドに接続できません | 開始するか、あるいは `--url` を渡します |
+| 5 | 応答があったものの拒否された（404/503）、またはインデックスが空の状態です | `kwik rag status` |
 
-A 404 is called out separately from an offline backend: something is listening on that port and it is
-not the route you asked for — usually an older Guaardvark, or an unrelated server on 5055/5000.
+404エラーは、バックエンドのオフラインとは別に報告されます。これは、そのポートで何らかのプロセスが待機しており、リクエストされたルートではないことを意味します。通常、古いGuaardvarkや、5055/5000ポートを使用している無関係なサーバーが原因です。
 
-## Ask is not search
+## 「Ask」は検索ではありません
 
-`search` returns what the corpus contains. `ask` asks a model to *write* an answer from what the
-corpus contains — and when the corpus does not contain the answer, a model will still write one.
+`search` はコーパスの内容を返します。一方、`ask` はコーパスの内容に基づいてモデルに回答を「作成」させるもので、コーパスの中に答えが含まれていない場合でも、モデルは回答を作成します。
 
-That is not hypothetical here. Asking *"how do I build page navigation in kwik"* returns a competent
-paragraph about **creating books**, sourced from `kwik_CLI.md` and `kwik_editor.md` — because the
-navigation page in this manual is a stub:
+これは仮定の話ではありません。「kwikでページナビゲーションを作成する方法」と検索すると、**ブックの作成**に関する適切な解説が表示されます。これは `kwik_CLI.md` と `kwik_editor.md` をソースとしていますが、このマニュアルのナビゲーションページはまだスタブ（未完成の状態）であるためです。
 
 ```yaml
 title: (TODO)Navigation Thumbnails
 ```
 
-Retrieval behaved correctly; it found all three navigation files, and one of them is a TODO list.
-Synthesis then reached for the nearest well-written text. `search` would have shown you the stub and
-the component names, which is the truth.
+リトリーバルは正常に動作しました。3つのナビゲーションファイルすべてが検出されており、そのうちの1つはTODOリストです。その後、シンセシスは最も近い適切なテキストを参照しました。`search`を表示していれば、スタブとコンポーネント名が表示されていたはずであり、それが実態です。
 
-So:
+それでは：
 
-- **default to `search`** — for scripting, for agents, and for any question where you would rather see
-  the source than a summary of it;
-- use `ask` when you want prose and the corpus is known to cover the topic;
-- treat a confident `ask` answer with no high-scoring source as a corpus gap, not an answer.
+- **デフォルト設定：`search`** — スクリプト作成、エージェント、または要約よりもソースの内容を優先して確認したいあらゆる質問に。
+- 散文が必要で、かつコーパスがそのトピックを網羅していることがわかっている場合は、`ask` を使用してください。
+- 高スコアのソースが存在しない状態で、自信満々な `ask` の回答があったとしても、それを回答として扱うのではなく、コーパスのギャップとして扱ってください。
 
-## Limits
+## 制限事項
 
-- **One index, global.** Projects get their own tables in the API, but `kwik rag` queries the global
-  index; it has no `--project`.
-- **Front matter is indexed.** Each page's YAML header becomes its own small chunk, so `search` can
-  return a hit whose entire text is `title:` and `weight:`. Harmless, but it is why a low-scoring hit
-  can look empty.
-- **Reranking needs the cross-encoder installed** (`BAAI/bge-reranker-v2-m3`, 2.3 GB, Apache-2.0,
-  fetched by *Settings → Knowledge*, never by a search). Without it the order comes from the vector
-  and keyword legs alone, which is serviceable and noticeably less precise.
-- **The index is not versioned with the manual.** Editing a page does not reindex it; re-upload or
-  `POST /api/index/bulk` the changed file. A stale chunk quotes a sentence the page no longer has, and
-  nothing marks it stale.
-- **Only one heavy model owns the GPU at a time.** An embedding pass and a video render will queue
-  against each other, so index a corpus before starting a batch, not during one.
+- **単一のグローバルインデックス。** プロジェクトごとにAPI内に独自のテーブルが作成されますが、`kwik rag` はグローバルインデックスを照会します。これには `--project` はありません。
+- **フロントマターがインデックスされています。** 各ページのYAMLヘッダーはそれぞれ独立した小さなチャンクとして扱われるため、`search` はテキスト全体が `title:` および `weight:` であるヒットを返すことがあります。これは実害はありませんが、スコアの低いヒットが空のように見える原因となります。
+- **Rerankingにはcross-encoderのインストールが必要です** (`BAAI/bge-reranker-v2-m3`, 2.3 GB, Apache-2.0, *Settings → Knowledge*から取得されます。検索では取得されません)。これがない場合、順序はベクトルとキーワードの要素のみによって決定されるため、実用には問題ありませんが、精度は明らかに低下します。
+- インデックスはマニュアルのバージョンと同期されていません。ページを編集しても再インデックスは行われないため、変更したファイルを再アップロードするか、`POST /api/index/bulk` する必要があります。インデックスが古いと、ページ内に存在しない文章が引用されてしまい、それが古い状態であることも判別できません。
+- **一度にGPUを使用できる重量級モデルは1つのみです。** エンベディング処理とビデオレンダリングは互いにキューとして待機状態になるため、バッチ処理の最中ではなく、開始前にコーパスのインデックス作成を完了させておいてください。
 
-## Related
+## 関連事項
 
-- [Guaardvark]({{% relref "/oss/guaardvark" %}}) — the backend, its fork, and why its documentation lives in its own repositories.
-- [Running it all locally]({{% relref "/oss/local" %}}) — the variables that point the book pipeline at a local Guaardvark.
-- [The CLI reference]({{% relref "/kwik_CLI" %}}) — `kwik request`, the generic HTTP escape hatch `kwik rag` is built on.
+- [Guaardvark]({{% relref "/oss/guaardvark" %}}) — バックエンドとそのフォーク、そしてドキュメントが独自のレポジトリに存在する理由について
+- [すべてをローカルで実行する]({{% relref "/oss/local" %}}) — ブックのパイプラインをローカルの Guaardvark に向けるための変数です。
+- [CLIリファレンス]({{% relref "/kwik_CLI" %}}) — `kwik request`、汎用的なHTTPエスケープハッチである`kwik rag`の基盤となっています。

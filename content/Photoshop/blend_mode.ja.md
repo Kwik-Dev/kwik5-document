@@ -1,20 +1,22 @@
 ---
-title: PSD blend mode
+title: PSDのブレンドモード
 weight: 10
 aliases:
   - "/get_started/blend_mode/"
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 2d4ca921f8313acc
+translated_at: "2026-12-16"
 ---
 
-## Blend Mode for Layers
+## レイヤーのブレンドモード
 
-Kwik supports the following Photoshop blend modes. If you are using one not listed below, you will need to merge layers in Photoshop otherwise an image in Simulator is not rendered as same as one in Photoshop.
+Kwikは以下のPhotoshopブレンドモードをサポートしています。リストにないブレンドモードを使用している場合は、Photoshopでレイヤーを結合してください。そうしないと、Simulator上での画像がPhotoshopでの表示と一致しなくなる可能性があります。
 
-- Normal
-- Multiply
-- Screen
-- Linear Dodge
+- 標準
+- 乗算
+- 画面
+- リニアドッジ
 
 
-TODO example images in photoshop & solar2d simulator
+TODO: PhotoshopおよびSolar2Dシミュレーター内のサンプル画像

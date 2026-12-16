@@ -1,63 +1,47 @@
 ---
-title: "Photoshop exporter"
+title: "Photoshop エクスポーター"
 chapter: true
 weight: 23
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 77d96807843dd55e
+translated_at: "2026-12-16"
 ---
 
-> **Status: implemented.** `kwik exporter` (SPEC.md §28), with the mailbox in
-> `lua/lib/exporter.lua` and the host bindings in `host/exporter.go`.
+> **ステータス：実装済み。** `kwik exporter` (SPEC.md §28) に基づき、`lua/lib/exporter.lua` にメールボックス、`host/exporter.go` にホストバインディングを実装しています。
 
-**Kwik Exporter is a Photoshop UXP plugin.** UXP gives a plugin a WebSocket
-*client*, `fetch` and `XHR` — and **no way to listen**: hosting an HTTP server
-would need a C++ hybrid plugin. So the panel can only ever be a client, and the CLI
-must initiate.
+**Kwik ExporterはPhotoshop UXPプラグインです。** UXPでは、プラグインにWebSocketの*クライアント*機能は提供されますが、`fetch`や`XHR`といった機能はあっても、**リスナー（待ち受け）機能はありません**。HTTPサーバーをホストするにはC++のハイブリッドプラグインが必要になるため、パネルは常にクライアントとして動作し、CLI側から接続を開始する必要があります。
 
-Making the panel an HTTP client of the CLI would cost a `network.domains` grant for
-loopback, a port, a token, a discovery file, and it would inherit UXP's
-version-dependent localhost behavior. **A directory costs none of that.**
+パネルをCLIのHTTPクライアントにすると、ループバック、ポート、トークン、およびディスカバリーファイルのために`network.domains`の権限が必要になり、さらにUXPのバージョンに依存するlocalhostの挙動も引き継ぐことになります。**ディレクトリであれば、それらのコストは一切かかりません。**
 
-The panel already holds `localFileSystem: "fullAccess"`, so the CLI **writes a
-command file** and the panel **answers with a result file** — a mailbox.
+パネルにはすでに `localFileSystem: "fullAccess"` が保持されているため、CLI が**コマンドファイルを書き込み**、パネルが**結果ファイル（メールボックス）を返信**します。
 
-> This is the same move as [`kwik interact`]({{% relref "/kwik_CLI/interact" %}})
-> (where the Simulator hosts the endpoint), with the roles chosen by what each side
-> is *physically able* to do.
+> これは [`kwik interact`]({{% relref "/kwik_CLI/interact" %}}) （Simulator がエンドポイントをホストする場合）と同じ動作ですが、各サイドが「物理的に何ができるか」に基づいてロールが選択されます。
 >
-> The wire contract is `PROTOCOL.md` in the **`kwik5-exporter`** repo — the plugin
-> owns it, because the panel is the side with the hard constraint.
+> ワイヤ契約は **`kwik5-exporter`** リポジトリ内の `PROTOCOL.md` に定義されています。パネル側にハード制約があるため、プラグインがその管理権限を持っています。
 
-## Two layers, one verb catalog
+## 2つのレイヤー、1つの動詞カタログ
 
-| Layer | Between | Carrier |
+| レイヤー | 〜の間 | キャリア |
 |---|---|---|
-| **Mailbox** (the transport) | CLI ⇄ panel | `<root>/.kwik/exporter/{outbox,inbox}/<id>.json` and `plugin.json` |
-| **HTTP API** (optional) | user / agent / tool ⇄ CLI | `kwik exporter serve` on loopback |
+| **メールボックス**（トランスポート） | CLI ⇄ パネル | `<root>/.kwik/exporter/{outbox,inbox}/<id>.json`および`plugin.json` |
+| **HTTP API**（オプション） | ユーザー / エージェント / ツール ⇄ CLI | ループバック上の `kwik exporter serve` |
 
-Both speak the same verbs, the same command/result envelope and the same error codes,
-so a verb means one thing whichever way it arrives.
+どちらも同じ動詞、同じコマンド/結果のエンベロープ、そして同じエラーコードを使用しているため、どの経路で届いたとしても、その動詞が意味する内容は同一です。
 
-### The mailbox
+### メールボックス
 
-`kwik exporter …` writes `outbox/cmd-<hex>.json`; the panel polls (~250 ms–1 s),
-runs the verb, writes `inbox/cmd-<hex>.result.json` and **deletes the command**.
-Writes are temp-file + rename, so a partial file is never observed.
+`kwik exporter …`が`outbox/cmd-<hex>.json`を書き込みます。パネルがポーリング（約250 ms–1 s）を行い、動詞を実行して`inbox/cmd-<hex>.result.json`を書き込み、**コマンドを削除します**。書き込みは一時ファイルを作成してからリネームする方式であるため、不完全なファイルが読み込まれることはありません。
 
-The panel also rewrites a `plugin.json` **heartbeat** on every poll:
+また、このパネルはポーリングのたびに `plugin.json` の**ハートビート**を書き換えます。
 
-> **"The extension is available" means that heartbeat is under 30 s old** — the panel
-> does not exist until it is opened (`loadEvent: "use"`).
+> **「拡張機能は利用可能です」とは、ハートビートが30秒以内であることを意味します** — パネルは、開かれるまで存在しません (`loadEvent: "use"`)。
 
-There is no daemon: any invocation can write a command and wait for its result
-itself. A blocking command **removes its own command file on timeout**, so a late
-panel cannot replay an export the user was already told had failed.
+デーモンは存在しません。コマンドの実行ごとに、コマンドの書き込みとその結果の待機を直接行います。ブロッキングコマンドは**タイムアウト時に自身のコマンドファイルを削除する**ため、実行が遅れたパネルによって、すでに失敗が通知されたエクスポートが再実行されることはありません。
 
-**Photoshop is optional.** The panel is the only thing that must be running, and the
-CLI never requires Photoshop to be up — it reports it. `kwik exporter launch` starts
-it, reusing the Simulator's resolution shape.
+**Photoshopは必須ではありません。** 実行しておく必要があるのはパネルのみです。また、CLIの動作にPhotoshopを起動しておく必要はありません（起動状況は報告されます）。`kwik exporter launch`は、Simulatorの解像度形状を再利用してPhotoshopを起動します。
 
-## Commands
+## コマンド
 
 ```text
 kwik exporter status [--json]
@@ -73,7 +57,7 @@ kwik exporter launch [--path <Photoshop.app>]      (a one-off: not remembered)
 kwik exporter serve [--port <n>] [--json]
 ```
 
-### Panel menus, by the name the panel gives them
+### パネルの名前に基づいたパネルメニュー
 
 ```text
 kwik exporter open <folder>            (Photoshop Files ▸ Open; a History entry is one)
@@ -85,18 +69,11 @@ kwik exporter book select <path>       (Solar2D Project ▸ Select Book)
 kwik exporter book new <name>          (Settings ▸ New Book)
 ```
 
-These are **not new capability** — each is a thin alias onto a verb. Someone who
-knows the panel should not have to learn verb names before the CLI is usable, and
-someone who knows the verbs should not care that these exist. `open` covers a
-History entry as well, because an entry *is* a psd folder path.
+これらは**新しい機能**ではありません。それぞれが動詞に対する簡略化されたエイリアスです。パネルの操作に慣れている人が、CLIを使用するためにわざわざ動詞の名前を覚える必要はありませんし、逆に動詞を知っている人が、これらの存在を意識する必要もありません。`open` は履歴のエントリもカバーしています。なぜなら、エントリそのものが PSD のフォルダパスだからです。
 
-### `config` — `kwik.json`, the file that breaks the chicken-and-egg
+### `config` — `kwik.json`：鶏と卵のパラドックスを打ち破るファイル
 
-Everything else here needs the panel **loaded and polling**. On a fresh Photoshop
-that is circular: the panel opens on whatever folder its own picker last held, and
-a script cannot click a picker. So the panel reads **`kwik.json`**, in its own UXP
-data folder, at startup (and watches it every 2 s), and `config write` puts it there
-before Photoshop is ever started:
+それ以外のすべての機能を利用するには、パネルを**ロードし、ポーリング状態にする**必要があります。Photoshopを起動した直後の状態では、パネルは前回ピッカーが保持していたフォルダを開こうとしますが、スクリプトからピッカーをクリックすることはできません。そのため、パネルは起動時に自身のUXPデータフォルダ内にある **`kwik.json`** を読み取り（その後2秒ごとに監視します）、Photoshopが起動する前に `config write` がそこに書き込みます。
 
 ```text
 kwik exporter config                        the folders the panel will open
@@ -110,24 +87,17 @@ $K exporter config write           # this project → every panel folder found
 # start Photoshop, open Window ▸ Extensions ▸ Kwik Exporter
 ```
 
-The file (schema owner: `kwik5-exporter/src/exporter/protocol.ts`, `parseConfig`)
-is
+ファイル（スキーマ所有者: `kwik5-exporter/src/exporter/protocol.ts`, `parseConfig`）は
 
 ```json
 { "version": 1, "updatedAt": "…", "root": "…", "psdFolder": "…", "book": "…", "bookFolder": "…" }
 ```
 
-**`root` is the only required field** — the panel derives the two folders from it —
-and a path must be **absolute**, because UXP would resolve a relative one against
-Photoshop's working directory. `config write` records what the project can answer
-(`--book`, then the manifest, then `env.book` in `main.lua`, then the only book on
-disk) and leaves a folder empty rather than guessing it.
+**`root`のみが必須項目です** — パネルはこの項目から2つのフォルダを導き出します — また、パスは必ず**絶対パス**で指定してください。相対パスの場合、UXPはPhotoshopの作業ディレクトリを基準に解決してしまうためです。`config write`はプロジェクトが参照可能な内容（`--book`、次にマニフェスト、次に`main.lua`内の`env.book`、そしてディスク上の唯一のブック）を記録し、推測してフォルダを埋めるのではなく、不明な場合はフォルダを空のままにします。
 
-> Not to be confused with `kwikconfig.json`, the **per-psd-folder** file the panel
-> itself maintains (the psd list, the ignored psds, the output path). `kwik.json`
-> says *which* folders to open; `kwikconfig.json` is what lives inside one.
+> Not to be confused with `kwikconfig.json`, the **per-psd-folder** file the panel itself maintains (the psd list, the ignored psds, the output path). `kwik.json` says *which* folders to open; `kwikconfig.json` is what lives inside one.
 
-The folder cannot be computed, only found: UXP stores plugin data at
+フォルダを計算できませんでした。検出されたもののみを表示します：UXPはプラグインデータを以下に保存しています
 
 ```text
 <PluginsStorage>/<HOST>/<app version>/<channel>/<plugin id>/PluginData
@@ -136,58 +106,34 @@ The folder cannot be computed, only found: UXP stores plugin data at
 # WSL      the Windows one, above, seen through /mnt/c
 ```
 
-keyed by Photoshop version and install channel (`External` = Creative Cloud,
-`Developer` = UDT, `Internal` = Adobe's own). A machine can carry several, so the
-CLI searches and writes **every one that exists** — whichever Photoshop the user
-starts, the panel sees the file. `--storage` replaces the search root (an unusual
-install; also how the specs stay off the real tree), `--data-dir` names the
-`PluginData` folder outright. A tree with no version at all is **exit 12** with the
-hint to open the panel once, because guessing a version would only hide that.
+Photoshopのバージョンとインストールチャネル（`External` = Creative Cloud、`Developer` = UDT、`Internal` = Adobe独自）によって管理されます。1台のPCに複数の環境が存在する場合でも、CLIは**存在するすべての設定**を検索して書き込みます。そのため、ユーザーがどのPhotoshopを起動しても、パネルがファイルを認識できるようになります。`--storage`は検索ルート（特殊なインストールの場合や、スペック情報を実体のツリーから分離する場合に使用）を置き換え、`--data-dir`は`PluginData`フォルダの名前を直接指定します。バージョン情報が一切見つからない場合は、バージョンを推測して問題を隠蔽してしまうのを防ぐため、パネルを一度開くよう促すヒントと共に**exit 12**で終了します。
 
-### On Windows, the panel is on the other side of WSL
+### Windowsでは、パネルはWSLとは反対側に表示されます
 
-Photoshop is a Windows program, so on Windows the CLI is too — the Linux build
-inside WSL drives the Windows Photoshop (this page assumes that; the environment
-spec is [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}})). Three things
-resolve across the boundary rather than inside the distro:
+PhotoshopはWindowsのプログラムであるため、Windows上ではCLIも同様に動作します。WSL内のLinuxビルドがWindows上のPhotoshopを制御します（このページではその前提で説明しています。環境仕様は [Windows (WSL)]({{% relref "/kwik_CLI/windows_wsl" %}}) です）。ディストリビューション内部ではなく、境界を越えて解決される事項が3つあります：
 
-| | How |
+|  | 使い方 |
 |---|---|
-| which Photoshop | the Windows installs under `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe`, newest first |
-| whether it is running | Windows' `tasklist`, because `pgrep` cannot see it and *did* match a WSL command line that merely mentioned Photoshop |
-| where the panel data is | `%APPDATA%` asked from `cmd.exe`, then converted with `wslpath`. Neither the variable nor the profile name is available inside the distro |
+| どのPhotoshopをご利用ですか？ | Windows版は `/mnt/c/Program Files/Adobe/Adobe Photoshop */Photoshop.exe` にインストールされます（新しい順） |
+| 実行中かどうか | Windowsの`tasklist`について：`pgrep`からは参照できないため、Photoshopという名前が含まれているだけのWSLコマンドラインと一致してしまいました。 |
+| パネルデータの場所 | `cmd.exe`から`%APPDATA%`を取得し、`wslpath`で変換しました。ディストリビューション内では、変数もプロファイル名も利用できません。 |
 
-The mailbox itself needs none of this: it is a directory in the project, and
-`/mnt/c` projects are one tree to both sides. `kwik exporter launch` starts the
-Windows Photoshop through interop (from the drive root, so it does not inherit a
-UNC working directory it cannot use).
+メールボックス自体には、これらの設定は一切不要です。これはプロジェクト内のディレクトリであり、`/mnt/c` プロジェクトは両側に対して一つのツリー構造となっています。`kwik exporter launch` は、インターオペラビリティを介して Windows 版の Photoshop を起動します（ドライブのルートから起動するため、使用不可能な UNC 作業ディレクトリを継承することはありません）。
 
-Two properties, because they are the difference between a handshake and a foot-gun:
+これら2つのプロパティは、スムーズな連携を実現するか、あるいは予期せぬトラブルを招くかの分かれ目となります。
 
-- **an explicit write wins where it can derive a value, and narrowing is refused**
-  — a field the project cannot answer keeps whatever the panel recorded, and a key
-  an outside writer added is carried through (the panel preserves unknown keys, so
-  the CLI must too);
-- **`--storage` / `--data-dir` replace the search rather than extending it**, so a
-  mistyped path cannot make the command write into the user's real Photoshop
-  storage.
+- **値を導出できる場合は明示的な書き込みが優先され、絞り込みは拒否されます** — プロジェクト側で回答できないフィールドについては、パネルに記録された値がそのまま保持され、外部のライターが追加したキーも引き継がれます（パネルは未知のキーを保持するため、CLIでも同様の動作が必要です）。
+- **`--storage` / `--data-dir` は検索範囲を拡張するのではなく、検索結果を置き換えます**。これにより、パスの入力ミスによってユーザーの実際のPhotoshopストレージに書き込まれてしまうのを防ぎます。
 
-**`run` is the general door:** any verb in the catalog with `--arg k=v`, so a new
-panel capability needs no CLI release. The named subcommands are the ones worth
-typing — `export` / `publish` / `code` / `images` are `export.selections`,
-`export.code` and `export.images` with their arguments filled in.
+**`run`は汎用的なコマンドです：** カタログ内のあらゆる動詞が`--arg k=v`に該当するため、新しいパネル機能を追加する際にCLIのリリースは必要ありません。実際に打ち込む価値があるのは、名前の付いたサブコマンドです。`export` / `publish` / `code` / `images`は、引数を入力した状態の`export.selections`、`export.code`、および`export.images`となります。
 
-`run` checks the catalog's own **required** arguments before writing anything, so a
-missing `--arg` is a usage error here rather than a plugin rejection later.
+`run` は、書き込みを開始する前にカタログ独自の**必須**引数をチェックします。そのため、`--arg` が不足している場合は、後続のプロセスでプラグインが拒否されるのではなく、ここでの使用エラーとして扱われます。
 
 ### `--wait`
 
-- **`--wait 0` is fire-and-forget**: the command is written with a real horizon and
-  the CLI returns at once, so the panel does not have to be open yet.
-  `kwik exporter result <id>` reads the answer later.
-- Every other value **blocks**.
-- A supplied-but-invalid `--wait` is a usage error rather than a silent fallback to
-  the default.
+- **`--wait 0`は「投げっぱなし」方式です**：コマンドは実行の完了を待たずに即座に終了するため、パネルを開いておく必要はありません。`kwik exporter result <id>`は後で結果を読み取ります。
+- 値の半分が**ブロック**されます。
+- 無効な `--wait` が指定された場合は、デフォルト値へのサイレントなフォールバックではなく、使用上のエラーとして扱われます。
 
 ### `export`, `publish`, `code`, `images`
 
@@ -199,140 +145,103 @@ $K exporter code --skip-scenes
 $K exporter images --selection-only
 ```
 
-`export` needs page names **or** `--all`, and at least one of
-`--images` / `--code` / `--thumbnails`: the CLI does not guess what a Publish click
-meant, because the panel's own popup does not default either.
+`export`には、ページ名 **または** `--all`、さらに `--images` / `--code` / `--thumbnails` のうち少なくとも1つが必要です。パネルのポップアップ自体にデフォルト値が設定されていないため、CLIでは「Publish」クリックの意図を自動判別することはできません。
 
-`--all` is how a client reaches psd files it was never told about — the panel
-publishes every selection it holds.
+`--all` は、クライアントが事前に指示されていない PSD ファイルにアクセスする方法です。パネルが保持しているすべての選択範囲を公開します。
 
-`--thumbnails` is the third export target alongside images and code: it asks the
-panel to save each page PSD as a **full-page PNG** under
-`Solar2D/App/<book>/assets/thumbnails/<psd name>.png` — the images the runtime
-navigation strip reads. The file name is the PSD's, so the PSD must be named after the
-scene in `App/<book>/index.lua`; nothing renames it. See
-[Navigation thumbnails]({{% relref "/essentials/navigation_thumbnails" %}}).
+`--thumbnails`は、画像とコードに続く3つ目のエクスポート対象です。これは、ランタイムのナビゲーションストリップが読み込む画像として、各ページのPSDを`Solar2D/App/<book>/assets/thumbnails/<psd name>.png`に**フルページのPNG**として保存するようパネルに指示します。ファイル名はPSDと同じになるため、PSDは`App/<book>/index.lua`のシーンと同じ名前で保存しておく必要があります。自動で名前が変更されることはありません。詳細は[Navigation thumbnails]({{% relref "/essentials/navigation_thumbnails" %}})を参照してください。
 
-It does **not** touch the previews in the panel's own Photoshop Files list (see
-[PSD thumbnails](#psd-thumbnails-in-the-panel) below) — those come from the PSD's
-embedded thumbnail or from `psd_thumbnails.py`, and are never written to
-`assets/thumbnails/`.
+パネル内のPhotoshop Filesリストにあるプレビュー（下の[PSD thumbnails](#psd-thumbnails-in-the-panel)を参照）には**一切**影響を与えません。これらはPSDに埋め込まれたサムネイル、または`psd_thumbnails.py`から取得されるものであり、`assets/thumbnails/`に書き込まれることはありません。
 
-### PSD thumbnails in the panel
+### パネル内のPSDサムネイル
 
-Every row in the **Photoshop Files** list carries a preview, so a book reads as a
-strip of pages rather than a list of file names. Two sources, in this order:
+**Photoshop Files** リストの各行にはプレビューが表示されるため、ブックはファイル名のリストではなく、連続したページのストリップとして読み取ることができます。以下の2つのソースが、この順序で表示されます：
 
-1. **the preview Photoshop embeds in the `.psd`** — free for any file Photoshop
-   itself saved (resource id 1036 / 1057, parsed in `psdThumbnail.ts`);
-2. **a preview *next to* the page** — what a pipeline-generated PSD has:
-   `kwik script run psd_thumbnails` writes `<page>/thumbnail.png`, and the plate under
-   `<page>/art/` (`bg-large.png`, then `bg.png`) is the last resort. PSDs written
-   by `create_layered_psd.py` carry only an ICC profile, so without this every row
-   in a generated book would be a placeholder.
+1. **`.psd` に埋め込まれている Photoshop のプレビュー** — Photoshop 自体が保存したすべてのファイルで利用可能です (resource id 1036 / 1057, `psdThumbnail.ts` 内で解析)；
+2. **ページに隣接するプレビュー** — パイプラインによって生成されたPSDの仕組み：`kwik script run psd_thumbnails`は`<page>/thumbnail.png`を書き込み、`<page>/art/`の下にあるプレート（`bg-large.png`、次に`bg.png`）が最終手段となります。`create_layered_psd.py`によって書き込まれたPSDにはICCプロファイルのみが含まれているため、これがないと生成されたブックのすべての行がプレースホルダーになってしまいます。
 
-Two engineering notes worth knowing when a preview does not appear:
+プレビューが表示されない場合に確認すべき、2つの技術的な注意点：
 
-- a `.psd` is 20 MB+ and UXP's `File.read` has **no offset/length option**, so the
-  whole file is read even though the thumbnail sits in the first few kilobytes.
-  Loading is therefore **sequential and cached by `(path, size, mtime)`** — ten
-  rows cost ten reads once, not ten reads per render. Files over 128 MB are not
-  read at all (the sibling previews are, since they are small);
-- the URL is `URL.createObjectURL` on the in-memory bytes, so no temp file is
-  written and nothing needs cleaning up.
+- `.psd`が20 MBを超える場合、UXPの`File.read`には**オフセットや長さの指定オプションがない**ため、サムネイルが最初の数キロバイトにある場合でもファイル全体が読み込まれます。そのため、読み込みは**`(path, size, mtime)`によってシーケンシャルにキャッシュされます**。つまり、10行のレンダリングに10回の読み込みが必要になるのではなく、一度の読み込みで済むようになります。128 MBを超えるファイルは読み込まれません（サイズが小さい兄弟のプレビューは読み込まれます）。
+- URLはメモリ上のバイト列 `URL.createObjectURL` に格納されているため、一時ファイルは書き込まれず、クリーンアップの必要もありません。
 
-The cache is keyed by mtime, so after a publish the panel bumps a version tick and
-re-reads only what actually changed on disk — which is why `--thumbnails` is a
-separate target rather than something `--images` implies.
+キャッシュはmtimeによって管理されています。そのため、パブリッシュ後にパネルがバージョンを更新し、ディスク上で実際に変更された部分のみを再読み込みします。これが、`--thumbnails` が `--images` のようなものではなく、独立したターゲットとなっている理由です。
 
 ### `status`
 
-`status` reports the **three independent prerequisites separately**:
+`status` は、**3つの独立した前提条件を個別に**報告します：
 
-- Photoshop up
-- panel polling
-- mailbox depth
+- Photoshopを起動
+- パネルのポーリング
+- メールボックスの深さ
 
-Collapsing them into one boolean is what makes "it did not work" unhelpful. `--json`
-is the machine-readable form of the same document.
+それらを一つの真偽値にまとめてしまうことが、「うまくいかなかった」という情報だけでは不十分な理由です。`--json` は、同じドキュメントの機械判読可能な形式です。
 
 ### `serve`
 
-`serve` runs the HTTP API for tools and agents. Its events (`listen`, `request`,
-`enqueue`, `answered`, `stopped`) are printed by Lua, since the Go host owns the
-server but Lua owns the CLI's output; `--json` emits them as **NDJSON**.
+`serve`は、ツールやエージェント向けのHTTP APIを実行します。Goのホストがサーバーを管理し、LuaがCLIの出力を管理しているため、そのイベント（`listen`、`request`、`enqueue`、`answered`、`stopped`）はLuaによって出力されます。`--json`は、これらを**NDJSON**として発行します。
 
-## Verbs
+## 動詞
 
-`kwik exporter verbs` lists the catalog. The verbs are grouped by area:
+`kwik exporter verbs`はカタログを表示します。動詞はエリアごとにグループ化されています。
 
-| Area | Verbs |
+| エリア | 動詞 |
 |---|---|
-| **liveness** | `ping` |
-| **project** | `project.status`, `project.open`, `project.new`, `project.show` |
-| **book** | `book.new`, `book.select` |
-| **psd** | `psd.scan` |
-| **history** | `history.list`, `history.clear` |
-| **export** | `export.selections`, `export.code`, `export.images`, `export.scenesIndex` |
-| **layers** | `validate.layers` |
-| **groups** | `groups.list`, `groups.unmerge`, `groups.cancel` |
-| **tools** | `safeArea.create` |
-| **simulator** | `simulator.load` |
+| 生存確認 | `ping` |
+| プロジェクト | `project.status`, `project.open`, `project.new`, `project.show` |
+| ブック | `book.new`, `book.select` |
+| PSD | `psd.scan` |
+| 履歴 | `history.list`, `history.clear` |
+| **書き出し** | `export.selections`, `export.code`, `export.images`, `export.scenesIndex` |
+| レイヤー | `validate.layers` |
+| **グループ** | `groups.list`, `groups.unmerge`, `groups.cancel` |
+| **ツール** | `safeArea.create` |
+| シミュレーター | `simulator.load` |
 
-Each verb declares its `args` (with `type`, `required` and `advisory`), the `data` a
-result may carry, the **panel control** it corresponds to, and a summary. The catalog
-is handed to the HTTP layer verbatim, so `GET /exporter/verbs` and the CLI describe the
-same thing.
+各動詞は、その `args`（`type`、`required`、`advisory` を含む）、結果が保持する可能性のある `data`、対応する **パネルコントロール**、および概要を宣言します。カタログは HTTP レイヤーにそのまま渡されるため、`GET /exporter/verbs` と CLI は同じ内容を表します。
 
-## Exit codes
+## 終了コード
 
-SPEC §13, **extended**:
+仕様 §13、**拡張版**:
 
-| Outcome | Exit |
+| 成果 | 終了 |
 |---|---|
 | `status:"done"` | 0 |
-| the panel rejected or failed the verb | 3 |
-| the panel is not polling, or did not answer in `--wait` | **12** |
-| Photoshop not found | **11** |
-| a protocol mismatch between panel and CLI | 12, with the update hint |
-| `config write` outside a kwik project | 9 |
-| no panel data folder to write `kwik.json` into | 12 |
+| パネルが拒否したか、または動詞の処理に失敗しました | 3 |
+| パネルのポーリングが行われていないか、`--wait` 内で応答がありませんでした。 | **12** |
+| Photoshop が見つかりません | **11** |
+| パネルとCLIの間でプロトコルの不一致が発生しています | アップデートのヒント付き、12個 |
+| kwikプロジェクトの外部にある`config write` | 9 |
+| `kwik.json` を書き込むための panel data フォルダーが見つかりません | 12 |
 
-`require_panel` refuses **before** writing a command, so a refusal never leaves work
-in the mailbox for a panel that turns up later. It checks the **protocol first**: a
-mismatch is reported as a mismatch rather than as a vague "not connected".
+`require_panel` はコマンドを書き込む**前**に拒否判定を行うため、後からパネルが表示された際に、拒否されたデータがメールボックスに残ってしまうことがありません。まず**プロトコルを最初にチェックする**ため、不一致がある場合は「接続されていません」といった曖昧なメッセージではなく、正しく不一致として報告されます。
 
-## Host primitives
+## ホスト・プリミティブ
 
-| Lua | Behavior |
+| Lua | 動作 |
 |---|---|
-| `kwik.exporter.paths(root)` | the mailbox layout, so the two sides cannot drift |
+| `kwik.exporter.paths(root)` | 左右のレイアウトがずれないよう、メールボックスの形式を採用しています。 |
 | `kwik.exporter.heartbeat(root)` | `plugin.json` plus derived `fresh` / `age_s`; `nil, err` when absent |
-| `kwik.exporter.queue(root)` | `{outbox, inbox, stale, ids}` counts for `status` |
-| `kwik.exporter.run(root, verb, args, timeout_s)` | write, wait, consume; a timeout is a **result**, not an error |
-| `kwik.exporter.take_result(root, id)` | read-and-reap a result for a fire-and-forget command |
-| `kwik.exporter.sweep(root)` | drop past-deadline commands and long-unread results |
-| `kwik.exporter.serve_start` / `serve_wait` / `serve_stop` | the HTTP API; `serve_wait` drains events, so the HTTP goroutine never calls into Lua |
-| `kwik.photoshop_candidates()` | platform defaults, newest first |
+| `kwik.exporter.queue(root)` | `{outbox, inbox, stale, ids}` は `status` のカウントです |
+| `kwik.exporter.run(root, verb, args, timeout_s)` | 書き込み、待機、消費。タイムアウトは**結果**であり、エラーではありません。 |
+| `kwik.exporter.take_result(root, id)` | fire-and-forget コマンドの結果を read-and-reap する |
+| `kwik.exporter.sweep(root)` | 期限切れのコマンドと、長期間未読の検索結果を削除します |
+| `kwik.exporter.serve_start` / `serve_wait` / `serve_stop` | HTTP APIについて：`serve_wait`がイベントを処理するため、HTTPのgoroutineがLuaを呼び出すことはありません。 |
+| `kwik.photoshop_candidates()` | プラットフォームのデフォルト設定（新しい順） |
 | `kwik.app_running(name)` | `pgrep` / `tasklist` |
 
-## Getting the panel
+## パネルを表示する
 
-The panel itself is the **`.ccx`** — `kwik new` downloads it into `UXP/` for you to
-double-click, and `kwik update --exporter` refreshes it. See
-[Creating a project]({{% relref "/kwik_CLI/new" %}}).
+パネル自体が**`.ccx`**です。`kwik new`がこれを`UXP/`にダウンロードするので、ダブルクリックするだけで、`kwik update --exporter`がリフレッシュします。詳細は[Creating a project]({{% relref "/kwik_CLI/new" %}})をご覧ください。
 
-For what the panel *is*, and the workflow it drives, see
-[Kwik Exporter]({{% relref "/kwik_exporter/" %}}).
+パネルの機能およびワークフローの詳細については、[Kwik Exporter]({{% relref "/kwik_exporter/" %}}) をご覧ください。
 
-## Testing without Photoshop
+## Photoshopを使用せずにテストする
 
-A test **plays the panel with plain file I/O**, which is exactly what the contract
-specifies — so a passing test means the CLI speaks the documented protocol rather
-than speaking to one stub.
+テストでは**プレーンなファイルI/Oを使用してパネルを実行**します。これはコントラクトの仕様通りです。したがって、テストに合格すれば、CLIがスタブに対してではなく、ドキュメント化されたプロトコルに従って動作していることが証明されます。
 
-## Next
+## 次へ
 
-- [Kwik Exporter]({{% relref "/kwik_exporter/" %}}) — the plugin the panel runs
-- [Creating a project]({{% relref "/kwik_CLI/new" %}}) — where the `.ccx` comes from
-- [Commands]({{% relref "/kwik_CLI/commands" %}}) — the full command surface
+- [Kwik Exporter]({{% relref "/kwik_exporter/" %}}) — パネルを実行するためのプラグイン
+- [プロジェクトの作成]({{% relref "/kwik_CLI/new" %}}) — `.ccx`の仕組みについて
+- [コマンド]({{% relref "/kwik_CLI/commands" %}}) — すべてのコマンド機能

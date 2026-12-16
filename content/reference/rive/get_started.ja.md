@@ -1,8 +1,10 @@
 ---
-title: Rive Get Started
+title: Rive はじめての方へ
 weight: 30
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 67f5ecff05ad9533
+translated_at: "2026-12-16"
 ---
 
 ```
@@ -12,240 +14,225 @@ translation_note: English body; Japanese pending
 
 https://rive.app/features
 
-[Procedural Animation in Rive: How To Engineer a Dynamic Character](https://withloveapp.substack.com/p/procedural-animation-in-rive-how?r=535ifv)
+[Riveによるプロシージャル・アニメーション：ダイナミックなキャラクターの作り方](https://withloveapp.substack.com/p/procedural-animation-in-rive-how?r=535ifv)
 
-    - [The Power of ‘Functions’ in Rive: Learn to Automate Your Workflow](https://withloveapp.substack.com/p/the-power-of-functions-in-rive-learn)
-      1. the two transitions, between the animation states, and set both conditions to the trigger input.
-      1. Target the listener to the artboard
-      1.  ‘Input Change’ “Listener Action”
+    - [Riveにおける「関数」の力：ワークフローの自動化をマスターしましょう](https://withloveapp.substack.com/p/the-power-of-functions-in-rive-learn)
+      1. アニメーション状態間の2つのトランジションを設定し、両方の条件をトリガー入力に設定します。
+      1. リスナーをアートボードにターゲットします
+      1.  「入力変更」 「リスナーアクション」
 
       How to Call the ‘Function’
-      - Fire an event from a transition in the state machine.
-      - Fire an event from an animation state in the state machine.
-      - Keyframe an event to fire from a timeline.
+      - ステートマシンのトランジションからイベントを発火させます。
+      - ステートマシン内のアニメーションステートからイベントを発火させます。
+      - タイムラインからイベントを発火させるためのキーフレームを設定します。
 
 [Rive 101 ](https://www.youtube.com/playlist?list=PLujDTZWVDSsFGonP9kzAnvryowW098-p3)
 
-Build Interactive Characters in Rive
+Riveでインタラクティブなキャラクターを作成しましょう
 
 - https://www.youtube.com/watch?v=-vuQvvFiR8s
 - https://www.youtube.com/watch?v=-Z2WvZ78ZO8
 
-rive bone bindings
+Rive ボーンバインディング
 - https://qiita.com/ari-chel/items/e0675cb94cbae3ff6fec
 - https://www.youtube.com/watch?v=2ShhjWKENvY
 - https://www.youtube.com/watch?v=ZXXg-g8g8eM
 - https://www.youtube.com/watch?v=JJCQDPrSmvQ
 
-nested artboard
-  https://www.youtube.com/watch?v=HHGFkbEr_PI
+入れ子のアートボード https://www.youtube.com/watch?v=HHGFkbEr_PI
 
-origin %
+オリジン %
 
 - https://youtu.be/20aS5ZOkNpI?si=vtbp2D5AraEEYjNC&t=221
 
-   why group of group?
-   usecase: change scale in animation to group
-   - animated group + shape
+なぜグループの中にグループを作る必要があるのでしょうか？ユースケース：アニメーションでグループのスケールを変更する場合
+   - アニメーション化されたグループ + シェイプ
      the origin is 0,0
-   - new group of the animated group and the shape
+   - アニメーションされたグループとシェイプの新しいグループ
      this makes origin for animation is set to the new group, it breaks the animation
-   - redefine the origin
+   - 原点を再定義する
 
-raster
+ラスタ
   - https://www.youtube.com/watch?v=zrK6zMy2uZg
 
-  > PSD: When exporting from Photoshop, make sure you’re only using vector layers.
-  > Illustrator: Presentation Attributes
-  > Rive does not have a concept of point (pt) or millimeter (mm) sizing.
-  > SVG not supported: inherit, stroke-dasharray,  mask, filter, skew
-  importing .psd > animate each layer
-    - replace
-    - webP (compression)
+> PSD: Photoshopからエクスポートする際は、ベクターレイヤーのみを使用していることを確認してください。 Illustrator: Riveのプレゼンテーション属性には、ポイント（pt）やミリメートル（mm）によるサイズ指定の概念はありません。 SVG非対応: inherit, stroke-dasharray, mask, filter, skew
+.psdをインポート > 各レイヤーをアニメーション化
+    - 置換
+    - WebP（圧縮）
 
-animation get started - books
+アニメーションの始め方 - ブック
   - https://www.youtube.com/watch?v=Bzj9FgNaoB0
 
-mesh
+メッシュ
 - https://turndapage.com/animating-with-rive/
 
 
-clipping
+クリッピング
   - https://www.youtube.com/watch?v=u8EPxqT3LnM&t=225s
 
-    - selection color or layer to be 0% to hide it
-    - stroke is not used for clipping but you can clip stroke with a shape
-    - clipping a face with head shape
+    - 選択した色またはレイヤーの不透明度を0%に設定して非表示にします
+    - ストロークはクリッピングには使用できませんが、シェイプを使ってストロークをクリップすることは可能です。
+    - 頭の形状に合わせて顔をクリッピングする
 
-solo
+ソロ
   - https://rive.app/docs/editor/manipulating-shapes/solos
 
-    - Animating Solos
-    - Creating New Skins
-    - Change the underlying rig
-    - Frame-by-frame animation
+    - ソロアニメーション
+    - 新しいスキンの作成
+    - ベースのリグを変更する
+    - フレーム単位のアニメーション
 
-trim path for stroke animation and dash animation
-  https://rive.app/docs/editor/manipulating-shapes/trim-path
+ストロークアニメーションおよびダッシュアニメーション用のトリムパス https://rive.app/docs/editor/manipulating-shapes/trim-path
 
 
-joystick with translation constrain - cursor
+翻訳制約付きジョイスティック - カーソル
   - https://www.youtube.com/watch?v=PvZYDAUnLXE&t=239s
 
-  translation constrain
+翻訳の制約
     - https://www.youtube.com/watch?v=i6OAPcqcPBw&t=176s
-      - copy X, copy Y
+      - Xをコピー、Yをコピー
 
-  keep showing joystick in animation needs a timeline
+アニメーション中にジョイスティックを表示し続けるには、タイムラインが必要です。
    - https://youtu.be/PvZYDAUnLXE?si=ATsccdeMvqKYt3-8&t=318
 
-  when creating a new time line, make sure the default keys are created automatically, so you need to remove the keys which are not your target for animation
+新しいタイムラインを作成する際、デフォルトのキーが自動的に生成されます。アニメーションの対象ではないキーは、手動で削除してください。
   - https://youtu.be/PvZYDAUnLXE?si=LxeHQcB3w5GRpxBC&t=418
 
-group as target for constrain
-  - https://www.youtube.com/watch?v=8FK5E5WBUpM&t=12s
-  - https://rive.app/docs/editor/constraints/ik-constraint
+制約の対象としてグループを指定
+  - https://www.youtube.com/watch?v=8FK5E5WBUpM&t=12s - https://rive.app/docs/editor/constraints/ik-constraint
 
-text run
+テキストの実行
   - https://rive.app/docs/editor/text/text-runs
 
-test style multiple fills/strokes
+複数の塗り・線スタイルをテスト
   - https://youtu.be/i5HDtWJQ6Ko?si=akod_lGOfX2i8YT5&t=102
 
-text modifier for bouncing text
+バウンシングテキスト用のテキストモディファイア
   - https://youtu.be/V-QzXkhMu20?si=eq82YE7FBzCjd75k&t=78
 
-  text modifier range
-    - character, words, lines
-    - percent or index
+テキストモディファイアの範囲
+    - キャラクター、単語、行
+    - パーセントまたはインデックス
 
-constraints
-  - distance
-    - closer, further, exactly
-  - path
+制約事項
+  - 距離
+    - もっと近くに、もっと遠くに、正確に — パス
     - https://youtu.be/9Gp_Kz-ylT4?si=-U6NrUJtkCupIrpI&t=59a
-      - distance percent is used for positioning
-      - select a vertex for starting point
+      - distance percent は位置調整に使用されます
+      - 開始点となる頂点を選択してください
     - https://youtu.be/9Gp_Kz-ylT4?si=IWCqGz-DeM62wLM_&t=236
-      - jumps to different paths
-      - the order of paths are as same as hierarchy
+      - 異なるパスへジャンプします
+      - パスの順序は階層構造と同じです
 
-animation
-  - switch modes, use the tab shortcut.
-  - shortcuts cmd + "." ","
-  - https://youtu.be/4U3er1uSjBw?si=5U9cs9tnaitQFIo6&t=295
-    - work area for loop
-    - work area for offset as delay
+アニメーション
+  - モードを切り替えるには、Tabキーのショートカットを使用してください。 - ショートカット cmd + "." "," - https://youtu.be/4U3er1uSjBw?si=5U9cs9tnaitQFIo6&t=295
+    - ループの作業領域
+    - オフセットをディレイとして扱うワークエリア
 
-  -   graph editor
+  -   グラフエディタ
 
-draw order
-  - https://rive.app/docs/editor/animate-mode/animating-draw-order
-  - https://youtu.be/9gQkxPVPffs?si=6_CmKswPyGM08PbN&t=101
-    - change the order of a selected object against one target
+描画順序
+  - https://rive.app/docs/editor/animate-mode/animating-draw-order - https://youtu.be/9gQkxPVPffs?si=6_CmKswPyGM08PbN&t=101
+    - 選択したオブジェクトを、特定のターゲットに対して並べ替えます
 
-state machine
-  - F key to reset the view position of graph at center
+ステートマシン
+  - Fキーを押すと、グラフの表示位置が中央にリセットされます。
 
-  - multiple **layers** if you wish to mix multiple animations or add additional interactions to a state machine
+  - 複数のアニメーションをミックスしたり、ステートマシンに追加のインタラクションを加えたい場合は、複数の**レイヤー**を使用できます。
 
-  - **transition** moves to another animation with **duration**, **conditions** and **events**
-    - duration  ms
-    - exit time %
+  - **transition** は、**duration**、**conditions**、**events** に基づいて別の 애니메이션 へ移行します。
+    - 再生時間 (ms)
+    - 終了時刻の割合 (%)
 
-  - **inputs** for conditions of the transition
-    - boolean
-    - number
-    - trigger is an event that invokes the transition
+  - トランジションの条件となる**入力**
+    - 論理値
+    - 番号
+    - トリガーは、トランジションを実行するイベントです。
 
-  - **listener** is listening a target event of mouse (point), and then do action below
-    - input change
-    - align target
-      - **point move** then it makes dragging the target
-      - hit area(listening object) can be transparent and set the target to another object
-    - fire event
+  - **listener** はマウス（ポイント）のターゲットイベントを検知し、以下の動作を実行します。
+    - 入力の変更
+    - ターゲットを整列
+      - **ポイントを移動**させると、ターゲットをドラッグできるようになります。
+      - ヒットエリア（リスニングオブジェクト）は透明に設定でき、ターゲットを別のオブジェクトに指定することも可能です。
+    - イベントを発生させる
 
-  - any state - five stars example
+  - あらゆる状態 - 星5つの例
     - https://youtu.be/Saavubzda4Y?si=r0ZT70NKjz69rsVh&t=177
 
-  - simple button
+  - シンプルなボタン
     - https://www.youtube.com/watch?v=5-yYkOmyeo8
 
-  - double click
+  - ダブルクリック
     - https://www.youtube.com/watch?v=lZlOMzjgiXU
 
-  - options menu
+  - オプションメニュー
     - https://www.youtube.com/watch?v=oyrSorfUgPk
 
-  - expose inputs to parent artboard from nested artboard
+  - ネストされたアートボードの入力を親のアートボードに公開する
     - https://youtu.be/D4IlF5KOeSc?si=ZFx37dTkhUMQ-tzL&t=111
 
-  - inputs are updated at keys of timeline, use hold interpolation
+  - タイムラインのキーで入力値が更新されます。補間にはホールドを使用してください。
     - https://youtu.be/03GKdFBUk1g?si=lPrjqrRbEC_i5SvL&t=293
 
-  - event in nested artboard
-      > [This action is hidden unless you are targeting an Artboard or Nested artboard. ](https://rive.app/docs/editor/state-machine/listeners)
+  - 入れ子になったアートボード内のイベント
+> [アートボードまたはネストされたアートボードを選択している場合のみ、このアクションが表示されます。](https://rive.app/docs/editor/state-machine/listeners)
     - https://youtu.be/YUZCOyOhGts?si=IfVUa0kDVVpJRsd-&t=75
 
-audio
-  - audio library
-  - clip audio panel
-  - in timeline, add key of play audio or transition event to invoke play audio
-  - or use listener (fire event to clip1 or clip2, clip1 and clip2 are audio clips)
+オーディオ
+  - オーディオライブラリ - クリップオーディオパネル - タイムライン上で、再生オーディオまたはトランジションイベントを追加してオーディオ再生を呼び出すか、リスナー（clip1 または clip2 にイベントを発火させる。clip1 と clip2 はオーディオクリップ）を使用します。
       https://youtu.be/62j3fbNgxFY?si=WiECVmoHR-G7ZVZH&t=468
-  - power on button workaround for sharing
+  - 共有のための電源ボタンの回避策
 
-layout
-  - hug
-    - [8.3 dynamic button with text input(run)](https://youtu.be/dx63jfWJtLQ?si=imwj1Avg228S296N)
-  - view port(row) > content(column)
-    - switch off absolute position to use **Fill**
-    - fixed pt, fixed %, hug and fill
-      - fill ratio for each element in fill
+レイアウト
+  - ハグ
+    - [8.3 テキスト入力付きのダイナミックボタン（実行）](https://youtu.be/dx63jfWJtLQ?si=imwj1Avg228S296N) - ビューポート(row) > コンテンツ(column)
+    - **Fill**を使用するには、絶対配置（absolute position）をオフにしてください。
+    - 固定pt、固定%、Hug、Fill
+      - fill内の各要素の充填率
 
-  - [8.4 fitting element](https://youtu.be/eOGfPV7zBbQ?si=900WgvP132_XOtDQ&t=417)
-    1. three timelines for 3 elements
-    1. state machine
-      1. any state
-      1. input number
-      1. condition: left to right
-      1. duration
-      1. listener for each element
-        - pointer enter event to set the number
+  - [8.4 要素のフィット](https://youtu.be/eOGfPV7zBbQ?si=900WgvP132_XOtDQ&t=417)
+    1. 3つの要素に対する3つのタイムライン
+    1. ステートマシン
+      1. あらゆる状態
+      1. 数値を入力
+      1. 条件：左から右へ
+      1. 再生時間
+      1. 各要素のリスナー
+        - 数値を設定するためのポインターエンターイベント
 
-  - [8.5 Reflow: separate artboard for background image](https://youtu.be/_dE4ndRZB6U?si=o_LQXBDpr9HbV_t8&t=283)
-    - text box: auto height
-    - empty layout with fill for gap
-    - Hug makes elements to go outside the bound, use **Fill**
-    - nested artboard of background: set mode **Leaf** then Fit:**Cover**
-    - Root layout:  **clip** the content
-    - the background: Align Pos -0.5
-    - state machine
-      - portrait
-      - landscape
-    - export framer with rive plugin
-       - player: rive renderer
-          - change Fit to **Layout**
-
-
-  - [scrolling](https://www.youtube.com/watch?v=oo3JmrOOpbk)
-      - Layout > Constraints > Scroll
-         - for scrollbar, set target
-
-[data binding ](https://www.youtube.com/watch?v=G6IWCZ1IG10&t=1s)
-
-- viewmodel > data binding > target to source
-- converter can have data binding as a kind of argument
-
-- [math for multi-gears](https://x.com/rive_app/status/1916887698083860982)
+  - [8.5 リフロー：背景画像用の別アートボードを作成する](https://youtu.be/_dE4ndRZB6U?si=o_LQXBDpr9HbV_t8&t=283)
+    - テキストボックス：高さ自動調整
+    - 隙間を埋めるための、フィル付きの空のレイアウト
+    - Hugを使用すると要素が境界線の外側にはみ出すため、**Fill**を使用してください。
+    - 背景のネストされたアートボード：モードを **Leaf** に設定し、フィットを **Cover** に設定します
+    - ルートレイアウト：コンテンツを**クリップ**
+    - 背景：Align Pos -0.5
+    - ステートマシン
+      - ポートレート
+      - 風景
+    - Riveプラグインを使用してFramerをエクスポート
+       - プレイヤー: rive renderer
+          - 「Fit to」を**レイアウト**に変更
 
 
-Export
+  - [スクロール](https://www.youtube.com/watch?v=oo3JmrOOpbk)
+      - レイアウト > 制約 > スクロール
+         - スクロールバーのターゲットを設定します
+
+[データバインディング](https://www.youtube.com/watch?v=G6IWCZ1IG10&t=1s)
+
+- ViewModel > データバインディング > ターゲットからソースへ
+- コンバーターの引数として、データバインディングを指定できます。
+
+- [マルチギア用計算式](https://x.com/rive_app/status/1916887698083860982)
+
+
+書き出し
   - [Lottie > Rive > Animate](https://medium.com/@caslumar/the-ultimate-guide-to-creating-complex-svg-animations-cb60eac06d62)
 
     .lottie > svg sequence > svg animation
 
-  - [ffmpeg: WebP to WebM](https://stackoverflow.com/questions/63554209/how-can-i-convert-webm-file-to-webp-file-with-transparency)
+  - [ffmpeg: WebP から WebM への変換](https://stackoverflow.com/questions/63554209/how-can-i-convert-webm-file-to-webp-file-with-transparency)
 
     - https://cofus.blog/posts/ffmpeg-gif-webp-convert
 
@@ -254,9 +241,9 @@ Export
   - https://codesandbox.io/s/rive-canvas-advanced-api-centaur-example-exh2os?file=/src/index.ts:2919-2958
 
   - [flutter custom painter](https://rive.app/docs/runtimes/flutter/custom-painter)
-    - [Rive Custom Painter Example](https://zapp.run/edit/rive-custom-painter-example-zao06inbp06)
+    - [Rive Custom Painter の例](https://zapp.run/edit/rive-custom-painter-example-zao06inbp06)
 
-AI Agent for Adobe tools (Adobe Photoshop and Adobe Premiere)
+Adobeツール（Adobe PhotoshopおよびAdobe Premiere）向けAIエージェント
 
 - [ ] https://github.com/mikechambers/adb-mcp/tree/main
 
@@ -275,18 +262,18 @@ o3
 
 https://x.com/GianMattya/status/1912838692344840328
 
-Certainly! Here's the English translation of your request:
+翻訳をご希望の英文をご提示ください。すぐに作業を開始いたします。
 
-"I would like to generate a fantasy-style image.
+ファンタジー風の画像を生成したいです。
 
-Please generate three separate transparent images: a background with elements of an 'RPG-like cityscape,' a 'magical girl holding a staff,' and 'fire effects.' (The third image will be a transparent image of just the effects).
+「RPG風の街並み」の要素を含む背景、「杖を持った魔法少女」、そして「炎のエフェクト」の3つの透過画像をそれぞれ生成してください。（3枚目の画像は、エフェクトのみの透過画像として作成してください。）
 
-Also, please generate them with a layer structure in the order of background, girl, and effects, considering the positional relationship between the layers."
+また、レイヤーの重なり順を考慮し、背景、女の子、エフェクトの順でレイヤー構造を作成してください。
 
 
-Okay, I can definitely help you refine the prompt to make it clearer and more likely to generate the images you envision. Here are a few options, focusing on different aspects you might want to emphasize:
+プロンプトをより明確にし、思い描いている画像を生成できる確率を高めるために、内容を洗練させるお手伝いをさせていただきます。強調したいポイントに合わせて、いくつか異なるパターンの選択肢をご提案します。
 
-**Option 1 (More Detailed Description):**
+**オプション 1 (詳細な説明):**
 
 ```
  Generate three separate transparent PNG images for a fantasy-style scene.
@@ -300,7 +287,7 @@ Okay, I can definitely help you refine the prompt to make it clearer and more li
  The intended layering is: Background (bottom layer), Magical Girl (middle layer), and Fire Effects (top layer), with the elements positioned in a way that makes sense within the scene (e.g., the fire might be emanating from the girl's staff or surrounding her).
 ```
 
-**Option 2 (Emphasis on Mood and Style):**
+**オプション 2（ムードとスタイルを重視する場合）：**
 
 ```
  Create three distinct transparent images for a fantasy composition.
@@ -314,7 +301,7 @@ Okay, I can definitely help you refine the prompt to make it clearer and more li
  These layers should be composable in the order of Background -> Magical Girl -> Fire Effects, with careful consideration of how they visually interact and are positioned relative to each other.
 ```
 
-**Option 3 (Concise but Clear):**
+**オプション 3 (簡潔かつ明快):**
 
 ```
  Generate three transparent PNG images for a fantasy scene with the following layers:
@@ -326,49 +313,49 @@ Okay, I can definitely help you refine the prompt to make it clearer and more li
  Ensure each element is isolated with a transparent background and that the visual style is consistent across all three images, suitable for layering in that order.
 ```
 
-**Key improvements in these refined prompts:**
+**これらの洗練されたプロンプトにおける主な改善点：**
 
-* **Explicitly mentions transparent PNG:** This is the standard format for images with transparency.
-* **Provides more detail for each element:** This helps the AI understand the specific characteristics you're looking for in the background, character, and effects.
-* **Suggests artistic styles or moods:** This can guide the AI towards a more cohesive visual outcome.
-* **Reiterates the layering order:** This reinforces the intended composition.
-* **Uses clearer terminology:** "Foreground" and "Overlay" can be more intuitive for some AI tools.
+* **透過PNGについて明記：** 透明度を持つ画像には、この形式が標準として使用されます。
+* **各要素の詳細を指定できます：** これにより、背景、キャラクター、エフェクトについて、AIが求める具体的な特徴をより正確に理解できるようになります。
+* **アートスタイルやムードの提案:** これにより、AIがより統一感のあるビジュアルを出力できるようになります。
+* **レイヤーの重なり順を再適用します：** これにより、意図した通りの構成が強化されます。
+* **より分かりやすい用語を採用：** 一部のAIツールでは、「Foreground」や「Overlay」といった用語の方が直感的に理解しやすい場合があります。
 
-When you use an image generation tool, you can try each of these prompts or even combine elements from them to get the best results. Good luck! Let me know if you have any other questions.
+画像生成ツールを使用する際は、これらのプロンプトをそれぞれ試したり、要素を組み合わせたりして、最適な結果を探ってみてください。ぜひお試しください！ご不明な点がございましたら、お気軽にお問い合わせください。
 
 ----
 
 
-Based on the image provided, here's a breakdown of the colors and patterns of the cat's face parts:
+提供された画像に基づいた、猫の顔のパーツの色とパターンの内訳は以下の通りです。
 
-1.  **Ears:**
-    * **Color:** Brown and white, with some pink visible inside.
-    * **Pattern:** The outer part of the ears shows a brown tabby pattern (darker brown/black stripes on a lighter brown/grey background). There's some white fur at the base where the ears connect to the head.
+1.  **耳:**
+    * **色:** 茶色と白。内側にはピンク色が見えます。
+    * **模様:** 耳の外側にはブラウンタビー柄（明るい茶色やグレーの地色に、濃い茶色や黒の縞模様）が見られます。耳が頭部と接する付け根の部分には、白い毛が生えています。
 
-2.  **Muzzle/Nose Area:**
-    * **Color:** Primarily white fur, with a pink nose leather (the tip of the nose).
-    * **Pattern:** Solid white covers the whisker pads, the area above the mouth, and extends up the bridge of the nose between the eyes.
+2.  **マズル・鼻のエリア：**
+    * **色:** 主に白い毛並みで、鼻先（鼻の革の部分）はピンク色です。
+    * **パターン:** 口の上の部分とヒゲのパッド部分が白一色で、目の間の鼻筋にかけて広がっています。
 
-3.  **Eyes:**
-    * **Color:** The irises are a light green or greenish-yellow. The pupils are black. The eyelids appear to be rimmed with a dark color (dark brown or black).
-    * **Pattern:** No specific pattern within the eye color itself, other than the natural coloration of the iris and pupil.
+3.  **目の設定:**
+    * **色:** 虹彩は明るい緑色または黄緑色です。瞳孔は黒色です。まぶたの縁は、濃い色（濃い茶色または黒色）で縁取られているように見えます。
+    * **パターン:** 虹彩と瞳孔の自然な配色を除き、目の色自体に特定のパターンはありません。
 
-4.  **Forehead:**
-    * **Color:** Brown, black, gray, and white.
-    * **Pattern:** Classic brown tabby markings, featuring stripes of darker brown/black on a lighter greyish-brown background. A distinct dark 'M' marking is visible on the forehead, characteristic of tabby cats. There is a patch of white fur extending up from the muzzle onto the lower part of the forehead between the eyes.
+4.  **額:**
+    * **カラー:** ブラウン、ブラック、グレー、ホワイト
+    * **パターン:** クラシックなブラウンタビーの模様で、明るいグレーがかったブラウンの地色に、濃いブラウンやブラックの縞模様が入っています。タビー猫の特徴である、額のくっきりとした濃い「M」の模様が見られます。マズルから目の間の額の下部にかけて、白い毛のパッチが広がっています。
 
 5.  **Cheeks:**
-    * **Color:** Mix of brown tabby and white.
-    * **Pattern:** The upper cheeks continue the brown tabby pattern from the forehead and around the eyes, while the lower cheeks transition into the white fur of the muzzle and chin area.
+    * **カラー:** ブラウンタビーと白のミックス。
+    * **パターン:** ブラウンタビーの模様は、額から目の周りにかけて続いて頬の上部まで広がっていますが、頬の下部は口元や顎の白い毛へと移り変わっていきます。
 
 6.  **Chin:**
-    * **Color:** White.
-    * **Pattern:** Solid white.
+    * **カラー:** ホワイト
+    * **パターン:** 無地の白
 
 7.  **Whiskers:**
-    * **Color:** White.
+    * **カラー:** ホワイト
 
-Overall, the cat has a "tabby and white" pattern on its face, combining the striped tabby markings on the upper parts (forehead, ears, around eyes) with significant white areas on the lower parts (muzzle, chin, bridge of nose).
+全体として、この猫は「タビー＆ホワイト」の模様を持っており、上部（額、耳、目の周り）の縞模様のタビー柄と、下部（鼻先、顎、鼻筋）の広い白い領域が組み合わさっています。
 
 ---
 
@@ -376,23 +363,23 @@ https://www.techno-edge.net/article/2025/04/18/4289.html
 
 https://www.recraft.ai/community?imageParentType=vector_illustration
 
-Generate SVG code for a simple, illustrative cat face.
+シンプルな猫の顔を描いたSVGコードを生成してください。
 
-The cat face should have the following elements based on a common tabby cat appearance:
+一般的なトラ猫の特徴に基づき、猫の顔には以下の要素を含める必要があります：
 
-- Head: A rounded shape, wider at the top and slightly narrower towards the bottom. Use a base color representing tabby fur (e.g., a mid-grey or light brown).
-- Ears: Two simple triangular shapes positioned at the top of the head, slightly pointed upwards. Use the same color as the head, maybe with a slightly lighter inner ear color (e.g., light pink or pale gray).
-- Eyes: Two simple shapes (like circles or rounded ovals) placed in the upper half of the face. Color the irises a yellowish-green or greenish-gold. You can represent pupils as simple vertical lines or small ovals within the irises.
-- Nose: A small, simple shape (like a triangle or rounded point) positioned below and between the eyes. Color it light pink.
-- Muzzle and Chin: A distinct white area below the nose, extending downwards to form the chin. This should cover the area where the mouth would be.
-- Whiskers: A few simple lines extending outwards from the sides of the white muzzle area. Use a light color like white or light gray for the strokes.
-- Optional (Simple Pattern): You can add a very basic representation of tabby markings using a few simple shapes or lines on the forehead and cheeks if possible, but keep it very minimal and simple, not detailed stripes.
+- 頭部：上部が広く、下部に向かってわずかに細くなる丸い形状。トラ柄の毛色を表すベースカラー（中間色のグレーやライトブラウンなど）を使用してください。
+- 耳：頭の上の少し上向きに配置された、2つのシンプルな三角形の形。頭と同じ色を使用し、耳の内側は少し明るい色（例：ライトピンクや淡いグレー）にすると良いでしょう。
+- 目：顔の上半分に、円形や丸みを帯びた楕円形などのシンプルな図形を2つ配置します。虹彩の色は、黄緑色または緑がかったゴールドに設定してください。瞳孔は、虹彩の中にシンプルな垂直線、または小さな楕円形として表現できます。
+- 鼻：目の下の中央に配置する、小さくシンプルな形（三角形や丸みを帯びた点など）です。色は薄いピンクに設定してください。
+- マズルとチン：鼻の下にある、あごへと続くはっきりとした白い領域です。口がある部分を覆うように設定してください。
+- ひげ：白いマズル部分の両サイドから外側に向かって伸びる、数本のシンプルな線です。ストロークには白やライトグレーなどの明るい色を使用してください。
+- 任意（シンプルなパターン）：もし可能であれば、額や頬にいくつかの単純な図形や線を追加することで、タビー柄の非常に基本的な表現を加えることができます。ただし、詳細な縞模様ではなく、極めて最小限かつシンプルなものに留めてください。
 
-The output must be valid SVG code.The overall style should be clean and graphic, like a simple icon or a flat design illustration, not realistic or hand-drawn, use shapes like ovals, triangles and rectangles or polygons as much as possible instead of paths. Create a group element for each face element. tUse solid colors or simple gradients where appropriate for the style.
+出力は有効なSVGコードである必要があります。全体的なスタイルは、写実的または手描き風ではなく、シンプルなアイコンやフラットデザインのイラストのような、クリーンでグラフィックなものにしてください。パスの代わりに、できるだけ楕円、三角形、長方形、多角形などの図形を使用してください。各顔の要素に対してgroup要素を作成してください。スタイルに合わせて、適宜単色またはシンプルなグラデーションを使用してください。
 
 https://replicate.delivery/xezq/pDgHockV6o4BDdVvDsehfknlkL1y7sNi6zOLBP151f0AsZIpA/tmpddqow8li.svg
 
-by claude
+Claudeによる作成
 
 ```
 can you analyse the cat.svg and make groups of shapes such left/right eyes, ears, mouth etc?
@@ -415,79 +402,6 @@ cat_headphone.svg
 Wrap the existing <path> elements (or portions thereof) into groups matching the bounding‐box names.
 ```
 
-stacking order (z-index)
+重なり順 (z-index)
 
-{
-    "headphones": {
-        "x": 390,
-        "y": 250,
-        "width": 360,
-        "height": 240
-    },
-    "left_ear": {
-        "x": 470,
-        "y": 130,
-        "width": 100,
-        "height": 120
-    },
-    "right_ear": {
-        "x": 700,
-        "y": 200,
-        "width": 120,
-        "height": 130
-    },
-    "left_eye": {
-        "x": 470,
-        "y": 340,
-        "width": 50,
-        "height": 40
-    },
-    "right_eye": {
-        "x": 600,
-        "y": 360,
-        "width": 50,
-        "height": 40
-    },
-    "mouth": {
-        "x": 520,
-        "y": 450,
-        "width": 100,
-        "height": 100
-    },
-    "left_leg": {
-        "x": 420,
-        "y": 860,
-        "width": 100,
-        "height": 100
-    },
-    "right_leg": {
-        "x": 560,
-        "y": 860,
-        "width": 100,
-        "height": 100
-    },
-    "tail": {
-        "x": 750,
-        "y": 690,
-        "width": 190,
-        "height": 260
-    },
-    "collar": {
-        "x": 500,
-        "y": 570,
-        "width": 140,
-        "height": 50
-    },
-    "whiskers": {
-        "x": 370,
-        "y": 380,
-        "width": 300,
-        "height": 80
-    },
-    "nose": {
-        "x": 520,
-        "y": 420,
-        "width": 40,
-        "height": 30
-    }
-}
+{ "headphones": { "x": 390, "y": 250, "width": 360, "height": 240 }, "left_ear": { "x": 470, "y": 130, "width": 100, "height": 120 }, "right_ear": { "x": 700, "y": 200, "width": 120, "height": 130 }, "left_eye": { "x": 470, "y": 340, "width": 50, "height": 40 }, "right_eye": { "x": 600, "y": 360, "width": 50, "height": 40 }, "mouth": { "x": 520, "y": 450, "width": 100, "height": 100 }, "left_leg": { "x": 420, "y": 860, "width": 100, "height": 100 }, "right_leg": { "x": 560, "y": 860, "width": 100, "height": 100 }, "tail": { "x": 750, "y": 690, "width": 190, "height": 260 }, "collar": { "x": 500, "y": 570, "width": 140, "height": 50 }, "whiskers": { "x": 370, "y": 380, "width": 300, "height": 80 }, "nose": { "x": 520, "y": 420, "width": 40, "height": 30 } }

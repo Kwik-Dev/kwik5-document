@@ -1,62 +1,48 @@
 ---
-title: Fork Features
+title: Forkの機能
 weight: 36
-translation: pending
-translation_note: English body; Japanese pending
+translation: machine
+translated_model: gemma4:26b-mlx
+source_hash: 48509cf563d1c012
+translated_at: "2026-12-16"
 ---
 
-What `cloud-plus` adds over upstream
+`cloud-plus` がアップストリームに追加する機能
 
-Guaardvark upstream went **local-only**: commit `001d960c` (*"remove(chat): cloud
-chat providers and the master cloud switch"*, merged as `4fe7406a`) deleted the
-Mistral provider, the provider-selection API, the `cloud_models_enabled` switch,
-and the OpenAI-compatible route, on the position that *"Uncle Claude and the MCP
-server are the supported ways to bring a hosted model in."*
+Guaardvarkのアップストリームは**ローカル専用**となりました。コミット `001d960c`（*"remove(chat): cloud chat providers and the master cloud switch"*、`4fe7406a`としてマージ済み）により、Mistralプロバイダー、プロバイダー選択API、`cloud_models_enabled`スイッチ、およびOpenAI互換ルートが削除されました。これについては、*"ホストされたモデルを利用するためのサポートされている方法は、Uncle ClaudeとMCPサーバーである"*という方針に基づいています。
 
-The `Kwik-Dev` fork **does not take that position.** Its mainline is `cloud-plus`:
-upstream plus the fork's own work. Local Ollama stays the default; the cloud
-layer is opt-in and doubly gated.
+`Kwik-Dev` フォークは**そのような立場はとっていません。** そのメインラインは、アップストリームにフォーク独自の作業を加えた `cloud-plus` です。ローカルの Ollama がデフォルトとして維持され、クラウドレイヤーはオプトイン形式で、二重のゲートによって保護されています。
 
-| Ref | Role |
+| リファレンス | 役割 |
 |---|---|
-| `main` | Pure mirror of `upstream/main`, fast-forward only. Never receives fork work. |
-| `cloud-plus` | The fork's mainline — upstream plus the fork's work. CI runs here. |
-| `keep-cloud-providers` | The single commit that reverts upstream's removal — the canonical divergence record. |
+| `main` | `upstream/main`の完全なミラーであり、早送り再生のみ可能です。フォークによる作業は一切受け付けません。 |
+| `cloud-plus` | フォークのメインライン — アップストリームとフォークによる作業の両方を含みます。CIはここで行われます。 |
+| `keep-cloud-providers` | アップストリームによる削除を差し戻す単一のコミット — 正式な分岐の記録。 |
 
-> Full delta at any time:
-> `git log --no-merges --oneline upstream/main..cloud-plus` and
-> `git diff --stat upstream/main cloud-plus`.
+> いつでも完全なデルタ（`git log --no-merges --oneline upstream/main..cloud-plus` および `git diff --stat upstream/main cloud-plus`）を利用可能です。
 >
-> **Source:** [CLOUD_PLUS_FEATURES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/CLOUD_PLUS_FEATURES.md) ·
-> [docs/CLOUD_PLUS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/CLOUD_PLUS.md)
+> **ソース:** [CLOUD_PLUS_FEATURES.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/CLOUD_PLUS_FEATURES.md) · [docs/CLOUD_PLUS.md](https://github.com/Kwik-Dev/guaardvark/blob/cloud-plus/docs/CLOUD_PLUS.md)
 
-## 1. Cloud LLM providers, re-introduced
+## 1. クラウドLLMプロバイダーが再導入されました
 
-The fork brings the deleted cloud-chat stack back and adds an OpenAI-compatible
-layer with multi-provider escalation.
+このフォークにより、削除されたクラウドチャットスタックが復元されるとともに、マルチプロバイダーによるエスカレーション機能を備えたOpenAI互換のレイヤーが追加されます。
 
-- **OpenAI-compatible chat provider** alongside the restored Mistral provider.
-- **Smart multi-provider escalation** — an OpenAI-compatible endpoint as the
-  primary chat brain, with a fallback/escalation path across providers. The
-  OpenAI-compatible LLM guard and the Character Generator / consensus routing are
-  gated on the master cloud switch.
-- **The master cloud switch gates `get_default_llm` too** — when off, no local
-  Ollama model is loaded while an OpenAI-compatible endpoint is active.
-- **UTF-8 forced in cloud LLM streaming** — fixes mojibake on streamed replies.
-- **`.env` opt-in variables documented** — the OpenAI base URL is required (no
-  implicit `api.openai.com` default); vision uses `OLLAMA_BASE_URL` only.
-- **Music-prompt rewriter respects cloud consent**, with a local fallback.
+- 復元されたMistralプロバイダーに加え、**OpenAI互換のチャットプロバイダー**も利用可能です。
+- **スマートなマルチプロバイダー・エスカレーション** — OpenAI互換のエンドポイントを主要なチャットエンジンとして使用し、プロバイダー間でフォールバックおよびエスカレーションを行います。OpenAI互換のLLMガード、およびCharacter Generator / コンセンサスルーティングは、マスタークラウドスイッチによって制御されます。
+- **マスタークラウドスイッチも `get_default_llm` を制御します** — オフの場合、OpenAI互換のエンドポイントがアクティブな間は、ローカルのOllamaモデルはロードされません。
+- **クラウドLLMのストリーミングにおけるUTF-8の強制適用** — ストリーミング返信時の文字化けを修正します。
+- **`.env` オプションの変数がドキュメント化されました** — OpenAIのベースURLの指定が必須となります（デフォルトの `api.openai.com` は使用されません）。また、vision機能は `OLLAMA_BASE_URL` のみを使用します。
+- **Music-prompt rewriterはクラウドの同意設定を尊重し**、ローカルでのフォールバックにも対応しています。
 
-### Turning the cloud layer on
+### クラウドレイヤーをオンにする
 
-Three things must all be true before a single token leaves the machine:
+トークンがマシンから送信される前に、以下の3つの条件をすべて満たしている必要があります。
 
-1. **A provider is configured** in `.env` (the key/endpoint exists).
-2. **The master switch is ON** — `cloud_models_enabled` (default **off**).
-3. **That provider is selected** as the active chat provider.
+1. **プロバイダーが設定されています**（`.env` にキー/エンドポイントが存在します）。
+2. **マスタースイッチがONになっています** — `cloud_models_enabled` (デフォルトは**off**)。
+3. そのプロバイダーがアクティブなチャットプロバイダーとして**選択されています**。
 
-A configured endpoint alone is never consent. Turn the switch off and chat
-reverts to local Ollama immediately, whatever is selected.
+エンドポイントを設定しただけでは、同意したことにはなりません。スイッチをオフにすると、選択されている設定に関わらず、チャットは即座にローカルのOllamaに戻ります。
 
 ```ini
 # Mistral
@@ -69,11 +55,9 @@ GUAARDVARK_OPENAI_API_KEY=...                             # optional for local e
 GUAARDVARK_OPENAI_MODEL=gpt-4o-mini                       # optional
 ```
 
-A bare `OPENAI_API_KEY` exported globally for other tools is **never** read — the
-`GUAARDVARK_` prefix is what makes it opt-in. Restart the backend after editing
-`.env`.
+他のツールでグローバルにエクスポートされた生の `OPENAI_API_KEY` は、**決して**読み込まれません。`GUAARDVARK_` プレフィックスを付けることで、オプトイン（利用の選択）が可能になります。`.env` を編集した後は、バックエンドを再起動してください。
 
-From the API:
+APIより：
 
 ```bash
 B=${GUAARDVARK_URL:-http://localhost:5055}
@@ -83,168 +67,100 @@ curl -s -X POST $B/api/llm/provider      -H 'Content-Type: application/json' -d 
 curl -s -X POST $B/api/llm/provider/test       # live round-trip
 ```
 
-`POST /api/llm/provider` **refuses** a cloud provider while the master switch is
-off (`400`), and `get_active_provider()` silently degrades to Ollama if a
-selected provider's key disappears — a missing key or a flipped-off switch can
-never wedge chat into a dead provider.
+`POST /api/llm/provider` マスタースイッチがオフの状態（`400`）ではクラウドプロバイダーを**拒否**します。また、選択したプロバイダーのキーが消えた場合、`get_active_provider()` は自動的に Ollama へ切り替わります。キーの紛失やスイッチのオフによって、チャットが利用不能なプロバイダーに固定されてしまうことはありません。
 
-In the UI: **Settings → Model Management**. The *Enable Cloud Models* toggle is
-the master switch; a persistent banner reads *"⚠ Cloud model active — chat is
-sent to …"* whenever a cloud provider is serving chat.
+UI内の **Settings → Model Management** をご確認ください。「Enable Cloud Models」のトグルがマスタースイッチとなります。クラウドプロバイダーがチャットを提供している間は、「⚠ Cloud model active — chat is sent to …」というバナーが常時表示されます。
 
-**What does not go to the cloud:** embeddings and RAG always stay on local
-Ollama, whatever the chat provider is.
+**クラウドに送信されないデータ:** チャットプロバイダーに関わらず、エンベディングとRAGは常にローカルのOllama内に保持されます。
 
-## 2. ComfyUI and the GPU (macOS / MPS) — contributed upstream
+## 2. ComfyUIとGPU (macOS / MPS) — アップストリームへの貢献
 
-This was the largest block of net-new capability when the fork started: ComfyUI
-image/video generation on Apple Silicon, with a live-serve probe instead of a
-bundled-directory check. **Most of it is no longer fork-only.** PRs #182, #183
-and #197 were merged into `upstream/main`, which now carries MPS, the Z-Image
-ComfyUI route, the shared model home, the `/object_info` probe and the per-model
-VRAM reserve — upstream's own `docs/HARDWARE.md` credits #182/#183 for them.
-Read the list below as "what the fork contributed", not "what only the fork has":
+このフォークが開始された際、最も大きな新機能の追加は、Apple Silicon上でのComfyUIによる画像・動画生成でした。これは、バンドルされたディレクトリのチェックではなく、ライブ・サーブ・プローブを使用する仕組みです。**その大部分は、現在ではフォーク限定の機能ではなくなっています。** PR #182、#183、および #197 は `upstream/main` にマージされており、現在では MPS、Z-Image ComfyUI ルート、共有モデルホーム、`/object_info` プローブ、およびモデルごとの VRAM リザーブが備わっています。アップストリーム側も、これらに対して独自の `docs/HARDWARE.md` クレジット #182/#183 を付与しています。以下のリストは「フォークにのみ存在する機能」ではなく、「フォークが貢献した機能」としてご覧ください。
 
-- **MPS GPU support, auto-start, and status check for ComfyUI.** *Upstream.*
-- **Engine detection from live `/object_info`** instead of the bundled dir — the
-  health probe now proves the process on `:8188` is ours; a stranger's ComfyUI on
-  the port no longer reads as "running". *Upstream.*
-- **Z-Image generation on Apple Silicon via ComfyUI**, with LoRA applied
-  model-only in the Z-Image graph and trained LoRAs auto-linked into ComfyUI.
-  *Upstream.*
-- **`/imagemodel comfyui` chat image backend**, accepted regardless of download
-  status. *Upstream.*
-- **VRAM reserve declared per model** in the registry (MiniMax H3 5.0 GB,
-  Wan 2.2 14B 1.0 GB); a busy ComfyUI no longer orphans renders. *Upstream.*
-- **Shared ComfyUI model home** via `GUAARDVARK_COMFYUI_DIR` (`~/ComfyUI-Shared`)
-  plus an `extra_model_paths` bridge, so Guaardvark and Comfy Desktop share the
-  same weights. *Upstream.*
-- **ComfyUI idle model unload** — the one item here that is still fork-only.
-  Nothing returns the weights a render just held on unified memory, so an idle
-  ComfyUI keeps a 24 GB Z-Image resident and the next job is refused over
-  memory the last one left behind. The fork unloads on **idle** (not per
-  render, which would thrash a batch) once ComfyUI's own queue is empty:
-  `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` (default `120`, `0` disables), via
-  `POST /free`. It works for a Comfy Desktop on the same port too, since it
-  asks ComfyUI rather than the plugin it launched.
+- **ComfyUIのMPS GPUサポート、自動起動、およびステータスチェック機能。** *Upstream.*
+- バンドルされたディレクトリではなく、ライブな `/object_info` からエンジンを検出します。ヘルスプローブにより、`:8188` 上のプロセスが自社のものであることが証明されるようになりました。これにより、同じポートで動作している外部の ComfyUI が「実行中」と判定されることはありません。*Upstream.*
+- **ComfyUIを使用したApple Silicon上でのZ-Image生成**。Z-Imageグラフ内でのみLoRAを適用したモデルを使用し、学習済みLoRAをComfyUIへ自動的にリンクします。*Upstream.*
+- **`/imagemodel comfyui` チャット画像バックエンド**：ダウンロード状況に関わらず受け入れられます。*Upstream.*
+- レジストリに**モデルごとのVRAM予約量**を定義（MiniMax H3 5.0 GB, Wan 2.2 14B 1.0 GB）できるようになりました。これにより、ComfyUIの動作が重い状態でも、レンダリングが中断されることがなくなります。*Upstream.*
+- **Shared ComfyUI model home** を `GUAARDVARK_COMFYUI_DIR` (`~/ComfyUI-Shared`) と `extra_model_paths` ブリッジを介して提供。これにより、Guaardvark と Comfy Desktop は同じウェイトを共有します。*Upstream.*
+- **ComfyUI idle model unload** — この機能は、現在唯一フォーク版でのみ提供されている機能です。レンダリング直後にユニファイドメモリ上に保持されていたウェイトを解放する仕組みがないため、アイドル状態のComfyUIは24 GBのZ-Imageをメモリ上に保持し続けてしまい、その結果、直前のジョブが残したメモリ不足によって次のジョブが拒否されてしまいます。このフォーク版では、ComfyUI自身のキューが空になったタイミングで、**アイドル状態**（レンダリングごとではなく、バッチ処理を妨げないようにするため）でアンロードを行います。設定は `POST /free` を通じて `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S`（デフォルトは `120`、`0` で無効化）で行えます。これは、起動したプラグインではなくComfyUI自体にリクエストを送るため、同じポートを使用しているComfy Desktopでも動作します。
 
-## 3. Film Crew production
+## 3. 映像制作チームによる制作
 
-Live-UI and workflow upgrades on top of the Film Crew pipeline.
+Film Crew パイプラインをベースに、Live-UI とワークフローのアップグレードを実現しました。
 
-- **Live RenderProgress during the rendering stage.**
-- **Resumable rendering + per-shot clip persistence** — pause/resume a render;
-  each finished shot is saved immediately and skipped on retry.
-- **Storyboard generation progress indicator**; subject LoRAs refreshed and
-  missing ones dropped during storyboard generation.
-- **Script templates loaded from `docs/film-crew-scripts`**, with a
-  Fountain-to-Film-Crew conversion skill and sample.
-- **Film Crew agents routed through the OpenAI-compatible provider**, gated on
-  cloud consent.
-- **Configurable I2V speed/quality env vars** and an **I2V model dropdown in the
-  music-video approval panel**.
-- **Collapsible alerts** in `ProductionDetail` and `CreateProductionDialog`.
-- Final `final.mp4` plays in the browser and surfaces on the Production page.
+- **レンダリング中に進捗状況をリアルタイムで確認できます。**
+- **レンダリングの再開機能 + ショットごとのクリップ保存** — レンダリングの一時停止と再開が可能です。完了したショットは即座に保存されるため、再試行時にスキップできます。
+- **ストーリーボード生成の進捗インジケーター**：ストーリーボードの生成中に、対象のLoRAが更新され、不足しているものは削除されました。
+- **`docs/film-crew-scripts`** からスクリプトテンプレートを読み込みました。Fountainから制作スタッフ向けの変換スキルとサンプルが含まれています。
+- **Film Crew エージェントは OpenAI 互換のプロバイダーを経由してルーティングされ、クラウドの同意によって制御されます。**
+- **設定可能なI2Vの速度/品質環境変数**、および**ミュージックビデオ承認パネル内のI2Vモデルドロップダウン**
+- `ProductionDetail`と`CreateProductionDialog`で**折りたたみ可能なアラート**が利用可能になりました。
+- Final `final.mp4` はブラウザ上で再生され、Production ページに表示されます。
 
-## 4. Video editor and FFmpeg
+## 4. ビデオエディターとFFmpeg
 
-- **FFmpeg still-to-video** generation with camera-only motion.
-- **Configurable focus point** for FFmpeg Ken Burns zoom/pan, with pan directions
-  including random.
-- **Framing modes** — letterbox / zoom-to-fill / match-image.
-- **Caption export/import** plus a code-editor editing surface for captions.
-- **Drag-to-reorder in the video editor Bin panel**, with up/down arrow reorder
-  buttons.
-- FFmpeg batches made visible in the video library with correct counts.
+- カメラのみの動きによる、FFmpegの**still-to-video**生成
+- FFmpegのKen Burns効果によるズーム/パンにおいて、フォーカスポイントを自由に設定できます。パンの方向にはランダム設定も含まれています。
+- **フレーミングモード** — レターボックス / ズームしてフィット / 画像に合わせる
+- **キャプションの書き出し/読み込み**に加え、コードエディタによるキャプションの編集機能も備えています。
+- **ビデオエディターのBinパネルでドラッグによる並べ替えが可能に。** 上下矢印の並べ替えボタンもご利用いただけます。
+- FFmpegによるバッチ処理の結果が、正しいカウントとともにビデオライブラリに表示されるようになりました。
 
-## 5. Audio Foundry, voice, and music
+## 5. Audio Foundry、音声、および音楽
 
-- **MPS support plus a remote-capable Audio Foundry.**
-- **STT routed through an external whisper.cpp server.**
-- **Cloud music-prompt rewriter** with music generation progress.
-- Audio guide (setup, models, MPS/CUDA, remote, whisper) added to docs.
+- MPSへの対応に加え、リモート環境でも利用可能なAudio Foundryを搭載しています。
+- **外部のwhisper.cppサーバーを経由したSTT**
+- 音楽生成の進捗状況を表示する、**Cloud music-prompt rewriter**
+- ドキュメントにオーディオガイド（セットアップ、モデル、MPS/CUDA、リモート、whisper）を追加しました。
 
-## 6. Cast / LoRA
+## 6. キャスト / LoRA
 
-- **Per-run shot count (16/32) for character generation**, with angle
-  distribution documented per shot count.
-- Cast LoRA resolved from the user message in `generate_image`; cast generation
-  on its own Celery queue.
-- **Identity sync routed through qwen3.8 vision plus a cloud consensus model**,
-  with a local fallback.
-- **RunPod remote LoRA trainer** as an alternative plugin — SDK deps, pod runner,
-  S3/R2 input staging and output bucket+prefix, in-service smoke mode
-  (`plugins/runpod_lora_trainer/`).
+- **キャラクター生成の実行ごとのショット数 (16/32)**：ショット数ごとにアングル分布が記録されます。
+- ユーザーメッセージから解決されたLoRAを`generate_image`にキャストします。生成処理は独自のCeleryキューで実行されます。
+- **ローカルでのフォールバック機能を備え、qwen3.8 vision plus とクラウドのコンセンサスモデルを介してルーティングされる ID 同期**
+- 代替プラグインとしての **RunPod remote LoRA trainer** — SDKの依存関係、podランナー、S3/R2への入力ステージングおよび出力バケット+プレフィックス、インサービス・スモークモード (`plugins/runpod_lora_trainer/`) を搭載。
 
-## 7. UI / model management
+## 7. UI / モデル管理
 
-- **Model-management UI plus a cloud model shown in the status bar.**
-- **Collapsible alerts** — a shared click-to-fold alert component used in the
-  model-management section and dialogs.
-- **MUI `Collapse`/`Grow` ref fixes** and a repaired frontend build.
+- **モデル管理UIに加え、ステータスバーにはクラウド上のモデルが表示されます。**
+- **折りたたみ可能なアラート** — モデル管理セクションやダイアログで使用される、クリックで開閉可能な共通のアラートコンポーネントです。
+- **MUI `Collapse`/`Grow` ref の修正**および、修正済みのフロントエンドビルド。
 
-## 8. The CLI the fork owns
+## 8. このフォークが所有する CLI
 
-Upstream ships `guaardvark` (the `cli/llx` package). The fork keeps it and adds
-its own command surface through a seam upstream's tree does not have —
-`cli/llx/commands/_fork/`, thirty modules, most of them a command group or an
-extension of one. Nothing here replaces an upstream command: a fork module either
-declares a new group (`COMMAND_NAME` + `app`) or extends one of upstream's
-(`audio`, `film-crew`, `music-video`, `settings`).
+アップストリームでは `guaardvark`（`cli/llx` パッケージ）が提供されています。このフォークは、アップストリームのツリーには存在しない独自のコマンド体系である `cli/llx/commands/_fork/`（30個のモジュール。そのほとんどがコマンドグループまたはその拡張機能）を追加しています。これらはアップストリームのコマンドを置き換えるものではありません。フォークのモジュールは、新しいグループ（`COMMAND_NAME` + `app`）を宣言するか、アップストリームの既存のグループ（`audio`, `film-crew`, `music-video`, `settings`）を拡張するかのいずれかを行います。
 
-**Fifteen groups upstream does not have:**
+**上流の15グループには以下が含まれていません：**
 
 ```
 api  approvals  cast  connections  content  guard  improve  infographic
 llm  system-map  training  upscale  video-editor  websearch  wordpress
 ```
 
-That closes the gap between the Studio and the terminal: `cast` drives the Cast
-Library and LoRA training, `upscale` the upscaler, `infographic` and
-`video-editor` their plugins, `training` the datasets, `websearch` research,
-`wordpress` publishing, `llm` the cloud provider and its consent switch, and
-`system-map` / `improve` the code-intelligence pages.
+これにより、Studioとターミナルの間のギャップが解消されます。`cast`はCast LibraryとLoRAトレーニングを、`upscale`はアップスケーラーを、`infographic`と`video-editor`はそれぞれのプラグインを、`training`はデータセットを、`websearch`はリサーチを、`wordpress`はパブリッシングを、`llm`はクラウドプロバイダーとその同意スイッチを、そして`system-map` / `improve`はコードインテリジェンスのページを制御します。
 
-**Inside upstream's groups:**
+**アップストリームのグループ内:**
 
-- **`--dry-run` on the generators** — `images generate`,
-  `videos generate|from-image|combine`, `audio music|sfx`, `generate image|csv`
-  print the request they would send and send nothing.
-- **`reproduce <id>`** — `images`, `videos`, `music-video`, `film-crew`, `audio`
-  and `infographic` rebuild the exact request a recorded render used (the fork's
-  issue #8), from the generation records the same work added to the main
-  database. `--dry-run` shows the command it would run; `--yes` re-runs it.
-- **`api request <METHOD> <PATH>`** — a guarded escape hatch, so every backend
-  route is reachable even where no named command exists. Every attempt (allowed,
-  refused, failed, dry-run) is appended to a local audit file, and `--dry-run`
-  prints the verdict and the request without sending. `api routes` lists what is
-  actually served.
+- **ジェネレーターにおける`--dry-run`** — `images generate`、`videos generate|from-image|combine`、`audio music|sfx`、`generate image|csv`は、送信するリクエストをプリントし、何も送信しません。
+- **`reproduce <id>`** — `images`、`videos`、`music-video`、`film-crew`、`audio`、および`infographic`は、メインデータベースに追加された生成記録から、記録されたレンダーが使用したリクエストと全く同じものを再構築します（フォークのissue #8を参照）。`--dry-run`には実行されるコマンドが表示され、`--yes`でそのコマンドを再実行できます。
+- **`api request <METHOD> <PATH>`** — セキュリティを考慮したエスケープハッチとして機能し、名前付きコマンドが存在しない場所でも、すべてのバックエンドルートにアクセス可能です。すべての試行（許可、拒否、失敗、ドライラン）はローカルの監査ファイルに追記されます。`--dry-run` は、リクエストを送信することなく、判定結果とリクエスト内容を表示します。`api routes` は、実際に提供されている内容をリストアップします。
 
-**What keeps it honest** — this is the part worth copying if you maintain a fork
-of your own:
+**整合性を保つための仕組み** — ご自身でフォークを管理されている場合は、この部分をコピーしておく価値があります：
 
-- `cli/llx/commands/_fork/api_coverage.py` requires every backend API area to be
-  either driven by a named command or declared `NOT_EXPOSED` with a reason. When
-  upstream adds an area, `test_spec_parity.py` fails and names it, so the CLI
-  cannot silently fall behind the backend. (This is how the 3.9.0 merge surfaced
-  `image_to_3d`, `varkvid`, `update` and eight more.)
-- Golden `--json` snapshots under `cli/tests/golden/`, with a coverage floor on
-  `llx` in CI, so a renamed or dropped key breaks the build rather than a
-  script downstream.
-- Three test tiers — `unit`, `contract`, `e2e` — where the e2e tier boots the
-  real Flask app in-process against a scratch database, so a smoke test proves
-  the CLI and the backend agree without a port, a subprocess or a GPU.
+- `cli/llx/commands/_fork/api_coverage.py`では、すべてのバックエンドAPI領域について、名前付きコマンドによって制御されているか、あるいは理由を明記した上で `NOT_EXPOSED` として宣言されている必要があります。アップストリームで新しい領域が追加された場合、`test_spec_parity.py` が失敗してその領域名を通知するため、CLI がバックエンドに対して静かに遅延してしまうことがありません。（3.9.0 のマージの際、この仕組みによって `image_to_3d`、`varkvid`、`update` およびその他8つの項目が表面化しました。）
+- `cli/tests/golden/` 内のゴールデン `--json` スナップショットは、CI において `llx` のカバレッジの下限を設定しています。これにより、キーの名前変更や削除が発生した場合、後続のスクリプトではなく、ビルド自体が失敗するようになります。
+- 3つのテストティア（`unit`、`contract`、`e2e`）があります。e2eティアでは、実際のFlaskアプリをスクラッチデータベースに対してプロセス内で起動します。これにより、ポート、サブプロセス、GPUを使用することなく、CLIとバックエンドが一致していることをスモークテストで証明できます。
 
-## 9. Ops, MCP, and launch
+## 9. Ops、MCP、およびローンチ
 
-- **Optional MCP server startup and cleanup** in the `start`/`stop` scripts.
-- A `.codex-ready/` project-type catalog (cli-python, frontend-react,
-  gpu-plugins-ml, monorepo, python-api).
-- **Portable checkouts** — no absolute home paths in tracked files.
-- A **Fork Branch Workflow** diagram and a **generation system block diagram**.
-- **CI runs on `cloud-plus`**, the branch that carries the fork's work.
+- `start`/`stop` スクリプト内での **オプションの MCP サーバーの起動とクリーンアップ**
+- `.codex-ready/` プロジェクトタイプの一覧 (cli-python, frontend-react, gpu-plugins-ml, monorepo, python-api)
+- **ポータブルなチェックアウト** — トラッキング対象のファイル内に絶対パスが含まれません。
+- **Fork Branch Workflow** の図と、**生成システム**のブロック図。
+- CIは、フォークした作業内容が含まれるブランチである`cloud-plus`上で実行されます。
 
-## 10. Getting it running
+## 10. セットアップ方法
 
 ```bash
 git clone -b cloud-plus https://github.com/Kwik-Dev/guaardvark.git
@@ -252,17 +168,11 @@ cd guaardvark
 ./start.sh
 ```
 
-`./start.sh` creates `.env`, installs what it needs, applies migrations, and
-brings up the backend, Redis, Postgres, and the plugin set. It serves the
-**React production build**, compiled on the first start after an update (about
-3 GB of memory); for live reload use `./start.sh --dev-server` or set
-`GUAARDVARK_FRONTEND_SERVE=dev` in `.env`.
+`./start.sh`は`.env`を作成し、必要なものをインストールしてマイグレーションを実行した後、バックエンド、Redis、Postgres、およびプラグインセットを起動します。これは、アップデート後の初回起動時にコンパイルされた**Reactプロダクションビルド**（メモリ使用量 約3 GB）を提供します。ライブリロードを使用する場合は`./start.sh --dev-server`を使用するか、`.env`で`GUAARDVARK_FRONTEND_SERVE=dev`を設定してください。
 
-### The installer works, but it installs upstream by default
+### インストーラーは動作しますが、デフォルトではアップストリームにインストールされます。
 
-`install.sh` is upstream's, unmodified, and it is not fork-aware. Since 3.9.0 it
-installs the **newest signed release tag** and checks that tag's signature — it
-no longer clones the tip of `main`. Point it at the fork with both overrides:
+`install.sh`はアップストリームの未修正の状態で、フォークを認識しません。バージョン3.9.0以降では、**最新の署名済みリリース・タグ**をインストールしてそのタグの署名を検証するようになり、`main`の先端をクローンすることはなくなりました。両方のオーバーライドを使用して、フォークのパスを指定してください：
 
 ```bash
 GUAARDVARK_REPO_URL=https://github.com/Kwik-Dev/guaardvark.git \
@@ -270,44 +180,25 @@ GUAARDVARK_BRANCH=cloud-plus \
 curl -fsSL https://raw.githubusercontent.com/Kwik-Dev/guaardvark/cloud-plus/install.sh | bash
 ```
 
-What to know:
+知っておくべきこと：
 
-- **`GUAARDVARK_BRANCH` means "install this branch or tag instead of a verified
-  release", and it is what makes this fork installable at all.** The fork's
-  `origin` publishes **no release tags** (`git ls-remote --tags origin` is
-  empty; upstream has 32), so without the variable the installer stops at
-  *"Could not read the list of releases"* rather than quietly installing
-  upstream. It fails loudly, which is the good outcome — but it will look like a
-  network error if you are not expecting it.
-- **With it, the branch is honoured on a fresh clone only.** A re-run of the same
-  command does `git pull --ff-only` on the existing checkout. Move a checkout by
-  hand instead: `git -C ~/guaardvark fetch origin && git -C ~/guaardvark checkout cloud-plus`.
-- **Do not re-run it without `GUAARDVARK_BRANCH` over a `cloud-plus` tree.** That
-  takes the release path (`update_release()`), which fetches the newest tag and
-  leaves the checkout on a **detached HEAD** at that tag. For a fork install that
-  is a silent move off `cloud-plus` onto upstream's code, cloud providers and
-  all. Recovery: `git -C ~/guaardvark checkout cloud-plus`.
-- **It shallow-clones** (`--depth 1`), so the `upstream/main..cloud-plus`
-  commands above have no history to read. A plain `git clone` has full history.
-- **Updating:** a release install updates itself (Settings → Updates, or
-  `guaardvark update`). A branch install updates by re-running the same command
-  — the `git pull --ff-only` above — or by a plain `git pull` in the checkout.
-  Neither path moves you onto a release tag, which is what you want here.
+- **`GUAARDVARK_BRANCH` は「検証済みのリリースではなく、このブランチまたはタグをインストールする」という意味であり、これによってこのフォークのインストールが可能になります。** このフォークの `origin` には **リリース用のタグが一切公開されていない** ため（`git ls-remote --tags origin` は空で、アップストリームには32個あります）、この変数がないと、インストーラーはアップストリームを静かにインストールするのではなく、*"Could not read the list of releases"* というエラーで停止してしまいます。エラーが明示的に表示されることは望ましい結果ですが、予期していない場合はネットワークエラーのように見える可能性があります。
+- これを使用すると、ブランチは新規クローン時のみ反映されます。同じコマンドを再度実行しても、既存のチェックアウトには `git pull --ff-only` の影響しかありません。チェックアウトを手動で移動させるには、こちらを参照してください： `git -C ~/guaardvark fetch origin && git -C ~/guaardvark checkout cloud-plus`。
+- **`cloud-plus` ツリー上で `GUAARDVARK_BRANCH` を使用せずに再実行しないでください。** その場合、リリースパス（`update_release()`）が実行され、最新のタグを取得した上で、そのタグで **detached HEAD** 状態のチェックアウトが行われます。これは、`cloud-plus` からアップストリームのコードへと、クラウドプロバイダーなどを含め、静かに移行してしまうフォークインストールの場合に起こります。復旧方法： `git -C ~/guaardvark checkout cloud-plus`
+- **シャロークローン（shallow-clone）**（`--depth 1`）として実行されるため、上記の`upstream/main..cloud-plus`コマンドには読み取るべき履歴がありません。通常の`git clone`であれば、完全な履歴が保持されます。
+- **アップデートについて：** リリース版としてインストールしている場合は、自身でアップデートを行います（Settings → Updates、または `guaardvark update`）。ブランチとしてインストールしている場合は、上記の `git pull --ff-only` と同じコマンドを再度実行するか、チェックアウト時に単に `git pull` を行うことでアップデートできます。どちらの方法でも、今回目的としているリリース・タグへ移行することはありません。
 
-### Fork defaults: `.env.cloud`
+### フォークのデフォルト設定: `.env.cloud`
 
-`start.sh` generates a bare `.env`. The fork's defaults — the cloud chat endpoint
-and its consent pair, the memory gates, the ComfyUI opt-ins — live in the
-committed sample:
+`start.sh`を実行すると、素の`.env`が生成されます。クラウドチャットのエンドポイントとそれに関連する同意ペア、メモリーゲート、ComfyUIのオプトインといったフォークのデフォルト設定は、コミット済みのサンプル内に含まれています：
 
 ```bash
 cp .env.cloud .env      # placeholders only; fill in the values you need
 ```
 
-Copy it rather than editing it, and never put a real credential into the tracked
-`.env.cloud`.
+編集するのではなくコピーを使用してください。また、追跡対象の `.env.cloud` に実際の認証情報を絶対に入力しないでください。
 
-**Verify the install** before trusting anything downstream:
+後続のプロセスを信頼する前に、**インストールが正しく完了しているか確認してください**：
 
 ```bash
 B=${GUAARDVARK_URL:-http://localhost:5055}      # 5000 on Linux
@@ -316,92 +207,87 @@ curl -s $B/api/plugins/status                   # per-plugin state map
 curl -s $B/api/settings/profile                 # workstation | creator
 ```
 
-`GET /api/plugins/status` matters: generation needs `comfyui`, voice/music/FX
-need `audio_foundry`, upscaling needs `upscaling`, LoRA training needs
-`lora_trainer`. A route whose plugin is off answers **503** — that is not a bug.
+`GET /api/plugins/status`に関する事項：生成には`comfyui`、音声/音楽/FXには`audio_foundry`、アップスケーリングには`upscaling`、LoRAトレーニングには`lora_trainer`が必要です。プラグインが無効になっているルートは**503**エラーを返しますが、これはバグではありません。
 
-## 11. Key `.env` variables
+## 11. 主要な `.env` 変数
 
-The variables the fork's work touches, grouped by concern. A committed sample
-lives at `.env.cloud`.
+フォークの処理が影響を与える変数を、関心事ごとにグループ化したものです。コミット済みのサンプルは `.env.cloud` にあります。
 
-### Core / runtime
+### コア / ランタイム
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_ROOT` | Repo root anchor; all storage/log/backup paths derive from it. |
-| `GUAARDVARK_MODE` | Runtime mode: `default` or `test`. |
-| `DATABASE_URL` | Postgres connection string. |
-| `REDIS_URL` | Redis connection for Celery / sockets. |
-| `SECRET_KEY` | Flask session/secret key. |
-| `FLASK_PORT` / `VITE_PORT` | Backend and frontend ports. |
+| `GUAARDVARK_ROOT` | リポジトリのルートをアンカー（基準点）とし、すべてのストレージ、ログ、バックアップのパスはそこから派生します。 |
+| `GUAARDVARK_MODE` | 実行モード: `default` または `test` |
+| `DATABASE_URL` | Postgresの接続文字列 |
+| `REDIS_URL` | Celeryおよびソケット用のRedis接続 |
+| `SECRET_KEY` | Flaskのセッション/シークレットキー |
+| `FLASK_PORT` / `VITE_PORT` | バックエンドとフロントエンドのポート |
 
-### LLM / cloud routing
+### LLM / クラウドルーティング
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_DEFAULT_LLM` | Default chat model. |
-| `GUAARDVARK_OPENAI_API_KEY` / `_BASE_URL` / `_MODEL` | OpenAI-compatible provider — used to point the chat brain at a hosted endpoint so no large LLM is held in local memory. `_BASE_URL` is **required** (no implicit `api.openai.com` default); the key is optional for local vLLM/Ollama. Configuring these is only the **capability** — the master switch and provider selection must also say yes. |
-| `MISTRAL_API_KEY` | Optional Mistral provider (multi-provider escalation). No `GUAARDVARK_` prefix on the key — it is read as `MISTRAL_API_KEY` (`backend/config.py`); the model and base URL **are** prefixed. |
-| `GUAARDVARK_MISTRAL_MODEL` / `GUAARDVARK_MISTRAL_BASE_URL` / `GUAARDVARK_MISTRAL_TIMEOUT` | Mistral model, endpoint and request timeout. |
-| `GUAARDVARK_CLOUD_MODELS_ENABLED` / `GUAARDVARK_LLM_PROVIDER` | Pin the consent and provider from the environment (`true`/`false`; `ollama`/`openai`/`mistral`). Set, they win over the stored DB rows; unset, the Settings toggles decide and a fresh install stays fully local. |
-| `OLLAMA_BASE_URL` | Ollama endpoint for vision analysis, embeddings, and the local-chat fallback. |
-| `OLLAMA_API_KEY` | Bearer token for a remote/cloud Ollama endpoint. |
-| `GUAARDVARK_EMBEDDING_MODEL` | Embedding model for RAG. |
-| `GUAARDVARK_CLAUDE_API_ENABLED` / `_MODEL` / `_MAX_TOKENS` / `_TOKEN_BUDGET` / `_ESCALATION_MODE` | Optional "Uncle Claude" guardian / escalation. |
-| `GUAARDVARK_ESCALATION_PROVIDER` / `_BASE_URL` / `_API_KEY` / `_MODEL` | Escalation provider for `smart`/`always` modes: `auto`, `anthropic`, or any OpenAI-compatible endpoint. |
+| `GUAARDVARK_DEFAULT_LLM` | デフォルトのチャットモデル |
+| `GUAARDVARK_OPENAI_API_KEY` / `_BASE_URL` / `_MODEL` | OpenAI互換プロバイダー — チャットの頭脳をホストされたエンドポイントに向けることで、ローカルメモリに巨大なLLMを保持せずに済みます。`_BASE_URL`は**必須**です（デフォルトの`api.openai.com`は適用されません）。ローカルのvLLM/Ollamaを使用する場合は、キーの設定は任意です。これらを構成することはあくまで**機能**の有効化であり、マスタースイッチとプロバイダーの選択も「Yes」にする必要があります。 |
+| `MISTRAL_API_KEY` | オプションのMistralプロバイダー（マルチプロバイダー・エスカレーション）。キーに `GUAARDVARK_` プレフィックスは付与されません。キーは `MISTRAL_API_KEY` (`backend/config.py`) として読み取られますが、モデルとベースURLにはプレフィックスが**付与されます**。 |
+| `GUAARDVARK_MISTRAL_MODEL` / `GUAARDVARK_MISTRAL_BASE_URL` / `GUAARDVARK_MISTRAL_TIMEOUT` | Mistralモデル、エンドポイント、およびリクエストのタイムアウト |
+| `GUAARDVARK_CLOUD_MODELS_ENABLED` / `GUAARDVARK_LLM_PROVIDER` | 環境から同意（consent）とプロバイダー（provider）を固定します（`true`/`false`; `ollama`/`openai`/`mistral`）。設定した場合、それらは保存されているDBの行よりも優先されます。設定を解除すると、Settingsのトグルが適用され、新規インストール時は完全にローカルの状態が維持されます。 |
+| `OLLAMA_BASE_URL` | ビジョン分析、埋め込み、およびローカルチャットのフォールバック用Ollamaエンドポイント。 |
+| `OLLAMA_API_KEY` | リモートまたはクラウド上のOllamaエンドポイント用のBearerトークン。 |
+| `GUAARDVARK_EMBEDDING_MODEL` | RAG用の埋め込みモデル |
+| `GUAARDVARK_CLAUDE_API_ENABLED` / `_MODEL` / `_MAX_TOKENS` / `_TOKEN_BUDGET` / `_ESCALATION_MODE` | オプションの「Uncle Claude」によるガード / エスカレーション |
+| `GUAARDVARK_ESCALATION_PROVIDER` / `_BASE_URL` / `_API_KEY` / `_MODEL` | `smart`/`always` モードのアップスケーリング・プロバイダー：`auto`、`anthropic`、または OpenAI 互換のエンドポイント。 |
 
-### ComfyUI / image generation
+### ComfyUI / 画像生成
 
-All of these are upstream's since 3.6–3.9 except the one marked *fork-only*.
+*fork-only* と記されているものを除き、これらはすべて 3.6–3.9 以降のアップストリームのものです。
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_COMFYUI_DIR` | ComfyUI shared model home (e.g. `~/ComfyUI-Shared`). |
-| `GUAARDVARK_COMFYUI_URL` | ComfyUI endpoint (default `http://127.0.0.1:8188`). |
-| `GUAARDVARK_COMFYUI_VENV` | ComfyUI virtualenv path. |
-| `GUAARDVARK_COMFYUI_IDLE_TIMEOUT` | Idle timeout before ComfyUI is freed (video router only). |
-| `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` | **Fork-only.** Idle seconds before ComfyUI's resident models are unloaded via `POST /free` (default `120`; `0` disables). Distinct from the idle *timeout* above, which stops the server. |
-| `GUAARDVARK_COMFYUI_ENGINE_CACHE_TTL` | Seconds to cache the live `/object_info` engine list (default `5`). |
-| `GUAARDVARK_COMFYUI_LORAS_DIR` | Path to the running ComfyUI's `models/loras`, where Cast LoRAs are symlinked. |
-| `COMFYUI_OUTPUT_DIR` | ComfyUI output directory. |
-| `GUAARDVARK_ZIMAGE_USE_COMFYUI` | Opt-in flag routing Z-Image through ComfyUI instead of the CUDA-only offline path. Required on Apple Silicon. |
-| `GUAARDVARK_ZIMAGE_UNET` / `_CLIP` / `_CLIP_TYPE` / `_VAE` | Z-Image ComfyUI graph assets. |
-| `GUAARDVARK_ZIMAGE_SAMPLER` / `_SCHEDULER` | Z-Image sampler/scheduler. |
-| `GUAARDVARK_ZIMAGE_SHIFT` | Flow-matching shift (default `3`). |
-| `GUAARDVARK_ZIMAGE_CFG` | CFG used when requested guidance is below 1.0 (default `1.0`). |
+| `GUAARDVARK_COMFYUI_DIR` | ComfyUIの共有モデルホーム（例：`~/ComfyUI-Shared`） |
+| `GUAARDVARK_COMFYUI_URL` | ComfyUI エンドポイント (デフォルト `http://127.0.0.1:8188`) |
+| `GUAARDVARK_COMFYUI_VENV` | ComfyUIのvirtualenvパス |
+| `GUAARDVARK_COMFYUI_IDLE_TIMEOUT` | ComfyUIが解放されるまでのアイドルタイムアウト（ビデオルーターのみ）。 |
+| `GUAARDVARK_COMFYUI_MODEL_FREE_DELAY_S` | **フォークのみ。** `POST /free`（デフォルトは`120`、`0`で無効化）を介して、ComfyUIの常駐モデルがアンロードされるまでのアイドル秒数です。サーバーを停止させる上記のアイドル*タイムアウト*とは異なります。 |
+| `GUAARDVARK_COMFYUI_ENGINE_CACHE_TTL` | ライブ `/object_info` エンジンリストをキャッシュする秒数（デフォルトは `5`） |
+| `GUAARDVARK_COMFYUI_LORAS_DIR` | Cast LoRAsがシンボリックリンクされている、実行中のComfyUIの`models/loras`へのパス。 |
+| `COMFYUI_OUTPUT_DIR` | ComfyUIの出力ディレクトリ |
+| `GUAARDVARK_ZIMAGE_USE_COMFYUI` | オプトインフラグにより、Z-ImageをCUDA専用のオフラインパスではなく、ComfyUI経由でルーティングします。Apple Siliconをご使用の場合は必須となります。 |
+| `GUAARDVARK_ZIMAGE_UNET` / `_CLIP` / `_CLIP_TYPE` / `_VAE` | Z-Image ComfyUIグラフアセット |
+| `GUAARDVARK_ZIMAGE_SAMPLER` / `_SCHEDULER` | Z-Image サンプラー/スケジューラー |
+| `GUAARDVARK_ZIMAGE_SHIFT` | Flow-matching shift（デフォルト `3`） |
+| `GUAARDVARK_ZIMAGE_CFG` | ガイダンスが1.0未満の場合に使用されるCFG（デフォルトは `1.0`） |
 
-### RunPod / LoRA training
+### RunPod / LoRA トレーニング
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_RUNPOD_API_KEY` | RunPod API key for the remote LoRA trainer. |
-| `GUAARDVARK_RUNPOD_ENDPOINT_ID` | RunPod serverless endpoint id. |
-| `GUAARDVARK_RUNPOD_MAX_JOB_SECONDS` | Hard ceiling for a training job. |
-| `GUAARDVARK_RUNPOD_POLL_INTERVAL` | Poll interval while waiting on a job. |
-| `GUAARDVARK_RUNPOD_OUTPUT_BUCKET` | S3/R2 bucket for training artifacts. |
+| `GUAARDVARK_RUNPOD_API_KEY` | リモートLoRAトレーナー用のRunPod APIキー |
+| `GUAARDVARK_RUNPOD_ENDPOINT_ID` | RunPod serverless エンドポイント ID |
+| `GUAARDVARK_RUNPOD_MAX_JOB_SECONDS` | トレーニングジョブのハードシーリング（上限設定） |
+| `GUAARDVARK_RUNPOD_POLL_INTERVAL` | ジョブの完了を待機している間のポーリング間隔 |
+| `GUAARDVARK_RUNPOD_OUTPUT_BUCKET` | 学習用アーティファクト保存用のS3/R2バケット |
 
-### Whisper / audio
+### Whisper / オーディオ
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_USE_WHISPER_SERVER` | Opt-in flag to route STT through an external `whisper.cpp` server. |
-| `GUAARDVARK_START_VOICE_STACK` | Opt-in flag to let the Discord plugin bring up the external pi-omni voice stack. |
-| `GUAARDVARK_WHISPER_SERVER_BIN` | Path to the `whisper-server` binary. |
-| `GUAARDVARK_WHISPER_SERVER_MODEL` | Path to the whisper model. |
-| `GUAARDVARK_WHISPER_SERVER_PORT` / `_URL` | Server port and URL. |
+| `GUAARDVARK_USE_WHISPER_SERVER` | 外部の `whisper.cpp` サーバーを経由してSTTをルーティングするためのオプトインフラグ。 |
+| `GUAARDVARK_START_VOICE_STACK` | Discord plugin を使用して外部の pi-omni ボイススタックを起動するためのオプトインフラグです。 |
+| `GUAARDVARK_WHISPER_SERVER_BIN` | `whisper-server` バイナリへのパス |
+| `GUAARDVARK_WHISPER_SERVER_MODEL` | whisperモデルへのパス |
+| `GUAARDVARK_WHISPER_SERVER_PORT` / `_URL` | サーバーのポートとURL |
 
-### Video / GPU / Ollama
+### ビデオ / GPU / Ollama
 
-| Variable | Purpose |
+| 変数 | 目的 |
 |----------|---------|
-| `GUAARDVARK_VIDEO_BACKEND` | Which AI video backend renders: `auto` (default), `comfyui`, or `offline` (diffusers). `ffmpeg` is **not** a value — the FFmpeg still-to-video path is its own route (`POST /api/batch-video/ffmpeg/stills`) and its own input mode on the Video Gen page, and needs no backend choice. |
-| `GUAARDVARK_GPU_IDLE_TIMEOUT` / `_EVICTION_GRACE` / `_QUALITY_TIER` | GPU eviction and quality tiering. |
-| `GUAARDVARK_SWAP_HARD_MAX_GB` | Raise the swap hard-block threshold (default `8` GB). |
-| `GUAARDVARK_CHAT_KEEP_ALIVE_CPU` / `_GPU`, `GUAARDVARK_EMBED_KEEP_ALIVE_CPU` / `_GPU` | Model keep-alive controls. |
-| `GUAARDVARK_MCP_ENABLED` / `_SERVERS` / `_TIMEOUT` | MCP server configuration. |
-| `OLLAMA_KEEP_ALIVE` / `_MAX_LOADED_MODELS` / `_NUM_CTX` / `_NUM_PARALLEL` / `_KV_CACHE_TYPE` / `_FLASH_ATTENTION` | Ollama tuning when a local model is used. |
+| `GUAARDVARK_VIDEO_BACKEND` | どのAIビデオバックエンドを使用してレンダリングするかを選択してください：`auto` (デフォルト)、`comfyui`、または`offline` (diffusers) です。`ffmpeg` は値では**ありません**。FFmpegの静止画からビデオへのパスは、独自のルート（`POST /api/batch-video/ffmpeg/stills`）およびVideo Genページの独自の入力モードとして存在しており、バックエンドの選択は不要です。 |
+| `GUAARDVARK_GPU_IDLE_TIMEOUT` / `_EVICTION_GRACE` / `_QUALITY_TIER` | GPUの退避（エビクション）とクオリティティアリング |
+| `GUAARDVARK_SWAP_HARD_MAX_GB` | スワップのハードブロックのしきい値を上げます（デフォルトは `8` GB）。 |
+| `GUAARDVARK_CHAT_KEEP_ALIVE_CPU` / `_GPU`, `GUAARDVARK_EMBED_KEEP_ALIVE_CPU` / `_GPU` | モデルのキープアライブ制御 |
+| `GUAARDVARK_MCP_ENABLED` / `_SERVERS` / `_TIMEOUT` | MCPサーバーの設定 |
+| `OLLAMA_KEEP_ALIVE` / `_MAX_LOADED_MODELS` / `_NUM_CTX` / `_NUM_PARALLEL` / `_KV_CACHE_TYPE` / `_FLASH_ATTENTION` | ローカルモデルを使用する場合のOllamaチューニング |
 
-Storage directories (`GUAARDVARK_STORAGE_DIR`, `_OUTPUT_DIR`, `_UPLOAD_DIR`,
-`_CACHE_DIR`, `_LOG_DIR`, `_BACKUP_DIR`, `_CONTEXT_DIR`) all derive from
-`GUAARDVARK_ROOT`.
+ストレージディレクトリ（`GUAARDVARK_STORAGE_DIR`, `_OUTPUT_DIR`, `_UPLOAD_DIR`, `_CACHE_DIR`, `_LOG_DIR`, `_BACKUP_DIR`, `_CONTEXT_DIR`）はすべて`GUAARDVARK_ROOT`から派生しています。
