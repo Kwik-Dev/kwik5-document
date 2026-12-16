@@ -4,8 +4,7 @@ weight: 5
 ---
 
 [Store Purchases, Verified]({{< relref "paid_iap.md" >}}) is the design. This page is the work: two
-Workers, two environment pairs, one shared secret, and the operations you will actually perform on a
-Tuesday.
+Workers, two environment pairs, one shared secret, and the operations you run once it is live.
 
 Everything below runs against the sample's `cloudflare/` directory unless it says otherwise. The
 commands are `npx wrangler` because a reader needs no vendored toolchain; if you have a `wrangler` on
@@ -122,15 +121,22 @@ printf '%s' "$(openssl rand -hex 32)" > /tmp/prod-secret
 printf '%s' "$(cat /tmp/prod-secret)" | npx wrangler secret put AUTH_SECRET --env production
 ```
 
-The entitlement service needs four things the sample's `wrangler.toml` does not yet declare, and one
-of them is a real defect to fix before you rely on it:
+The entitlement service needs four things beyond the staging setup, and the first two are the ones
+that quietly go wrong:
 
 | Step | Command | Why |
 | --- | --- | --- |
-| its own KV | `npx wrangler kv namespace create GRANTS_PROD`, then add `[[env.production.kv_namespaces]]` with that id | wrangler does **not** inherit bindings into an environment — without this, production writes grants into the staging namespace |
+| its own KV | `npx wrangler kv namespace create GRANTS_PROD`, then replace the placeholder in `[[env.production.kv_namespaces]]` | wrangler does **not** inherit bindings into an environment. Miss it and production writes grants into the staging namespace, where a staging wipe deletes them |
+| the six vars | state `VERIFY_MODE`, `TOKEN_TTL`, `PRODUCTS`, `APPLE_BUNDLE_ID`, `APPLE_ENV`, `GOOGLE_PACKAGE_NAME` under `[env.production.vars]` | `vars` are not inherited either. `wrangler deploy --env production --dry-run` warns when one is missing, and the service refuses rather than guesses — see below |
 | the shared secret | `printf '%s' "$(cat /tmp/prod-secret)" \| npx wrangler secret put AUTH_SECRET --env production` | must equal the production gate's `AUTH_SECRET`, and must not be the staging one |
 | Apple | `npx wrangler secret put APPLE_PRIVATE_KEY --env production` (the `.p8`, with literal `\n`), `APPLE_KEY_ID`, `APPLE_ISSUER_ID` | App Store Server API client JWT, ES256 |
 | Google | `npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON --env production` | `purchases.products.get`, `androidpublisher` scope |
+
+A production Worker with an incomplete configuration does not half-work: it **fails closed**. With
+`PRODUCTS` unset it answers `503 products_not_configured` instead of granting whatever a store
+verifies, with a nonsensical `TOKEN_TTL` it answers `503 token_ttl_not_configured`, and `GET /health`
+returns `503` with the reasons spelled out (`PRODUCTS is empty: refusing to grant anything`,
+`AUTH_SECRET is not set: no token can be minted`). Check `/health` before blaming the store.
 
 Then, in the two consoles:
 
