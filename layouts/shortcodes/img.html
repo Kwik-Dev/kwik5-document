@@ -24,8 +24,8 @@
 
 {{ if strings.Contains $src "icons/" }}
   {{ $path := printf "%simg/icons/%s" $dir $file }}
-    <img src="{{ lower $path | relURL }}" width="{{ $width }}" height="{{ $height }}">
+    <img src="{{ $path | relURL }}" width="{{ $width }}" height="{{ $height }}">
 {{ else }}
   {{ $path := printf "%simg/%s" $dir $file }}
-    <img src="{{ lower $path | relURL }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
+    <img src="{{ $path | relURL }}" width="{{ $width }}" height="{{ $height }}" class="{{ $class }}" >
 {{ end }}

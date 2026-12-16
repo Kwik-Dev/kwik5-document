@@ -22,7 +22,10 @@
 {{ if strings.Contains $src "icons/" }}
   {{ $url = printf "%simg/icons/%s" $dir $file }}
 {{ end }}
-{{/* Hugo lower-cases content paths in URLs — `content/…/Audio/` is published at `…/audio/`,
-     and `kwik_CLI/` at `kwik_cli/` — so the resolved path must be lower-cased too, or a directory
-     that is capitalised on disk points at a URL the build never creates. */}}
-{{ return (lower $url | relURL) }}
+{{/* No `lower` here. Hugo publishes a page at a lower-cased URL (`Audio/` → `/actions/audio/`)
+     but *copies* the non-page files exactly as they are on disk: both `actions/Audio/img/` and
+     `actions/audio/img/` exist in the build. Lower-casing the path therefore breaks every file
+     whose name has a capital — `Screenshot 2025-02-23 at 21.32.37.png` — on a case-sensitive
+     server, and works on a Mac only because the filesystem is case-insensitive. `File.Dir` already
+     carries the on-disk case, which is what the copy uses. */}}
+{{ return ($url | relURL) }}
