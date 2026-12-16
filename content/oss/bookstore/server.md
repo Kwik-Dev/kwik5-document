@@ -1,6 +1,8 @@
 ---
 title: Book Server
 weight: 3
+aliases:
+  - "/advanced/bookstore/server/"
 ---
 
 ## Preparation

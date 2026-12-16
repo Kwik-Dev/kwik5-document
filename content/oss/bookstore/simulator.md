@@ -1,6 +1,8 @@
 ---
 title: Simulator
 weight: 6
+aliases:
+  - "/advanced/bookstore/simulator/"
 ---
 
 Simulator & Device Build

@@ -1,6 +1,8 @@
 ---
 title: "Components"
 weight: 1
+aliases:
+  - "/advanced/bookstore/components/"
 ---
 
 bookstore consists of the following files and modules
