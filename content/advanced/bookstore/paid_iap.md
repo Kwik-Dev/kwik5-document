@@ -17,6 +17,9 @@ bytes only ever checks a signature.
 > debug mode. Neither is in a release yet, and the live halves (Apple, Google, their refund
 > notifications) need your store credentials. The last section is the status, piece by piece.
 
+The work itself — two Workers, the two environment pairs, the secret both of them share, and the
+operations you run afterwards — is [Store Purchases, Setup]({{< relref "paid_iap_setup.md" >}}).
+
 ## The two truths that must agree
 
 | | decides | lives in | can be forged |
