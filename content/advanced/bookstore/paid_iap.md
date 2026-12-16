@@ -12,10 +12,10 @@ This page is the design for that reconciliation — **model C**: the store's tra
 a server you own, that server decides who is entitled to which book, and the Worker that gates the
 bytes only ever checks a signature.
 
-> Nothing on this page is automatic. The plugin can already send credentials and react to `401`/`403`
-> (see [Book Server]({{< relref "server.md" >}}) → *A private bookshop*), but it does not yet hand your
-> code the transaction, and no entitlement service ships with the samples. The last section states
-> exactly what exists and what has to be built.
+> Everything described here now exists in the two repositories — the plugin hands your code the
+> transaction, and the sample carries an entitlement service with a script that proves the chain in
+> debug mode. Neither is in a release yet, and the live halves (Apple, Google, their refund
+> notifications) need your store credentials. The last section is the status, piece by piece.
 
 ## The two truths that must agree
 
@@ -204,10 +204,15 @@ made the `403`-retry path observable without waiting for a token to expire.
 | `book.url`, `book.headers`, `book.auth(book)` | **shipped** (`20261215-0626`) |
 | `401` no retry, `403` retried exactly once, per-book failure, unreachable ≠ not purchased | **shipped** |
 | Worker verifying HS256, private bucket, 401/403/404/200 | **shipped** as a reference (`cloudflare/` in the sample, `bookshop-testbed` in kwik5-cloud) |
-| the app receiving the transaction (A1) | **shipped** — the plugin forwards it on `command:purchaseCompleted` (and as `IAP.lastTransaction`) |
-| identity in the bookstore (A2) | **missing** — nothing in the sample knows who the user is |
-| entitlement service (E1–E5) | **missing** — no such service exists |
-| refund/revocation path | **missing** — `onRefund` only clears a local flag |
+| the app receiving the transaction (A1) | **implemented** on `feat/bookstore-purchase-transaction` (plugin PR): `purchaseListener(product, transaction)`, `IAP.lastTransaction`, and the transaction carried on `command:purchaseCompleted` — purchase and restore |
+| identity in the bookstore (A2) | **implemented** on `feat/bookstore-model-c` (sample PR): a per-install id (`install_id.txt` in Application Support), plus `storeUser` recorded from Apple's `appAccountToken` / Google's `obfuscatedExternalAccountId`. A per-install id alone bounds the guarantee — the store's own user id is what stops a replayed receipt on another device |
+| entitlement service (E1–E5) | **implemented** there too: `cloudflare/entitlement/` — `POST`/`GET /entitlement`, `/notifications/apple`, `/notifications/google`, `/health`; grants in KV; tokens minted with the gate's `AUTH_SECRET` |
+| verification against Apple and Google | **shapes implemented, unverified without credentials**: ES256 client JWT + `GET /inApps/v1/transactions/{id}` (`appAccountToken`, `revocationDate → 403`), `purchases.products.get` (`obfuscatedExternalAccountId`). `VERIFY_MODE=live` answers `501` rather than accept |
+| Apple ASSN chain validation | **missing on purpose**: live answers `501` for `/notifications/apple` instead of believing an unsigned body; debug parses and revokes |
+| refund/revocation path | **implemented**: both notification routes revoke the grant; the token issued before the refund keeps working until `exp`, so the TTL *is* the revocation latency |
+| proof of the chain | `cloudflare/entitlement/scripts/proof.mjs` — 12 assertions: purchase → token → gate `200`, idempotent replay, `409` for another subject, refund → refresh `403` → gate `401`, and the surviving pre-refund token asserted rather than pretended |
 
-Until A1 lands, none of E1–E5 can be exercised from a Solar2D app at all: the transaction is on the
-device for one function call and then dropped.
+None of this is in a release yet: A1 is a plugin branch, the service is a sample branch, and neither
+has been tagged. What remains unprovable without your store account is the two live halves — Apple's
+or Google's answer to a real transaction, and an ASSN payload's certificate chain. Everything else is
+asserted by `proof.mjs` in debug mode.
