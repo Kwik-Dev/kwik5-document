@@ -55,6 +55,32 @@ casually.
 - No internal links to the build output, and no absolute `/`-rooted links — they break under
   the `/cloud-sandbox/reference/` prefix.
 
+## Japanese (`/ja/`)
+
+English keeps every URL and Japanese lives beside it at `/ja/` (`decisions.md` D24 in
+`Kwik-Dev/kwik5-siteground`). Translation is **by filename**: `page.ja.md` sits next to `page.md`,
+so the page keeps its directory, its `../img/` references and its place in the tree, and an
+untranslated English page needs no rename at all.
+
+- Front matter on a translated page: Japanese `title`, the **same `weight`** as English
+  (`ordersectionsby = 'weight'`), plus the record the checks read — `translation: pending|machine|human`, `source_hash`, `translated_model`, `translated_at`. Never hand-edit `source_hash`: it is
+  the hash of the English body the translation was made from.
+- `scripts/check-pairs.py` fails on a missing page in a must-translate section, a stale page (the
+  English body changed), a weight mismatch, or a heading count that drifted. It needs no model.
+  `--coverage` prints the per-section table; `--strict` also fails on `translation: pending`.
+- The translation tool lives in `Kwik-Dev/kwik5-guides` (`translate/md.py`) and is run against this
+  tree — it is not vendored here, and the check above deliberately shares no state with it:
+
+  ```bash
+  cd ../kwik5-guides && python3 translate/md.py \
+      --src ../kwik5-document/content --dst ../kwik5-document/content --suffix .ja --lang ja
+  ```
+
+  A page with no translation is published as `translation: pending` — the English body under a
+  banner — because a page that silently disappears from the Japanese sidebar is worse than one that
+  says, in Japanese, that it is not translated yet. `layout` renders both banners from front matter;
+  see `layouts/partials/content-header.html`.
+
 ## Licence
 
 MIT, see `LICENSE`. The theme is MIT and belongs to its authors — see `NOTICE`.

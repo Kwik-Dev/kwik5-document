@@ -1,0 +1,26 @@
+{{- /*
+  The translation banner (Kwik-Dev/kwik5-siteground decisions.md D24).
+
+  Two states, both rendered from front matter that the translator writes, so nothing here can drift
+  from what the file actually is:
+
+    translation: pending   the English body, published so the Japanese sidebar is complete — a page
+                           that is not translated must be visible, not missing.
+    translation: machine   machine output, awaiting a human pass; the model and the date are named.
+
+  `translation: human` (or no key at all, on an English page) renders nothing. Keep `partial "tags.html"`
+  at the end: this file replaces the theme's, which exists to render the tags row.
+*/ -}}
+{{- $t := .Params.translation | default "" -}}
+{{- if eq $t "pending" -}}
+  {{- partial "shortcodes/notice.html" (dict
+        "page" . "style" "warning" "title" "未翻訳"
+        "content" "このページはまだ翻訳されていません。英語の原文をそのまま表示しています。") -}}
+{{- else if eq $t "machine" -}}
+  {{- partial "shortcodes/notice.html" (dict
+        "page" . "style" "info" "title" "機械翻訳"
+        "content" (printf "このページは機械翻訳です（%s%s）。用語・価格・クレジット数は英語版を正とします。"
+                          (.Params.translated_model | default "local model")
+                          (cond (isset .Params "translated_at") (printf "、%s" .Params.translated_at) ""))) -}}
+{{- end -}}
+{{- partial "tags.html" . }}

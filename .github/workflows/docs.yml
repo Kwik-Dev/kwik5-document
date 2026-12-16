@@ -63,6 +63,24 @@ jobs:
           find "$RUNNER_TEMP/site" -name 'searchindex*.js' | grep -q . \
             || { echo "::error::no search index — search would be dead on arrival"; exit 1; }
 
+      # The Japanese tree (decisions.md D24 in Kwik-Dev/kwik5-siteground). Translation by filename
+      # means the pairing *is* the structure: a missing `page.ja.md` in a must-translate section is
+      # a page that silently vanishes from the Japanese sidebar, and a stale one is the failure that
+      # had the pilot removed in 2026-11-26. `--check` needs no model and no shared state: every
+      # translated page carries the hash of the English body it was made from.
+      - name: Japanese pairing and staleness
+        run: |
+          python3 scripts/check-pairs.py
+          python3 scripts/check-pairs.py --coverage
+
+      - name: the Japanese build is real
+        run: |
+          set -eu
+          test -f "$RUNNER_TEMP/site/ja/index.html" || { echo "::error::no /ja/ — [languages.ja] or the ja pages are missing"; exit 1; }
+          grep -qE 'lang="?ja-JP' "$RUNNER_TEMP/site/ja/index.html" || { echo "::error::/ja/ is not lang=ja-JP"; exit 1; }
+          find "$RUNNER_TEMP/site" -name 'searchindex.ja*.js' | grep -q . \
+            || { echo "::error::no Japanese search index"; exit 1; }
+
       - uses: actions/upload-artifact@v4
         with:
           name: manual

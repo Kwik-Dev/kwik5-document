@@ -233,7 +233,20 @@ def main(argv: list[str]) -> int:
     for path in files:
         lines = path.read_text(encoding="utf-8").split("\n")
         problems += check_tables(path, lines, label(path))
-        problems += check_links(path, lines, content, label(path))
+        found = check_links(path, lines, content, label(path))
+        # A `.ja.md` page is a translation of a `.md` page, and it inherits that page's dead links:
+        # the manual was imported with 100+ of them, and the baseline accepts them once. Reporting
+        # the same target a second time from the translation would be noise that pushes people to
+        # `--write-baseline` every time a page is translated. What a translation *can* do wrong is
+        # invent a link the English page never had, so only those survive the filter.
+        if path.name.endswith(".ja.md"):
+            english = path.with_name(path.name[:-len(".ja.md")] + ".md")
+            en_targets = set()
+            if english.is_file():
+                en_lines = english.read_text(encoding="utf-8").split("\n")
+                en_targets = {t for line in en_lines for t in LINK.findall(line)}
+            found = [p for p in found if p.rsplit(": ", 1)[-1] not in en_targets]
+        problems += found
         if args.images:
             problems += check_images(path, lines, content, label(path))
 

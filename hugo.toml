@@ -20,13 +20,15 @@ baseURL = 'http://localhost:1313/'
 title = 'Kwik 5 — Documentation'
 locale = 'en-us'
 defaultContentLanguage = 'en'
+# Japanese is published beside English at /ja/, on every page, and English keeps the URLs it
+# already has (decisions.md D24 in Kwik-Dev/kwik5-siteground). Flipping this moves all 358 pages.
+defaultContentLanguageInSubdir = false
 
 # The theme is a Hugo module, pinned in go.mod, so it upgrades on purpose and not by
 # accident. Relearn is MIT; see NOTICE.
 [module]
   [[module.imports]]
     path = 'github.com/McShelby/hugo-theme-relearn'
-
   # What may live in content/. The whitelist is not decoration: the tree was accumulated
   # over years and contains stray artefacts (a saved HTML page, a .jsx component) that must
   # not become pages — Hugo 0.166 refuses to parse content .html at all, so without this the
@@ -91,3 +93,25 @@ defaultContentLanguage = 'en'
   identifier = 'hugodoc'
   url = 'https://gohugo.io/'
   weight = 30
+
+# Two languages, one content tree, translated *by filename*: `page.ja.md` sits beside `page.md`.
+# That is not a style choice. Images resolve as `../img/<basename>` from the page's own directory
+# (layouts/shortcodes/img.html, ~530 uses), so a .ja.md sibling shares them with no duplication and
+# no second module mount; and an unsuffixed file stays English, so not one published URL moves.
+# Relearn ships its own `i18n/ja.toml`, so the theme chrome is translated already.
+
+[languages.en]
+  label = 'English'
+  locale = 'en-US'
+  weight = 1
+
+  [languages.en.params]
+    switchLabel = '日本語'
+
+[languages.ja]
+  label = '日本語'
+  locale = 'ja-JP'
+  weight = 2
+
+  [languages.ja.params]
+    switchLabel = 'English'
