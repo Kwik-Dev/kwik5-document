@@ -98,7 +98,7 @@ page below or beside it that shows the file in full.
    The full contract, the bucket layout and a working Worker live in the sample:
    `kwik5-sample-bookstore/cloudflare/` — the Worker, `mint.mjs`, `upload.sh`, `wipe-bucket.sh` and
    `check-contract.sh`, with its own README. The reference is
-   [Book Server]({{< relref "server.md" >}}) → *A private bookshop*.
+   [Book Server]({{% relref "server.md" %}}) → *A private bookshop*.
 9. **Run it.** `kwik run` → `MainMap.ThumbnailDisplayed`, both covers, the status line; tap a cover for
    the purchase dialog, tap the status line for the table, tap a row's name for the cut scene. If the
    window is the wrong shape or crops the page, install the 960×640 skin:
@@ -112,7 +112,7 @@ page below or beside it that shows the file in full.
 
 The versioned store — one library and dialog per language, one book app per book *and* language — is
 the same ten steps with the `en` / `jp` lookup instead of `""`:
-[Book Versions]({{< relref "versions.md" >}}).
+[Book Versions]({{% relref "versions.md" %}}).
 
 ---
 ## Project folders

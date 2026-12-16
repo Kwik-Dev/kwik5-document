@@ -18,7 +18,7 @@ bytes only ever checks a signature.
 > notifications) need your store credentials. The last section is the status, piece by piece.
 
 The work itself — two Workers, the two environment pairs, the secret both of them share, and the
-operations you run afterwards — is [Store Purchases, Setup]({{< relref "paid_iap_setup.md" >}}).
+operations you run afterwards — is [Store Purchases, Setup]({{% relref "paid_iap_setup.md" %}}).
 
 ## The two truths that must agree
 
@@ -103,7 +103,7 @@ sequenceDiagram
 ```
 
 The `403 → refresh → retry once` step is already the plugin's behaviour; the 401/403 split is what
-makes it possible (see [the contract]({{< relref "server.md" >}}#the-worker-answers-four-statuses)).
+makes it possible (see [the contract]({{% relref "server.md" %}}#the-worker-answers-four-statuses)).
 
 **A refund does not retract a token that has already been issued.** The Worker is stateless: it checks
 a signature and an expiry, so a token minted before the refund keeps working until `exp`. That is why
