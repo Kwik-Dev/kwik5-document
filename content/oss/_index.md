@@ -4,8 +4,8 @@ chapter: true
 weight: 7
 ---
 
-Kwik 5 is thirteen repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
-Twelve of them are written here; the thirteenth, `guaardvark`, is a fork of somebody else's project
+Kwik 5 is fourteen repositories under [`Kwik-Dev`](https://github.com/Kwik-Dev), all MIT, all public.
+Thirteen of them are written here; the fourteenth, `guaardvark`, is a fork of somebody else's project
 and is credited as one wherever it is named. Everything a customer runs is in them; the paid product —
 GPU time and the credit ledger — is **Kwik Cloud**, which is not one of them. Nothing here needs an
 account, or `kwiksher.com`: see [Running it all locally]({{% relref "/oss/local" %}}).
@@ -17,12 +17,12 @@ break:
 |---|---|
 | **release channels** — publish an artifact the CLI installs | `kwik5-CLI`, `kwik5-plugin`, `kwik5-exporter`, `kwik5-project-template` |
 | **build tooling** — consumed at a pinned commit, publishes nothing | `kwik5-plugin_build` |
-| **sample books** — content, and the pipeline that makes it | `kwik5-sample-books`, `kwikTheCat`, `biscuit-comes-home` |
+| **sample books** — content, and the pipeline that makes it | `kwik5-sample-books`, `kwik5-sample-bookstore`, `kwikTheCat`, `biscuit-comes-home` |
 | **native Solar2D plugins** — third-party extensions, not Kwik components | `Solar2D-Graphics-Extensions`, `plugin_movie` |
 | **a fork** — upstream's project, our branch on top of it | `guaardvark` |
 | **the sites** — built by the deploy lane, publish nothing themselves | `kwik5-document`, `kwik5-guides` |
 
-## The thirteen
+## The fourteen
 
 | repository | what it owns | publishes | tag |
 |---|---|---|---|
@@ -32,6 +32,7 @@ break:
 | `kwik5-exporter` | the Photoshop UXP panel (`src/`, `plugin/manifest.json`) | `com.kwiksher.kwik5.exporter_PS.ccx` + `version.txt` | `v0.1.0` |
 | `kwik5-project-template` | the project skeleton `kwik new` clones | `version.txt` + GitHub's source archive | `YYYYMMDD-HHMM` |
 | `kwik5-sample-books` | the reference sample book: `Photoshop/book`, `Solar2D/App/book`, the scripts around them | nothing | — |
+| `kwik5-sample-bookstore` | the store sample: `Photoshop/bookTOC`, `App/bookTOC`/`bookFree`/`bookOne`, `BookServer/`, and the gated shop that serves it — `cloudflare/` (a Worker over a private R2 bucket) and `cloudflare/entitlement/` (the service that verifies a store transaction and mints the token the Worker checks) | nothing: the Worker and the service are deployed by hand, not resolved by `kwik install` | — |
 | `kwikTheCat` | a published 12-page picture book — Photoshop book + `Solar2D/App/kwikTheCat`, with `dev`/`prod` variants of `main.lua`, `config.lua` and `build.settings` | nothing | — |
 | `biscuit-comes-home` | a book *generated from text*: one Fountain screenplay drives the PSD and the Lua, with `Scripts/build_book.sh` and its gates | nothing | — |
 | `Solar2D-Graphics-Extensions` | `plugin.gfxe`: SVG 1.1/2.0, animated WEBP, QOI, PNG and JPEG decoding for Solar2D | nothing | — |
@@ -39,6 +40,10 @@ break:
 | `guaardvark` | the local generation stack — upstream's AI workstation (ComfyUI, LLMs, audio, upscaling) — plus the fork's `cloud-plus` branch, which is what `kwik script run render_*` talks to | nothing: `install.sh` is fetched from the branch, and the tags are upstream's | `v3.3.0` (upstream's) |
 | `kwik5-document` | this manual (Hugo, Relearn) | nothing | — |
 | `kwik5-guides` | the landing page and the `/guides` manual (Hugo, no theme) | nothing | — |
+
+The bookstore sample is walked through in this chapter rather than in *Advanced*: the store's model and
+assets, its server, the paid-book gate and the store-verified purchase — [Bookstore]({{% relref
+"/oss/bookstore" %}}).
 
 **One row is not our project.** `guaardvark` is Albenze, Inc.'s MIT-licensed AI workstation
 ([upstream](https://github.com/guaardvark/guaardvark)); what is ours is the `cloud-plus` branch — the

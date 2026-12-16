@@ -67,7 +67,7 @@ requested with the lang ID appended to the book folder, for instance
     }
     ```
 
-    See [Book Versions]({{< relref "versions.md" >}}) for the model side.
+    See [Book Versions]({{% relref "versions.md" %}}) for the model side.
 
 ---
 ## http-server
@@ -245,7 +245,7 @@ token minted from one does not verify against the other. `.dev.vars` is the file
 runtime — Cloudflare holds its own copy and injects `env.AUTH_SECRET`.
 
 > Selling the books through the App Store or Google Play adds one more piece — a server that verifies
-> the store's transaction and mints the token: [Store Purchases, Verified]({{< relref "paid_iap.md" >}}).
+> the store's transaction and mints the token: [Store Purchases, Verified]({{% relref "paid_iap.md" %}}).
 
 Then point the paid book at it. `url` is the **prefix** — the store appends `<book><version>/`:
 

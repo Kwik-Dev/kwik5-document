@@ -1,6 +1,6 @@
 ---
 title: Bookstore
-weight: 9
+weight: 40
 ---
 
 Bookstore
@@ -9,7 +9,7 @@ The Bookstore module in Kwik handles multiple books in the App folder. Each book
 
 A bookshop that sells paid books needs its own origin and credentials, and in practice that means a
 private bucket with a Worker in front of it — covered end to end in
-[Book Server]({{< relref "server.md" >}}) → *A private bookshop*: Cloudflare R2 buckets, the
+[Book Server]({{% relref "server.md" %}}) → *A private bookshop*: Cloudflare R2 buckets, the
 401/403/404/200 contract the store expects, and the `url` / `headers` / `auth` fields.
 
 
@@ -97,7 +97,7 @@ What the library page does today, against what a store needs:
   opens as a 960x590 *landscape* window (Solar2D rotates it, because `build.settings` asks for
   `landscapeRight`), while `kwikEditorLandscape960x590` declares 960x590 and opens as a 590x960
   *portrait* window that clips the page. The layout itself is the `table.psd` mock in
-  [Components]({{< relref "components.md" >}}#tablepsd--designed-not-in-the-project), and in the
+  [Components]({{% relref "components.md" %}}#tablepsd--designed-not-in-the-project), and in the
   running app each element with its legend:
 
   <img src="./img/kwik5-table-elements.png" width="900" class="popup-image">
@@ -129,7 +129,7 @@ What the library page does today, against what a store needs:
   <img src="./img/kwik5-filter-states.png" width="700" class="popup-image">
 
 The PSDs behind these layers are the library and dialog files listed in
-[Components]({{< relref "components.md" >}}#photoshop-files).
+[Components]({{% relref "components.md" %}}#photoshop-files).
 
 ### App/bookstore.lua
 
@@ -140,7 +140,7 @@ The model lives in `App/bookstore.lua`; the plugin's own
 `lua_modules/kwiksher/kwik/components/bookstore/` supplies the controller, view and base model, and
 `Solar2D/components/store/` — which ships with the template — is a different thing entirely (the
 simple-unlock IAP glue, not the bookstore). See
-[Where the code lives]({{< relref "components.md" >}}#where-the-code-lives).
+[Where the code lives]({{% relref "components.md" %}}#where-the-code-lives).
 `components/bookstore/index.lua` is the plugin's example config and writes its URL, TOC and books
 onto the shared model when it is required, so it is loaded **first** and the project's values are
 set after it.
@@ -208,7 +208,7 @@ return M
 ```
 
 For the language-versioned variant of this store — two languages per book, `libraryEn`/`libraryJP`
-and a version picker in the dialog — see [Book Versions]({{< relref "versions.md" >}}), which
+and a version picker in the dialog — see [Book Versions]({{% relref "versions.md" %}}), which
 documents the `kwik5-sample-bookstore-i18n` project.
 
 `versions = {}` on both books means "one version, no language variants": the storefront then looks
@@ -217,7 +217,7 @@ up `<book>Icon` and `<book>_<lang>` in the page's scene group. `info` (the dialo
 
 A book can also carry `url`, `headers` and `auth` — its own origin and the credentials to read it,
 so a paid book need not be world-readable. See
-[A private bookshop]({{< relref "server.md" >}}#a-private-bookshop-per-book-origin-and-credentials);
+[A private bookshop]({{% relref "server.md" %}}#a-private-bookshop-per-book-origin-and-credentials);
 neither field is set here, so this sample is fetched from `model.URL` exactly as before.
 
 

@@ -3,7 +3,7 @@ title: Store Purchases, Setup
 weight: 5
 ---
 
-[Store Purchases, Verified]({{< relref "paid_iap.md" >}}) is the design. This page is the work: two
+[Store Purchases, Verified]({{% relref "paid_iap.md" %}}) is the design. This page is the work: two
 Workers, two environment pairs, one shared secret, and the operations you run once it is live.
 
 Everything below runs against the sample's `cloudflare/` directory unless it says otherwise. The

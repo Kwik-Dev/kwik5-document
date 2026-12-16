@@ -20,7 +20,7 @@ which store the project uses:
 
 * `model.debug = false` — the store's own flag; `true` also makes iap_badger complain on a device.
 * `model.books[*].productNames` — the identifier registered for each book at Apple / Google / Amazon.
-  A versioned store (see [Book Versions]({{< relref "versions.md" >}})) registers one product per book and the
+  A versioned store (see [Book Versions]({{% relref "versions.md" %}})) registers one product per book and the
   language is part of the download URL, not of the product ID.
 * `model.URL` — point it at your own server, or the store will ask `localhost` for assets.
 

@@ -108,7 +108,7 @@ books you do not want to see. A game and a picture book can live in one project 
 
 Read more: [Books and pages]({{% relref "/kwik_CLI/book_page" %}}) for the CLI, [Page
 View]({{% relref "/kwik_editor/page" %}}) for the book table, and
-[Bookstore]({{% relref "/advanced/bookstore" %}}) for the manifest that picks between them.
+[Bookstore]({{% relref "/oss/bookstore" %}}) for the manifest that picks between them.
 
 ## page
 
