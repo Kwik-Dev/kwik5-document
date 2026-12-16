@@ -1,6 +1,8 @@
 ---
 title: Steps
 weight: 2
+aliases:
+  - "/advanced/bookstore/steps/"
 ---
 
 Ten steps from `kwik new` to a store that renders, downloads and switches books. Each one names the

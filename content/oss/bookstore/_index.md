@@ -1,6 +1,8 @@
 ---
 title: Bookstore
 weight: 40
+aliases:
+  - "/advanced/bookstore/"
 ---
 
 Bookstore

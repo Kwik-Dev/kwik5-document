@@ -1,6 +1,8 @@
 ---
 title: Book Versions
 weight: 8
+aliases:
+  - "/advanced/bookstore/versions/"
 ---
 
 A book can be sold as **two or more language versions**: the reader pays once, then downloads the

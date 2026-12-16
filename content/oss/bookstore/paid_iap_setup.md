@@ -1,6 +1,8 @@
 ---
 title: Store Purchases, Setup
 weight: 5
+aliases:
+  - "/advanced/bookstore/paid_iap_setup/"
 ---
 
 [Store Purchases, Verified]({{% relref "paid_iap.md" %}}) is the design. This page is the work: two

@@ -1,6 +1,8 @@
 ---
 title: Store Purchases, Verified
 weight: 4
+aliases:
+  - "/advanced/bookstore/paid_iap/"
 ---
 
 Selling a book through the App Store or Google Play looks solved: `iap_badger` takes the money and
