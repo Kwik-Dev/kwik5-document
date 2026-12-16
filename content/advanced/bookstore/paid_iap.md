@@ -102,6 +102,13 @@ sequenceDiagram
 The `403 → refresh → retry once` step is already the plugin's behaviour; the 401/403 split is what
 makes it possible (see [the contract]({{< relref "server.md" >}}#the-worker-answers-four-statuses)).
 
+**A refund does not retract a token that has already been issued.** The Worker is stateless: it checks
+a signature and an expiry, so a token minted before the refund keeps working until `exp`. That is why
+`exp` is sized to a download rather than a session — **the token's TTL is the revocation latency** —
+and why the reference proof asserts the surviving token instead of pretending it fails. Instant
+revocation would need the gate to ask a store on every request, which is the round trip this design
+exists to avoid.
+
 ## Requirements, by side
 
 ### The app (Solar2D + IAPBadger)
@@ -152,6 +159,16 @@ POST /notifications/google    // RTDN Pub/Sub push
 204
 ```
 
+One endpoint the diagrams imply but the list above needs: the app has to be able to ask again. A
+refund, a reinstall or a token that expired mid-download all end with the app holding no usable token,
+and re-sending a receipt it no longer has is not an option:
+
+```http
+GET /entitlement?user=u_8f21[&book=bookOne]
+200 { "token": "…", "expiresAt": 1797318000 }   // scoped to what that user owns
+403 { "error": "not_entitled" }
+```
+
 The token is what the Worker sees:
 
 ```json
@@ -171,6 +188,12 @@ the entitlement service a `VERIFY_MODE` of its own:
 | `debug` | accepts the Simulator's synthetic transactions, refuses anything with a real-app receipt | running the whole chain locally, in CI |
 | `live` | only real store responses count | staging and production |
 
+Two things `live` must refuse rather than trust, and the reference implementation does: a receipt it
+cannot verify (Apple's `.p8` / Play's service account missing → `501`, never an accept), and an Apple
+notification whose JWS chain it cannot validate — ASSN payloads are signed, and a deployment that
+cannot check Apple's certificate chain must answer `501` for `/notifications/apple` rather than
+believe the body.
+
 That mirrors the `GATE_MODE` switch on the Worker (`strict`, `forbid-once`, `reject-all`), which is what
 made the `403`-retry path observable without waiting for a token to expire.
 
@@ -181,7 +204,7 @@ made the `403`-retry path observable without waiting for a token to expire.
 | `book.url`, `book.headers`, `book.auth(book)` | **shipped** (`20261215-0626`) |
 | `401` no retry, `403` retried exactly once, per-book failure, unreachable ≠ not purchased | **shipped** |
 | Worker verifying HS256, private bucket, 401/403/404/200 | **shipped** as a reference (`cloudflare/` in the sample, `bookshop-testbed` in kwik5-cloud) |
-| the app receiving the transaction (A1) | **missing** — the plugin's purchase listener discards the second argument `iap_badger` passes it |
+| the app receiving the transaction (A1) | **shipped** — the plugin forwards it on `command:purchaseCompleted` (and as `IAP.lastTransaction`) |
 | identity in the bookstore (A2) | **missing** — nothing in the sample knows who the user is |
 | entitlement service (E1–E5) | **missing** — no such service exists |
 | refund/revocation path | **missing** — `onRefund` only clears a local flag |
