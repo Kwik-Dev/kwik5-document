@@ -244,6 +244,9 @@ token minted from one does not verify against the other. `.dev.vars` is the file
 (`AUTH_SECRET=<value>`); `.deploy-secret` is the value alone. Neither is read by the Worker at
 runtime — Cloudflare holds its own copy and injects `env.AUTH_SECRET`.
 
+> Selling the books through the App Store or Google Play adds one more piece — a server that verifies
+> the store's transaction and mints the token: [Store Purchases, Verified]({{< relref "paid_iap.md" >}}).
+
 Then point the paid book at it. `url` is the **prefix** — the store appends `<book><version>/`:
 
 ```lua
